@@ -6142,5 +6142,87 @@
     "publishedAt": "2026-12-28T18:52:34+00:00",
     "firstPublishedAt": "2026-12-28T19:15:03.104Z",
     "isUpdate": true
+  },
+  {
+    "urlHash": "00ef3a2fadd54c8a",
+    "sourceUrl": "https://unsion.tv/noticias/plaza-santa-cecilia-abre-sus-puertas-en-el-cebollar/",
+    "slug": "2026-12-28-plaza-santa-cecilia-abre-nuevo-complejo-comercial-en-el-sector-el-cebollar-de",
+    "normalizedTitle": "Plaza Santa Cecilia abre nuevo complejo comercial en el sector El Cebollar de Cuenca",
+    "publishedAt": "2026-12-28T19:10:21.000Z",
+    "firstPublishedAt": "2026-12-28T19:39:57.874Z",
+    "summary": "El nuevo centro comercial cuenta con 10 locales, gimnasio y áreas recreativas para familias. La obra marca los 25 años de trayectoria de la empresa familiar Barona en la ciudad."
+  },
+  {
+    "urlHash": "2685111a90ea3232",
+    "sourceUrl": "https://www.youtube.com/watch?v=bnfY8zzx3HE&t=0s",
+    "slug": "2026-12-28-cuenca-hoteleros-denuncian-competencia-desleal-de-2-600-alojamientos-informale",
+    "normalizedTitle": "Hoteleros del Azuay reportan 60% de ocupación en Navidad, cifra considerada baja",
+    "publishedAt": "2026-12-28T18:52:34+00:00",
+    "firstPublishedAt": "2026-12-28T19:40:13.912Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "d57feb691b7852f1",
+    "sourceUrl": "https://www.elcomercio.com/actualidad/ecuador/presunta-filtracion-datos-biometricos-registro-civil-ecuador/",
+    "slug": "2026-12-27-registro-civil-suspende-emision-de-cedulas-y-pasaportes-en-ecuador-por-ataque",
+    "normalizedTitle": "Plataforma alerta sobre presunta filtración masiva de datos biométricos y huellas dactilares del Registro Civil de Ecuador",
+    "publishedAt": "2026-12-28T19:10:48.000Z",
+    "firstPublishedAt": "2026-12-28T19:42:28.375Z",
+    "summary": "El Registro Civil no estableció una fecha específica para la reanudación completa de los servicios tras ataque cibernético.",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "516c48739789bfce",
+    "sourceUrl": "https://eluniverso.com/comunidad/ecuador/tormentas-y-lluvias-fuertes-se-esperan-en-localidades-de-13-provincias-entre-la-noche-de-este-lunes-y-la-madrugada-del-martes-29-de-diciembre-nota/",
+    "slug": "2026-12-27-inamhi-advierte-lluvias-fuertes-en-canar-el-oro-y-loja-este-27-de-diciembre",
+    "normalizedTitle": "Tormentas y lluvias fuertes se esperan en localidades de 13 provincias entre la noche de este lunes y la madrugada del martes, 29 de diciembre",
+    "publishedAt": "2026-12-28T18:53:50.000Z",
+    "firstPublishedAt": "2026-12-28T19:42:29.904Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "e6a36dc6c8771f05",
+    "sourceUrl": "https://elmercurio.com.ec/region/2026/12/28/deslizamiento-tendales-pucara-azuay/",
+    "slug": "2026-12-28-deslizamiento-bloquea-via-tendales-san-rafael-en-pucara-azuay",
+    "normalizedTitle": "Deslizamiento bloquea vía Tendales-San Rafael en Pucará, Azuay",
+    "publishedAt": "2026-12-28T05:12:00.000Z",
+    "firstPublishedAt": "2026-12-28T19:52:01.396Z",
+    "summary": "Un deslave de gran magnitud dejó bloqueada la vía Tendales-San Rafael en Pucará, Azuay, debido a las fuertes lluvias. La carretera es vital para la movilización y el transporte de productos."
+  },
+  {
+    "urlHash": "92f7e689f53a01a0",
+    "sourceUrl": "https://www.elcomercio.com/actualidad/ecuador/lluvias-tormentas-marcaran-noche-8-madrugada-29-diciembre-ecuador/",
+    "slug": "2026-12-27-inamhi-advierte-lluvias-fuertes-en-canar-el-oro-y-loja-este-27-de-diciembre",
+    "normalizedTitle": "Lluvias y tormentas marcarán la noche del 28 y la madrugada del 29 de diciembre en Ecuador",
+    "publishedAt": "2026-12-28T18:25:54.000Z",
+    "firstPublishedAt": "2026-12-28T19:54:09.588Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "afd4ff4b7a617bf3",
+    "sourceUrl": "https://www.extra.ec/noticia/ecuador/ataque-informatico-registro-civil-tramites-estan-suspendidos-ecuador-172094.html",
+    "slug": "2026-12-27-registro-civil-suspende-emision-de-cedulas-y-pasaportes-en-ecuador-por-ataque",
+    "normalizedTitle": "Ataque informático al Registro Civil: qué trámites están suspendidos en Ecuador",
+    "publishedAt": "2026-12-28T15:49:25.000Z",
+    "firstPublishedAt": "2026-12-28T19:54:17.495Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "8b084e3d43d6264f",
+    "sourceUrl": "https://www.eldiario.ec/ecuador/ecuador-recibira-185-millones-caf-fenomeno-el-nino-28122026/",
+    "slug": "2026-12-26-gobierno-y-onu-habilitan-plataforma-digital-para-donaciones-desde-usd-15-por-f",
+    "normalizedTitle": "Ecuador recibirá USD 185 millones de CAF para enfrentar El Niño",
+    "publishedAt": "2026-12-28T07:33:41.000Z",
+    "firstPublishedAt": "2026-12-28T19:54:55.999Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "4a14d1712ddf015d",
+    "sourceUrl": "https://www.extra.ec/noticia/ecuador/ataque-cibernetico-registro-civil-estan-riesgo-datos-personales-ecuatorianos-172080.html",
+    "slug": "2026-12-27-registro-civil-suspende-emision-de-cedulas-y-pasaportes-en-ecuador-por-ataque",
+    "normalizedTitle": "Ataque cibernético al Registro Civil: ¿están en riesgo los datos personales de los ecuatorianos?",
+    "publishedAt": "2026-12-28T14:14:10.000Z",
+    "firstPublishedAt": "2026-12-28T19:55:10.273Z",
+    "isUpdate": true
   }
 ]

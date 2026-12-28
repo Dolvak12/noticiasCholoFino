@@ -2763,5 +2763,30 @@
     "key": "pixabay:1979406",
     "usedAt": "2026-12-28T19:13:55.889Z",
     "dhash": "368e9e980c2bcbd1"
+  },
+  {
+    "key": "ai:2026-12-28-plaza-santa-cecilia-abre-nuevo-complejo-comercial-en-el-sector-el-cebollar-de:primary-retry",
+    "usedAt": "2026-12-28T19:38:05.374Z",
+    "dhash": "073f193c31361f1f"
+  },
+  {
+    "key": "cuenca-bank:cuenca-20261217_145253",
+    "usedAt": "2026-12-28T19:38:05.374Z",
+    "dhash": "9393f0d031b33847"
+  },
+  {
+    "key": "cuenca-bank:cuenca-20261217_145252_0",
+    "usedAt": "2026-12-28T19:38:05.374Z",
+    "dhash": "6726e5b17c61398e"
+  },
+  {
+    "key": "ai:2026-12-28-deslizamiento-bloquea-via-tendales-san-rafael-en-pucara-azuay",
+    "usedAt": "2026-12-28T19:45:28.251Z",
+    "dhash": "04040421012044c8"
+  },
+  {
+    "key": "ai:2026-12-28-deslizamiento-bloquea-via-tendales-san-rafael-en-pucara-azuay:sec",
+    "usedAt": "2026-12-28T19:45:28.251Z",
+    "dhash": "3e39198803e68e99"
   }
 ]
