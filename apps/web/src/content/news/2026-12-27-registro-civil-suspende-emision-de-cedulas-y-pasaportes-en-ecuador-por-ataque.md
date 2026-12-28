@@ -40,6 +40,8 @@ additionalSources:
   - name: Diario La Hora
     url: https://news.google.com/rss/articles/CBMiigJBVV95cUxNZDRlanlUU3dlZVRHTTdVRjFXeDRvTVNoSkptTXhUV3UyaFNOU3QxNURxeHpLeHd3V0RMMTBTeW9PQ3pLQlZUNW1HOE1HUmRueXViVU1XRnRodnVwRWlZRl8tS0VhUVhLRXA1UG5rUkMzWHIzdy1TbnZHZXVYeDJjOThCZzVzU01WUWZWaUE2SDJkNlU3ZTNYYjB3LUJrcG8wTmNZMFBoaFMycGx4VXZoZ3NTQ0gyUEVGQmJSSWVXamJ0djA0TDVZakJLeUszLW0xaFNackNsa0VuTkVUWUhaRksxMTVMZlNXcFRpZndaZnhCVzlIR1N6TU5xN0I1TTdiRUtja3ZFVS1tQQ?oc=5
 imageCredit: Ilustración editorial Cholofino · Archivo referencial (cloudflare-flux)
+fbPublished: true
+fbPostId: 1540779625777323_122117478003564475
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-27-registro-civil-suspende-emision-de-cedulas-y-pasaportes-en-ecuador-por-ataque.mp3
 tags:
   - ecuador

@@ -1860,10 +1860,12 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-27-registro-civil-suspende-emision-de-cedulas-y-pasaportes-en-ecuador-por-ataque-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-27-registro-civil-suspende-emision-de-cedulas-y-pasaportes-en-ecuador-por-ataque-story.jpg",
     "id": "2026-12-27-registro-civil-suspende-emision-de-cedulas-y-pasaportes-en-ecuador-por-ataque",
-    "status": "pending",
-    "attempts": 0,
+    "status": "done",
+    "attempts": 2,
     "createdAt": "2026-12-28T03:11:35.595Z",
-    "updatedAt": "2026-12-28T03:22:10.876Z",
-    "lastError": "cooldown-local-50.9m"
+    "updatedAt": "2026-12-28T04:22:48.804Z",
+    "dispatchedAt": "2026-12-28T04:22:47.570Z",
+    "postId": "1540779625777323_122117478003564475",
+    "commentId": "122117478003564475_2407867136629956"
   }
 ]
