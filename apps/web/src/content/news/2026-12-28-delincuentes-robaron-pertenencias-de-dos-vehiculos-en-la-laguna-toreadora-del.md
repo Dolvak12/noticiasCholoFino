@@ -36,7 +36,10 @@ mapLat: -2.7795172
 mapLon: -79.2238311
 mapImage: https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-28-delincuentes-robaron-pertenencias-de-dos-vehiculos-en-la-laguna-toreadora-del-map.webp
 imageCredit: "Mapa sectorial: Laguna Toreadora (Esri · World Imagery · Hybrid) · Cobertura preventiva sin imágenes sensibles · Fuente: Diario El Mercurio · Cuenca"
+facebookVideoUrl: https://www.facebook.com/reel/1463864485773084/
 nativeVideoUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/videos/2026-12-28-delincuentes-robaron-pertenencias-de-dos-vehiculos-en-la-laguna-toreadora-del.mp4
+videoPublished: true
+fbPostId: "1463864485773084"
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-28-delincuentes-robaron-pertenencias-de-dos-vehiculos-en-la-laguna-toreadora-del.mp3
 tags:
   - cuenca

@@ -1849,10 +1849,15 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-28-delincuentes-robaron-pertenencias-de-dos-vehiculos-en-la-laguna-toreadora-del-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-28-delincuentes-robaron-pertenencias-de-dos-vehiculos-en-la-laguna-toreadora-del-story.jpg",
     "id": "2026-12-28-delincuentes-robaron-pertenencias-de-dos-vehiculos-en-la-laguna-toreadora-del",
-    "status": "pending",
-    "attempts": 0,
+    "status": "posted_needs_story",
+    "attempts": 1,
     "createdAt": "2026-12-28T17:46:21.198Z",
-    "updatedAt": "2026-12-28T17:46:21.198Z"
+    "updatedAt": "2026-12-28T18:29:47.434Z",
+    "lastError": "waiting-vercel-200",
+    "dispatchedAt": "2026-12-28T18:30:14.070Z",
+    "postId": "1463864485773084",
+    "videoUrl": "https://www.facebook.com/reel/1463864485773084/",
+    "commentId": "1463864485773084_1536551368377506"
   },
   {
     "slug": "2026-12-28-guardia-ciudadana-intensifica-operativos-de-control-en-espacios-publicos-de-cu",
@@ -1880,6 +1885,7 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-28T17:50:57.872Z",
-    "updatedAt": "2026-12-28T17:50:57.872Z"
+    "updatedAt": "2026-12-28T17:57:42.375Z",
+    "lastError": "waiting-vercel-200"
   }
 ]
