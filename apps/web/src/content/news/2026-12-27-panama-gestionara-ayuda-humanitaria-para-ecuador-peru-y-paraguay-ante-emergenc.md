@@ -40,6 +40,8 @@ additionalSources:
   - name: Ecuavisa
     url: https://news.google.com/rss/articles/CBMiuAFBVV95cUxQWnRSWjVXZUUwSFQ3QVN3S0Y1TmxkUk9OWm9qVlZId1VLUGZwdUNaRnQzMkRXV081bUtNeFJHU3l4Mk5DcjVBS21PRVVhX0QwV095ZE1YTWk0M01OQ190aklrNWlPMUItVHRwWDVlN1IwZGhsVXhzejg0YVBnZ1YxQXV0TWZZNTBsTkZUU1JqWnQwQU4tZ3pPQ2tLeXFuOVlpUFNjNVNqZXVpY200dkotdjI2eE9QdXRB0gG-AUFVX3lxTE5oRXRFRGxUZVh5YXlVZVpoYU15c0hZMlJiVGp5Wk1HbWxTTEVBd1YyMFhiLUl6V0o0TmFWU3FKY05HaXN6R0RwWjNJa0JCd3NuMTJqWkFHeU9FYWRQOGVmVk1MSmtvZVFJQTltamdkY0otLW9yWmRJbFBUUDFWUTRuYnpnME9fNGZIOGZUSnBTWXlZUXVJT1VtNmZjMmV1LThsWHZnVVlTVjZZRjcwWVo3RVVGVVRGbE9nTGEyUGc?oc=5
 imageCredit: Ilustración editorial Cholofino · Archivo referencial (cloudflare-flux)
+fbPublished: true
+fbPostId: 1540779625777323_122117440119564475
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-27-panama-gestionara-ayuda-humanitaria-para-ecuador-peru-y-paraguay-ante-emergenc.mp3
 tags:
   - ecuador
