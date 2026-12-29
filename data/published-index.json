@@ -6405,5 +6405,24 @@
     "publishedAt": "2026-12-29T10:00:00.000Z",
     "firstPublishedAt": "2026-12-29T12:33:11.705Z",
     "summary": "El alcalde electo presentó los tres ejes de su administración, que incluyen mantenimiento vial con la Prefectura, humedales artificiales para aguas residuales y el proyecto Malecón de Busa."
+  },
+  {
+    "urlHash": "62df56cf64c6903f",
+    "sourceUrl": "https://www.youtube.com/watch?v=4NQfK9-vH_M",
+    "slug": "2026-12-27-registro-civil-suspende-emision-de-cedulas-y-pasaportes-en-ecuador-por-ataque",
+    "normalizedTitle": "#envivo | W Radio - Ing. Paul Nacimba - Experto en ciberseguridad.",
+    "publishedAt": "2026-12-29T12:32:55+00:00",
+    "firstPublishedAt": "2026-12-29T13:10:55.900Z",
+    "summary": "#envivo | W Radio - Ing. Paul Nacimba - Experto en ciberseguridad. - Tema: Ataque a la red del registro civil Cobertura adicional verificada (puente ante bloqueo de audio en YouTube): - Diario Extra Ecuador: Ataque cibernético al Registro Civil: ¿están en ries",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "e9a5b723cbc6a8fe",
+    "sourceUrl": "https://elmercurio.com.ec/cuenca/2026/12/29/cuenca-densificacion-urbana-expansion-rural/",
+    "slug": "2026-12-29-cuenca-evalua-freno-a-edificaciones-en-altura-y-registra-70-de-obras-informale",
+    "normalizedTitle": "Cuenca evalúa freno a edificaciones en altura y registra 70 % de obras informales en el área rural",
+    "publishedAt": "2026-12-29T10:00:00.000Z",
+    "firstPublishedAt": "2026-12-29T13:17:35.278Z",
+    "summary": "El Colegio de Arquitectos y la Cámara de la Construcción advierten descontrol urbano en Cuenca, con 1.200 sanciones rurales registradas y peticiones de moratoria edilicia."
   }
 ]
