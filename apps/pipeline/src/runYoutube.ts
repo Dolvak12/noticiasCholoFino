@@ -174,7 +174,7 @@ REGLAS ESTRICTAS:
     { "label": "Alcance", "value": "..." },
     { "label": "Tema central", "value": "..." }
   ],
-  "citizenImpact": "Impacto práctico para los ciudadanos en Ecuador...",
+  "citizenImpact": "(opcional) Qué hacer o saber, solo con datos del video. Si no hay nada concreto, omite el campo",
   "category": "actualidad",
   "zone": "Cuenca | Azuay | Cañar | Quito | Guayaquil | Ecuador",
   "badge": "Audiovisual",
