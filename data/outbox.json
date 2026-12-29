@@ -1,34 +1,5 @@
 [
   {
-    "slug": "2026-12-23-concejales-de-cuenca-proponen-prohibir-la-venta-de-pirotecnia-explosiva-en-el",
-    "articleUrl": "https://cholofino.com/noticias/2026-12-23-concejales-de-cuenca-proponen-prohibir-la-venta-de-pirotecnia-explosiva-en-el/",
-    "mode": "photo",
-    "title": "Concejales de Cuenca proponen prohibir la venta de pirotecnia explosiva en el cantón",
-    "caption": "🚨 Concejales de Cuenca proponen prohibir la venta de pirotecnia explosiva en todo el cantón. La medida busca frenar la comercialización de artefactos peligrosos ante la proximidad de las fiestas de fin de año. 🚧 La propuesta, impulsada por la Comisión de Ambiente, busca proteger a personas con autismo y animales del impacto sonoro. 🐕 ¿Crees que esta medida es suficiente para controlar el uso de explosivos en la ciudad?",
-    "tags": [
-      "cuenca",
-      "ecuador",
-      "pirotecnia",
-      "seguridad"
-    ],
-    "categoryLabel": "Política",
-    "zone": "Cuenca",
-    "sourceName": "La Voz del Tomebamba (YouTube)",
-    "priorityScore": 22,
-    "isBreaking": true,
-    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-23-concejales-de-cuenca-proponen-prohibir-la-venta-de-pirotecnia-explosiva-en-el-fb.jpg",
-    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-23-concejales-de-cuenca-proponen-prohibir-la-venta-de-pirotecnia-explosiva-en-el-story.jpg",
-    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-23-concejales-de-cuenca-proponen-prohibir-la-venta-de-pirotecnia-explosiva-en-el-story.jpg",
-    "id": "2026-12-23-concejales-de-cuenca-proponen-prohibir-la-venta-de-pirotecnia-explosiva-en-el",
-    "status": "done",
-    "attempts": 2,
-    "createdAt": "2026-12-23T18:35:53.895Z",
-    "updatedAt": "2026-12-23T22:57:32.520Z",
-    "dispatchedAt": "2026-12-23T22:57:31.285Z",
-    "postId": "1540779625777323_122116123959564475",
-    "commentId": "122116123959564475_1893714842081534"
-  },
-  {
     "slug": "2026-12-23-emac-ep-ampliacion-de-pichacay-avanza-para-garantizar-recoleccion-hasta-2031",
     "articleUrl": "https://cholofino.com/noticias/2026-12-23-emac-ep-ampliacion-de-pichacay-avanza-para-garantizar-recoleccion-hasta-2031/",
     "mode": "photo",
@@ -1904,5 +1875,35 @@
     "createdAt": "2026-12-29T01:24:39.281Z",
     "updatedAt": "2026-12-29T11:43:08.196Z",
     "lastError": "duplicate-already-on-fb-event-1540779625777323_122117757255564475"
+  },
+  {
+    "slug": "2026-12-29-san-fernando-leonel-velasquez-priorizara-la-via-a-giron-saneamiento-y-la-lagun",
+    "articleUrl": "https://cholofino.com/noticias/2026-12-29-san-fernando-leonel-velasquez-priorizara-la-via-a-giron-saneamiento-y-la-lagun/",
+    "sourceUrl": "https://elmercurio.com.ec/cuenca/2026/12/29/leonel-velasquez-prioridad-vias-saneamiento-turismo/",
+    "mode": "video",
+    "title": "San Fernando: Leonel Velásquez priorizará la vía a Girón, saneamiento y la laguna de Busa",
+    "caption": "🚧 San Fernando alista obras en vialidad, turismo y servicios básicos. El alcalde electo Leonel Velásquez anunció la intervención de la vía a Girón, mejoras en el parador de la laguna de Busa y el tratamiento de aguas servidas en San Isidro. 💧 Además, el Municipio implementará humedales artificiales junto a la UDA y avanzará en el proyecto de agua potable. ¿Qué obra consideras prioritaria para el cantón?",
+    "tags": [
+      "san fernando",
+      "azuay",
+      "vialidad",
+      "turismo",
+      "laguna de busa"
+    ],
+    "categoryLabel": "Actualidad",
+    "zone": "Azuay",
+    "sourceName": "Diario El Mercurio · Cuenca",
+    "priorityScore": 12,
+    "isBreaking": false,
+    "videoPath": "/app/apps/pipeline/out/videos/2026-12-29-san-fernando-leonel-velasquez-priorizara-la-via-a-giron-saneamiento-y-la-lagun.mp4",
+    "nativeVideoUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/videos/2026-12-29-san-fernando-leonel-velasquez-priorizara-la-via-a-giron-saneamiento-y-la-lagun.mp4",
+    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-29-san-fernando-leonel-velasquez-priorizara-la-via-a-giron-saneamiento-y-la-lagun-fb.jpg",
+    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-29-san-fernando-leonel-velasquez-priorizara-la-via-a-giron-saneamiento-y-la-lagun-story.jpg",
+    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-29-san-fernando-leonel-velasquez-priorizara-la-via-a-giron-saneamiento-y-la-lagun-story.jpg",
+    "id": "2026-12-29-san-fernando-leonel-velasquez-priorizara-la-via-a-giron-saneamiento-y-la-lagun",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-29T12:33:11.873Z",
+    "updatedAt": "2026-12-29T12:33:11.873Z"
   }
 ]
