@@ -19,6 +19,8 @@ const PERSONA_EXPUESTA = [
   new RegExp(`${NOMBRE},?\\s+de\\s+\\d{1,2}\\s+años`),
 ];
 
+export const exponeAUnParticular = (texto: string): boolean => PERSONA_EXPUESTA.some((re) => re.test(texto));
+
 export interface Revision {
   aprobada: boolean;
   motivos: string[];
@@ -45,7 +47,7 @@ export function revisarSuceso(article: Partial<RewrittenArticle>, raw: Partial<R
 
   const motivos = [...calidad.safetyFlags];
   if (!oficial && fuentes.length < 2 && !citaAutoridad) motivos.push('No nombra una autoridad ni hay segunda fuente.');
-  if (PERSONA_EXPUESTA.some((re) => re.test(texto))) motivos.push('Nombra a una persona particular involucrada.');
+  if (exponeAUnParticular(texto)) motivos.push('Nombra a una persona particular involucrada.');
   if (calidad.score < 70) motivos.push(`Calidad editorial ${calidad.score}/100, mínimo 70.`);
   return { aprobada: motivos.length === 0, motivos };
 }
