@@ -2888,5 +2888,20 @@
     "key": "ai:2026-12-29-cuenca-recomendaciones-para-proteger-a-las-mascotas-del-ruido-de-la-pirotecnia:primary-retry",
     "usedAt": "2026-12-29T18:06:43.126Z",
     "dhash": "0a1a93331b191919"
+  },
+  {
+    "key": "ai:2026-12-29-un-hombre-muere-aplastado-por-su-camioneta-en-el-canton-sigsig:primary-retry",
+    "usedAt": "2026-12-29T19:32:25.075Z",
+    "dhash": "0f0f0b3777632707"
+  },
+  {
+    "key": "ai:2026-12-29-municipio-de-cuenca-investiga-anomalias-en-contratos-culturales-por-200-000:primary-retry",
+    "usedAt": "2026-12-29T19:43:41.400Z",
+    "dhash": "7968787135716367"
+  },
+  {
+    "key": "pixabay:1863880",
+    "usedAt": "2026-12-29T19:43:41.400Z",
+    "dhash": "3e9a983986116617"
   }
 ]
