@@ -34,7 +34,10 @@ mapLat: -2.9196868
 mapLon: -79.0341727
 mapImage: https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-29-dos-asaltos-a-mano-armada-en-cuenca-fueron-registrados-por-camaras-de-segurida-map.webp
 imageCredit: "Mapa sectorial: Américo Vespucio, Yanuncay (Esri · World Imagery · Hybrid) · Cobertura preventiva sin imágenes sensibles · Fuente: Diario El Mercurio · Cuenca"
+facebookVideoUrl: https://www.facebook.com/reel/1186979537416586/
 nativeVideoUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/videos/2026-12-29-dos-asaltos-a-mano-armada-en-cuenca-fueron-registrados-por-camaras-de-segurida.mp4
+videoPublished: true
+fbPostId: "1186979537416586"
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-29-dos-asaltos-a-mano-armada-en-cuenca-fueron-registrados-por-camaras-de-segurida.mp3
 tags:
   - cuenca
