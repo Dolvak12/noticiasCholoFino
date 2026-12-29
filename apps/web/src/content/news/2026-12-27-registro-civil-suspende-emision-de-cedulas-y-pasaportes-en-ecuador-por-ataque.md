@@ -2,11 +2,12 @@
 id: 8a2588f90a6e19d8
 slug: 2026-12-27-registro-civil-suspende-emision-de-cedulas-y-pasaportes-en-ecuador-por-ataque
 title: Registro Civil suspende emisión de cédulas y pasaportes en Ecuador por ataque cibernético
-summary: La infraestructura tecnológica sufrió un ataque digital durante la madrugada del sábado 26 de diciembre. La entidad extendió la vigencia de los documentos caducados hasta el 31 de enero de 2027.
+summary: La infraestructura tecnológica sufrió un ataque digital durante la madrugada del sábado 26 de diciembre. La entidad extendió hasta el 31 de enero de 2027 la vigencia de las cédulas caducadas; para los pasaportes no anunció prórroga.
 category: actualidad
 zone: Ecuador
 badge: Oficial
 publishedAt: 2026-12-28T00:58:09.000Z
+updatedAt: 2026-12-29T15:06:44.000Z
 author: Redacción Cholofino
 sourceName: StudioFútbol Ecuador / El Diario Ecuador / Primicias / Diario La Hora
 sourceUrl: https://studiofutbol.com.ec/2026/12/27/registro-civil-del-ecuador-sufrio-ataque-cibernetico-suspenden-temporalmente-emision-de-cedulas-y-pasaportes/?utm_source=rss&utm_medium=rss&utm_campaign=registro-civil-del-ecuador-sufrio-ataque-cibernetico-suspenden-temporalmente-emision-de-cedulas-y-pasaportes
@@ -72,3 +73,7 @@ La entidad hizo un llamado a los usuarios para que se mantengan informados exclu
 El Registro Civil rechazó categóricamente el incidente informático y confirmó el despliegue de personal técnico especializado para contener la falla y revisar los respaldos de la base de datos nacional.
 
 Según el reporte oficial de la institución, la Fiscalía General del Estado asumió la investigación penal para dar con los autores del ataque cibernético perpetrado durante el fin de semana.
+
+## Corrección
+
+El 29 de diciembre de 2026 se corrigió el resumen de esta nota. Decía que se había extendido la vigencia de «los documentos caducados». La extensión hasta el 31 de enero de 2027 vale para las cédulas; [El Diario](https://www.eldiario.ec/ecuador/cedulas-y-pasaportes-en-ecuador-registro-civil-28122026/) precisa que no se aplicó a los pasaportes vencidos.
