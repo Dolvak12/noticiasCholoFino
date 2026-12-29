@@ -13,6 +13,7 @@ import { armarPorPartes, type CapaParaArmar, type PlanoParaArmar } from './armad
 import { renderFondoTinta } from './escenaTinta.js';
 import { buildEditorialSoundDesignSfxArgs } from './videoDirector.js';
 import type { LoadedFonts } from './videoGenerator.js';
+import { esNotaDolorosa } from '../editorial/sensibles.js';
 
 const MAP_SCENE_FILE_RE = /(?:^|[/\\_-])map(?:[/\\._-]|$)|mapa/i;
 
@@ -1571,7 +1572,7 @@ export async function renderNewsReelEditorialLite(input: {
                   color: '#231D19',
                   lineHeight: 1,
                 },
-                children: 'CHOLOFINO',
+                children: esNotaDolorosa(props.hook || '') ? 'CHOLOFINO' : 'SIGUE A CHOLOFINO',
               },
             },
             {
