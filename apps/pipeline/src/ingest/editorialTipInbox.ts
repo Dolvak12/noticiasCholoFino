@@ -7,6 +7,12 @@ export const EDITORIAL_TIP_MARKER = 'EDITORIAL_P0_TELEGRAM';
 const MAX_TIP_AGE_MS = 18 * 60 * 60 * 1000;
 const SUPABASE_TIMEOUT_MS = 6000;
 
+let warnedMissingSupabaseEnv = false;
+
+export function resetEditorialTipInboxWarningsForTest(): void {
+  warnedMissingSupabaseEnv = false;
+}
+
 export interface LocalEditorialTipFile {
   id: string;
   title: string;
@@ -128,7 +134,14 @@ export async function loadEditorialTips(
     .trim()
     .replace(/\/$/, '');
   const serviceKey = (process.env.SUPABASE_SERVICE_ROLE_KEY || '').trim();
-  if (supabaseUrl && serviceKey) {
+  if (!supabaseUrl || !serviceKey) {
+    if (!warnedMissingSupabaseEnv) {
+      warnedMissingSupabaseEnv = true;
+      console.warn(
+        '[EditorialTips] Supabase no configurado (faltan SUPABASE_URL o SUPABASE_SERVICE_ROLE_KEY); omitiendo lectura.'
+      );
+    }
+  } else {
     try {
       const query =
         `${supabaseUrl}/rest/v1/citizen_reports` +
@@ -156,9 +169,16 @@ export async function loadEditorialTips(
             }
           }
         }
+      } else {
+        console.warn(
+          `[EditorialTips] Error consultando Supabase (HTTP ${res.status}); continuando fail-open.`
+        );
       }
-    } catch {
-      // Fail-open when Supabase is temporarily unreachable
+    } catch (err) {
+      const errType = err instanceof Error ? err.name || 'Error' : 'UnknownError';
+      console.warn(
+        `[EditorialTips] Supabase inaccesible (${errType}); continuando fail-open.`
+      );
     }
   }
 
