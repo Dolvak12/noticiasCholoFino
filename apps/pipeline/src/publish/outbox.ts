@@ -1,6 +1,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { findOutboxDuplicateEvent } from './outboxPolicy.js';
+import type { EnvioHermano } from './redesHermanas.js';
 
 export type OutboxMode = 'video' | 'carousel' | 'photo';
 export type OutboxStatus =
@@ -44,6 +45,9 @@ export interface OutboxReceipt {
   dispatchedAt?: string;
   updatedAt: string;
   lastError?: string;
+  /** Copia del reel en las otras redes (publish/redesHermanas.ts). */
+  instagram?: EnvioHermano;
+  tiktok?: EnvioHermano;
 }
 
 function getOutboxPath(repoRoot: string): string {

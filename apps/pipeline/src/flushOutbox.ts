@@ -39,6 +39,7 @@ import {
   shouldPublishFacebookStory,
   shouldReserveLastFacebookSlot,
 } from './publish/outboxPolicy.js';
+import { llevarARedesHermanas } from './publish/redesHermanas.js';
 import { respetarTurnoDelRespaldo } from './utils/turnoDelRespaldo.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -676,6 +677,15 @@ async function main() {
 
   if (changed) {
     saveOutbox(REPO_ROOT, items);
+  }
+
+  // Con lo de Facebook ya guardado: si Instagram o TikTok fallan, no se pierde nada.
+  try {
+    if (await llevarARedesHermanas(items, { guardar: () => saveOutbox(REPO_ROOT, items) })) {
+      saveOutbox(REPO_ROOT, items);
+    }
+  } catch (err) {
+    console.warn('[Redes] Instagram/TikTok omitidos:', (err as Error).message);
   }
 }
 
