@@ -1,7 +1,9 @@
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
-import { CategorySchema, getTagCounts, MIN_TAG_ARTICLES } from '@cholofino/shared';
+import { CategorySchema, getTagCounts, MIN_TAG_ARTICLES, slugify } from '@cholofino/shared';
 import { historiasPublicadas } from '../lib/historias';
+import { fechaDeLaGuia, LOCAL_GUIDES } from '../lib/guides';
+import { noticiasDelEnfoque } from '../lib/noticias';
 
 function escapeXml(str: string): string {
   return str
@@ -34,11 +36,7 @@ export const GET: APIRoute = async ({ site }) => {
     '/',
     '/cuenca-hoy/',
     '/guias/',
-    '/guias/tranvia-cuenca/',
-    '/guias/servicios-etapa-centrosur-cuenca/',
-    '/guias/rutas-cuenca-guayaquil/',
-    '/guias/telefonos-emergencia-cuenca/',
-    '/guias/tramites-municipio-cuenca-azuay/',
+    ...LOCAL_GUIDES.map((g) => g.href),
     '/resumen-diario/',
     ...(historiasPublicadas(sorted).length > 0 ? ['/seguimiento/'] : []),
     '/denuncias/',
@@ -58,10 +56,36 @@ export const GET: APIRoute = async ({ site }) => {
     .filter(([, count]) => count >= MIN_TAG_ARTICLES)
     .map(([slug]) => slug);
 
+  // Google usa <lastmod> solo si es verdad: aquí sale de la nota más nueva que muestra cada página.
+  const delEnfoque = (await noticiasDelEnfoque()).map((e) => e.data);
+  const masNueva = (notas: typeof delEnfoque): string | undefined =>
+    notas.reduce<string | undefined>((max, n) => {
+      const fecha = new Date(n.updatedAt || n.publishedAt).toISOString();
+      return !max || fecha > max ? fecha : max;
+    }, undefined);
+  const lastmodDe = new Map<string, string | undefined>([
+    ['/', masNueva(delEnfoque)],
+    ['/cuenca-hoy/', masNueva(delEnfoque)],
+    ...LOCAL_GUIDES.map((g) => [g.href, fechaDeLaGuia(delEnfoque, g.id)] as [string, string]),
+    ...CategorySchema.options.map(
+      (c) => [`/${c}/`, masNueva(delEnfoque.filter((n) => n.category === c))] as [string, string | undefined]
+    ),
+  ]);
+  const lastmodXml = (fecha: string | undefined) => (fecha ? `\n    <lastmod>${escapeXml(fecha)}</lastmod>` : '');
+
+  const lastmodDeTema = new Map<string, string>();
+  for (const n of sorted) {
+    const fecha = new Date(n.updatedAt || n.publishedAt).toISOString();
+    for (const tema of n.tags) {
+      const slug = slugify(tema);
+      if (fecha > (lastmodDeTema.get(slug) ?? '')) lastmodDeTema.set(slug, fecha);
+    }
+  }
+
   const staticXml = staticPaths
     .map(
       (p) => `  <url>
-    <loc>${escapeXml(`${baseUrl}${p}`)}</loc>
+    <loc>${escapeXml(`${baseUrl}${p}`)}</loc>${lastmodXml(lastmodDe.get(p))}
     <priority>${p === '/' ? '1.0' : p === '/cuenca-hoy/' ? '0.9' : p.startsWith('/guias/') ? '0.85' : '0.8'}</priority>
   </url>`
     )
@@ -70,7 +94,7 @@ export const GET: APIRoute = async ({ site }) => {
   const tagXml = qualifiedTagSlugs
     .map(
       (tagSlug) => `  <url>
-    <loc>${escapeXml(`${baseUrl}/tema/${tagSlug}/`)}</loc>
+    <loc>${escapeXml(`${baseUrl}/tema/${tagSlug}/`)}</loc>${lastmodXml(lastmodDeTema.get(tagSlug))}
     <priority>0.6</priority>
   </url>`
     )

@@ -38,10 +38,11 @@ export const GET: APIRoute = async ({ site }) => {
 - [Red de Denuncias Ciudadanas en Cuenca (con moderación y límites de privacidad)](${baseUrl}/denuncias/)
 - [Sobre Cholofino: redacción, principios editoriales y rectificaciones](${baseUrl}/sobre/)
 - [Guías prácticas de Cuenca](${baseUrl}/guias/)
-- [Guía del Tranvía de Cuenca y movilidad EMOV](${baseUrl}/guias/tranvia-cuenca/)
-- [Guía ETAPA EP y Centrosur: planillas, cortes y líneas 100 / 136](${baseUrl}/guias/servicios-etapa-centrosur-cuenca/)
+- [Horario del tranvía de Cuenca: primera y última salida, tarifa y paradas](${baseUrl}/guias/tranvia-cuenca/)
+- [Planillas de ETAPA EP y Centrosur, y líneas 188 / 136](${baseUrl}/guias/servicios-etapa-centrosur-cuenca/)
+- [Cortes de agua en Cuenca: avisos y a quién llamar](${baseUrl}/guias/cortes-de-agua-cuenca/)
 - [Rutas alternas Cuenca–Guayaquil y vías del Azuay](${baseUrl}/guias/rutas-cuenca-guayaquil/)
-- [Teléfonos de emergencia en Cuenca y Azuay (911, ETAPA 100, Centrosur 136)](${baseUrl}/guias/telefonos-emergencia-cuenca/)
+- [Teléfonos de emergencia en Cuenca y Azuay (911, UPC de la Policía, ETAPA 188, Centrosur 136)](${baseUrl}/guias/telefonos-emergencia-cuenca/)
 - [Trámites en Municipio de Cuenca, EMOV, Prefectura del Azuay y SRI](${baseUrl}/guias/tramites-municipio-cuenca-azuay/)
 
 ## Red de Denuncias Ciudadanas y Cobertura Hiperlocal

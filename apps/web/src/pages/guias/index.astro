@@ -16,17 +16,25 @@ const siteBase = (Astro.site?.toString() || 'https://cholofino.com').replace(/\/
 const guides = [
   {
     badge: 'Movilidad Urbana',
-    title: 'Guía del Tranvía de Cuenca y movilidad EMOV',
+    title: 'Horario del tranvía de Cuenca, tarifa y paradas',
     summary:
-      'Cómo revisar horarios vigentes, puntos de recarga de tarjeta, trazado urbano y canales oficiales del Tranvía Cuatro Ríos y EMOV EP.',
+      'Primera y última salida en cada parada, cada cuánto pasa, cuánto cuesta el pasaje y dónde sacar la tarjeta.',
     href: '/guias/tranvia-cuenca/',
     accent: 'border-emerald-500/40',
+  },
+  {
+    badge: 'Agua potable',
+    title: 'Cortes de agua en Cuenca: avisos y a quién llamar',
+    summary:
+      'Los últimos avisos de ETAPA que publicamos, qué hacer si te quedaste sin agua y cómo saber a qué hora vuelve.',
+    href: '/guias/cortes-de-agua-cuenca/',
+    accent: 'border-cyan-500/40',
   },
   {
     badge: 'Servicios Públicos',
     title: 'Guía ETAPA EP y Centrosur: planillas, cortes y reportes',
     summary:
-      'Pasos y canales directos para consultar cortes de agua potable, mantenimiento eléctrico, planillas y líneas de emergencia 100 y 136.',
+      'Pasos y canales directos para consultar cortes de agua potable, mantenimiento eléctrico, planillas y líneas de atención 188 y 136.',
     href: '/guias/servicios-etapa-centrosur-cuenca/',
     accent: 'border-sky-500/40',
   },
@@ -42,7 +50,7 @@ const guides = [
     badge: 'Seguridad y Urgencias',
     title: 'Teléfonos de emergencia en Cuenca y Azuay',
     summary:
-      'Líneas directas del ECU 911 Austro, Bomberos, ETAPA (100), Centrosur (136), Policía Nacional y hospitales públicos.',
+      'El 911, los teléfonos de las UPC de la Policía por barrio, hospitales, ETAPA (188) y Centrosur (136).',
     href: '/guias/telefonos-emergencia-cuenca/',
     accent: 'border-red-500/40',
   },
@@ -86,7 +94,7 @@ const guidesCollectionSchema = {
 
 <BaseLayout
   title="Guías prácticas de Cuenca y Azuay — Cholofino Noticias"
-  description="Guías ciudadanas útiles sobre el Tranvía de Cuenca, consultas ETAPA EP y Centrosur, y rutas alternas Cuenca–Guayaquil con canales oficiales."
+  description="Horario del tranvía, cortes de agua, teléfonos de la policía y hospitales, planillas de ETAPA y Centrosur, y vías entre Cuenca y Guayaquil."
   canonicalPath="/guias/"
   tickerItems={tickerItems}
   breadcrumbs={[

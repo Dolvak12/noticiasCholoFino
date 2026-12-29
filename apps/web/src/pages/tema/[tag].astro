@@ -66,6 +66,7 @@ interface Props {
 
 const { tagSlug, tagLabel, tagCount, items, allTags, tickerItems } = Astro.props;
 const siteBase = (Astro.site?.toString() || 'https://cholofino.com').replace(/\/$/, '');
+const tagTitulo = tagLabel.charAt(0).toLocaleUpperCase('es') + tagLabel.slice(1);
 const isThinTag = tagCount < MIN_TAG_ARTICLES;
 const visibleTags = allTags
   .filter((t, idx) => (t.count >= MIN_TAG_ARTICLES && idx < 24) || t.slug === tagSlug)
@@ -145,7 +146,7 @@ const collectionSchema = !isThinTag
 ---
 
 <BaseLayout
-  title={`#${tagLabel} — Cobertura en Cholofino`}
+  title={`${tagTitulo}: últimas noticias — Cholofino`}
   description={topicIntro}
   canonicalPath={`/tema/${tagSlug}/`}
   noindex={isThinTag}

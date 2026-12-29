@@ -4,6 +4,7 @@ import { formatDateTimeEc } from '@cholofino/shared';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import {
   buildGuideArticleSchema,
+  fechaDeLaGuia,
   filterArticlesForGuide,
   getGuideMeta,
   getOtherGuides,
@@ -19,8 +20,7 @@ const tickerItems = articles.slice(0, 4).map((a) => ({ title: a.title, slug: a.s
 const guideMeta = getGuideMeta('tramites-municipio-cuenca-azuay');
 const otherGuides = getOtherGuides('tramites-municipio-cuenca-azuay');
 const civicNews = filterArticlesForGuide(articles, 'tramites-municipio-cuenca-azuay', 6);
-const latestMatchDate =
-  civicNews[0]?.updatedAt || civicNews[0]?.publishedAt || '2026-12-10T15:00:00.000Z';
+const latestMatchDate = fechaDeLaGuia(articles, 'tramites-municipio-cuenca-azuay');
 
 const siteBase = (Astro.site?.toString() || 'https://cholofino.com').replace(/\/$/, '');
 const pageUrl = `${siteBase}${guideMeta.href}`;

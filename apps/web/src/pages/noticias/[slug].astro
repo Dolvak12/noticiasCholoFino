@@ -45,6 +45,10 @@ const sorted = allEntries
 
 const currentTagSlugs = new Set(article.tags.map((t) => slugify(t)).filter(Boolean));
 const tagCounts = getTagCounts(sorted);
+// La zona solo es enlace si su página existe y Google puede guardarla.
+const zonaSlug = slugify(article.zone);
+const zonaHref = (tagCounts.get(zonaSlug) ?? 0) >= MIN_TAG_ARTICLES ? `/tema/${zonaSlug}/` : undefined;
+const ZonaTag = zonaHref ? 'a' : 'span';
 const related = sorted
   .filter((a) => a.slug !== article.slug)
   .map((cand) => {
@@ -194,12 +198,12 @@ const osmPermalinkUrl = mapCoords ? buildOsmPermalinkUrl(mapCoords) : '';
       <span aria-hidden="true">/</span>
       <a href={`/${article.category}/`} class="hover:text-[var(--accent)]">{categoryLabel}</a>
       <span aria-hidden="true">/</span>
-      <a
-        href={`/tema/${slugify(article.zone)}/`}
+      <ZonaTag
+        href={zonaHref}
         class="text-[var(--ink-soft)] hover:text-[var(--accent)] truncate max-w-xs transition-colors"
       >
         {article.zone}
-      </a>
+      </ZonaTag>
     </nav>
 
     <div class="grid gap-8 lg:grid-cols-12 items-start">
@@ -222,12 +226,12 @@ const osmPermalinkUrl = mapCoords ? buildOsmPermalinkUrl(mapCoords) : '';
               {categoryLabel}
             </a>
             <span class="text-[var(--muted)]">·</span>
-            <a
-              href={`/tema/${slugify(article.zone)}/`}
+            <ZonaTag
+              href={zonaHref}
               class="font-medium text-[var(--muted)] hover:text-[var(--accent)] transition-colors"
             >
               {article.zone}
-            </a>
+            </ZonaTag>
           </div>
 
           <h1
