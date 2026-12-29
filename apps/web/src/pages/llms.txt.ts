@@ -37,6 +37,7 @@ export const GET: APIRoute = async ({ site }) => {
 - [Crónica Cuenca: contexto, barrios, memoria y reportajes locales](${baseUrl}/cronica-cuenca/)
 - [Red de Denuncias Ciudadanas en Cuenca (con moderación y límites de privacidad)](${baseUrl}/denuncias/)
 - [Sobre Cholofino: redacción, principios editoriales y rectificaciones](${baseUrl}/sobre/)
+- [¿Cumplieron? Promesas de alcaldes y prefectos de Azuay y Cañar, con fuente](${baseUrl}/promesas/)
 - [Guías prácticas de Cuenca](${baseUrl}/guias/)
 - [Guía del Tranvía de Cuenca y movilidad EMOV](${baseUrl}/guias/tranvia-cuenca/)
 - [Guía ETAPA EP y Centrosur: planillas, cortes y líneas 100 / 136](${baseUrl}/guias/servicios-etapa-centrosur-cuenca/)

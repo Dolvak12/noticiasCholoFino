@@ -4,6 +4,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import NewsCard from '../components/NewsCard.astro';
 import SponsorSlot from '../components/SponsorSlot.astro';
 import FacebookVideoEmbed from '../components/FacebookVideoEmbed.astro';
+import PromesasPortada from '../components/PromesasPortada.astro';
 import { CATEGORY_LABELS } from '@cholofino/shared';
 
 const allEntries = await noticiasDelEnfoque();
@@ -322,6 +323,8 @@ const homeCollectionSchema = {
       </aside>
     </div>
   </section>
+
+  <PromesasPortada />
 
   <!-- 5. Videos: reproductor + últimos titulares -->
   {videoStories.length > 0 && (

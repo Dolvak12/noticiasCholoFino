@@ -196,6 +196,7 @@ const TRACKED_INTERNAL_PREFIXES = [
   '/noticias/',
   '/sobre/',
   '/cuenca-hoy/',
+  '/promesas/',
   '/tema/',
   '/marca/',
   '/envivo/',

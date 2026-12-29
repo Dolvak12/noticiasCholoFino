@@ -41,6 +41,7 @@ export const GET: APIRoute = async ({ site }) => {
     '/guias/tramites-municipio-cuenca-azuay/',
     '/resumen-diario/',
     ...(historiasPublicadas(sorted).length > 0 ? ['/seguimiento/'] : []),
+    '/promesas/',
     '/denuncias/',
     '/marca/',
     '/envivo/',

@@ -1,0 +1,478 @@
+{
+  "asumen": "2027-05-14",
+  "actualizado": "2026-12-29",
+  "autoridades": [
+    {
+      "id": "cuenca",
+      "nombre": "Juan Cristóbal Lloret",
+      "cargo": "Alcalde de Cuenca",
+      "lugar": "Cuenca",
+      "provincia": "Azuay",
+      "promesas": [
+        {
+          "id": "cuenca-tecnologia-municipal",
+          "titulo": "Invertir 2,4 millones de dólares en tecnología municipal",
+          "detalle": "Modernizar el Municipio y abrir sus datos a la ciudadanía y a los concejales.",
+          "plazo": "Primer año",
+          "fechaLimite": "2028-05-13",
+          "fuente": {
+            "nombre": "Diario El Mercurio",
+            "url": "https://elmercurio.com.ec/elecciones-seccionales-2027/2026/12/05/juan-cristobal-lloret-alcalde-cuenca-2/",
+            "fecha": "2026-12-05"
+          },
+          "estado": "pendiente",
+          "pruebas": []
+        },
+        {
+          "id": "cuenca-seguridad-20-millones",
+          "titulo": "Invertir 20 millones de dólares en tecnología para la seguridad",
+          "detalle": "Centros de monitoreo, drones y cámaras con inteligencia artificial.",
+          "plazo": "Cuatro años",
+          "fechaLimite": "2031-05-13",
+          "fuente": {
+            "nombre": "Diario El Mercurio",
+            "url": "https://elmercurio.com.ec/elecciones-seccionales-2027/2026/12/05/juan-cristobal-lloret-alcalde-cuenca-2/",
+            "fecha": "2026-12-05"
+          },
+          "estado": "pendiente",
+          "pruebas": []
+        },
+        {
+          "id": "cuenca-reformas-ordenanzas",
+          "titulo": "Presentar reformas de ordenanzas al Concejo Cantonal",
+          "detalle": "Ofreció llevar las reformas y otros proyectos al Concejo apenas empiece su gestión.",
+          "plazo": "Los primeros días",
+          "fuente": {
+            "nombre": "Diario El Mercurio",
+            "url": "https://elmercurio.com.ec/elecciones-seccionales-2027/2026/12/05/juan-cristobal-lloret-alcalde-cuenca-2/",
+            "fecha": "2026-12-05"
+          },
+          "estado": "pendiente",
+          "pruebas": []
+        },
+        {
+          "id": "cuenca-fondo-hidrico",
+          "titulo": "Crear el Fondo Cuenca 500 para proteger las fuentes de agua",
+          "detalle": "Se alimentaría con el 1 % de trámites y pagos municipales.",
+          "fuente": {
+            "nombre": "Diario El Mercurio",
+            "url": "https://elmercurio.com.ec/elecciones-seccionales-2027/2026/12/05/juan-cristobal-lloret-alcalde-cuenca-2/",
+            "fecha": "2026-12-05"
+          },
+          "estado": "pendiente",
+          "pruebas": []
+        },
+        {
+          "id": "cuenca-medio-pasaje",
+          "titulo": "Medio pasaje en bus para estudiantes universitarios",
+          "detalle": "Calcula un subsidio de cerca de 1,8 millones de dólares al año.",
+          "fuente": {
+            "nombre": "Diario El Mercurio",
+            "url": "https://elmercurio.com.ec/elecciones-seccionales-2027/2026/12/05/juan-cristobal-lloret-alcalde-cuenca-2/",
+            "fecha": "2026-12-05"
+          },
+          "estado": "pendiente",
+          "pruebas": []
+        },
+        {
+          "id": "cuenca-paradas-tranvia",
+          "titulo": "Sumar tres paradas al tranvía",
+          "detalle": "Dos hacia el norte, para Ricaurte y Las Cholas de Piedra, y una al sur, junto al nuevo Terminal Sur. Según dijo, faltan estudios y financiamiento.",
+          "fuente": {
+            "nombre": "Diario El Mercurio",
+            "url": "https://elmercurio.com.ec/elecciones-seccionales-2027/2026/12/05/juan-cristobal-lloret-alcalde-cuenca-2/",
+            "fecha": "2026-12-05"
+          },
+          "estado": "pendiente",
+          "pruebas": []
+        }
+      ]
+    },
+    {
+      "id": "prefectura-azuay",
+      "nombre": "Paolo Carpio",
+      "cargo": "Prefecto del Azuay",
+      "lugar": "Azuay",
+      "provincia": "Azuay",
+      "promesas": [
+        {
+          "id": "azuay-vias-productivas",
+          "titulo": "Fortalecer 1.480 kilómetros de vías productivas",
+          "detalle": "Son los caminos por donde circulan los agricultores en los 15 cantones.",
+          "fuente": {
+            "nombre": "Diario El Mercurio",
+            "url": "https://elmercurio.com.ec/cuenca/2026/12/03/paolo-carpio-lenguaje-prefectura-obras/",
+            "fecha": "2026-12-03"
+          },
+          "estado": "pendiente",
+          "pruebas": []
+        },
+        {
+          "id": "azuay-peajes",
+          "titulo": "Poner peajes para mantener las vías hacia Guayas y El Oro",
+          "detalle": "El cobro pagaría la rehabilitación y el mantenimiento. Según dijo, el modelo todavía se está trabajando.",
+          "fuente": {
+            "nombre": "Diario El Mercurio",
+            "url": "https://elmercurio.com.ec/cuenca/2026/12/03/paolo-carpio-lenguaje-prefectura-obras/",
+            "fecha": "2026-12-03"
+          },
+          "estado": "pendiente",
+          "pruebas": []
+        },
+        {
+          "id": "azuay-inventario-riego",
+          "titulo": "Hacer un inventario de toda la infraestructura de riego",
+          "detalle": "Sería el primer paso para mejorar los sistemas que ya existen.",
+          "fuente": {
+            "nombre": "Diario El Mercurio",
+            "url": "https://elmercurio.com.ec/cuenca/2026/12/03/paolo-carpio-lenguaje-prefectura-obras/",
+            "fecha": "2026-12-03"
+          },
+          "estado": "pendiente",
+          "pruebas": []
+        },
+        {
+          "id": "azuay-luz-y-vias",
+          "titulo": "Iluminar caminos rurales con el plan Luz y Vías",
+          "detalle": "Después de rehabilitarlos y en coordinación con los municipios.",
+          "fuente": {
+            "nombre": "Diario El Mercurio",
+            "url": "https://elmercurio.com.ec/actualidad/2026/11/30/paolo-carpio-maria-emilia-jaramillo-prefecto-viceprefecta-azuay-2027/",
+            "fecha": "2026-11-30"
+          },
+          "estado": "pendiente",
+          "pruebas": []
+        }
+      ]
+    },
+    {
+      "id": "gualaceo",
+      "nombre": "José Zamora",
+      "cargo": "Alcalde de Gualaceo",
+      "lugar": "Gualaceo",
+      "provincia": "Azuay",
+      "promesas": [
+        {
+          "id": "gualaceo-puente-santa-barbara",
+          "titulo": "Construir el puente sobre el río Santa Bárbara",
+          "detalle": "Costaría 3,2 millones de dólares. Antes revisará las finanzas del Municipio.",
+          "fuente": {
+            "nombre": "Diario El Mercurio",
+            "url": "https://elmercurio.com.ec/region/2026/12/22/jose-zamora-giro-desarrollo-gualaceo/",
+            "fecha": "2026-12-22"
+          },
+          "estado": "pendiente",
+          "pruebas": []
+        },
+        {
+          "id": "gualaceo-terminal",
+          "titulo": "Poner en uso la terminal terrestre",
+          "detalle": "Está construida desde hace años y casi no se usa. Pedirá una auditoría.",
+          "fuente": {
+            "nombre": "Diario El Mercurio",
+            "url": "https://elmercurio.com.ec/region/2026/12/22/jose-zamora-giro-desarrollo-gualaceo/",
+            "fecha": "2026-12-22"
+          },
+          "estado": "pendiente",
+          "pruebas": []
+        }
+      ]
+    },
+    {
+      "id": "giron",
+      "nombre": "Daniel Vallejo",
+      "cargo": "Alcalde de Girón",
+      "lugar": "Girón",
+      "provincia": "Azuay",
+      "promesas": [
+        {
+          "id": "giron-estudio-asfalto",
+          "titulo": "Tener el estudio para asfaltar un kilómetro de vías urbanas",
+          "detalle": "Es el estudio, no la obra terminada.",
+          "plazo": "Primeros 90 días",
+          "fechaLimite": "2027-08-12",
+          "fuente": {
+            "nombre": "Diario El Mercurio",
+            "url": "https://elmercurio.com.ec/cuenca/2026/12/15/daniel-vallejo-tres-prioridades-giron/",
+            "fecha": "2026-12-15"
+          },
+          "estado": "pendiente",
+          "pruebas": []
+        },
+        {
+          "id": "giron-regeneracion-centro",
+          "titulo": "Empezar la regeneración urbana del centro",
+          "detalle": "En la calle Antonio Flor, entre Abdón Calderón y Córdova.",
+          "plazo": "Empezar en el primer año",
+          "fechaLimite": "2028-05-13",
+          "fuente": {
+            "nombre": "Diario El Mercurio",
+            "url": "https://elmercurio.com.ec/cuenca/2026/12/15/daniel-vallejo-tres-prioridades-giron/",
+            "fecha": "2026-12-15"
+          },
+          "estado": "pendiente",
+          "pruebas": []
+        },
+        {
+          "id": "giron-lastre-anual",
+          "titulo": "Dar mantenimiento de lastre a las comunidades",
+          "detalle": "El cantón tiene 236 kilómetros de vías. Lo haría con apoyo de la Prefectura.",
+          "plazo": "Al menos una vez al año",
+          "fuente": {
+            "nombre": "Diario El Mercurio",
+            "url": "https://elmercurio.com.ec/cuenca/2026/12/15/daniel-vallejo-tres-prioridades-giron/",
+            "fecha": "2026-12-15"
+          },
+          "estado": "pendiente",
+          "pruebas": []
+        },
+        {
+          "id": "giron-control-portete",
+          "titulo": "Poner un punto de control en Portete",
+          "detalle": "Con cámaras, guardias municipales y policías, para frenar el robo de ganado.",
+          "fuente": {
+            "nombre": "Diario El Mercurio",
+            "url": "https://elmercurio.com.ec/cuenca/2026/12/15/daniel-vallejo-tres-prioridades-giron/",
+            "fecha": "2026-12-15"
+          },
+          "estado": "pendiente",
+          "pruebas": []
+        }
+      ]
+    },
+    {
+      "id": "chordeleg",
+      "nombre": "Víctor Guzmán",
+      "cargo": "Alcalde de Chordeleg",
+      "lugar": "Chordeleg",
+      "provincia": "Azuay",
+      "promesas": [
+        {
+          "id": "chordeleg-estadio",
+          "titulo": "Construir el estadio municipal por etapas",
+          "detalle": "La primera sería una cancha funcional de 500.000 dólares.",
+          "fuente": {
+            "nombre": "Diario El Mercurio",
+            "url": "https://elmercurio.com.ec/ultimas-noticias/2026/12/08/victor-guzman-obras-marcan-agenda-chordeleg/",
+            "fecha": "2026-12-08"
+          },
+          "estado": "pendiente",
+          "pruebas": []
+        },
+        {
+          "id": "chordeleg-terminal",
+          "titulo": "Construir una terminal terrestre",
+          "detalle": "Estaría donde hoy funciona la plaza artesanal.",
+          "fuente": {
+            "nombre": "Diario El Mercurio",
+            "url": "https://elmercurio.com.ec/ultimas-noticias/2026/12/08/victor-guzman-obras-marcan-agenda-chordeleg/",
+            "fecha": "2026-12-08"
+          },
+          "estado": "pendiente",
+          "pruebas": []
+        },
+        {
+          "id": "chordeleg-alcantarillado",
+          "titulo": "Ampliar el alcantarillado",
+          "detalle": "Para los sectores del cantón que todavía no tienen el servicio.",
+          "fuente": {
+            "nombre": "Diario El Mercurio",
+            "url": "https://elmercurio.com.ec/ultimas-noticias/2026/12/08/victor-guzman-obras-marcan-agenda-chordeleg/",
+            "fecha": "2026-12-08"
+          },
+          "estado": "pendiente",
+          "pruebas": []
+        }
+      ]
+    },
+    {
+      "id": "san-fernando",
+      "nombre": "Leonel Velásquez",
+      "cargo": "Alcalde de San Fernando",
+      "lugar": "San Fernando",
+      "provincia": "Azuay",
+      "promesas": [
+        {
+          "id": "san-fernando-humedales",
+          "titulo": "Tratar las aguas residuales de San Isidro con humedales artificiales",
+          "detalle": "Con apoyo técnico de la Universidad del Azuay.",
+          "fuente": {
+            "nombre": "Diario El Mercurio",
+            "url": "https://elmercurio.com.ec/cuenca/2026/12/29/leonel-velasquez-prioridad-vias-saneamiento-turismo/",
+            "fecha": "2026-12-29"
+          },
+          "estado": "pendiente",
+          "pruebas": []
+        },
+        {
+          "id": "san-fernando-malecon-busa",
+          "titulo": "Hacer el Malecón de Busa en la laguna",
+          "detalle": "Incluye arreglar los senderos, la iluminación y la cabaña principal.",
+          "fuente": {
+            "nombre": "Diario El Mercurio",
+            "url": "https://elmercurio.com.ec/cuenca/2026/12/29/leonel-velasquez-prioridad-vias-saneamiento-turismo/",
+            "fecha": "2026-12-29"
+          },
+          "estado": "pendiente",
+          "pruebas": []
+        },
+        {
+          "id": "san-fernando-via-giron",
+          "titulo": "Pedir a la Prefectura que asfalte la mitad de la vía a Girón",
+          "detalle": "Se compromete a pedirlo. La obra le tocaría a la Prefectura del Azuay.",
+          "fuente": {
+            "nombre": "Diario El Mercurio",
+            "url": "https://elmercurio.com.ec/cuenca/2026/12/29/leonel-velasquez-prioridad-vias-saneamiento-turismo/",
+            "fecha": "2026-12-29"
+          },
+          "estado": "pendiente",
+          "pruebas": []
+        }
+      ]
+    },
+    {
+      "id": "camilo-ponce-enriquez",
+      "nombre": "Edison José Sánchez",
+      "cargo": "Alcaldía de Camilo Ponce Enríquez",
+      "lugar": "Camilo Ponce Enríquez",
+      "provincia": "Azuay",
+      "promesas": []
+    },
+    {
+      "id": "el-pan",
+      "nombre": "Janeth Garzón",
+      "cargo": "Alcaldía de El Pan",
+      "lugar": "El Pan",
+      "provincia": "Azuay",
+      "promesas": []
+    },
+    {
+      "id": "guachapala",
+      "nombre": "Paulo Cantos",
+      "cargo": "Alcaldía de Guachapala",
+      "lugar": "Guachapala",
+      "provincia": "Azuay",
+      "promesas": []
+    },
+    {
+      "id": "nabon",
+      "nombre": "Boris Ochoa",
+      "cargo": "Alcaldía de Nabón",
+      "lugar": "Nabón",
+      "provincia": "Azuay",
+      "promesas": []
+    },
+    {
+      "id": "ona",
+      "nombre": "Hernán Ullauri",
+      "cargo": "Alcaldía de Oña",
+      "lugar": "Oña",
+      "provincia": "Azuay",
+      "promesas": []
+    },
+    {
+      "id": "paute",
+      "nombre": "David Idrovo",
+      "cargo": "Alcaldía de Paute",
+      "lugar": "Paute",
+      "provincia": "Azuay",
+      "promesas": []
+    },
+    {
+      "id": "pucara",
+      "nombre": "Eddy Redrovan",
+      "cargo": "Alcaldía de Pucará",
+      "lugar": "Pucará",
+      "provincia": "Azuay",
+      "promesas": []
+    },
+    {
+      "id": "santa-isabel",
+      "nombre": "Ernesto Guerrero",
+      "cargo": "Alcaldía de Santa Isabel",
+      "lugar": "Santa Isabel",
+      "provincia": "Azuay",
+      "promesas": []
+    },
+    {
+      "id": "sevilla-de-oro",
+      "nombre": "Byron Rubio",
+      "cargo": "Alcaldía de Sevilla de Oro",
+      "lugar": "Sevilla de Oro",
+      "provincia": "Azuay",
+      "promesas": []
+    },
+    {
+      "id": "sigsig",
+      "nombre": "David Duchitanga",
+      "cargo": "Alcaldía de Sígsig",
+      "lugar": "Sígsig",
+      "provincia": "Azuay",
+      "promesas": []
+    },
+    {
+      "id": "prefectura-canar",
+      "nombre": "Marcelo Jaramillo",
+      "cargo": "Prefecto del Cañar",
+      "lugar": "Provincia del Cañar",
+      "provincia": "Cañar",
+      "promesas": []
+    },
+    {
+      "id": "azogues",
+      "nombre": "Carlos Olmedo Palacios",
+      "cargo": "Alcaldía de Azogues",
+      "lugar": "Azogues",
+      "provincia": "Cañar",
+      "promesas": []
+    },
+    {
+      "id": "biblian",
+      "nombre": "Miguel Zhindón",
+      "cargo": "Alcaldía de Biblián",
+      "lugar": "Biblián",
+      "provincia": "Cañar",
+      "promesas": []
+    },
+    {
+      "id": "canar",
+      "nombre": "Santiago Ordóñez",
+      "cargo": "Alcaldía de Cañar",
+      "lugar": "Cañar",
+      "provincia": "Cañar",
+      "promesas": []
+    },
+    {
+      "id": "deleg",
+      "nombre": "Hendri Tito",
+      "cargo": "Alcaldía de Déleg",
+      "lugar": "Déleg",
+      "provincia": "Cañar",
+      "promesas": []
+    },
+    {
+      "id": "el-tambo",
+      "nombre": "Manuel Balboa",
+      "cargo": "Alcaldía de El Tambo",
+      "lugar": "El Tambo",
+      "provincia": "Cañar",
+      "promesas": []
+    },
+    {
+      "id": "la-troncal",
+      "nombre": "Ximena Andrade",
+      "cargo": "Alcaldía de La Troncal",
+      "lugar": "La Troncal",
+      "provincia": "Cañar",
+      "promesas": []
+    },
+    {
+      "id": "suscal",
+      "nombre": "Sara Castro",
+      "cargo": "Alcaldía de Suscal",
+      "lugar": "Suscal",
+      "provincia": "Cañar",
+      "promesas": []
+    }
+  ]
+}
