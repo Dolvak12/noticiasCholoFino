@@ -4,11 +4,19 @@ import { formatDateTimeEc } from '@cholofino/shared';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import {
   buildGuideArticleSchema,
+  fechaDeLaGuia,
   filterArticlesForGuide,
   getGuideMeta,
   getOtherGuides,
   isOriginalArticle,
 } from '../../lib/guides';
+import {
+  HACIA_PARQUE_INDUSTRIAL,
+  HACIA_RIO_TARQUI,
+  ITINERARIO_AL_PARQUE,
+  ITINERARIO_A_RIO_TARQUI,
+  TOTAL_DE_PARADAS,
+} from '../../lib/tranvia';
 
 const allEntries = await noticiasDelEnfoque();
 const articles = allEntries
@@ -19,8 +27,7 @@ const tickerItems = articles.slice(0, 4).map((a) => ({ title: a.title, slug: a.s
 const guideMeta = getGuideMeta('tranvia-cuenca');
 const otherGuides = getOtherGuides('tranvia-cuenca');
 const mobilityNews = filterArticlesForGuide(articles, 'tranvia-cuenca', 6);
-const latestMatchDate =
-  mobilityNews[0]?.updatedAt || mobilityNews[0]?.publishedAt || '2026-12-10T15:00:00.000Z';
+const latestMatchDate = fechaDeLaGuia(articles, 'tranvia-cuenca');
 
 const siteBase = (Astro.site?.toString() || 'https://cholofino.com').replace(/\/$/, '');
 const pageUrl = `${siteBase}${guideMeta.href}`;
@@ -28,9 +35,9 @@ const pageUrl = `${siteBase}${guideMeta.href}`;
 const guideArticleSchema = buildGuideArticleSchema({
   siteBase,
   pageUrl,
-  headline: 'Guía del Tranvía de Cuenca y movilidad EMOV: horarios, tarjetas y canales oficiales',
+  headline: 'Horario del tranvía de Cuenca: primera y última salida, tarifa y paradas',
   description:
-    'Guía práctica para usar el Tranvía de Cuenca Cuatro Ríos, consultar horarios oficiales, puntos de pago y avisos de movilidad de EMOV EP.',
+    'Primera y última salida del tranvía de Cuenca en cada parada, cada cuánto pasa, cuánto cuesta y dónde sacar la tarjeta.',
   datePublished: '2026-12-07T12:00:00.000Z',
   dateModified: latestMatchDate,
   imagePath: guideMeta.imagePath,
@@ -42,26 +49,42 @@ const faqSchema = {
   mainEntity: [
     {
       '@type': 'Question',
-      name: '¿Dónde verificar los horarios vigentes y posibles cambios de operación del Tranvía de Cuenca?',
+      name: '¿A qué hora empieza y termina el tranvía de Cuenca?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Los horarios oficiales, frecuencias por franja horaria y avisos de mantenimiento del Tranvía Cuatro Ríos se consultan directamente en el portal tranvia.cuenca.gob.ec y en los comunicados municipales que monitoreamos en Cholofino.',
+        text: 'La primera salida es a las 05:50 y la última a las 22:00 desde las dos estaciones de los extremos, Río Tarqui y Parque Industrial. En las paradas del camino pasa unos minutos después. Es el itinerario que publica el Tranvía; en feriados y eventos puede cambiar.',
       },
     },
     {
       '@type': 'Question',
-      name: '¿Cómo funciona el pago del pasaje y las tarjetas del Tranvía en Cuenca?',
+      name: '¿Cada cuánto pasa el tranvía de Cuenca?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'El sistema opera con tarjeta recargable Movilizate / tarjeta ciudadana o boleto adquirido en las máquinas de las paradas antes de abordar la unidad, validando el viaje en los lectores del andén o acceso.',
+        text: 'De lunes a sábado pasa cada 9 o 10 minutos la mayor parte del día y cada 15 minutos desde las 20:00, más o menos. Los domingos pasa cada 15 minutos.',
       },
     },
     {
       '@type': 'Question',
-      name: '¿Dónde consultar cierres viales urbanos y controles de tránsito en Cuenca?',
+      name: '¿Cuánto cuesta el pasaje del tranvía de Cuenca?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'La Empresa Pública Municipal de Movilidad (EMOV EP) publica desvíos, operativos y ordenanzas viales en emov.gob.ec, además de los reportes agrupados en la sección Cuenca Hoy de Cholofino.',
+        text: 'Con tarjeta cuesta 35 centavos, y la mitad con tarifa preferencial. Sin tarjeta se compra un boleto de 1 dólar en las máquinas de las estaciones.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: '¿Quién paga la tarifa preferencial del tranvía?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Personas con discapacidad, estudiantes de básica y bachillerato, personas de 5 a 18 años y mayores de 65 años, según el Tranvía de Cuenca.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: '¿Qué pasa si no valido el pasaje?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'El Tranvía advierte una multa de 144,60 dólares. Hay que validar la tarjeta en la máquina de la estación antes de cada viaje.',
       },
     },
   ],
@@ -69,8 +92,8 @@ const faqSchema = {
 ---
 
 <BaseLayout
-  title="Guía del Tranvía de Cuenca y movilidad EMOV — Cholofino"
-  description="Cómo usar el Tranvía de Cuenca Cuatro Ríos, validar el pasaje, verificar horarios oficiales y revisar desvíos de tránsito de EMOV EP."
+  title="Horario del tranvía de Cuenca: salidas, tarifa y paradas — Cholofino"
+  description="El tranvía de Cuenca sale de 05:50 a 22:00. Mira la primera y la última salida en cada parada, cada cuánto pasa, cuánto cuesta y dónde sacar la tarjeta."
   image={guideMeta.imagePath}
   imageAlt="Tranvía Cuatro Ríos circulando por el Centro Histórico de Cuenca"
   canonicalPath="/guias/tranvia-cuenca/"
@@ -78,7 +101,7 @@ const faqSchema = {
   breadcrumbs={[
     { name: 'Portada', path: '/' },
     { name: 'Guías de Cuenca', path: '/guias/' },
-    { name: 'Tranvía de Cuenca', path: '/guias/tranvia-cuenca/' },
+    { name: 'Horario del tranvía', path: '/guias/tranvia-cuenca/' },
   ]}
   extraSchemas={[guideArticleSchema, faqSchema]}
 >
@@ -88,79 +111,79 @@ const faqSchema = {
         Guía Ciudadana · Movilidad en Cuenca
       </p>
       <h1 class="font-editorial mt-2 text-3xl sm:text-4xl font-extrabold text-[var(--ink)] leading-tight">
-        Tranvía de Cuenca y movilidad urbana: cómo planificar tu viaje sin contratiempos
+        Horario del tranvía de Cuenca: primera y última salida, tarifa y paradas
       </h1>
       <p class="mt-3 text-base text-[var(--ink-soft)] leading-relaxed">
-        El Tranvía Cuatro Ríos conecta sectores clave desde Control Sur hasta el Parque Industrial atravesando el Centro Histórico de Cuenca. Aquí reunimos los puntos esenciales de uso y dónde confirmar horarios o desvíos en fuentes oficiales.
+        El Tranvía Cuatro Ríos cruza Cuenca de Río Tarqui al Parque Industrial, pasando por El Arenal, el Centro Histórico, la Terminal Terrestre y el aeropuerto. Son {TOTAL_DE_PARADAS} paradas.
       </p>
       <div class="mt-4 rounded-xl border-l-4 border-[var(--accent)] bg-[var(--surface-alt)] p-4 text-sm text-[var(--ink-soft)] leading-relaxed">
-        <strong>Respuesta directa:</strong> para viajar en el Tranvía de Cuenca debes cargar tu tarjeta Movilizate o comprar un boleto en las máquinas de la parada y validar antes de subir; los horarios por feriado o jornada se confirman en <code>tranvia.cuenca.gob.ec</code> y desvíos de tránsito en <code>emov.gob.ec</code>.
+        <strong>Respuesta directa:</strong> el tranvía funciona todos los días. La primera salida es a las <strong>05:50</strong> y la última a las <strong>22:00</strong> desde cada extremo. Pasa cada 9 o 10 minutos de lunes a sábado, y cada 15 minutos en la noche y los domingos. Con tarjeta cuesta <strong>35 centavos</strong>; sin tarjeta, el boleto vale <strong>1 dólar</strong>.
       </div>
     </header>
 
-    <section class="overflow-x-auto rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5">
-      <h2 class="font-editorial text-lg font-bold text-[var(--ink)] mb-3">Resumen operativo rápido</h2>
-      <table class="w-full text-left text-xs sm:text-sm border-collapse">
-        <thead>
-          <tr class="border-b border-[var(--border)] text-[var(--muted)] uppercase text-[11px]">
-            <th class="py-2 pr-3 font-bold">Aspecto</th>
-            <th class="py-2 pr-3 font-bold">Qué hacer</th>
-            <th class="py-2 font-bold">Dónde verificar</th>
-          </tr>
-        </thead>
-        <tbody class="divide-y divide-[var(--border)] text-[var(--ink-soft)]">
-          <tr>
-            <td class="py-2.5 pr-3 font-bold text-[var(--ink)]">Pasaje y validación</td>
-            <td class="py-2.5 pr-3">Validar tarjeta o boleto antes de abordar</td>
-            <td class="py-2.5">Máquinas y lectores de estación</td>
-          </tr>
-          <tr>
-            <td class="py-2.5 pr-3 font-bold text-[var(--ink)]">Horarios y feriados</td>
-            <td class="py-2.5 pr-3">Revisar primera/última salida del día</td>
-            <td class="py-2.5">tranvia.cuenca.gob.ec</td>
-          </tr>
-          <tr>
-            <td class="py-2.5 pr-3 font-bold text-[var(--ink)]">Desvíos y tránsito</td>
-            <td class="py-2.5 pr-3">Consultar cierres en el Centro Histórico</td>
-            <td class="py-2.5">emov.gob.ec · /cuenca-hoy/</td>
-          </tr>
-        </tbody>
-      </table>
+    <section class="space-y-4">
+      <h2 class="font-editorial text-2xl font-extrabold text-[var(--ink)]">Primera y última salida en cada parada</h2>
+      <div class="grid gap-5 md:grid-cols-2">
+        {[
+          { titulo: 'Hacia Parque Industrial', nota: 'Desde Río Tarqui, El Arenal y el Centro hacia la Terminal y el aeropuerto', filas: HACIA_PARQUE_INDUSTRIAL, pdf: ITINERARIO_AL_PARQUE },
+          { titulo: 'Hacia Río Tarqui', nota: 'Desde Parque Industrial, el aeropuerto y la Terminal hacia el Centro y El Arenal', filas: HACIA_RIO_TARQUI, pdf: ITINERARIO_A_RIO_TARQUI },
+        ].map((sentido) => (
+          <div class="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5">
+            <h3 class="font-editorial text-lg font-bold text-[var(--ink)]">{sentido.titulo}</h3>
+            <p class="mt-1 text-xs text-[var(--muted)]">{sentido.nota}</p>
+            <table class="mt-3 w-full text-left text-sm border-collapse">
+              <thead>
+                <tr class="border-b border-[var(--border)] text-[var(--muted)] text-xs">
+                  <th scope="col" class="py-2 pr-3 font-bold">Parada</th>
+                  <th scope="col" class="py-2 pr-3 font-bold">Primera</th>
+                  <th scope="col" class="py-2 font-bold">Última</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-[var(--border)] text-[var(--ink-soft)] tabular-nums">
+                {sentido.filas.map((f) => (
+                  <tr>
+                    <th scope="row" class="py-2 pr-3 text-left font-semibold text-[var(--ink)]">{f.parada}</th>
+                    <td class="py-2 pr-3">{f.primera}</td>
+                    <td class="py-2">{f.ultima}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            <p class="mt-3 text-sm">
+              <a href={sentido.pdf} target="_blank" rel="noopener noreferrer" class="font-semibold text-[var(--accent)] hover:underline">Todas las salidas, minuto a minuto (PDF oficial)</a>
+            </p>
+          </div>
+        ))}
+      </div>
+      <p class="text-sm text-[var(--ink-soft)] leading-relaxed">
+        Horario tomado de los itinerarios del{' '}
+        <a href="https://tranvia.cuenca.gob.ec/" target="_blank" rel="noopener noreferrer" class="font-semibold text-[var(--accent)] hover:underline">Tranvía de Cuenca</a>{' '}
+        el 29 de diciembre de 2026. La primera y la última salida son las mismas de lunes a domingo. En feriados, desfiles y mantenimientos cambia: antes de salir, revisa el{' '}
+        <a href="https://www.facebook.com/tranviacuenca" target="_blank" rel="noopener noreferrer" class="font-semibold text-[var(--accent)] hover:underline">Facebook del Tranvía</a>.
+      </p>
     </section>
 
     <section class="grid gap-4 sm:grid-cols-2">
       <div class="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5 space-y-2">
-        <h2 class="font-editorial text-lg font-bold text-[var(--ink)]">1. Pago y validación antes de abordar</h2>
-        <p class="text-sm text-[var(--ink-soft)] leading-relaxed">
-          Asegúrate de contar con saldo en tu tarjeta Movilizate o adquirir el boleto en las máquinas expendedoras de la parada antes de subir al vagón. La validación es obligatoria y está sujeta a controles de inspectores municipales.
+        <h2 class="font-editorial text-lg font-bold text-[var(--ink)]">Cuánto cuesta</h2>
+        <ul class="text-sm text-[var(--ink-soft)] leading-relaxed space-y-1.5 list-disc pl-4">
+          <li><strong>Con tarjeta:</strong> 35 centavos.</li>
+          <li><strong>Tarifa preferencial:</strong> la mitad, para personas con discapacidad, estudiantes de básica y bachillerato, de 5 a 18 años y mayores de 65.</li>
+          <li><strong>Boleto sin tarjeta:</strong> 1 dólar, en las máquinas de las estaciones.</li>
+        </ul>
+        <p class="text-xs text-[var(--muted)]">
+          Precios publicados por{' '}
+          <a href="https://www.expreso.ec/cuenca/tranvia-cuenca-precio-personalizacion-tarjetas-adquirirlas-agosto-290931.html" target="_blank" rel="noopener noreferrer" class="underline">Expreso</a>{' '}
+          en julio de 2026.
         </p>
       </div>
       <div class="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5 space-y-2">
-        <h2 class="font-editorial text-lg font-bold text-[var(--ink)]">2. Horarios, frecuencias y feriados</h2>
+        <h2 class="font-editorial text-lg font-bold text-[var(--ink)]">Dónde sacar la tarjeta</h2>
         <p class="text-sm text-[var(--ink-soft)] leading-relaxed">
-          Los horarios de primera y última salida varían entre días laborables, fines de semana, feriados o eventos masivos. Confirma siempre el esquema del día en{' '}
-          <a href="https://tranvia.cuenca.gob.ec/" target="_blank" rel="noopener noreferrer" class="font-semibold text-[var(--accent)] hover:underline">
-            tranvia.cuenca.gob.ec
-          </a>.
+          En la Terminal Terrestre, la estación El Arenal, las oficinas de ETAPA (Gran Colombia y Tarqui) y el aeropuerto. Cuesta 1,75 dólares. El trámite es personal: lleva tu cédula y ten a mano tu correo, teléfono y dirección.
         </p>
-      </div>
-      <div class="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5 space-y-2">
-        <h2 class="font-editorial text-lg font-bold text-[var(--ink)]">3. Tránsito urbano y zonas de obra</h2>
         <p class="text-sm text-[var(--ink-soft)] leading-relaxed">
-          Si te movilizas en vehículo particular o bus urbano, verifica contraflujos, cierres por eventos culturales y fotomultas activas en el portal de{' '}
-          <a href="https://www.emov.gob.ec/" target="_blank" rel="noopener noreferrer" class="font-semibold text-[var(--accent)] hover:underline">
-            emov.gob.ec
-          </a>.
-        </p>
-      </div>
-      <div class="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5 space-y-2">
-        <h2 class="font-editorial text-lg font-bold text-[var(--ink)]">4. Reportes ciudadanos en tiempo real</h2>
-        <p class="text-sm text-[var(--ink-soft)] leading-relaxed">
-          ¿Detectaste una interrupción o aglomeración en una parada? Escríbenos directo por{' '}
-          <a href="https://m.me/1540779625777323" target="_blank" rel="noopener noreferrer" class="font-semibold text-[#1877F2] hover:underline">
-            Facebook Messenger (Cholofino Noticias)
-          </a>{' '}
-          indicando la estación exacta y la hora.
+          Se recarga en esos puntos y en las máquinas de las estaciones. Valídala antes de subir: la multa por no hacerlo es de 144,60 dólares.
         </p>
       </div>
     </section>

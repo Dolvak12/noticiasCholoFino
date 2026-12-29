@@ -1,6 +1,7 @@
 export type GuideId =
   | 'tranvia-cuenca'
   | 'servicios-etapa-centrosur-cuenca'
+  | 'cortes-de-agua-cuenca'
   | 'rutas-cuenca-guayaquil'
   | 'telefonos-emergencia-cuenca'
   | 'tramites-municipio-cuenca-azuay';
@@ -12,8 +13,16 @@ export interface GuideMeta {
   href: string;
   badge: string;
   imagePath: string;
+  /** Decide qué guía se sugiere dentro de una nota. */
   pattern: RegExp;
+  /** Más estricto que `pattern`: qué notas se listan dentro de la guía. Si falta, se usa `pattern`. */
+  newsPattern?: RegExp;
+  /** Guías de estado del día: la nota más nueva va primero, aunque haya una investigación propia más vieja. */
+  recentFirst?: boolean;
 }
+
+/** Última vez que una persona o el equipo revisó los datos fijos de las guías contra la fuente oficial. */
+export const GUIAS_REVISADAS = '2026-12-29T15:00:00.000Z';
 
 export interface ArticleMatchInput {
   slug?: string;
@@ -36,13 +45,14 @@ export function normalizeForMatch(text: string): string {
 export const LOCAL_GUIDES: readonly GuideMeta[] = [
   {
     id: 'tranvia-cuenca',
-    title: 'Guía del Tranvía y movilidad en Cuenca',
-    shortTitle: 'Guía Tranvía Cuenca',
+    title: 'Horario del tranvía de Cuenca, tarifa y paradas',
+    shortTitle: 'Horario del tranvía',
     href: '/guias/tranvia-cuenca/',
     badge: 'Movilidad Urbana',
     imagePath: '/images/cuenca-bank/tranvia-cuenca.jpg',
     pattern:
       /\b(tranvia|bus|buses electricos|emov|movilidad|transito|pasajero|peatonal|centro historico|terminal sur|alimentador|quitumbe|tarifa)\b/i,
+    newsPattern: /\b(tranvia|tranviari[ao]s?)\b/i,
   },
   {
     id: 'servicios-etapa-centrosur-cuenca',
@@ -53,6 +63,21 @@ export const LOCAL_GUIDES: readonly GuideMeta[] = [
     imagePath: '/images/cuenca-bank/cajas-agua-azuay.jpg',
     pattern:
       /\b(etapa|agua potable|agua|alcantarillado|centrosur|energia|energia electrica|servicio electrico|paute|mazar|apagon|luz|planilla)\b/i,
+    newsPattern:
+      /\b(etapa ep|agua potable|alcantarillado|centrosur|energia electrica|servicio electrico|cortes? de luz|apagon(es)?|paute|mazar)\b/i,
+  },
+  {
+    id: 'cortes-de-agua-cuenca',
+    title: 'Cortes de agua en Cuenca: avisos y a quién llamar',
+    shortTitle: 'Cortes de agua en Cuenca',
+    href: '/guias/cortes-de-agua-cuenca/',
+    badge: 'Agua potable',
+    imagePath: '/images/cuenca-bank/cajas-agua-azuay.jpg',
+    pattern:
+      /\b(cortes? de agua|sin agua|suspension del servicio de agua|planta de sustag|planta potabilizadora|tanqueros?|turbiedad)\b/i,
+    newsPattern:
+      /^(?![\s\S]*\b(familias afectadas|ayuda humanitaria)\b)(?=[\s\S]*\b(agua potable|etapa ep|etapa pide|etapa programa|sin agua|cortes? de agua|red de agua)\b)(?=[\s\S]*\b(cortes?|sin agua|suspension|suspendid[ao]s?|suspendera|mantenimiento|racionar|racionamiento|turbiedad|sedimentos|tanqueros?|baja presion)\b)/i,
+    recentFirst: true,
   },
   {
     id: 'rutas-cuenca-guayaquil',
@@ -63,6 +88,9 @@ export const LOCAL_GUIDES: readonly GuideMeta[] = [
     imagePath: '/images/cuenca-bank/panoramica-cuenca-turi.jpg',
     pattern:
       /\b(via|vial|vialidad|molleturo|cajas|giron|pasaje|cuenca-azogues|sulupali|cierre|carretera|puente|derrumbe|deslizamiento|autopista|intercambiador)\b/i,
+    newsPattern:
+      /\b(molleturo|el empalme|zhud|cochancay|sulupali|cuenca-giron|giron-pasaje|vias? (de|del) azuay|vialidad)\b/i,
+    recentFirst: true,
   },
   {
     id: 'telefonos-emergencia-cuenca',
@@ -112,17 +140,26 @@ export function filterArticlesForGuide<T extends ArticleMatchInput>(
   limit = 6
 ): T[] {
   const guide = getGuideMeta(guideId);
+  const newsPattern = guide.newsPattern ?? guide.pattern;
   return articles
-    .filter((a) => guide.pattern.test(buildNormalizedSearchBlob(a)))
+    .filter((a) => newsPattern.test(buildNormalizedSearchBlob(a)))
     .sort((a, b) => {
-      const aOrig = isOriginalArticle(a) ? 1 : 0;
-      const bOrig = isOriginalArticle(b) ? 1 : 0;
+      const aOrig = !guide.recentFirst && isOriginalArticle(a) ? 1 : 0;
+      const bOrig = !guide.recentFirst && isOriginalArticle(b) ? 1 : 0;
       if (bOrig !== aOrig) return bOrig - aOrig;
       const aTime = a.publishedAt ? new Date(a.publishedAt).getTime() : 0;
       const bTime = b.publishedAt ? new Date(b.publishedAt).getTime() : 0;
       return bTime - aTime;
     })
     .slice(0, limit);
+}
+
+/** Fecha honesta de la guía: la de su nota más nueva o la de la última revisión de datos, la que sea posterior. */
+export function fechaDeLaGuia(articles: readonly ArticleMatchInput[], guideId: GuideId): string {
+  const fechas = filterArticlesForGuide(articles, guideId, articles.length)
+    .map((a) => new Date(a.updatedAt || a.publishedAt || 0).getTime())
+    .filter((t) => Number.isFinite(t));
+  return new Date(Math.max(new Date(GUIAS_REVISADAS).getTime(), ...fechas)).toISOString();
 }
 
 export function matchContextualGuides(

@@ -44,12 +44,12 @@ export const GET: APIRoute = async ({ site }) => {
 
 | Servicio / Tema | Entidad / Corredor | Canal oficial | Guía en Cholofino |
 |---|---|---|---|
-| Agua potable y alcantarillado | ETAPA EP Cuenca | Línea 100 · https://www.etapa.net.ec/ | ${baseUrl}/guias/servicios-etapa-centrosur-cuenca/ |
+| Agua potable y alcantarillado | ETAPA EP Cuenca | Línea 188 · https://www.etapa.net.ec/ | ${baseUrl}/guias/cortes-de-agua-cuenca/ |
 | Energía eléctrica y alumbrado | Centrosur (Azuay y Austro) | Línea 136 · https://www.centrosur.gob.ec/ | ${baseUrl}/guias/servicios-etapa-centrosur-cuenca/ |
 | Emergencias y estado vial | ECU 911 / MTOP | Línea 911 · https://www.ecu911.gob.ec/ | ${baseUrl}/cuenca-hoy/ |
 | Tranvía y movilidad urbana | Tranvía Cuenca / EMOV EP | https://tranvia.cuenca.gob.ec/ · https://www.emov.gob.ec/ | ${baseUrl}/guias/tranvia-cuenca/ |
 | Ruta Cuenca–Guayaquil | E582 Molleturo / Alternas Zhud–Cochancay (E35/E40) y Girón–Pasaje (E59) | ECU 911 / MTOP | ${baseUrl}/guias/rutas-cuenca-guayaquil/ |
-| Teléfonos de emergencia | ECU 911, Bomberos, ETAPA 100, Centrosur 136, Policía Azuay/Cañar | Línea 911 · 1800-335486 | ${baseUrl}/guias/telefonos-emergencia-cuenca/ |
+| Teléfonos de emergencia | ECU 911, Bomberos, ETAPA 188, Centrosur 136, Policía Azuay/Cañar | Línea 911 · 1800-335486 | ${baseUrl}/guias/telefonos-emergencia-cuenca/ |
 | Trámites públicos en Cuenca | GAD Cuenca, EMOV EP, Prefectura Azuay, ETAPA, SRI | cuenca.gob.ec · emov.gob.ec | ${baseUrl}/guias/tramites-municipio-cuenca-azuay/ |
 
 ## Últimas ${recent.length} noticias verificadas en Cholofino

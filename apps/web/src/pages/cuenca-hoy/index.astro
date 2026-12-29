@@ -103,7 +103,7 @@ const directory = [
   },
   {
     entity: 'ETAPA EP Cuenca',
-    channel: 'Call center 100 · etapa.net.ec',
+    channel: 'Teléfono 188 · etapa.net.ec',
     detail: 'Consulta de cortes programados de agua potable, roturas de tubería y planillas.',
   },
   {
@@ -136,7 +136,7 @@ const faqSchema = {
       name: '¿Dónde verificar cortes programados de agua potable de ETAPA EP en Cuenca?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Puedes revisar las alertas de ETAPA EP publicadas en Cholofino y confirmar sectores afectados o reconexiones llamando a la línea gratuita 100 o en el portal oficial etapa.net.ec.',
+        text: 'Puedes revisar las alertas de ETAPA EP publicadas en Cholofino y confirmar sectores afectados o reconexiones llamando a la línea 188 o en el portal oficial etapa.net.ec.',
       },
     },
     {
@@ -163,8 +163,8 @@ const fbMessengerUrl = 'https://m.me/1540779625777323';
 ---
 
 <BaseLayout
-  title="Cuenca Hoy: vías, agua ETAPA, energía y servicios en Azuay — Cholofino"
-  description="Monitor diario de servicio ciudadano para Cuenca y Azuay: estado de la vía Cuenca–Molleturo, cortes de agua ETAPA EP, energía Centrosur/Paute, Tranvía y directorio oficial."
+  title="Cuenca hoy: vías cerradas, cortes de agua y luz, tranvía — Cholofino"
+  description="Qué pasa hoy en Cuenca, Ecuador: avisos de vías y calles cerradas, la vía Cuenca–Molleturo, cortes de agua y de luz, tranvía, y a qué número llamar."
   canonicalPath="/cuenca-hoy/"
   activeCategory="cuenca-hoy"
   breadcrumbs={[
@@ -232,14 +232,14 @@ const fbMessengerUrl = 'https://m.me/1540779625777323';
           Resumen rápido · Respuesta directa
         </p>
         <p class="mt-1 text-sm text-[var(--ink-soft)] leading-relaxed">
-          Para emergencias viales y clima en Cuenca y el Azuay llama al <strong>911</strong> (ECU 911); para cortes o roturas de agua potable contacta a <strong>ETAPA EP al 100</strong>; para fallas eléctricas marca al <strong>136 de Centrosur</strong>; y verifica desvíos urbanos o del Tranvía en <strong>emov.gob.ec</strong> y <strong>tranvia.cuenca.gob.ec</strong>.
+          Para emergencias viales y clima en Cuenca y el Azuay llama al <strong>911</strong> (ECU 911); para cortes o roturas de agua potable contacta a <strong>ETAPA EP al 188</strong>; para fallas eléctricas marca al <strong>136 de Centrosur</strong>; y verifica desvíos urbanos o del Tranvía en <strong>emov.gob.ec</strong> y <strong>tranvia.cuenca.gob.ec</strong>.
         </p>
       </div>
       <!-- Móvil: tarjetas que se leen sin desplazar hacia el costado (la tabla queda para pantallas anchas) -->
       <ul class="grid gap-2.5 sm:hidden">
         {[
           { n: 'ECU 911 Austro', s: 'Vías estatales y emergencias', c: '911 · ecu911.gob.ec', tel: '911', u: 'Accidentes, derrumbes en Molleturo o Girón' },
-          { n: 'ETAPA EP', s: 'Agua potable y alcantarillado', c: '100 · etapa.net.ec', tel: '100', u: 'Cortes programados, fugas y consulta de planillas' },
+          { n: 'ETAPA EP', s: 'Agua potable y alcantarillado', c: '188 · etapa.net.ec', tel: '188', u: 'Cortes programados, fugas y consulta de planillas' },
           { n: 'Centrosur', s: 'Energía eléctrica Austro', c: '136 · centrosur.gob.ec', tel: '136', u: 'Cortes de luz por alimentador o alumbrado público' },
           { n: 'EMOV EP / Tranvía', s: 'Movilidad urbana de Cuenca', c: 'emov.gob.ec · tranvia.cuenca.gob.ec', tel: '', u: 'Contraflujos, operativos y horarios del Tranvía' },
         ].map((row) => (
@@ -278,7 +278,7 @@ const fbMessengerUrl = 'https://m.me/1540779625777323';
             <tr>
               <td class="py-2.5 pr-3 font-bold text-[var(--ink)]">ETAPA EP</td>
               <td class="py-2.5 pr-3">Agua potable y alcantarillado</td>
-              <td class="py-2.5 pr-3 font-semibold">100 · etapa.net.ec</td>
+              <td class="py-2.5 pr-3 font-semibold">188 · etapa.net.ec</td>
               <td class="py-2.5">Cortes programados, fugas y consulta de planillas</td>
             </tr>
             <tr>
@@ -412,7 +412,9 @@ const fbMessengerUrl = 'https://m.me/1540779625777323';
       </div>
       <div class="mt-5 flex flex-wrap items-center gap-2 border-t border-[var(--border)] pt-4 text-xs font-bold">
         <span class="text-[var(--muted)] uppercase tracking-wider mr-1">Guías permanentes:</span>
-        <a href="/guias/tranvia-cuenca/" class="rounded-lg border border-[var(--border)] bg-[var(--surface-alt)] px-3 py-1.5 text-[var(--ink)] hover:border-[var(--accent)]">Tranvía de Cuenca</a>
+        <a href="/guias/cortes-de-agua-cuenca/" class="rounded-lg border border-[var(--border)] bg-[var(--surface-alt)] px-3 py-1.5 text-[var(--ink)] hover:border-[var(--accent)]">Cortes de agua</a>
+        <a href="/guias/telefonos-emergencia-cuenca/" class="rounded-lg border border-[var(--border)] bg-[var(--surface-alt)] px-3 py-1.5 text-[var(--ink)] hover:border-[var(--accent)]">Policía, bomberos y ambulancia</a>
+        <a href="/guias/tranvia-cuenca/" class="rounded-lg border border-[var(--border)] bg-[var(--surface-alt)] px-3 py-1.5 text-[var(--ink)] hover:border-[var(--accent)]">Horario del tranvía</a>
         <a href="/guias/servicios-etapa-centrosur-cuenca/" class="rounded-lg border border-[var(--border)] bg-[var(--surface-alt)] px-3 py-1.5 text-[var(--ink)] hover:border-[var(--accent)]">ETAPA y Centrosur</a>
         <a href="/guias/rutas-cuenca-guayaquil/" class="rounded-lg border border-[var(--border)] bg-[var(--surface-alt)] px-3 py-1.5 text-[var(--ink)] hover:border-[var(--accent)]">Rutas Cuenca–Guayaquil</a>
         <a href="/guias/" class="rounded-lg bg-[var(--accent)]/10 px-3 py-1.5 text-[var(--accent)] hover:underline">Ver todas las guías →</a>

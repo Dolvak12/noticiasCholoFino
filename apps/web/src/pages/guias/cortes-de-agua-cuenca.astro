@@ -1,0 +1,192 @@
+---
+import { noticiasDelEnfoque } from '../../lib/noticias';
+import { formatDateTimeEc } from '@cholofino/shared';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import {
+  buildGuideArticleSchema,
+  fechaDeLaGuia,
+  filterArticlesForGuide,
+  getGuideMeta,
+  getOtherGuides,
+  isOriginalArticle,
+} from '../../lib/guides';
+
+const allEntries = await noticiasDelEnfoque();
+const articles = allEntries
+  .map((e) => e.data)
+  .sort((a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime());
+
+const tickerItems = articles.slice(0, 4).map((a) => ({ title: a.title, slug: a.slug }));
+const guideMeta = getGuideMeta('cortes-de-agua-cuenca');
+const otherGuides = getOtherGuides('cortes-de-agua-cuenca');
+const waterNews = filterArticlesForGuide(articles, 'cortes-de-agua-cuenca', 8);
+const latestMatchDate = fechaDeLaGuia(articles, 'cortes-de-agua-cuenca');
+
+const siteBase = (Astro.site?.toString() || 'https://cholofino.com').replace(/\/$/, '');
+const pageUrl = `${siteBase}${guideMeta.href}`;
+
+const guideArticleSchema = buildGuideArticleSchema({
+  siteBase,
+  pageUrl,
+  headline: 'Cortes de agua en Cuenca: últimos avisos, a quién llamar y cuándo vuelve el agua',
+  description:
+    'Avisos de cortes de agua en Cuenca que hemos publicado, el teléfono de ETAPA y qué hacer mientras vuelve el servicio.',
+  datePublished: '2026-12-29T15:00:00.000Z',
+  dateModified: latestMatchDate,
+  imagePath: guideMeta.imagePath,
+});
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [
+    {
+      '@type': 'Question',
+      name: '¿A qué hora llega el agua hoy en Cuenca?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Depende del sector y del trabajo. Cuando el corte es programado, el aviso de ETAPA dice los barrios y la hora de inicio y de fin. Si no hay aviso o ya pasó la hora, llama al 188 y da tu dirección exacta.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: '¿A qué número llamo si no hay agua en Cuenca?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Al 188, la línea de atención de ETAPA EP. Sirve para preguntar por un corte y para reportar una fuga o una tubería rota.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: '¿Dónde avisa ETAPA los cortes programados?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'ETAPA tiene una página de cortes programados en etapa.net.ec, pero el 29 de diciembre de 2026 su aviso más reciente era de febrero de 2025. Conviene mirar también sus redes sociales y llamar al 188.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: '¿Por qué se va el agua en Cuenca cuando llueve mucho?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Las lluvias fuertes arrastran tierra a los ríos y las plantas no pueden potabilizar agua tan turbia. Eso pasó en diciembre de 2026 en la planta de Sústag, que dejó sin agua a 18.700 conexiones.',
+      },
+    },
+  ],
+};
+---
+
+<BaseLayout
+  title="Cortes de agua en Cuenca hoy: avisos y teléfono de ETAPA — Cholofino"
+  description="¿Sin agua en Cuenca, Ecuador? Mira los últimos avisos de cortes de agua, llama a ETAPA al 188 y entérate de cómo saber a qué hora vuelve en tu barrio."
+  image={guideMeta.imagePath}
+  imageAlt="Agua del Cajas, de donde se abastece Cuenca"
+  canonicalPath="/guias/cortes-de-agua-cuenca/"
+  tickerItems={tickerItems}
+  breadcrumbs={[
+    { name: 'Portada', path: '/' },
+    { name: 'Guías de Cuenca', path: '/guias/' },
+    { name: 'Cortes de agua', path: '/guias/cortes-de-agua-cuenca/' },
+  ]}
+  extraSchemas={[guideArticleSchema, faqSchema]}
+>
+  <article class="mx-auto max-w-4xl px-3 sm:px-4 pt-8 space-y-8">
+    <header class="border-b-2 border-[var(--ink)] pb-5">
+      <p class="text-xs font-extrabold uppercase tracking-widest text-[var(--accent)]">
+        Agua potable en Cuenca
+      </p>
+      <h1 class="font-editorial mt-2 text-3xl sm:text-4xl font-extrabold text-[var(--ink)] leading-tight">
+        Cortes de agua en Cuenca: últimos avisos y cómo saber cuándo vuelve
+      </h1>
+      <div class="mt-4 rounded-xl border-l-4 border-[var(--accent)] bg-[var(--surface-alt)] p-4 text-sm text-[var(--ink-soft)] leading-relaxed">
+        <strong>Respuesta directa:</strong> si te quedaste sin agua en Cuenca, llama al <a href="tel:188" class="font-bold text-[var(--accent)] hover:underline">188</a>, la línea de ETAPA, y da tu dirección exacta. Ahí te dicen si hay un corte en tu sector y a qué hora vuelve.
+      </div>
+      {waterNews[0] && (
+        <p class="mt-4 rounded-xl border border-sky-500/40 bg-[var(--surface)] p-4 text-sm text-[var(--ink-soft)] leading-relaxed">
+          <strong class="text-[var(--ink)]">El último aviso que publicamos</strong> ({formatDateTimeEc(waterNews[0].publishedAt)}):{' '}
+          <a href={`/noticias/${waterNews[0].slug}/`} class="font-semibold text-[var(--accent)] hover:underline">{waterNews[0].title}</a>. Puede haber cortes más nuevos que no estén aquí.
+        </p>
+      )}
+    </header>
+
+    <section class="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 sm:p-6">
+      <div class="flex items-center justify-between gap-3 border-b border-[var(--border)] pb-3">
+        <h2 class="font-editorial text-xl font-extrabold text-[var(--ink)]">
+          Avisos de agua potable que hemos publicado
+        </h2>
+        <a href="/tema/etapa/" class="text-xs font-bold text-[var(--accent)] hover:underline">
+          Ver más →
+        </a>
+      </div>
+      {waterNews.length > 0 ? (
+        <ul class="mt-4 divide-y divide-[var(--border)]">
+          {waterNews.map((n) => (
+            <li class="py-3 first:pt-0 last:pb-0">
+              <div class="flex flex-wrap items-center gap-2 text-[11px] font-semibold text-[var(--muted)]">
+                {isOriginalArticle(n) && (
+                  <span class="rounded border border-amber-500/40 bg-amber-500/12 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[var(--amber)]">
+                    Investigación Propia
+                  </span>
+                )}
+                <span>
+                  {n.zone} · <time datetime={n.publishedAt}>{formatDateTimeEc(n.publishedAt)}</time>
+                </span>
+              </div>
+              <a href={`/noticias/${n.slug}/`} class="mt-1 block font-editorial text-base font-bold text-[var(--ink)] hover:text-[var(--accent)]">
+                {n.title}
+              </a>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p class="mt-3 text-sm text-[var(--muted)]">
+          Revisa el estado general en <a href="/cuenca-hoy/" class="text-[var(--accent)] font-semibold hover:underline">Cuenca Hoy</a>.
+        </p>
+      )}
+    </section>
+
+    <section class="grid gap-4 sm:grid-cols-2">
+      <div class="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5 space-y-2">
+        <h2 class="font-editorial text-lg font-bold text-[var(--ink)]">Dónde confirmar un corte</h2>
+        <ul class="text-sm text-[var(--ink-soft)] leading-relaxed space-y-1.5 list-disc pl-4">
+          <li>Teléfono 188 de ETAPA.</li>
+          <li><a href="https://www.facebook.com/ETAPAEP" target="_blank" rel="noopener noreferrer" class="font-semibold text-[var(--accent)] hover:underline">Facebook de ETAPA</a>.</li>
+          <li><a href="https://www.etapa.net.ec/noticias/cortes-programados/" target="_blank" rel="noopener noreferrer" class="font-semibold text-[var(--accent)] hover:underline">Página de cortes programados</a>. El 29 de diciembre de 2026 su último aviso era de febrero de 2025.</li>
+        </ul>
+      </div>
+      <div class="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5 space-y-2">
+        <h2 class="font-editorial text-lg font-bold text-[var(--ink)]">Mientras vuelve el agua</h2>
+        <ul class="text-sm text-[var(--ink-soft)] leading-relaxed space-y-1.5 list-disc pl-4">
+          <li>Si el corte está anunciado, guarda agua limpia antes de la hora de inicio.</li>
+          <li>Cierra las llaves para que no se desperdicie cuando regrese.</li>
+          <li>Si sale turbia al volver, deja correr el grifo un momento.</li>
+          <li>¿Ves una fuga en la calle? Repórtala al 188.</li>
+        </ul>
+        <p class="text-sm text-[var(--ink-soft)] leading-relaxed">
+          Si tu barrio lleva horas sin agua y nadie responde, cuéntalo en{' '}
+          <a href="/denuncias/" class="font-semibold text-[var(--accent)] hover:underline">Denuncias</a>.
+        </p>
+      </div>
+    </section>
+
+    <section class="rounded-2xl border border-[var(--border)] bg-[var(--surface-alt)] p-5 sm:p-6 space-y-4">
+      <h2 class="font-editorial text-xl font-bold text-[var(--ink)]">Preguntas frecuentes</h2>
+      {faqSchema.mainEntity.map((q) => (
+        <div class="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4">
+          <h3 class="font-bold text-sm text-[var(--ink)]">{q.name}</h3>
+          <p class="mt-1.5 text-sm text-[var(--ink-soft)] leading-relaxed">{q.acceptedAnswer.text}</p>
+        </div>
+      ))}
+    </section>
+
+    <nav aria-label="Otras guías de Cuenca" class="flex flex-wrap gap-3 text-xs font-bold">
+      <a href="/cuenca-hoy/" class="rounded-lg bg-[var(--accent)] px-4 py-2 text-white">Ir a Cuenca Hoy →</a>
+      <a href="/guias/" class="rounded-lg border border-[var(--border)] bg-[var(--surface)] px-4 py-2 text-[var(--ink)] hover:border-[var(--accent)]">Todas las guías</a>
+      {otherGuides.map((g) => (
+        <a href={g.href} class="rounded-lg border border-[var(--border)] bg-[var(--surface)] px-4 py-2 text-[var(--ink)] hover:border-[var(--accent)]">
+          {g.shortTitle}
+        </a>
+      ))}
+    </nav>
+  </article>
+</BaseLayout>

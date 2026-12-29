@@ -4,11 +4,13 @@ import { formatDateTimeEc } from '@cholofino/shared';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import {
   buildGuideArticleSchema,
+  fechaDeLaGuia,
   filterArticlesForGuide,
   getGuideMeta,
   getOtherGuides,
   isOriginalArticle,
 } from '../../lib/guides';
+import { DIRECTORIO_ETAPA, enlaceTel, HOSPITALES_CUENCA, UPC_CUENCA } from '../../lib/telefonosCuenca';
 
 const allEntries = await noticiasDelEnfoque();
 const articles = allEntries
@@ -19,8 +21,7 @@ const tickerItems = articles.slice(0, 4).map((a) => ({ title: a.title, slug: a.s
 const guideMeta = getGuideMeta('telefonos-emergencia-cuenca');
 const otherGuides = getOtherGuides('telefonos-emergencia-cuenca');
 const emergencyNews = filterArticlesForGuide(articles, 'telefonos-emergencia-cuenca', 6);
-const latestMatchDate =
-  emergencyNews[0]?.updatedAt || emergencyNews[0]?.publishedAt || '2026-12-10T15:00:00.000Z';
+const latestMatchDate = fechaDeLaGuia(articles, 'telefonos-emergencia-cuenca');
 
 const siteBase = (Astro.site?.toString() || 'https://cholofino.com').replace(/\/$/, '');
 const pageUrl = `${siteBase}${guideMeta.href}`;
@@ -28,7 +29,7 @@ const pageUrl = `${siteBase}${guideMeta.href}`;
 const guideArticleSchema = buildGuideArticleSchema({
   siteBase,
   pageUrl,
-  headline: 'Teléfonos de emergencia en Cuenca y Azuay: ECU 911, ETAPA, Centrosur, Bomberos y Policía',
+  headline: 'Número de la policía, bomberos y ambulancia en Cuenca, y teléfonos de las UPC por barrio',
   description:
     'Directorio verificado de líneas de emergencia, servicios básicos, denuncias y hospitales públicos en Cuenca y Azuay.',
   datePublished: '2026-12-07T12:00:00.000Z',
@@ -42,7 +43,7 @@ const faqSchema = {
   mainEntity: [
     {
       '@type': 'Question',
-      name: '¿Cuál es el número único de emergencias para ambulancia, Bomberos, Policía y tránsito en Cuenca?',
+      name: '¿Cuál es el número de la policía, los bomberos y las ambulancias en Cuenca?',
       acceptedAnswer: {
         '@type': 'Answer',
         text: 'La línea única gratuita es el 911 (ECU 911 Austro). Desde una sola llamada se despachan unidades del Cuerpo de Bomberos de Cuenca, Policía Nacional, EMOV EP, ambulancias del MSP/IESS y Gestión de Riesgos.',
@@ -53,7 +54,7 @@ const faqSchema = {
       name: '¿Qué número debo marcar por fugas de agua o cortes de luz en Cuenca?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Para agua potable, fugas o alcantarillado urbano atiende ETAPA EP en la línea 100 (etapa.net.ec). Para daños eléctricos o alumbrado público atiende Centrosur en la línea 136 (centrosur.gob.ec).',
+        text: 'Para agua potable, fugas o alcantarillado urbano atiende ETAPA EP en la línea 188 (etapa.net.ec). Para daños eléctricos o alumbrado público atiende Centrosur en la línea 136 (centrosur.gob.ec).',
       },
     },
     {
@@ -69,8 +70,8 @@ const faqSchema = {
 ---
 
 <BaseLayout
-  title="Teléfonos de emergencia en Cuenca y Azuay (911, ETAPA 100, Centrosur 136) — Cholofino"
-  description="Directorio oficial de líneas de emergencia y servicios públicos en Cuenca y Azuay: ECU 911, Bomberos, Policía, ETAPA 100, Centrosur 136 y hospitales."
+  title="Número de la policía, bomberos y ambulancia en Cuenca — Cholofino"
+  description="En una emergencia en Cuenca, Ecuador, llama al 911. Aquí están también los teléfonos de las UPC de la Policía por barrio, hospitales, ETAPA 188 y Centrosur 136."
   image={guideMeta.imagePath}
   imageAlt="Centro Histórico de Cuenca y cobertura ciudadana 24 horas"
   canonicalPath="/guias/telefonos-emergencia-cuenca/"
@@ -88,13 +89,13 @@ const faqSchema = {
         Guía Ciudadana · Seguridad y Servicios en Cuenca
       </p>
       <h1 class="font-editorial mt-2 text-3xl sm:text-4xl font-extrabold text-[var(--ink)] leading-tight">
-        Teléfonos de emergencia en Cuenca y Azuay: números oficiales y atención 24 horas
+        Número de la policía, bomberos y ambulancia en Cuenca
       </h1>
       <p class="mt-3 text-base text-[var(--ink-soft)] leading-relaxed">
-        Tener a mano las líneas correctas evita demoras en accidentes viales, emergencias médicas, incendios o cortes críticos de agua y electricidad en la ciudad y cantones del Azuay.
+        Los teléfonos de emergencia de Cuenca y Azuay, el de la UPC de tu barrio, los hospitales y los números para reportar daños de agua o de luz.
       </p>
       <div class="mt-4 rounded-xl border-l-4 border-[var(--accent)] bg-[var(--surface-alt)] p-4 text-sm text-[var(--ink-soft)] leading-relaxed">
-        <strong>Respuesta directa:</strong> ante cualquier urgencia policial, médica, de tránsito o incendios en Cuenca y Azuay llama al <strong>911</strong> (ECU 911 Austro). Para reportes de agua potable y alcantarillado marca el <strong>100</strong> (ETAPA EP), para cortes eléctricos el <strong>136</strong> (Centrosur) y para denuncias reservadas el <strong>1800-335486</strong> (Policía Nacional).
+        <strong>Respuesta directa:</strong> para la policía, los bomberos o una ambulancia en Cuenca llama al <strong>911</strong>. Es gratis y funciona las 24 horas. Para reportes de agua potable y alcantarillado marca el <strong>188</strong> (ETAPA EP), para cortes eléctricos el <strong>136</strong> (Centrosur) y para denuncias reservadas el <strong>1800-335486</strong> (Policía Nacional).
       </div>
     </header>
 
@@ -118,7 +119,7 @@ const faqSchema = {
           </tr>
           <tr>
             <td class="py-2.5 pr-3 font-bold text-[var(--ink)]">ETAPA EP</td>
-            <td class="py-2.5 pr-3 font-bold">100 · etapa.net.ec</td>
+            <td class="py-2.5 pr-3 font-bold">188 · etapa.net.ec</td>
             <td class="py-2.5">Fugas de agua, rotura de tuberías, alcantarillado y cortes en Cuenca.</td>
           </tr>
           <tr>
@@ -148,6 +149,34 @@ const faqSchema = {
           </tr>
         </tbody>
       </table>
+    </section>
+
+    <section class="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 sm:p-6">
+      <h2 id="upc" class="font-editorial text-xl font-extrabold text-[var(--ink)]">Teléfono de la policía por barrio: UPC de Cuenca</h2>
+      <p class="mt-2 text-sm text-[var(--ink-soft)] leading-relaxed">
+        Si corres peligro, llama primero al 911. Estos números fijos sirven para hablar con la UPC de tu sector. Desde un celular marca 07 antes del número.
+      </p>
+      <ul class="mt-4 grid gap-x-6 sm:grid-cols-2">
+        {UPC_CUENCA.map(([nombre, numero]) => (
+          <li class="flex items-center justify-between gap-3 border-b border-[var(--border)] py-2 text-sm">
+            <span class="text-[var(--ink)]">{nombre}</span>
+            <a href={enlaceTel(numero)} class="shrink-0 py-1 font-semibold tabular-nums text-[var(--accent)] hover:underline">{numero}</a>
+          </li>
+        ))}
+      </ul>
+      <h2 class="font-editorial mt-8 text-xl font-extrabold text-[var(--ink)]">Teléfonos de hospitales en Cuenca</h2>
+      <ul class="mt-3 grid gap-x-6 sm:grid-cols-2">
+        {HOSPITALES_CUENCA.map(([nombre, numero]) => (
+          <li class="flex items-center justify-between gap-3 border-b border-[var(--border)] py-2 text-sm">
+            <span class="text-[var(--ink)]">{nombre}</span>
+            <a href={enlaceTel(numero)} class="shrink-0 py-1 font-semibold tabular-nums text-[var(--accent)] hover:underline">{numero}</a>
+          </li>
+        ))}
+      </ul>
+      <p class="mt-4 text-xs text-[var(--muted)] leading-relaxed">
+        Fuente:{' '}
+        <a href={DIRECTORIO_ETAPA} target="_blank" rel="noopener noreferrer" class="underline">directorio telefónico de ETAPA EP</a>, consultado el 29 de diciembre de 2026. ETAPA lo actualizó por última vez en junio de 2024, así que algún número puede haber cambiado.
+      </p>
     </section>
 
     <section class="grid gap-4 sm:grid-cols-2">

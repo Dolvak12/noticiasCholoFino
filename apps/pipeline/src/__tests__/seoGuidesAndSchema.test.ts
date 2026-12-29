@@ -75,7 +75,7 @@ describe('T20 · Bidirectional Guide Linking & Guide JSON-LD Enrichments', () =>
     assert.equal(list.length, 2);
     assert.equal(list[0].slug, 'investigacion-tranvia');
     assert.equal(list[1].slug, 'regular-tranvia');
-    assert.equal(getOtherGuides('tranvia-cuenca').length, 4);
+    assert.equal(getOtherGuides('tranvia-cuenca').length, 5);
   });
 
   it('builds complete Article JSON-LD with image, dates, and NewsMediaOrganization logo', () => {

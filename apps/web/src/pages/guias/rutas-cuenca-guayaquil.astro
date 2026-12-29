@@ -4,6 +4,7 @@ import { formatDateTimeEc } from '@cholofino/shared';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import {
   buildGuideArticleSchema,
+  fechaDeLaGuia,
   filterArticlesForGuide,
   getGuideMeta,
   getOtherGuides,
@@ -19,8 +20,13 @@ const tickerItems = articles.slice(0, 4).map((a) => ({ title: a.title, slug: a.s
 const guideMeta = getGuideMeta('rutas-cuenca-guayaquil');
 const otherGuides = getOtherGuides('rutas-cuenca-guayaquil');
 const roadNews = filterArticlesForGuide(articles, 'rutas-cuenca-guayaquil', 6);
-const latestMatchDate =
-  roadNews[0]?.updatedAt || roadNews[0]?.publishedAt || '2026-12-10T15:00:00.000Z';
+// Un aviso viejo de cierre confunde más de lo que ayuda: solo se destaca si nombra esta vía y tiene menos de tres días.
+const ultimaDeMolleturo = roadNews.find(
+  (n) =>
+    /cuenca\s*[-–—]\s*molleturo/i.test(`${n.title} ${n.summary}`) &&
+    Date.now() - new Date(n.publishedAt).getTime() < 3 * 24 * 60 * 60 * 1000
+);
+const latestMatchDate = fechaDeLaGuia(articles, 'rutas-cuenca-guayaquil');
 
 const siteBase = (Astro.site?.toString() || 'https://cholofino.com').replace(/\/$/, '');
 const pageUrl = `${siteBase}${guideMeta.href}`;
@@ -28,9 +34,9 @@ const pageUrl = `${siteBase}${guideMeta.href}`;
 const guideArticleSchema = buildGuideArticleSchema({
   siteBase,
   pageUrl,
-  headline: 'Rutas alternas Cuenca–Guayaquil y estado vial del Azuay: guía práctica',
+  headline: 'Vía Cuenca–Guayaquil: cómo está hoy Molleturo y qué ruta alterna tomar',
   description:
-    'Corredores viales entre Cuenca y la Costa (Molleturo–El Empalme, Zhud–Cochancay–El Triunfo y Girón–Pasaje) y dónde verificar cierres con ECU 911 y MTOP.',
+    'Corredores viales entre Cuenca y la Costa (Molleturo–El Empalme, Zhud–Cochancay–El Triunfo y Girón–Pasaje) y dónde ver si están abiertas.',
   datePublished: '2026-12-07T12:00:00.000Z',
   dateModified: latestMatchDate,
   imagePath: guideMeta.imagePath,
@@ -40,6 +46,14 @@ const faqSchema = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
   mainEntity: [
+    {
+      '@type': 'Question',
+      name: '¿Cuántas horas son de Cuenca a Guayaquil?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Por Molleturo, con la vía abierta, son unas tres horas y media. Por Zhud, Cochancay y El Triunfo son unas cinco horas. Con lluvia, neblina o paso a un carril el viaje se alarga.',
+      },
+    },
     {
       '@type': 'Question',
       name: '¿Cuál es la principal ruta alterna si se cierra la vía Cuenca–Molleturo–El Empalme?',
@@ -53,7 +67,7 @@ const faqSchema = {
       name: '¿Cómo confirmar si una carretera del Azuay está habilitada antes de salir de viaje?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Consulta los reportes actualizados de estado vial del ECU 911 Ecuador (ecu911.gob.ec), los comunicados del Ministerio de Transporte y Obras Públicas (MTOP) y el monitor Cuenca Hoy de Cholofino.',
+        text: 'Consulta la página de vías del ECU 911 (ecu911.gob.ec/consulta-de-vias), los comunicados del Ministerio de Infraestructura y Transporte (MIT) y el monitor Cuenca Hoy de Cholofino.',
       },
     },
   ],
@@ -61,8 +75,8 @@ const faqSchema = {
 ---
 
 <BaseLayout
-  title="Rutas alternas Cuenca–Guayaquil y vías del Azuay — Cholofino"
-  description="Qué ruta tomar entre Cuenca y Guayaquil cuando hay lluvias o cierres en Molleturo: corredores por Zhud–Cochancay y Girón–Pasaje más enlaces oficiales ECU 911."
+  title="Vía Cuenca–Guayaquil hoy: Molleturo y rutas alternas — Cholofino"
+  description="Cómo está la vía Cuenca–Molleturo–Guayaquil: últimos avisos, dónde ver si está abierta, cuántas horas son y qué ruta alterna tomar si hay un cierre."
   image={guideMeta.imagePath}
   imageAlt="Panorámica vial y territorial de Cuenca y el Azuay"
   canonicalPath="/guias/rutas-cuenca-guayaquil/"
@@ -80,14 +94,20 @@ const faqSchema = {
         Guía Vial · Azuay y Austro
       </p>
       <h1 class="font-editorial mt-2 text-3xl sm:text-4xl font-extrabold text-[var(--ink)] leading-tight">
-        Rutas entre Cuenca y Guayaquil: corredores principales, alternas y verificación oficial
+        Vía Cuenca–Guayaquil: cómo está Molleturo y qué ruta alterna tomar
       </h1>
       <p class="mt-3 text-base text-[var(--ink-soft)] leading-relaxed">
         Las lluvias en las zonas altas del Cajas y estribaciones de Molleturo o Girón pueden obligar a cierres temporales. Conoce los tres corredores principales y cómo verificar su estado antes de viajar.
       </p>
       <div class="mt-4 rounded-xl border-l-4 border-[var(--accent)] bg-[var(--surface-alt)] p-4 text-sm text-[var(--ink-soft)] leading-relaxed">
-        <strong>Respuesta directa:</strong> si la vía directa Cuenca–Molleturo–El Empalme (E582) presenta cierres por derrumbes o neblina, la ruta alterna principal hacia Guayaquil es <strong>Cuenca–Azogues–Biblián–Zhud–Cochancay–El Triunfo (E35/E40)</strong>, y hacia El Oro y la Costa sur la conexión <strong>Cuenca–Girón–Pasaje (E59)</strong>. Verifica siempre antes de salir en ECU 911 o MTOP.
+        <strong>Respuesta directa:</strong> si la vía directa Cuenca–Molleturo–El Empalme (E582) presenta cierres por derrumbes o neblina, la ruta alterna principal hacia Guayaquil es <strong>Cuenca–Azogues–Biblián–Zhud–Cochancay–El Triunfo (E35/E40)</strong>, y hacia El Oro y la Costa sur la conexión <strong>Cuenca–Girón–Pasaje (E59)</strong>. Antes de salir, mira el estado en la <a href="https://www.ecu911.gob.ec/consulta-de-vias/" target="_blank" rel="noopener noreferrer" class="font-semibold text-[var(--accent)] hover:underline">consulta de vías del ECU 911</a>.
       </div>
+      {ultimaDeMolleturo && (
+        <p class="mt-4 rounded-xl border border-amber-500/40 bg-[var(--surface)] p-4 text-sm text-[var(--ink-soft)] leading-relaxed">
+          <strong class="text-[var(--ink)]">Lo último que publicamos sobre Molleturo</strong> ({formatDateTimeEc(ultimaDeMolleturo.publishedAt)}):{' '}
+          <a href={`/noticias/${ultimaDeMolleturo.slug}/`} class="font-semibold text-[var(--accent)] hover:underline">{ultimaDeMolleturo.title}</a>. La vía puede haber cambiado desde entonces.
+        </p>
+      )}
     </header>
 
     <section class="overflow-x-auto rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5">
@@ -105,14 +125,14 @@ const faqSchema = {
           <tr>
             <td class="py-2.5 pr-3 font-bold text-[var(--ink)]">Molleturo – El Empalme</td>
             <td class="py-2.5 pr-3">E582</td>
-            <td class="py-2.5 pr-3">Ruta directa más corta a Guayaquil</td>
-            <td class="py-2.5">Neblina en Cajas y deslizamientos km 49</td>
+            <td class="py-2.5 pr-3">La más corta: unas 3 horas y media</td>
+            <td class="py-2.5">Neblina en el Cajas y derrumbes: en diciembre de 2026 hubo cierres entre los km 90 y 105</td>
           </tr>
           <tr>
             <td class="py-2.5 pr-3 font-bold text-[var(--ink)]">Zhud – Cochancay – El Triunfo</td>
             <td class="py-2.5 pr-3">E35 / E40</td>
-            <td class="py-2.5 pr-3">Alterna principal ante cierre en Molleturo</td>
-            <td class="py-2.5">Mayor tiempo de viaje; transporte pesado</td>
+            <td class="py-2.5 pr-3">La alterna si se cierra Molleturo: unas 5 horas</td>
+            <td class="py-2.5">Neblina, calzada húmeda y transporte pesado</td>
           </tr>
           <tr>
             <td class="py-2.5 pr-3 font-bold text-[var(--ink)]">Girón – Santa Isabel – Pasaje</td>
@@ -122,6 +142,10 @@ const faqSchema = {
           </tr>
         </tbody>
       </table>
+      <p class="mt-3 text-xs text-[var(--muted)]">
+        Tiempos aproximados publicados por{' '}
+        <a href="https://www.expreso.ec/guayaquil/las-rutas-que-conectan-guayaquil-con-cuenca-opciones-y-estado-actual-278558.html" target="_blank" rel="noopener noreferrer" class="underline">Expreso</a>.
+      </p>
     </section>
 
     <section class="space-y-4">
@@ -129,7 +153,7 @@ const faqSchema = {
         <span class="text-[11px] font-extrabold uppercase tracking-wider text-amber-500">Corredor directo (E582)</span>
         <h2 class="font-editorial mt-1 text-xl font-bold text-[var(--ink)]">1. Cuenca – El Cajas – Molleturo – El Empalme – Naranjal</h2>
         <p class="mt-2 text-sm text-[var(--ink-soft)] leading-relaxed">
-          Es la conexión más corta hacia el Guayas. En temporada de neblina densa o lluvias en el kilómetro 49 y zonas inestables de Molleturo, maneja con luces encendidas y revisa previamente alertas de caída de rocas o paso a un carril.
+          Es la conexión más corta hacia el Guayas. El viaje toma unas tres horas y media con la vía abierta. Con lluvia o neblina, maneja con luces encendidas y revisa previamente alertas de caída de rocas o paso a un carril.
         </p>
       </div>
 
@@ -137,7 +161,7 @@ const faqSchema = {
         <span class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-500">Ruta alterna principal (E35 / E40)</span>
         <h2 class="font-editorial mt-1 text-xl font-bold text-[var(--ink)]">2. Cuenca – Azogues – Biblián – Zhud – Cochancay – El Triunfo</h2>
         <p class="mt-2 text-sm text-[var(--ink-soft)] leading-relaxed">
-          Principal alternativa para transporte liviano y pesado cuando Molleturo permanece restringida. Toma un mayor tiempo de recorrido, por lo que conviene salir con antelación y abastecer combustible en Azogues o Biblián.
+          Principal alternativa para transporte liviano y pesado cuando Molleturo permanece restringida. El viaje toma unas cinco horas, por lo que conviene salir con antelación y abastecer combustible en Azogues o Biblián.
         </p>
       </div>
 
@@ -151,13 +175,13 @@ const faqSchema = {
     </section>
 
     <section class="rounded-xl border border-amber-500/40 bg-[var(--surface-alt)] p-5 text-sm text-[var(--ink-soft)] leading-relaxed">
-      <strong class="text-[var(--ink)]">Verificación oficial antes de salir:</strong> consulta el reporte vial en tiempo real de{' '}
-      <a href="https://www.ecu911.gob.ec/" target="_blank" rel="noopener noreferrer" class="font-semibold text-[var(--accent)] hover:underline">
-        ecu911.gob.ec
+      <strong class="text-[var(--ink)]">Verificación oficial antes de salir:</strong> mira{' '}
+      <a href="https://www.ecu911.gob.ec/consulta-de-vias/" target="_blank" rel="noopener noreferrer" class="font-semibold text-[var(--accent)] hover:underline">
+        la consulta de vías del ECU 911
       </a>{' '}
-      y los avisos del Ministerio de Transporte y Obras Públicas ({' '}
-      <a href="https://www.obraspublicas.gob.ec/" target="_blank" rel="noopener noreferrer" class="font-semibold text-[var(--accent)] hover:underline">
-        obraspublicas.gob.ec
+      y los avisos del Ministerio de Infraestructura y Transporte ({' '}
+      <a href="https://www.mit.gob.ec/" target="_blank" rel="noopener noreferrer" class="font-semibold text-[var(--accent)] hover:underline">
+        mit.gob.ec
       </a>
       ).
     </section>
