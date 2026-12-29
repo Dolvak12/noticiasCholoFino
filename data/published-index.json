@@ -6287,5 +6287,60 @@
     "publishedAt": "2026-12-28T05:12:00.000Z",
     "firstPublishedAt": "2026-12-28T22:31:02.979Z",
     "isUpdate": true
+  },
+  {
+    "urlHash": "d73acfb4791c4202",
+    "sourceUrl": "https://www.youtube.com/watch?v=7z3zY3ebbvI&t=0s",
+    "slug": "2026-12-27-lucas-mancinelli-renovara-un-ano-mas-con-deportivo-cuenca-para-la-temporada-20",
+    "normalizedTitle": "Expectativa por refuerzos en el Deportivo Cuenca",
+    "publishedAt": "2026-12-28T23:52:20+00:00",
+    "firstPublishedAt": "2026-12-29T00:00:58.184Z",
+    "summary": "El Deportivo Cuenca aún no oficializa contrataciones, pero ya circulan nombres de posibles refuerzos para el equipo morlaco. Lo dicho en el video (transcripción automática; verificar nombres y cifras con otras fuentes antes de afirmar): [00:00] EN VIVO: Sin of",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "788edf00ac8e7539",
+    "sourceUrl": "https://www.elcomercio.com/actualidad/negocios/calendario-tributario-2027-fechas-declaracion-impuestos-ecuador-2026/",
+    "slug": "2026-12-28-sri-publica-el-calendario-tributario-2027-fechas-clave-para-declaraciones-en-e",
+    "normalizedTitle": "SRI publica el calendario tributario 2027: fechas clave para declaraciones en Ecuador",
+    "publishedAt": "2026-12-28T20:43:50.000Z",
+    "firstPublishedAt": "2026-12-29T00:06:18.222Z",
+    "summary": "El Servicio de Rentas Internas oficializó el cronograma de vencimientos para 2027. Los contribuyentes deben organizar sus obligaciones desde enero para evitar multas y recargos."
+  },
+  {
+    "urlHash": "39a63884a2af2c28",
+    "sourceUrl": "https://elmercurio.com.ec/cuenca/2026/12/28/premios-anos-viejos-2026-cuenca/",
+    "slug": "2026-12-24-cuenca-amistad-club-registra-20-barrios-para-el-concurso-de-anos-viejos",
+    "normalizedTitle": "¿Cuáles son los premios que recibirán los ganadores del concurso de Años Viejos 2026?",
+    "publishedAt": "2026-12-28T23:06:33.000Z",
+    "firstPublishedAt": "2026-12-29T00:06:36.805Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "bca41d06a9af8806",
+    "sourceUrl": "https://www.msn.com/es-xl/noticias/otras/cuenca-alerta-sobre-un-veh%C3%ADculo-termina-con-la-captura-de-uno-de-los-m%C3%A1s-buscados-de-azuay/ar-AA2kuzDT",
+    "slug": "2026-12-28-policia-captura-en-cuenca-a-uno-de-los-mas-buscados-de-azuay",
+    "normalizedTitle": "Cuenca: alerta sobre un vehículo termina con la captura de uno de los más buscados de Azuay",
+    "publishedAt": "2026-12-28T14:00:55.000Z",
+    "firstPublishedAt": "2026-12-29T00:06:41.184Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "8fc02fd356e1bd61",
+    "sourceUrl": "https://www.youtube.com/watch?v=7FxElwyoW34&t=0s",
+    "slug": "2026-12-27-lucas-mancinelli-renovara-un-ano-mas-con-deportivo-cuenca-para-la-temporada-20",
+    "normalizedTitle": "Unidad por el Fenómeno de El Niño en Ecuador",
+    "publishedAt": "2026-12-28T21:59:31+00:00",
+    "firstPublishedAt": "2026-12-29T00:06:43.075Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "bc80cdce5e242114",
+    "sourceUrl": "https://www.youtube.com/watch?v=bnfY8zzx3HE&t=600s",
+    "slug": "2026-12-27-lucas-mancinelli-renovara-un-ano-mas-con-deportivo-cuenca-para-la-temporada-20",
+    "normalizedTitle": "Hoteleros piden actualizar ordenanza municipal para regular alojamientos temporales",
+    "publishedAt": "2026-12-28T18:52:34+00:00",
+    "firstPublishedAt": "2026-12-29T00:06:44.277Z",
+    "isUpdate": true
   }
 ]

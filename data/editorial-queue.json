@@ -1,443 +1,246 @@
 {
-  "updatedAt": "2026-12-28T22:31:10.188Z",
+  "updatedAt": "2026-12-29T00:07:59.585Z",
   "hechosDuros": [
     {
-      "hora": "2026-12-28T22:17:06.194Z",
-      "titulo": "Aluvión en Azuay deja dos desaparecidos y cerca de 100 familias incomunicadas",
-      "fuente": "Teleamazonas",
-      "resultado": "[Filtro Vigencia] Omitida nota antigua (2026-12-03T11:10:00.000Z, stale-age-hours): Aluvión en Azuay deja dos desaparecidos y cerca de 100 familias incomunicadas"
+      "hora": "2026-12-28T23:59:44.388Z",
+      "titulo": "Dos policías son investigados por caso de robo en una vivienda en Cuenca",
+      "fuente": "El Universo",
+      "resultado": "[Filtro Vigencia] Omitida nota antigua (2026-12-24T07:56:00.000Z, stale-age-hours): Dos policías son investigados por caso de robo en una vivienda en Cuenca"
     },
     {
-      "hora": "2026-12-28T22:17:06.412Z",
-      "titulo": "Una persona falleció tras choque entre dos vehículos en la avenida Los Andes, en Cuenca",
-      "fuente": "Diario El Mercurio · Sucesos",
-      "resultado": "[Filtro Vigencia URL] Omitida nota por fecha en enlace (2026-12-24T12:00:00.000Z, stale-age-hours): Una persona falleció tras choque entre dos vehículos en la avenida Los Andes, en"
-    },
-    {
-      "hora": "2026-12-28T22:17:06.602Z",
+      "hora": "2026-12-28T23:59:44.610Z",
       "titulo": "Dos policías detenidos por presunto asalto y robo a mano armada",
       "fuente": "Crónica Cuenca",
       "resultado": "[Filtro Vigencia] Omitida nota antigua (2026-12-23T13:28:57.000Z, stale-age-hours): Dos policías detenidos por presunto asalto y robo a mano armada"
     },
     {
-      "hora": "2026-12-28T22:17:06.891Z",
+      "hora": "2026-12-28T23:59:44.793Z",
       "titulo": "Dos policías reciben prisión preventiva tras robo a una vivienda en Azuay",
       "fuente": "Metro Ecuador on MSN",
       "resultado": "[Filtro Vigencia] Omitida nota antigua (2026-12-23T12:52:34.000Z, stale-age-hours): Dos policías reciben prisión preventiva tras robo a una vivienda en Azuay"
     },
     {
-      "hora": "2026-12-28T22:17:07.101Z",
+      "hora": "2026-12-28T23:59:44.986Z",
+      "titulo": "Confirman que implicados en asalto en Cuenca son policías. Recibieron prisión preventiva",
+      "fuente": "El Mercurio",
+      "resultado": "[Filtro Vigencia URL] Omitida nota por fecha en enlace (2026-12-23T12:00:00.000Z, stale-age-hours): Confirman que implicados en asalto en Cuenca son policías. Recibieron prisión pr"
+    },
+    {
+      "hora": "2026-12-28T23:59:45.180Z",
       "titulo": "Cuenca: 26 motos retenidas y seis aprehendidos en operativo",
       "fuente": "Diario El Mercurio · Sucesos (API)",
       "resultado": "[Filtro Vigencia URL] Omitida nota por fecha en enlace (2026-12-18T12:00:00.000Z, stale-age-hours): Cuenca: 26 motos retenidas y seis aprehendidos en operativo"
     },
     {
-      "hora": "2026-12-28T22:17:07.219Z",
+      "hora": "2026-12-28T23:59:45.302Z",
       "titulo": "Cuenca: cámaras captan una ola de asaltos cometidos por dos sujetos en moto",
       "fuente": "Diario El Mercurio · Sucesos (API)",
       "resultado": "[Filtro Vigencia URL] Omitida nota por fecha en enlace (2026-12-16T12:00:00.000Z, stale-age-hours): Cuenca: cámaras captan una ola de asaltos cometidos por dos sujetos en moto"
     },
     {
-      "hora": "2026-12-28T22:17:07.387Z",
+      "hora": "2026-12-28T23:59:45.492Z",
       "titulo": "Dos personas en moto asaltan a una menor en Huizhil, Cuenca",
       "fuente": "Diario El Mercurio · Sucesos (API)",
       "resultado": "[Filtro Vigencia URL] Omitida nota por fecha en enlace (2026-12-15T12:00:00.000Z, stale-age-hours): Dos personas en moto asaltan a una menor en Huizhil, Cuenca"
     },
     {
-      "hora": "2026-12-28T22:17:07.506Z",
+      "hora": "2026-12-28T23:59:45.700Z",
       "titulo": "Mujer muere atropellada por camión en San Pedro del Cebollar",
       "fuente": "Diario El Mercurio (Cuenca)",
       "resultado": "[Filtro Vigencia URL] Omitida nota por fecha en enlace (2026-12-07T12:00:00.000Z, stale-age-hours): Mujer muere atropellada por camión en San Pedro del Cebollar"
     },
     {
-      "hora": "2026-12-28T22:17:07.673Z",
+      "hora": "2026-12-28T23:59:45.898Z",
       "titulo": "Ministro del Interior llega a Cuenca para combatir al crimen organizado y, en Pucará, asesinan a un adulto mayor durante un asalto",
       "fuente": "Crónica Cuenca",
       "resultado": "[Filtro Vigencia] Omitida nota antigua (2026-11-13T21:48:32.000Z, stale-age-hours): Ministro del Interior llega a Cuenca para combatir al crimen organizado y, en Pucará, asesinan a"
     },
     {
-      "hora": "2026-12-28T22:17:07.804Z",
+      "hora": "2026-12-28T23:59:46.173Z",
       "titulo": "Quinta muerte en la cárcel de Turi en una semana: familiares exigen respuestas al SNAI",
       "fuente": "Crónica Cuenca",
       "resultado": "[Filtro Vigencia] Omitida nota antigua (2026-10-25T15:20:11.000Z, stale-age-hours): Quinta muerte en la cárcel de Turi en una semana: familiares exigen respuestas al SNAI"
     },
     {
-      "hora": "2026-12-28T22:17:07.910Z",
+      "hora": "2026-12-28T23:59:46.392Z",
       "titulo": "Horas de angustia: pareja fue víctima de secuestro exprés en Cuenca",
       "fuente": "Crónica Cuenca",
       "resultado": "[Filtro Vigencia] Omitida nota antigua (2026-08-04T00:27:54.000Z, stale-age-hours): Horas de angustia: pareja fue víctima de secuestro exprés en Cuenca"
     },
     {
-      "hora": "2026-12-28T22:17:08.016Z",
+      "hora": "2026-12-28T23:59:46.690Z",
       "titulo": "Cinco presuntos extorsionadores están detenidos en La Troncal",
       "fuente": "Diario El Mercurio · Sucesos",
       "resultado": "[Filtro Vigencia URL] Omitida nota por fecha en enlace (2026-12-24T12:00:00.000Z, stale-age-hours): Cinco presuntos extorsionadores están detenidos en La Troncal"
     },
     {
-      "hora": "2026-12-28T22:17:08.123Z",
+      "hora": "2026-12-28T23:59:46.993Z",
       "titulo": "Detienen a sospechoso de sicariato en Azogues. Es un menor de edad",
       "fuente": "Diario El Mercurio · Sucesos",
       "resultado": "[Filtro Vigencia URL] Omitida nota por fecha en enlace (2026-12-24T12:00:00.000Z, stale-age-hours): Detienen a sospechoso de sicariato en Azogues. Es un menor de edad"
     },
     {
-      "hora": "2026-12-28T22:17:08.287Z",
+      "hora": "2026-12-28T23:59:47.388Z",
       "titulo": "Fiscalía allana el Cuerpo de Bomberos de Cañar por presunto peculado; dos personas fueron detenidas",
       "fuente": "Telerama Noticias · Austro",
       "resultado": "[Filtro Vigencia URL] Omitida nota por fecha en enlace (2026-12-07T12:00:00.000Z, stale-age-hours): Fiscalía allana el Cuerpo de Bomberos de Cañar por presunto peculado; dos person"
     },
     {
-      "hora": "2026-12-28T22:17:08.491Z",
+      "hora": "2026-12-28T23:59:47.789Z",
       "titulo": "Al menos cuatro presos hallados muertos en la cárcel de Turi de Cuenca tras enfrentamientos",
       "fuente": "Teleamazonas · Cárcel de Turi",
       "resultado": "Ya descartada: es vieja o no ocurrió en el Austro"
     },
     {
-      "hora": "2026-12-28T22:17:08.792Z",
+      "hora": "2026-12-28T23:59:48.386Z",
       "titulo": "Nueve personas fueron detenidas en operativos antidrogas en Azuay",
       "fuente": "Diario Extra · Camilo Ponce Enríquez",
       "resultado": "Ya descartada: es vieja o no ocurrió en el Austro"
     },
     {
-      "hora": "2026-12-28T22:17:09.172Z",
+      "hora": "2026-12-28T23:59:48.692Z",
       "titulo": "Robo en condominio de Cuenca salpica a dos policías",
       "fuente": "Diario Extra · Cuenca",
       "resultado": "Ya publicada: 2026-12-23-dos-policias-detenidos-por-presunto-asalto-y-robo-a-mano-armada-en-cuenca"
     },
     {
-      "hora": "2026-12-28T22:17:09.476Z",
+      "hora": "2026-12-28T23:59:48.990Z",
       "titulo": "Esto se sabe de la chiva que se volcó en Azogues y dejó personas heridas",
       "fuente": "Teleamazonas · Azogues",
       "resultado": "Ya descartada: es vieja o no ocurrió en el Austro"
     },
     {
-      "hora": "2026-12-28T22:17:09.691Z",
+      "hora": "2026-12-28T23:59:49.290Z",
       "titulo": "Controlan incendio forestal cerca de viviendas en Cruz Loma, Azuay",
       "fuente": "Teleamazonas · Azogues",
       "resultado": "Ya descartada: es vieja o no ocurrió en el Austro"
     },
     {
-      "hora": "2026-12-28T22:17:10.079Z",
+      "hora": "2026-12-28T23:59:49.595Z",
       "titulo": "Un muerto y un herido por choque de dos vehículos en la vía Cuenca-Azogues",
       "fuente": "Teleamazonas · Azogues",
       "resultado": "Ya descartada: es vieja o no ocurrió en el Austro"
     },
     {
-      "hora": "2026-12-28T22:17:10.477Z",
+      "hora": "2026-12-28T23:59:49.973Z",
       "titulo": "Dos muertos y 13 heridos deja accidente de bus en la autopista Cuenca-Azogues",
       "fuente": "Primicias · Azogues",
       "resultado": "Ya descartada: es vieja o no ocurrió en el Austro"
     },
     {
-      "hora": "2026-12-28T22:17:10.990Z",
+      "hora": "2026-12-28T23:59:50.294Z",
       "titulo": "Dos policías son detenidos en Cuenca por su presunta participación en un robo",
       "fuente": "Primicias · Cuenca",
       "resultado": "Ya publicada: 2026-12-23-dos-policias-detenidos-por-presunto-asalto-y-robo-a-mano-armada-en-cuenca"
     },
     {
-      "hora": "2026-12-28T22:17:11.285Z",
+      "hora": "2026-12-28T23:59:50.776Z",
       "titulo": "Condenan a 26 años de prisión a hombre por el femicidio de su pareja embarazada en Azogues",
       "fuente": "Teleamazonas · Azogues",
       "resultado": "Ya descartada: es vieja o no ocurrió en el Austro"
     },
     {
-      "hora": "2026-12-28T22:17:11.691Z",
+      "hora": "2026-12-28T23:59:51.189Z",
       "titulo": "Conmoción en Azogues por la muerte de una mujer de 83 años brutalmente agredida en su casa",
       "fuente": "Teleamazonas · Azogues",
       "resultado": "Ya descartada: es vieja o no ocurrió en el Austro"
     },
     {
-      "hora": "2026-12-28T22:17:12.098Z",
+      "hora": "2026-12-28T23:59:51.491Z",
       "titulo": "Cinco fallecidos y 10 heridos deja accidente de tránsito en Biblián, provincia de Cañar, según el ECU 911",
       "fuente": "Primicias · Cañar",
       "resultado": "Ya descartada: es vieja o no ocurrió en el Austro"
     },
     {
-      "hora": "2026-12-28T22:17:12.482Z",
+      "hora": "2026-12-28T23:59:51.883Z",
       "titulo": "Dos muertos dejan caída de volqueta en La Maná y choque de tráiler en Biblián",
       "fuente": "Primicias · Cañar",
       "resultado": "Ya descartada: es vieja o no ocurrió en el Austro"
     },
     {
-      "hora": "2026-12-28T22:17:13.573Z",
+      "hora": "2026-12-28T23:59:52.382Z",
       "titulo": "Video | Así fue el aparatoso accidente de una 'chiva' repleta de jóvenes en Azogues",
       "fuente": "Primicias · Azogues",
       "resultado": "Ya descartada: es vieja o no ocurrió en el Austro"
     },
     {
-      "hora": "2026-12-28T22:17:13.974Z",
+      "hora": "2026-12-28T23:59:52.982Z",
       "titulo": "Bus con estudiantes se vuelca en Azogues; una niña de 13 años y el chofer fallecieron",
       "fuente": "Primicias · Azogues",
       "resultado": "Ya descartada: es vieja o no ocurrió en el Austro"
     },
     {
-      "hora": "2026-12-28T22:17:14.284Z",
+      "hora": "2026-12-28T23:59:53.485Z",
       "titulo": "Operativo en La Troncal deja ocho allanamientos y siete detenidos: investigan tráfico de drogas",
       "fuente": "Diario Extra · Cañar",
       "resultado": "Ya descartada: es vieja o no ocurrió en el Austro"
     },
     {
-      "hora": "2026-12-28T22:17:14.592Z",
+      "hora": "2026-12-28T23:59:53.988Z",
       "titulo": "Pedidos de justicia en La Troncal: un joven está desaparecido y su padre fue asesinado",
       "fuente": "Diario Extra · Cañar",
       "resultado": "Ya descartada: es vieja o no ocurrió en el Austro"
     },
     {
-      "hora": "2026-12-28T22:17:14.984Z",
+      "hora": "2026-12-28T23:59:54.785Z",
       "titulo": "Decisión judicial en Cañar: Proceso por abuso y muerte de adulta mayor en Tribunal",
       "fuente": "Diario Extra · Azogues",
       "resultado": "Ya descartada: es vieja o no ocurrió en el Austro"
     },
     {
-      "hora": "2026-12-28T22:17:15.297Z",
+      "hora": "2026-12-28T23:59:55.976Z",
       "titulo": "Ataque armado en mercado de Azogues deja dos mujeres muertas",
       "fuente": "Diario Extra · Azogues",
       "resultado": "Ya descartada: es vieja o no ocurrió en el Austro"
     },
     {
-      "hora": "2026-12-28T22:17:15.691Z",
+      "hora": "2026-12-28T23:59:56.682Z",
       "titulo": "Crimen en Déleg: Prisión preventiva para sospechoso de asesinar a adulta mayor",
       "fuente": "Diario Extra · Azogues",
       "resultado": "Ya descartada: es vieja o no ocurrió en el Austro"
     },
     {
-      "hora": "2026-12-28T22:17:16.077Z",
+      "hora": "2026-12-28T23:59:57.283Z",
       "titulo": "Masacre en Ponce Enríquez: Uno de los asesinados fue llevado a Esmeraldas",
       "fuente": "Diario Extra · Camilo Ponce Enríquez",
       "resultado": "Ya descartada: es vieja o no ocurrió en el Austro"
     },
     {
-      "hora": "2026-12-28T22:17:16.387Z",
+      "hora": "2026-12-28T23:59:57.896Z",
       "titulo": "Tres presos murieron en la cárcel de Turi, Cuenca, desde el lunes 19 de octubre",
       "fuente": "Primicias · Cárcel de Turi",
       "resultado": "Ya descartada: es vieja o no ocurrió en el Austro"
     },
     {
-      "hora": "2026-12-28T22:17:16.878Z",
+      "hora": "2026-12-28T23:59:58.691Z",
       "titulo": "Autoridades investigan atentado contra director de la cárcel de Turi, en Cuenca",
       "fuente": "Primicias · Cárcel de Turi",
       "resultado": "Ya descartada: es vieja o no ocurrió en el Austro"
     },
     {
-      "hora": "2026-12-28T22:17:17.690Z",
-      "titulo": "Tres personas fueron asesinadas en un ataque armado en la terminal terrestre de Azogues",
-      "fuente": "Teleamazonas · Azogues",
-      "resultado": "Ya descartada: es vieja o no ocurrió en el Austro"
-    },
-    {
-      "hora": "2026-12-28T22:17:18.481Z",
+      "hora": "2026-12-28T23:59:59.292Z",
       "titulo": "Familiares de José Luis Barrera exigen investigación tras hallar su cuerpo sin vida en Azogues",
       "fuente": "Teleamazonas · Azogues",
       "resultado": "Ya descartada: es vieja o no ocurrió en el Austro"
     },
     {
-      "hora": "2026-12-28T22:17:19.077Z",
+      "hora": "2026-12-28T23:59:59.989Z",
+      "titulo": "Tres personas fueron asesinadas en un ataque armado en la terminal terrestre de Azogues",
+      "fuente": "Teleamazonas · Azogues",
+      "resultado": "Ya descartada: es vieja o no ocurrió en el Austro"
+    },
+    {
+      "hora": "2026-12-29T00:00:00.874Z",
       "titulo": "Ataque armado se registra en la terminal terrestre de Azogues",
       "fuente": "Primicias · Azogues",
       "resultado": "Ya descartada: es vieja o no ocurrió en el Austro"
     },
     {
-      "hora": "2026-12-28T22:17:19.481Z",
+      "hora": "2026-12-29T00:00:01.386Z",
       "titulo": "Madre y sus dos hijas fueron asesinadas mientras esperaban un bus en Azogues",
       "fuente": "Diario Extra · Azogues",
       "resultado": "Ya descartada: es vieja o no ocurrió en el Austro"
     }
   ],
-  "items": [
-    {
-      "item": {
-        "sourceId": "el-mercurio-cuenca-local",
-        "sourceName": "Diario El Mercurio · Cuenca",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "Cuatro lugares en Azuay para acercarse al Qhapaq Ñan",
-        "link": "https://elmercurio.com.ec/cuenca/2026/12/28/cuatro-lugares-azuay-acercarse-qhapaq-nan-camino-inca/",
-        "publishedAt": "2026-12-28T20:03:38.000Z",
-        "rawSummary": "Azuay conserva la memoria del Qhapaq Ñan y acercarse a su riqueza histórica y arqueológica es posible visitando ciertos puntos en los cantones de Cuenca, Sígsig y Nabón. Para palpar la evidencia prehispánica en la provincia, le proponemos cuatro sitios que puede visitar en Azuay. Cuenca Quienes visitan Cuenca y les interesa acercarse a la... La entrada Cuatro lugares en Azuay para acercarse al Qhapaq Ñan se publicó primero en Diario El Mercurio .",
-        "publisherLabel": "Diario El Mercurio · Cuenca",
-        "imageUrl": "https://elmercurio.com.ec/wp-content/uploads/2026/12/cuecna-1-1.jpg"
-      },
-      "queuedAt": "2026-12-28T22:29:39.382Z",
-      "localScore": 10
-    },
-    {
-      "item": {
-        "sourceId": "wradio-cuenca-yt-yt",
-        "sourceName": "W Radio Cuenca (YouTube)",
-        "sourceType": "verified-media",
-        "defaultCategory": "politica",
-        "defaultZone": "Cuenca",
-        "title": "Hoteleros piden actualizar ordenanza municipal para regular alojamientos temporales",
-        "link": "https://www.youtube.com/watch?v=bnfY8zzx3HE&t=600s",
-        "publishedAt": "2026-12-28T18:52:34+00:00",
-        "rawSummary": "La Asociación Hotelera del Azuay trabaja con el concejo municipal para actualizar la ordenanza de 2018 que regula los alojamientos temporales. Se busca imponer sanciones a los establecimientos informales y garantizar la seguridad, ya que los hoteles formales deben reportar datos de huéspedes al Ministerio de Turismo. El sector hotelero genera más de 3,000 empleos directos y 8,000 indirectos en la ciudad. Personas citadas: Román Carabajo (Concejal); Karina Farfán (Magíster, grupo Preitour Universidad de Cuenca). Lugares: Cuenca. Lo dicho en el video (transcripción automática; verificar nombres y cifras con otras fuentes antes de afirmar): [10:19] Ellos dicen que generan trabajo, en el mejor de los casos un empleo informal, informal, porque nosotros sí aseguramos a nuestra gente, pagamos todos los beneficios de ley, este mes tuvo que pagarse el décimo tercer sueldo. [10:32] Entonces para nosotros es una erogación también de recursos muy importante y está bien, porque generamos y ese es el aporte que nosotros damos hacia nuestra ciudad. [10:40] ¿Qué sería lo idóneo, señor Correa, tal vez una ordenanza municipal específica para empezar a obligar a este tipo de personas, esos propietarios de los alojamientos temporales? [10:49] Existe ya una una ordenanza que viene del 2018, pero sin embargo está desactualizada y eso es lo que nosotros hemos estado trabajando constantemente con el concejal Román Carabajo, con la alcaldesa, hemos hecho muchísimas reuniones, hemos hecho socializaciones incluso con el grupo Preitour de la Universidad de Cuenca con la magíster Karina Farfán y todo ese equipo de trabajo y realmente hubo una una concientización de los concejales, en los cuales ellos se dieron cuenta realmente cuánto nos está afectando el tema del Airbnb o el alojamiento informal hacia la ciudad de Cuenca. [11:21] Entonces nosotros lo que hemos propuesto y vamos a proponer y ocuparemos la silla vacía en donde nosotros vamos a dar nuestros puntos y lo que queremos es simplemente que se regularicen, que haga un control y si es posible y de darse el caso, haya una sanción para los establecimientos que están informalmente trabajando en la ciudad de Cuenca. [11:39] Queremos seguridad para nuestra ciudad, nadie sabemos qué personas está hospedándose en este tipo de alojamientos, en cambio nosotros sí llevamos un control, de hecho el Ministerio de Turismo nos exige una cartilla, una plantilla en la que nosotros tenemos que tener los datos obviamente para la facturación y para saber quién está ingresando a nuestros establecimientos. [11:58] Entonces eso es lo que nosotros queremos en esta [12:00] la ordenanza, también que evitar el tema de la gentrificación, una ciudad muerta, una ciudad que no tiene a su gente viviendo en el centro histórico, eh es una ciudad desolada, pero los huéspedes, los turistas quieren llegar y ver a la gente, a la a su gente, a los cuencanos estar en ese centro histórico vivo y también eh afecta también a los barrios, a los barrios está viendo, fíjese usted Freddy, tenemos este tipo de alojamientos en Ricaute, en Sayausí, en Sidcay, en todos lados están, pensando que es un negocio rentable, lo cual ya no es no es tan así. [12:31] Y esta silla vacía que usted menciona, bueno, ya par",
-        "publisherLabel": "W Radio Cuenca (YouTube)"
-      },
-      "queuedAt": "2026-12-28T22:28:36.217Z",
-      "localScore": 8
-    },
-    {
-      "item": {
-        "sourceId": "wradio-cuenca-yt-yt",
-        "sourceName": "W Radio Cuenca (YouTube)",
-        "sourceType": "verified-media",
-        "defaultCategory": "negocios",
-        "defaultZone": "Cuenca",
-        "title": "Proyección de ocupación hotelera para fin de año se sitúa entre 80% y 85%",
-        "link": "https://www.youtube.com/watch?v=bnfY8zzx3HE&t=780s",
-        "publishedAt": "2026-12-28T18:52:34+00:00",
-        "rawSummary": "Para el feriado de fin de año, la Asociación Hotelera proyecta una ocupación del 80% al 85%, aunque advierte que los cierres viales podrían afectar esta meta. El sector solicita soluciones urgentes en vialidad y promoción segmentada para atraer turistas que generen gasto real en la ciudad. Se destaca la importancia de la promoción digital y el uso de inteligencia artificial para mejorar el marketing turístico. Lugares: Cuenca. Lo dicho en el video (transcripción automática; verificar nombres y cifras con otras fuentes antes de afirmar): [12:59] Fíjese usted Freddy, más de 3,000 empleos directos, más de 8,000 empleos indirectos, eso genera el sector de alojamiento, los hoteles, hostales de la ciudad de Cuenca. [13:08] Y hablando de empleos, usted mencionó, bueno, conocemos que el turismo es una cadena que sostiene a miles de familias azuayas. [13:14] Tal vez si la rentabilidad no repunta como se espera, ¿podrían estar en riesgo puestos de trabajo formales en el sector hotelero para el arranque del 2027 o cuál es la situación laboral actual de algunos agremiados, ya que usted mencionó que prácticamente el año están en el 38 40% con las justas? [13:30] Eso es lo que ya está pasando, Freddy. [13:32] Lamentablemente hay muchos hoteles que están quebrando y qué es lo que pasa? [13:35] Ponen en la renta o ponen a la venta. [13:38] Entonces, eh como hay esta información de solo feriados, entonces piensan que estamos con una muy buena ocupación y lo que hacen es invertir, arrendar, pero ahí viene el problema. [13:48] Cuando usted arrienda, quiere sacar los costos de su personal, del menaje, etcétera, y y lo que le quede es su ganancia, pero a qué costo? [13:56] Usted empieza a bajar su tarifa y ahí empieza también a perder el servicio, ya no da un mejor servicio. [14:02] Entonces, eso nosotros vemos con mucha preocupación. [14:05] De hecho, el año anterior y el turismo siempre, lo he dicho Freddy, el turismo es tan sensible que a la mínima hay un hay un descenso y y y se acaba todo. [14:13] Fíjese usted el tema de la pandemia, muchos quebraron, luego pasó el tema de la inseguridad, que también sé que hizo que muchas personas quiebren. [14:22] ese es el problema en cuanto al turismo, es muy sensible, por eso hay que manejarlo con pinzas. [14:26] Hemos dicho también la información, dénnos la información, no se fíjen solo en la información de feriados. [14:33] Revisemos, por ejemplo, los meses de julio, agosto fueron los peores meses para el sector hotelero, con una bajísima facturación y nos dicen, \"Claro, en noviembre ustedes se recuperan, sí, pero qué pasa el resto del año? [14:45] Los hoteles trabajamos los 365 días del año, las 24 horas del día, nunca paramos. [14:51] Tendría que ser un parámetro también estos meses bajos para el sector hotelero y mirando ya hacia adelante, señor Correa, y al 31 de diciembre y este feriado de fin de año son el termómetro definitivo para cerrar el balance del 2026. [15:03] ¿Se tiene algún porcentaje exacto de reservas confirmadas ya arrancando esta semana y cuál es la meta real de ocupación que proyectan alcanzar para estos días? [15:11] Es muy difícil, Freddy,",
-        "publisherLabel": "W Radio Cuenca (YouTube)"
-      },
-      "queuedAt": "2026-12-28T22:29:15.277Z",
-      "localScore": 6
-    },
-    {
-      "item": {
-        "sourceId": "municipio-cuenca",
-        "sourceName": "Alcaldía de Cuenca",
-        "sourceType": "official",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "Cuenca registró una ocupación turística estimada del 85% durante el feriado de Navidad",
-        "link": "https://www.cuenca.gob.ec/content/cuenca-registro-una-ocupacion-turistica-estimada-del-85-durante-el-feriado-de-navidad",
-        "publishedAt": "2026-12-28T19:17:43.000Z",
-        "rawSummary": "Cuenca registró una ocupación turística estimada del 85% durante el feriado de Navidad rpublicas Lun, 28/12/2026 - 14:17 Si Siempre primera No",
-        "publisherLabel": "Alcaldía de Cuenca",
-        "imageUrl": "https://www.cuenca.gob.ec/sites/default/files/noticias/nttljmtM.jpg"
-      },
-      "queuedAt": "2026-12-28T22:29:41.679Z",
-      "localScore": 4
-    },
-    {
-      "item": {
-        "sourceId": "el-nuevo-tiempo",
-        "sourceName": "Diario El Nuevo Tiempo (Cuenca)",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "De las reuniones navideñas a las celebraciones de fin de año: cinco claves para elegir un parlante portátil",
-        "link": "https://elnuevotiempo.com/de-las-reuniones-navidenas-a-las-celebraciones-de-fin-de-ano-cinco-claves-para-elegir-un-parlante-portatil/",
-        "publishedAt": "2026-12-28T19:58:49.000Z",
-        "rawSummary": "Diciembre es una época marcada por los encuentros familiares, las reuniones entre amigos, los viajes y las celebraciones de fin […]",
-        "publisherLabel": "Diario El Nuevo Tiempo (Cuenca)"
-      },
-      "queuedAt": "2026-12-28T22:31:08.383Z",
-      "localScore": 2
-    },
-    {
-      "item": {
-        "sourceId": "el-nuevo-tiempo",
-        "sourceName": "Diario El Nuevo Tiempo (Cuenca)",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "UISEK se ubica entre las mejores universidades particulares en habilitación odontológica según examen de habilitación",
-        "link": "https://elnuevotiempo.com/uisek-se-ubica-entre-las-mejores-universidades-particulares-en-habilitacion-odontologica-segun-examen-de-habilitacion/",
-        "publishedAt": "2026-12-28T19:55:05.000Z",
-        "rawSummary": "La preparación de profesionales de la salud exige una formación universitaria que combine conocimientos científicos, competencias clínicas y capacidad para […]",
-        "publisherLabel": "Diario El Nuevo Tiempo (Cuenca)"
-      },
-      "queuedAt": "2026-12-28T22:31:09.006Z",
-      "localScore": 2
-    },
-    {
-      "item": {
-        "sourceId": "el-nuevo-tiempo",
-        "sourceName": "Diario El Nuevo Tiempo (Cuenca)",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "Del asfalto al terreno extremo: Nissan Frontier PHEV pone a prueba su poder híbrido y capacidades 4×4",
-        "link": "https://elnuevotiempo.com/del-asfalto-al-terreno-extremo-nissan-frontier-phev-pone-a-prueba-su-poder-hibrido-y-capacidades-4x4/",
-        "publishedAt": "2026-12-28T19:45:07.000Z",
-        "rawSummary": "La emoción de conducir, la adrenalina y la innovación se encontraron en una jornada de aventura organizada por Nissan, representada […]",
-        "publisherLabel": "Diario El Nuevo Tiempo (Cuenca)"
-      },
-      "queuedAt": "2026-12-28T22:31:09.494Z",
-      "localScore": 2
-    },
-    {
-      "item": {
-        "sourceId": "el-nuevo-tiempo",
-        "sourceName": "Diario El Nuevo Tiempo (Cuenca)",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "Compras, reuniones y desplazamientos recomendaciones para movilizarse durante la temporada de festividades",
-        "link": "https://elnuevotiempo.com/compras-reuniones-y-desplazamientos-recomendaciones-para-movilizarse-durante-la-temporada-de-festividades/",
-        "publishedAt": "2026-12-28T19:37:15.000Z",
-        "rawSummary": "Las compras de última hora, las reuniones familiares y los compromisos propios de Navidad y fin de año hacen que […]",
-        "publisherLabel": "Diario El Nuevo Tiempo (Cuenca)"
-      },
-      "queuedAt": "2026-12-28T22:31:10.187Z",
-      "localScore": 2
-    },
-    {
-      "item": {
-        "sourceId": "lavoz-tomebamba-yt-yt",
-        "sourceName": "La Voz del Tomebamba (YouTube)",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "Unidad por el Fenómeno de El Niño en Ecuador",
-        "link": "https://www.youtube.com/watch?v=7FxElwyoW34&t=0s",
-        "publishedAt": "2026-12-28T21:59:31+00:00",
-        "rawSummary": "La Hora de la Verdad aborda la preparación y unidad necesaria frente a la llegada del Fenómeno de El Niño en el país. Lo dicho en el video (transcripción automática; verificar nombres y cifras con otras fuentes antes de afirmar): [00:00] (EN VIVO) EE.UU. exige un cambio político en Cuba, Unidad por el Fenómeno de El Niño. Estos y otros temas en la tercera emisión de la Hora de la Verdad con los periodistas María José Ortega y Hernán Samaniego.",
-        "publisherLabel": "La Voz del Tomebamba (YouTube)"
-      },
-      "queuedAt": "2026-12-28T22:28:35.096Z",
-      "localScore": 1
-    },
-    {
-      "item": {
-        "sourceId": "el-universo",
-        "sourceName": "Diario El Universo",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Ecuador",
-        "title": "California activa respuesta preventiva ante temporal invernal asociado a El Niño",
-        "link": "https://eluniverso.com/internacional/estados-unidos/california-activa-respuesta-preventiva-ante-temporal-invernal-asociado-a-el-nino-nota/",
-        "publishedAt": "2026-12-28T21:16:20.000Z",
-        "rawSummary": "California atraviesa episodios de lluvia intensa marcados por el fenómeno de El Niño tras un verano especialmente caluroso.",
-        "publisherLabel": "Diario El Universo",
-        "imageUrl": "https://eluniverso.com/resizer/F4pWtwVN__GkEaUzjSGCP8Hi1pg=/cloudfront-us-east-1.images.arcpublishing.com/eluniverso/T3CKBE7KCRCMVGX5AFNI6LNXGA.jpg"
-      },
-      "queuedAt": "2026-12-28T22:29:12.724Z",
-      "localScore": 0
-    },
-    {
-      "item": {
-        "sourceId": "el-comercio",
-        "sourceName": "Diario El Comercio",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Quito",
-        "title": "Calendario tributario 2027 define fechas de declaración de impuestos en Ecuador",
-        "link": "https://www.elcomercio.com/actualidad/negocios/calendario-tributario-2027-fechas-declaracion-impuestos-ecuador-2026/",
-        "publishedAt": "2026-12-28T20:43:50.000Z",
-        "rawSummary": "Revise el calendario tributario 2027, los meses de declaración, la regla RIMPE y los canales de consulta.",
-        "publisherLabel": "Diario El Comercio"
-      },
-      "queuedAt": "2026-12-28T22:28:33.202Z",
-      "localScore": 0
-    },
-    {
-      "item": {
-        "sourceId": "metro-ecuador",
-        "sourceName": "Metro Ecuador",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Ecuador",
-        "title": "Bono de Contingencia para 79.236 familias afectadas por las lluvias en Ecuador y cómo consultar si eres beneficiario",
-        "link": "https://www.metroecuador.com.ec/noticias/2026/12/28/bono-de-contingencia-para-79236-familias-afectadas-por-las-lluvias-en-ecuador-y-como-consultar-si-eres-beneficiario/",
-        "publishedAt": "2026-12-28T19:45:35.000Z",
-        "rawSummary": "El Ministerio habilitó el Bono de Contingencia para 79.236 familias afectadas por emergencias. Conoce cómo consultar con tu cédula y dónde cobrar.",
-        "publisherLabel": "Metro Ecuador",
-        "imageUrl": "https://www.metroecuador.com.ec/resizer/v2/3GCA2WOUZNENHIH3APTCJTAHBM.jpg?auth=4da115462e60a482afde007f82de1ccb50f7ac2f42805471ad9041924bc6367f&smart=true&width=1200&height=675"
-      },
-      "queuedAt": "2026-12-28T22:29:40.396Z",
-      "localScore": 0
-    }
-  ]
+  "items": []
 }
