@@ -75,7 +75,9 @@ describe('Bloque 4 + Bloque 1 · Filtro anti-publirreportajes, retry/circuit-bre
       (f) =>
         f.endsWith('.md') &&
         !f.includes('sony-lanza-en-ecuador-su-linea-de-altavoces-ult-power-sound') &&
-        !f.includes('2026-12-15-receta-de-brownie-navideno-ingredientes-y-preparacion-para-las-festividades')
+        !f.includes('2026-12-15-receta-de-brownie-navideno-ingredientes-y-preparacion-para-las-festividades') &&
+        // Revisadas a mano el 29 dic 2026: son promoción de una empresa, no falsos positivos.
+        !['ecuaceramica-alcanza-la-huella', 'grupo-consenso-premia-a-400', 'arca-continental-ecuador-recibe', 'plaza-santa-cecilia-abre'].some((s) => f.includes(s))
     );
 
     const falsePositives: string[] = [];
