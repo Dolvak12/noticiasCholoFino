@@ -32,6 +32,8 @@ factBox:
     value: En evaluación y con demandas sociales pendientes
 citizenImpact: Los ciudadanos deben revisar las vías alternas ante el deterioro vial en sectores residenciales y mantenerse atentos a los informes oficiales sobre el proceso de devolución de fondos a los ahorristas de la Cooperativa CREA.
 imageCredit: Ilustración editorial Cholofino · Archivo referencial (cloudflare-flux-2-9b-ref)
+fbPublished: true
+fbPostId: 1540779625777323_122117942289564475
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-29-cuenca-despide-el-2026-entre-la-crisis-de-la-cooperativa-crea-y-el-desorden-ur.mp3
 tags:
   - cuenca
