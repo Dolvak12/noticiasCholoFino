@@ -1590,11 +1590,11 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-29-cuenca-desbordamiento-del-tomebamba-deja-dos-familias-afectadas-en-sayausi-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-29-cuenca-desbordamiento-del-tomebamba-deja-dos-familias-afectadas-en-sayausi-story.jpg",
     "id": "2026-12-29-cuenca-desbordamiento-del-tomebamba-deja-dos-familias-afectadas-en-sayausi",
-    "status": "pending",
+    "status": "failed",
     "attempts": 0,
     "createdAt": "2026-12-29T14:42:39.148Z",
-    "updatedAt": "2026-12-29T18:17:33.683Z",
-    "lastError": "cooldown-local-47.3m"
+    "updatedAt": "2026-12-29T22:47:03.290Z",
+    "lastError": "expired-stale-alert-8h"
   },
   {
     "slug": "2026-12-29-guachapala-incendio-forestal-en-san-pedro-amenazo-una-vivienda-y-un-vehiculo",
@@ -1837,10 +1837,10 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-29-localizan-a-un-menor-de-edad-reportado-como-desaparecido-en-el-sector-feria-li-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-29-localizan-a-un-menor-de-edad-reportado-como-desaparecido-en-el-sector-feria-li-story.jpg",
     "id": "2026-12-29-localizan-a-un-menor-de-edad-reportado-como-desaparecido-en-el-sector-feria-li",
-    "status": "posted_needs_story",
-    "attempts": 1,
+    "status": "done",
+    "attempts": 2,
     "createdAt": "2026-12-29T21:57:55.305Z",
-    "updatedAt": "2026-12-29T22:15:56.495Z",
+    "updatedAt": "2026-12-29T22:47:01.674Z",
     "dispatchedAt": "2026-12-29T22:16:24.941Z",
     "postId": "2100673823968721",
     "videoUrl": "https://www.facebook.com/reel/2100673823968721/",
@@ -1870,7 +1870,8 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-29T22:06:18.293Z",
-    "updatedAt": "2026-12-29T22:06:18.293Z"
+    "updatedAt": "2026-12-29T22:47:02.673Z",
+    "lastError": "cooldown-local-30.6m"
   },
   {
     "slug": "2026-12-29-cga-traslada-20-perros-de-arca-por-exceso-de-capacidad-en-cuenca",
@@ -1896,6 +1897,7 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-29T22:09:27.497Z",
-    "updatedAt": "2026-12-29T22:09:27.497Z"
+    "updatedAt": "2026-12-29T22:47:02.882Z",
+    "lastError": "cooldown-local-30.6m"
   }
 ]
