@@ -209,7 +209,7 @@ function scoreLocalRelevance(title: string, body: string, defaultZone: string): 
   return score;
 }
 
-function isCronCandidateAllowed(title: string, body: string, defaultZone: string): boolean {
+export function isCronCandidateAllowed(title: string, body: string, defaultZone: string, link = ''): boolean {
   const combined = `${title} ${body.slice(0, 800)}`;
   const norm = normalizeMatch(combined);
   if (BOILERPLATE_CRON_REGEX.test(norm)) return false;
@@ -221,9 +221,12 @@ function isCronCandidateAllowed(title: string, body: string, defaultZone: string
   const titulo = normalizeMatch(title);
   const tituloLocal = AUSTRO_CLARO_REGEX.test(stripHydrographicCuenca(titulo));
   if (!tituloLocal && FUERA_DEL_AUSTRO_REGEX.test(titulo)) return false;
+  // La sección internacional de un medio de aquí sigue siendo internacional.
+  if (!tituloLocal && /\/(?:mundo|internacional(?:es)?)(?:-[\w-]+)?\//i.test(link)) return false;
   if (tituloLocal || AUSTRO_CLARO_REGEX.test(normForLocal)) return true;
-  if (/^(Cuenca|Azuay|Cañar)$/.test(defaultZone) && !/\b(ecuador|nacional|pais)\b/i.test(titulo)) return true;
+  // Que la publique un medio de Cuenca no prueba que sea de aquí: el 28 dic 2026 salió un bombardeo en La Habana.
   if (!isEcuadorRelevant(combined)) return false;
+  if (/^(Cuenca|Azuay|Cañar)$/.test(defaultZone) && !/\b(ecuador|nacional|pais)\b/i.test(titulo)) return true;
   // De lo nacional, solo lo que le cambia algo a cualquiera.
   // Tiene que nombrar al Ecuador: "elecciones" o "Fiscalía" existen en todas partes (Oaxaca, 26 dic 2026).
   return AFECTA_AL_PAIS_REGEX.test(titulo) && HIGH_IMPACT_EC_REGEX.test(norm) && /\b(ecuador|ecuatorian[oa]s?|inamhi|cenace|iess|noboa)\b/i.test(norm);
@@ -845,7 +848,7 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
           p.body.length >= 160 &&
           // Solo lo del día (decisión del dueño, 25 dic 2026).
           diaEnEcuador(p.publishedAt) === diaEnEcuador(new Date().toISOString()) &&
-          isCronCandidateAllowed(p.title, p.body, p.defaultZone) &&
+          isCronCandidateAllowed(p.title, p.body, p.defaultZone, p.link) &&
           (allowAutoCrime || !isCrimeOrPoliceNews(p.title, p.body))
       )
       .sort((a, b) => {

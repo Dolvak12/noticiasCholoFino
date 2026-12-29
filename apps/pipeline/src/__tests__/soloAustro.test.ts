@@ -6,6 +6,7 @@ import { describe, it } from 'node:test';
 import { alcanceDe, isCuencaAzuayOrHighImpact } from '@cholofino/shared';
 import { cifraDestacada, escenaParaFrase } from '../media/escenaTinta.js';
 import { elegirFotoDelLugar } from '../media/fotoDelLugar.js';
+import * as cronMod from '../../../../api/cron-news.js';
 import { recordarFueraDelEnfoque, yaSalioDelEnfoque } from '../ai/guard.js';
 
 const de = (title: string, summary = '', zone = 'Ecuador', texto?: string) => alcanceDe({ title, summary, zone, texto }).alcance;
@@ -123,5 +124,21 @@ describe('Lo que se vio mal al revisar los videos', () => {
       elegirFotoDelLugar({ title, locationLabel, lugarPreciso: false, suceso: false, webPublicDir: resolve(import.meta.dirname, '../../../../apps/web/public'), workDir: tmpdir() });
     assert.equal((await pide('El tranvía suma pasajeros', 'Parque Calderón, Cuenca'))?.lugar, 'Tranvía de Cuenca');
     assert.doesNotMatch((await pide('Entregan cajas de víveres en la ciudad'))?.lugar ?? '', /Cajas/);
+  });
+});
+
+describe('El respaldo de Vercel tampoco publica lo de otro país', () => {
+  type Permite = (title: string, body: string, zone: string, link?: string) => boolean;
+  const mod = cronMod as unknown as { isCronCandidateAllowed?: Permite; default?: { isCronCandidateAllowed?: Permite } };
+  const permite = (mod.isCronCandidateAllowed ?? mod.default?.isCronCandidateAllowed) as Permite;
+  // El 28 dic 2026 salió con zona "Ecuador" porque la fuente era de Cuenca.
+  const habana = 'Estados Unidos bombardea base militar y astillero en La Habana';
+  it('un medio de Cuenca no vuelve cuencana una noticia de afuera', () => {
+    assert.equal(permite(habana, 'Aviones de combate atacaron el puerto de la capital cubana.', 'Cuenca', 'https://elmercurio.com.ec/x/'), false);
+    assert.equal(permite(habana, 'Aviones atacaron el puerto. Diario de Cuenca, Ecuador.', 'Cuenca', 'https://elmercurio.com.ec/mundo-noticias/2026/12/28/eeuu-cuba-ataque-en-vivo/'), false);
+  });
+  it('lo de aquí sigue entrando', () => {
+    assert.equal(permite('Crecida del río Tomebamba deja daños', 'ETAPA informó de sectores sin agua.', 'Cuenca', 'https://elmercurio.com.ec/cuenca/2026/12/29/a/'), true);
+    assert.equal(permite('Vecinos piden arreglar una calle', 'Moradores de Totoracocha reclaman al Municipio.', 'Cuenca', 'https://elmercurio.com.ec/cuenca/a/'), true);
   });
 });
