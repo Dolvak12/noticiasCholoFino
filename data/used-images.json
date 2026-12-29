@@ -2838,5 +2838,15 @@
     "key": "pixabay:2834080",
     "usedAt": "2026-12-29T13:42:24.496Z",
     "dhash": "991909396365f803"
+  },
+  {
+    "key": "ai:2026-12-29-cuenca-desbordamiento-del-tomebamba-deja-dos-familias-afectadas-en-sayausi:primary-retry",
+    "usedAt": "2026-12-29T14:32:33.291Z",
+    "dhash": "2761d0f8c1d0e0c1"
+  },
+  {
+    "key": "cuenca-bank:cuenca-20261217_145414",
+    "usedAt": "2026-12-29T14:32:33.291Z",
+    "dhash": "3b0be2b6f4666ce7"
   }
 ]

@@ -1,38 +1,5 @@
 [
   {
-    "slug": "2026-12-23-cuenca-registra-1-752-conductores-aprehendidos-por-embriaguez-durante-2026",
-    "articleUrl": "https://cholofino-noticias.vercel.app/noticias/2026-12-23-cuenca-registra-1-752-conductores-aprehendidos-por-embriaguez-durante-2026/",
-    "mode": "video",
-    "title": "Cuenca registra 1.752 conductores aprehendidos por embriaguez durante 2026",
-    "caption": "🚔 1.752 personas han sido aprehendidas en Cuenca por conducir bajo efectos del alcohol en lo que va de 2026. La EMOV EP reporta que, aunque hubo una leve baja frente a 2025, la cifra sigue siendo alta. ⚠️ Recuerda que desde el 1 de enero de 2027, las multas subirán a USD 500, USD 1.000 y USD 1.500 por el ajuste del salario básico. ¿Qué medidas crees que ayudarían a reducir estos casos en la ciudad?",
-    "tags": [
-      "cuenca",
-      "ecuador",
-      "transito",
-      "alcohol"
-    ],
-    "categoryLabel": "Actualidad",
-    "zone": "Cuenca",
-    "sourceName": "El Mercurio",
-    "priorityScore": 11,
-    "isBreaking": false,
-    "breakingOverflowEligible": true,
-    "videoOnly": true,
-    "videoPath": "/builds/antonioalvar500/noticias-cholo-fino/apps/pipeline/out/videos/2026-12-23-cuenca-registra-1-752-conductores-aprehendidos-por-embriaguez-durante-2026.mp4",
-    "fbCardPath": "/builds/antonioalvar500/noticias-cholo-fino/apps/web/public/images/news/2026-12-23-cuenca-registra-1-752-conductores-aprehendidos-por-embriaguez-durante-2026-fb.jpg",
-    "storyCardPath": "/builds/antonioalvar500/noticias-cholo-fino/apps/web/public/images/news/2026-12-23-cuenca-registra-1-752-conductores-aprehendidos-por-embriaguez-durante-2026-story.jpg",
-    "storyImageUrl": "https://cholofino-noticias.vercel.app/images/news/2026-12-23-cuenca-registra-1-752-conductores-aprehendidos-por-embriaguez-durante-2026-story.jpg",
-    "id": "2026-12-23-cuenca-registra-1-752-conductores-aprehendidos-por-embriaguez-durante-2026",
-    "status": "done",
-    "attempts": 2,
-    "createdAt": "2026-12-23T23:28:49.215Z",
-    "updatedAt": "2026-12-24T01:26:12.982Z",
-    "dispatchedAt": "2026-12-23T23:29:46.675Z",
-    "commentId": "external-webhook-no-post-id",
-    "nativeVideoUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/videos/2026-12-23-cuenca-registra-1-752-conductores-aprehendidos-por-embriaguez-durante-2026.mp4",
-    "lastError": "duplicate-already-on-fb-event-1540779625777323_122116131423564475"
-  },
-  {
     "slug": "2026-12-24-una-persona-fallecio-y-tres-resultaron-heridas-en-choque-en-la-avenida-los-and",
     "articleUrl": "https://cholofino.com/noticias/2026-12-24-una-persona-fallecio-y-tres-resultaron-heridas-en-choque-en-la-avenida-los-and/",
     "mode": "photo",
@@ -1915,5 +1882,35 @@
     "postId": "1540779625777323_122117942289564475",
     "commentId": "122117942289564475_29949281511423657",
     "storyId": "1005344099038950"
+  },
+  {
+    "slug": "2026-12-29-cuenca-desbordamiento-del-tomebamba-deja-dos-familias-afectadas-en-sayausi",
+    "articleUrl": "https://cholofino.com/noticias/2026-12-29-cuenca-desbordamiento-del-tomebamba-deja-dos-familias-afectadas-en-sayausi/",
+    "sourceUrl": "https://www.metroecuador.com.ec/noticias/2026/12/29/cuenca-desbordamiento-del-tomebamba-afecta-a-familias-en-sayausi/",
+    "mode": "video",
+    "title": "Cuenca: desbordamiento del Tomebamba deja dos familias afectadas en Sayausí",
+    "caption": "🚨 ATENCIÓN | El río Tomebamba se desbordó en el sector Santa María de Sayausí, anegando galpones de crianza de animales de dos familias en la Av. Ordóñez Lasso. 💧 El caudal subió de 11,26 a 55 m³/s en solo 25 minutos la noche del lunes. Municipio entregará 3 kits de asistencia humanitaria. ETAPA confirmó que los cauces volvieron a nivel normal a las 06:30 de este martes. ¿Vives cerca de las orillas del Tomebamba?",
+    "tags": [
+      "cuenca",
+      "río tomebamba",
+      "sayausi",
+      "etapa",
+      "clima"
+    ],
+    "categoryLabel": "Actualidad",
+    "zone": "Cuenca",
+    "sourceName": "Metro Ecuador",
+    "priorityScore": 14,
+    "isBreaking": false,
+    "videoPath": "/app/apps/pipeline/out/videos/2026-12-29-cuenca-desbordamiento-del-tomebamba-deja-dos-familias-afectadas-en-sayausi.mp4",
+    "nativeVideoUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/videos/2026-12-29-cuenca-desbordamiento-del-tomebamba-deja-dos-familias-afectadas-en-sayausi.mp4",
+    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-29-cuenca-desbordamiento-del-tomebamba-deja-dos-familias-afectadas-en-sayausi-fb.jpg",
+    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-29-cuenca-desbordamiento-del-tomebamba-deja-dos-familias-afectadas-en-sayausi-story.jpg",
+    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-29-cuenca-desbordamiento-del-tomebamba-deja-dos-familias-afectadas-en-sayausi-story.jpg",
+    "id": "2026-12-29-cuenca-desbordamiento-del-tomebamba-deja-dos-familias-afectadas-en-sayausi",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-29T14:42:39.148Z",
+    "updatedAt": "2026-12-29T14:42:39.148Z"
   }
 ]

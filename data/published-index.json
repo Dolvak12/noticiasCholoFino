@@ -6433,5 +6433,23 @@
     "publishedAt": "2026-12-29T13:27:50.000Z",
     "firstPublishedAt": "2026-12-29T13:44:12.675Z",
     "summary": "El balance del año en Cuenca expone desafíos sin resolver, desde la inseguridad y el ruido hasta la incertidumbre de los ahorristas afectados por la liquidación de la Cooperativa CREA."
+  },
+  {
+    "urlHash": "646a8747ea834f06",
+    "sourceUrl": "https://www.metroecuador.com.ec/noticias/2026/12/29/cuenca-desbordamiento-del-tomebamba-afecta-a-familias-en-sayausi/",
+    "slug": "2026-12-29-cuenca-desbordamiento-del-tomebamba-deja-dos-familias-afectadas-en-sayausi",
+    "normalizedTitle": "Cuenca: desbordamiento del Tomebamba deja dos familias afectadas en Sayausí",
+    "publishedAt": "2026-12-29T13:52:47.000Z",
+    "firstPublishedAt": "2026-12-29T14:42:39.035Z",
+    "summary": "La crecida repentina alcanzó 55 metros cúbicos por segundo la noche del 28 de diciembre. La Dirección de Gestión de Riesgos evaluó daños en la avenida Ordóñez Lasso."
+  },
+  {
+    "urlHash": "0f698e32b63f8248",
+    "sourceUrl": "https://ecuador221.com.ec/crecida-de-rio-culebrillas-en-cuenca-ocasiona-danos/",
+    "slug": "2026-12-28-rio-tomebamba-sube-de-nivel-en-cuenca-tras-desborde-del-culebrillas",
+    "normalizedTitle": "Crecida de río Culebrillas, en Cuenca, ocasiona daños",
+    "publishedAt": "2026-12-29T06:00:00.000Z",
+    "firstPublishedAt": "2026-12-29T14:56:39.064Z",
+    "isUpdate": true
   }
 ]
