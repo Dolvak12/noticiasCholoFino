@@ -561,9 +561,16 @@ export function countTelegramSentTodayEc<
 }
 
 /**
+ * `isBreaking` also marks a new mall or a tax calendar (words such as "operativo" or "emov"): on 28 Dec 2026 two photos
+ * went out 30 minutes after the previous post. When it is not a critical alert, video waits this and photo waits its turn.
+ */
+export const MIN_GAP_DESTACADA = 60;
+
+/**
  * Resolves the minimum cooldown gap in minutes before dispatching the next Facebook post.
  * Violent crimes (`videoOnly` / `strictViolenceCrime`) use the shortest window (default 5 min),
- * breaking news uses `breakingMinGapMinutes` (default 30 min), and routine posts use `minFbGapMinutes` (default 120 min).
+ * critical Austro alerts use `breakingMinGapMinutes` (default 30 min), other highlighted videos use `MIN_GAP_DESTACADA`,
+ * and everything else uses `minFbGapMinutes` (default 120 min).
  */
 export function resolveEffectiveFacebookGapMinutes(params: {
   minFbGapMinutes: number;
@@ -573,12 +580,16 @@ export function resolveEffectiveFacebookGapMinutes(params: {
   breakingOverflowEligible?: boolean;
   videoOnly?: boolean;
   strictViolenceCrime?: boolean;
+  mode?: string;
 }): number {
   if (params.videoOnly || params.strictViolenceCrime) {
     return Math.max(0, Math.min(params.minFbGapMinutes, params.violenceMinGapMinutes ?? 5));
   }
-  if (params.breakingOverflowEligible || params.isBreaking) {
+  if (params.breakingOverflowEligible) {
     return Math.max(5, Math.min(params.minFbGapMinutes, params.breakingMinGapMinutes));
+  }
+  if (params.isBreaking && params.mode !== 'photo') {
+    return Math.max(5, Math.min(params.minFbGapMinutes, Math.max(MIN_GAP_DESTACADA, params.breakingMinGapMinutes)));
   }
   return Math.max(15, params.minFbGapMinutes);
 }

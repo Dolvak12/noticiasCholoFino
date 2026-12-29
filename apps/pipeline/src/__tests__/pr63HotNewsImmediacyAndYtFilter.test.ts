@@ -34,7 +34,7 @@ function makeRawItem(overrides: Partial<RawNewsItem>): RawNewsItem {
 }
 
 describe('PR #63 — Inmediatez de noticias calientes, filtro YouTube Cuenca/Azuay/Austro y GitLab L2', () => {
-  it('resolveEffectiveFacebookGapMinutes da 5 min a delitos violentos/videoOnly, 30 min a alertas y 90 min a rutina', () => {
+  it('resolveEffectiveFacebookGapMinutes da 5 min a delitos violentos/videoOnly, 30 min a alertas del Austro y 90 min a rutina', () => {
     assert.equal(
       resolveEffectiveFacebookGapMinutes({
         minFbGapMinutes: 90,
@@ -58,7 +58,7 @@ describe('PR #63 — Inmediatez de noticias calientes, filtro YouTube Cuenca/Azu
       resolveEffectiveFacebookGapMinutes({
         minFbGapMinutes: 90,
         breakingMinGapMinutes: 30,
-        isBreaking: true,
+        breakingOverflowEligible: true,
       }),
       30
     );
@@ -69,6 +69,15 @@ describe('PR #63 — Inmediatez de noticias calientes, filtro YouTube Cuenca/Azu
       }),
       90
     );
+  });
+
+  it('una destacada que no es suceso ya no sale a los 30 minutos: 60 en video y el ritmo normal en foto', () => {
+    const base = { minFbGapMinutes: 120, breakingMinGapMinutes: 30, isBreaking: true };
+    assert.equal(resolveEffectiveFacebookGapMinutes({ ...base, mode: 'video' }), 60);
+    assert.equal(resolveEffectiveFacebookGapMinutes({ ...base, mode: 'photo' }), 120);
+    // Los delitos y las alertas graves conservan su paso rápido, por decisión del dueño (25 dic 2026).
+    assert.equal(resolveEffectiveFacebookGapMinutes({ ...base, breakingOverflowEligible: true, mode: 'photo' }), 30);
+    assert.equal(resolveEffectiveFacebookGapMinutes({ ...base, videoOnly: true, mode: 'video' }), 5);
   });
 
   it('filterAndPrioritizeYoutubeStories filtra por Cuenca/Azuay/Austro, descarta otras ciudades y promueve urgentes primero', () => {

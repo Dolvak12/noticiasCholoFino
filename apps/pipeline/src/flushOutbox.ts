@@ -368,6 +368,7 @@ async function main() {
             breakingOverflowEligible: item.breakingOverflowEligible,
             videoOnly: item.videoOnly,
             strictViolenceCrime,
+            mode: item.mode === 'video' ? 'video' : 'photo',
           });
           const localGapMins = getMinutesSinceLastDispatchedOutbox(items, Date.now());
           if (localGapMins !== null && localGapMins >= 0 && localGapMins < effectiveGapMinutes) {
