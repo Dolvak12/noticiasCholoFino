@@ -1784,7 +1784,8 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-29T14:42:39.148Z",
-    "updatedAt": "2026-12-29T14:42:39.148Z"
+    "updatedAt": "2026-12-29T18:17:33.683Z",
+    "lastError": "cooldown-local-47.3m"
   },
   {
     "slug": "2026-12-29-guachapala-incendio-forestal-en-san-pedro-amenazo-una-vivienda-y-un-vehiculo",
@@ -1811,14 +1812,15 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-29-guachapala-incendio-forestal-en-san-pedro-amenazo-una-vivienda-y-un-vehiculo-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-29-guachapala-incendio-forestal-en-san-pedro-amenazo-una-vivienda-y-un-vehiculo-story.jpg",
     "id": "2026-12-29-guachapala-incendio-forestal-en-san-pedro-amenazo-una-vivienda-y-un-vehiculo",
-    "status": "posted_needs_story",
-    "attempts": 1,
+    "status": "done",
+    "attempts": 2,
     "createdAt": "2026-12-29T17:16:25.299Z",
-    "updatedAt": "2026-12-29T17:29:53.555Z",
+    "updatedAt": "2026-12-29T18:17:32.769Z",
     "dispatchedAt": "2026-12-29T17:30:16.940Z",
     "postId": "1925155215142787",
     "videoUrl": "https://www.facebook.com/reel/1925155215142787/",
-    "commentId": "1925155215142787_1119414331153272"
+    "commentId": "1925155215142787_1119414331153272",
+    "storyId": "1949808032850326"
   },
   {
     "slug": "2026-12-29-cuenca-suma-puntos-de-acopio-universitarios-y-estatales-por-el-fenomeno-de-el",
@@ -1846,7 +1848,8 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-29T17:22:28.726Z",
-    "updatedAt": "2026-12-29T17:22:28.726Z"
+    "updatedAt": "2026-12-29T18:17:33.227Z",
+    "lastError": "cooldown-local-47.3m"
   },
   {
     "slug": "2026-12-29-cuerpo-de-bomberos-de-cuenca-presenta-balance-de-incendios-del-ano-2026",
@@ -1873,7 +1876,8 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-29T18:03:23.083Z",
-    "updatedAt": "2026-12-29T18:03:23.083Z"
+    "updatedAt": "2026-12-29T18:17:33.080Z",
+    "lastError": "cooldown-local-47.3m"
   },
   {
     "slug": "2026-12-29-cuenca-recomendaciones-para-proteger-a-las-mascotas-del-ruido-de-la-pirotecnia",
@@ -1900,6 +1904,7 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-29T18:07:37.781Z",
-    "updatedAt": "2026-12-29T18:07:37.781Z"
+    "updatedAt": "2026-12-29T18:17:33.474Z",
+    "lastError": "cooldown-local-47.3m"
   }
 ]
