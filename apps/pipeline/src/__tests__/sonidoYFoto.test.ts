@@ -6,7 +6,7 @@ import { resolve } from 'node:path';
 import { it } from 'node:test';
 import { elegirFotoDelLugar, fotosQueSirven, lugarNombrado, type PaginaCommons } from '../media/fotoDelLugar.js';
 import { bajadaPorVoz, componerMusica, crujido, cuerda, dado, HZ, medirSonoridad, mezclarSonido } from '../media/sonido.js';
-import { CIERRE_CORTO, enhanceBroadcastVoiceMp3, INVITACION_DENUNCIAS, toTtsSpokenText } from '../media/videoGenerator.js';
+import { CIERRE_CORTO, cierreDelVideo, enhanceBroadcastVoiceMp3, INVITACION_DENUNCIAS, toTtsSpokenText } from '../media/videoGenerator.js';
 
 it('las cuerdas suenan afinadas', () => {
   for (const f of [98, 196, 440, 784]) {
@@ -103,6 +103,13 @@ it('Denuncias tiene su propia dirección y el cierre sigue siendo cholofino.com'
   assert.match(INVITACION_DENUNCIAS, /cholofino\.com\/denuncias/);
   assert.match(CIERRE_CORTO, /cholofino\.com\.$/);
   assert.equal(toTtsSpokenText('Repórtalo en cholofino.com/denuncias.'), 'Repórtalo en Cholo Fino punto com, barra denuncias.');
+});
+
+it('el cierre pide seguir a la página, menos cuando hay muertes', () => {
+  assert.match(cierreDelVideo('Matriculación vehicular 2027: habrá una nueva contribución').voz, /^Síguenos\. .*cholofino\.com\.$/);
+  assert.equal(cierreDelVideo('Hallan sin vida a un hombre en Cuenca').voz, CIERRE_CORTO);
+  // Cada frase guarda su propio audio: con la misma clave saldría la grabación vieja.
+  assert.notEqual(cierreDelVideo('Nueva tarifa').clave, cierreDelVideo('Hallan sin vida a un hombre').clave);
 });
 
 it('reconoce el lugar nombrado en el titular', () => {

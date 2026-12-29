@@ -165,6 +165,14 @@ export const INVITACION_DENUNCIAS = '¿Pasa algo así en tu barrio? Repórtalo e
 
 export const CIERRE_CORTO = 'Más noticias en cholofino.com.';
 
+/** Nadie sigue a quien no se lo pide: hasta el 28 de diciembre de 2026, 50 reels sumaron unas 17.000 vistas y 7 seguidores. */
+export const CIERRE_SEGUIR = 'Síguenos. Más en cholofino.com.';
+
+/** Con una muerte de por medio no se pide nada. */
+export function cierreDelVideo(texto: string): { clave: string; voz: string } {
+  return esNotaDolorosa(texto) ? { clave: 'cierre-corto', voz: CIERRE_CORTO } : { clave: 'cierre-seguir', voz: CIERRE_SEGUIR };
+}
+
 /** Denuncias sale en todos los videos, por decisión del dueño (24 de diciembre de 2026). Cambia el tono, no la mención. */
 export function invitacionDenuncias(texto: string, zona: string): { clave: string; voz: string; etiqueta: string } {
   if (invitaADenunciar(texto, zona)) return { clave: 'denuncias', voz: INVITACION_DENUNCIAS, etiqueta: '¿PASA ALGO ASÍ EN TU BARRIO? REPÓRTALO EN' };
@@ -3221,7 +3229,8 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
   const videoDibujado = resolveVideoEngine() === 'editorial' && process.env.VIDEO_MEZCLAR_TOMAS !== 'true';
   const invitacion = invitacionDenuncias(`${input.title} ${input.hook}`, input.zone);
   // Después de la invitación, la marca se dice en pocas palabras para no alargar el video.
-  const outroVariantText = videoDibujado ? CIERRE_CORTO : CHOLOFINO_OUTRO_VARIANTS[outroVariantIdx] || CHOLOFINO_OUTRO_TEXT;
+  const cierre = cierreDelVideo(`${input.title} ${input.hook}`);
+  const outroVariantText = videoDibujado ? cierre.voz : CHOLOFINO_OUTRO_VARIANTS[outroVariantIdx] || CHOLOFINO_OUTRO_TEXT;
   const outroCacheDir = resolve(input.repoRoot, 'apps/pipeline/out/audio-beds');
   if (!existsSync(outroCacheDir)) mkdirSync(outroCacheDir, { recursive: true });
 
@@ -3313,7 +3322,7 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
     }
     return guardado;
   };
-  copyFileSync(await grabarFijo(outroNarration, videoDibujado ? 'cierre-corto' : `cierre${outroVariantIdx}`), outroWorkFile);
+  copyFileSync(await grabarFijo(outroNarration, videoDibujado ? cierre.clave : `cierre${outroVariantIdx}`), outroWorkFile);
   // La invitación solo existe en el video dibujado: es una pantalla más antes de la marca.
   const invitacionFile = videoDibujado ? await grabarFijo(invitacion.voz, invitacion.clave) : '';
 
