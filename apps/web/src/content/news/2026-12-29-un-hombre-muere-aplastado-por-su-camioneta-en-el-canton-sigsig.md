@@ -30,7 +30,10 @@ factBox:
     value: Investigación en curso
 citizenImpact: Las autoridades recomiendan asegurar correctamente los vehículos con el freno de mano y calzos adecuados en terrenos inclinados ante cualquier falla mecánica para evitar accidentes similares.
 imageCredit: Ilustración editorial Cholofino · Archivo referencial (huggingface-flux)
+facebookVideoUrl: https://www.facebook.com/reel/3389301501253225/
 nativeVideoUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/videos/2026-12-29-un-hombre-muere-aplastado-por-su-camioneta-en-el-canton-sigsig.mp4
+videoPublished: true
+fbPostId: "3389301501253225"
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-29-un-hombre-muere-aplastado-por-su-camioneta-en-el-canton-sigsig.mp3
 tags:
   - cuenca

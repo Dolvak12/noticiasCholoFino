@@ -1869,10 +1869,14 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-29-un-hombre-muere-aplastado-por-su-camioneta-en-el-canton-sigsig-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-29-un-hombre-muere-aplastado-por-su-camioneta-en-el-canton-sigsig-story.jpg",
     "id": "2026-12-29-un-hombre-muere-aplastado-por-su-camioneta-en-el-canton-sigsig",
-    "status": "pending",
-    "attempts": 0,
+    "status": "posted_needs_story",
+    "attempts": 1,
     "createdAt": "2026-12-29T19:40:58.901Z",
-    "updatedAt": "2026-12-29T19:40:58.901Z"
+    "updatedAt": "2026-12-29T19:46:49.032Z",
+    "dispatchedAt": "2026-12-29T19:47:14.248Z",
+    "postId": "3389301501253225",
+    "videoUrl": "https://www.facebook.com/reel/3389301501253225/",
+    "commentId": "3389301501253225_2390285885241465"
   },
   {
     "slug": "2026-12-29-municipio-de-cuenca-investiga-anomalias-en-contratos-culturales-por-200-000",
