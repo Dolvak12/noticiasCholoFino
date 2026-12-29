@@ -1688,8 +1688,8 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-28T18:49:06.229Z",
-    "updatedAt": "2026-12-28T19:16:17.285Z",
-    "lastError": "cooldown-local-24.3m"
+    "updatedAt": "2026-12-29T03:04:37.921Z",
+    "lastError": "fb-daily-cap-11/8"
   },
   {
     "slug": "2026-12-28-cuenca-hoteleros-denuncian-competencia-desleal-de-2-600-alojamientos-informale",
@@ -1774,11 +1774,11 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-28-deslizamiento-bloquea-via-tendales-san-rafael-en-pucara-azuay-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-28-deslizamiento-bloquea-via-tendales-san-rafael-en-pucara-azuay-story.jpg",
     "id": "2026-12-28-deslizamiento-bloquea-via-tendales-san-rafael-en-pucara-azuay",
-    "status": "pending",
+    "status": "failed",
     "attempts": 0,
     "createdAt": "2026-12-28T19:52:01.676Z",
-    "updatedAt": "2026-12-28T23:08:34.912Z",
-    "lastError": "cooldown-local-35.8m"
+    "updatedAt": "2026-12-29T04:04:55.178Z",
+    "lastError": "expired-stale-alert-8h"
   },
   {
     "slug": "2026-12-28-policia-captura-en-cuenca-a-uno-de-los-mas-buscados-de-azuay",
@@ -1902,6 +1902,7 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-29T01:24:39.281Z",
-    "updatedAt": "2026-12-29T01:24:39.281Z"
+    "updatedAt": "2026-12-29T03:04:37.873Z",
+    "lastError": "fb-daily-cap-11/8"
   }
 ]
