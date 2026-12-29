@@ -58,6 +58,17 @@ const BETTING_GAMBLING_SPAM_RE =
 const CRYPTO_SCAM_SPAM_RE =
   /\b(gana\s+dinero\s+desde\s+casa|ingresos\s+pasivos\s+garantizados|duplica\s+tu\s+inversion|trading\s+garantizado|senales\s+de\s+forex|criptomoneda\s+prometedora)\b/i;
 
+const COMMERCIAL_OPENING_RE =
+  /\b(?:abre\w*|abrio|abriran?|inaugur\w+|apertura|estren\w+)\b/i;
+const COMMERCIAL_VENUE_RE =
+  /\b(?:(?:centro|complejo|plaza|paseo)\s+comercial|locales\s+comerciales|supermercado|sucursal|franquicia|restaurante|cafeteria|gimnasio|boutique|showroom|concesionari[oa]|tienda)\b/i;
+const COMPANY_RE = /\b(?:empresa|corporacion|compania|cadena|firma\s+(?:comercial|industrial)|grupo\s+empresarial)\b/i;
+const COMPANY_ACCOLADE_RE =
+  /\b(?:reconocimientos?|reconocid[oa]|distincion|galardon\w*|premi[oa]\w*|condecoracion|anos\s+de\s+(?:trayectoria|presencia)|aniversario)\b/i;
+/** Obra pública, economía popular o un problema del local: eso sí es noticia. */
+const PUBLIC_INTEREST_RE =
+  /\b(?:municip\w+|alcaldia|prefectura|gad|gobierno|ministerio|empresa\s+(?:publica|electrica)|etapa|emuce|edec|mercado|asociacion\s+de|artesan\w+|productores|vecinos|moradores|cierr\w+|quiebra|empleos?|sin\s+permiso\w*)\b/i;
+
 const TECH_SPECS_PATTERNS: readonly RegExp[] = [
   /\b\d+\s*(?:w|mah|gb|tb|hz|mp)\b/i,
   /\b(?:usb-c|bluetooth|xlr|rca|wifi)\b/i,
@@ -126,6 +137,16 @@ export function evaluateAdvertorialFilter(input: AdvertorialFilterInput): Advert
   ) {
     score += 0.8;
     reasons.push('non_news_lifestyle_or_recipe_filler');
+  }
+
+  if (!PUBLIC_INTEREST_RE.test(foldedText)) {
+    if (COMMERCIAL_OPENING_RE.test(foldedText) && COMMERCIAL_VENUE_RE.test(foldedText)) {
+      score += 0.75;
+      reasons.push('private_business_opening');
+    } else if (COMPANY_RE.test(foldedText) && COMPANY_ACCOLADE_RE.test(foldedText)) {
+      score += 0.75;
+      reasons.push('company_accolade_or_anniversary');
+    }
   }
 
   const specHits = TECH_SPECS_PATTERNS.reduce((acc, re) => acc + (re.test(foldedText) ? 1 : 0), 0);
