@@ -159,9 +159,12 @@ describe('Señales de redes', () => {
   });
   it('una fuente sin fecha comprobada no actualiza notas publicadas', () => {
     const src = readFileSync(new URL('../run.ts', import.meta.url), 'utf8');
-    for (const llamada of ['dup.matchSlug &&', "postDup.kind !== 'url' &&"]) {
+    for (const llamada of ['atenderRepetida(raw.title', 'repetidaAlFinal = await atenderRepetida(']) {
       const i = src.indexOf(llamada);
       assert.ok(i > 0 && src.slice(i, i + 260).includes('tieneFechaDudosa(raw'), llamada);
     }
+    // Sin fecha se sale antes de llegar a resolverRepetida, que es quien anexa.
+    const guarda = src.indexOf('if (args.dryRun || sinFecha ||');
+    assert.ok(guarda > 0 && guarda < src.indexOf('await resolverRepetida('));
   });
 });

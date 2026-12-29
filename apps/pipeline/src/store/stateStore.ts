@@ -475,7 +475,9 @@ export class StateStore {
     title: string,
     now: Date = new Date(),
     incomingPublishedAt?: string,
-    incomingSummary?: string
+    incomingSummary?: string,
+    /** Notas que ya se comprobó que cuentan otro hecho. */
+    excepto?: ReadonlySet<string>
   ): DuplicateCheck {
     const h = hashUrl(sourceUrl);
     const canon = canonicalizeUrl(sourceUrl);
@@ -495,6 +497,7 @@ export class StateStore {
     const incomingFullNorm = stripAccentsLower(`${title} ${incomingSummary || ''}`);
 
     for (const existing of this.entries.slice(-300)) {
+      if (excepto?.has(existing.slug)) continue;
       const existingTokens = normalizeTitleTokens(existing.normalizedTitle);
       const sim = jaccardSimilarity(incomingTokens, existingTokens);
       if (sim >= 0.65) {

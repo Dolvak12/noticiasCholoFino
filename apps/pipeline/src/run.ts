@@ -23,14 +23,18 @@ import {
   computeClusterPriorityScore,
   enrichCluster,
   type EnrichedCluster,
+  extractArticleTextAndImage,
   isAustroViolenceBreakingStory,
   isBreakingHighImpactCluster,
   isCuencaAzuayCriticalBreakingCluster,
+  isSocialRadarUrl,
   isStrictVideoOnlyCrimeStory,
+  isYoutubeUrl,
 } from './ingest/enricher.js';
-import { extractNumbers, hashUrl, StateStore } from './store/stateStore.js';
+import { politeFetch } from './ingest/fetcher.js';
+import { hashUrl, StateStore } from './store/stateStore.js';
 import { anotarRetenida, comoCorregir, revisarSuceso, sigueRetenida } from './editorial/revisionAutomatica.js';
-import { writeUpdateParagraph } from './ai/updateWriter.js';
+import { resolverRepetida } from './editorial/repetidas.js';
 import { loadYoutubeInbox, consumeYoutubeInbox } from './ingest/youtubeInbox.js';
 import { loadEditorialTips, consumeLocalEditorialTips } from './ingest/editorialTipInbox.js';
 import {
@@ -83,7 +87,7 @@ import {
 } from './editorial/advertorialFilter.js';
 import { evaluateEditorialQuality } from './editorial/qualityBenchmark.js';
 import { buscarAntecedentes, hallazgosDeRedaccion } from './editorial/redaccion.js';
-import { asegurarCoherencia, mismoHecho } from './editorial/coherencia.js';
+import { asegurarCoherencia } from './editorial/coherencia.js';
 import {
   cupoDelDia,
   esHechoDuro,
@@ -560,68 +564,71 @@ async function main() {
       continue;
     }
 
-    const dup = store.isDuplicate(raw.link, raw.title, new Date(), raw.publishedAt, raw.rawSummary);
-    if (dup.duplicate) {
-      markYoutubeConsumed();
-      skippedDupCount++;
-      ultimoMotivo = `Ya publicada: ${dup.matchSlug ?? 'mismo enlace'}`;
-      // Mismo hecho con datos nuevos => se ANEXA como "Actualización" a la nota existente (no se pierde ni se duplica).
+    const otrasNotas = new Set<string>();
+    const leerPagina = async (): Promise<string | undefined> => {
+      if (isYoutubeUrl(raw.link) || isSocialRadarUrl(raw.link)) return undefined;
+      try {
+        const pagina = extractArticleTextAndImage((await politeFetch(raw.link, 1)).body, raw.link);
+        if (pagina.publishedAt && !vigencia(pagina.publishedAt).fresh) return undefined;
+        return pagina.text;
+      } catch {
+        return undefined;
+      }
+    };
+    // Mismo hecho con datos nuevos => se ANEXA a la nota existente; otro hecho => sigue como nota propia.
+    const atenderRepetida = async (title: string, summary: string, sinFecha: boolean): Promise<string | undefined> => {
+      if (args.dryRun || sinFecha || process.env.DEDUP_APPEND_UPDATES === 'false') {
+        const dup = store.isDuplicate(raw.link, title, new Date(), raw.publishedAt, summary, otrasNotas);
+        return dup.duplicate ? dup.matchSlug ?? 'mismo enlace' : undefined;
+      }
+      const r = await resolverRepetida({
+        repoRoot: REPO_ROOT,
+        store,
+        llm,
+        raw,
+        title,
+        summary,
+        otras: otrasNotas,
+        puedeAnexar: updatedCount < maxUpdatesPerRun,
+        leerPagina,
+      });
+      if (r.estado === 'nueva') return undefined;
+      const slug = r.dup.matchSlug;
+      if (!slug) return 'mismo enlace';
       if (
-        !args.dryRun &&
-        dup.kind !== 'url' &&
-        dup.matchSlug &&
-        // Sin fecha comprobada no se sabe si el dato es nuevo: así se coló una alerta vieja como actualización.
-        !tieneFechaDudosa(raw, LISTADOS_SIN_FECHA) &&
-        updatedCount < maxUpdatesPerRun &&
-        process.env.DEDUP_APPEND_UPDATES !== 'false'
+        r.texto &&
+        appendArticleUpdate({
+          repoRoot: REPO_ROOT,
+          slug,
+          updateText: r.texto,
+          sourceName: raw.sourceName,
+          sourceUrl: raw.link,
+        })
       ) {
-        const mdPath = resolve(REPO_ROOT, 'apps/web/src/content/news', `${dup.matchSlug}.md`);
-        if (existsSync(mdPath)) {
-          const md = readFileSync(mdPath, 'utf-8');
-          const existingNumbers = extractNumbers(md);
-          const fresh = [...extractNumbers(`${raw.title} ${raw.rawSummary}`)].filter(
-            (n) => !existingNumbers.has(n)
-          );
-          const titleMatch = md.match(/^title:\s*(.+)$/m)?.[1] || dup.matchSlug;
-          if (fresh.length > 0 && mismoHecho(titleMatch, raw.title)) {
-            const summaryMatch = md.match(/^summary:\s*(.+)$/m)?.[1] || '';
-            const body = md.split(/^---\s*$/m).slice(2).join('---');
-            try {
-              const updateText = await writeUpdateParagraph(
-                llm,
-                { title: titleMatch, summary: summaryMatch, body },
-                raw
-              );
-              if (
-                updateText &&
-                appendArticleUpdate({
-                  repoRoot: REPO_ROOT,
-                  slug: dup.matchSlug,
-                  updateText,
-                  sourceName: raw.sourceName,
-                  sourceUrl: raw.link,
-                })
-              ) {
-                updatedCount++;
-                console.log(`[Actualización] ${dup.matchSlug} <= ${raw.sourceName}: ${updateText.slice(0, 90)}...`);
-              }
-            } catch (err) {
-              console.warn('[Actualización] Omitida:', (err as Error).message);
-            }
-          }
-        }
+        updatedCount++;
+        console.log(`[Actualización] ${slug} <= ${raw.sourceName}: ${r.texto.slice(0, 90)}...`);
+      }
+      if (r.anotar) {
         // Registrar la URL para que el mismo despacho no vuelva a evaluarse.
         store.recordPublished({
           urlHash: hashUrl(raw.link),
           sourceUrl: raw.link,
-          slug: dup.matchSlug,
+          slug,
           normalizedTitle: raw.title,
           publishedAt: raw.publishedAt,
           firstPublishedAt: new Date().toISOString(),
           isUpdate: true,
         });
-        if (!args.dryRun) store.save();
+        store.save();
       }
+      return slug;
+    };
+
+    const yaPublicada = await atenderRepetida(raw.title, raw.rawSummary, tieneFechaDudosa(raw, LISTADOS_SIN_FECHA));
+    if (yaPublicada) {
+      markYoutubeConsumed();
+      skippedDupCount++;
+      ultimoMotivo = `Ya publicada: ${yaPublicada}`;
       continue;
     }
 
@@ -844,71 +851,15 @@ async function main() {
         continue;
       }
       // Revalidar duplicado de hecho usando titular y bajada finales redactados (evita publicar el mismo suceso redactado distinto)
-      const postDup = store.isDuplicate(
-        raw.link,
+      const repetidaAlFinal = await atenderRepetida(
         rewritten.title,
-        new Date(),
-        raw.publishedAt,
-        rewritten.summary
+        rewritten.summary,
+        tieneFechaDudosa(raw, LISTADOS_SIN_FECHA) && !enrichment.extractedPublishedAt
       );
-      if (postDup.duplicate && postDup.matchSlug) {
+      if (repetidaAlFinal) {
         markYoutubeConsumed();
         skippedDupCount++;
-        console.log(`[Dedup post-redacción] ${raw.title} => ${postDup.reason || postDup.matchSlug}`);
-        if (
-          !args.dryRun &&
-          postDup.kind !== 'url' &&
-          (!tieneFechaDudosa(raw, LISTADOS_SIN_FECHA) || Boolean(enrichment.extractedPublishedAt)) &&
-          updatedCount < maxUpdatesPerRun &&
-          process.env.DEDUP_APPEND_UPDATES !== 'false'
-        ) {
-          const mdPath = resolve(REPO_ROOT, 'apps/web/src/content/news', `${postDup.matchSlug}.md`);
-          if (existsSync(mdPath)) {
-            const md = readFileSync(mdPath, 'utf-8');
-            const existingNumbers = extractNumbers(md);
-            const fresh = [...extractNumbers(`${rewritten.title} ${rewritten.summary}`)].filter(
-              (n) => !existingNumbers.has(n)
-            );
-            const titleMatch = md.match(/^title:\s*(.+)$/m)?.[1] || postDup.matchSlug;
-            if (fresh.length > 0 && mismoHecho(titleMatch, rewritten.title)) {
-              const summaryMatch = md.match(/^summary:\s*(.+)$/m)?.[1] || '';
-              const body = md.split(/^---\s*$/m).slice(2).join('---');
-              try {
-                const updateText = await writeUpdateParagraph(
-                  llm,
-                  { title: titleMatch, summary: summaryMatch, body },
-                  raw
-                );
-                if (
-                  updateText &&
-                  appendArticleUpdate({
-                    repoRoot: REPO_ROOT,
-                    slug: postDup.matchSlug,
-                    updateText,
-                    sourceName: raw.sourceName,
-                    sourceUrl: raw.link,
-                  })
-                ) {
-                  updatedCount++;
-                  console.log(`[Actualización] ${postDup.matchSlug} <= ${raw.sourceName}: ${updateText.slice(0, 90)}...`);
-                }
-              } catch (err) {
-                console.warn('[Actualización post-redacción] Omitida:', (err as Error).message);
-              }
-            }
-          }
-          store.recordPublished({
-            urlHash: hashUrl(raw.link),
-            sourceUrl: raw.link,
-            slug: postDup.matchSlug,
-            normalizedTitle: raw.title,
-            publishedAt: raw.publishedAt,
-            firstPublishedAt: new Date().toISOString(),
-            summary: raw.rawSummary.slice(0, 260),
-            isUpdate: true,
-          });
-          if (!args.dryRun) store.save();
-        }
+        console.log(`[Dedup post-redacción] ${raw.title} => ${repetidaAlFinal}`);
         continue;
       }
       // El sicariato de Azogues del 24 de diciembre se descartó como extranjero porque la redacción no nombró el lugar.
