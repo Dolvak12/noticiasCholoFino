@@ -32,6 +32,8 @@ factBox:
     value: Año fiscal 2027
 citizenImpact: Los contribuyentes deben ingresar al portal del SRI para identificar su régimen tributario actual y marcar en su agenda las fechas de vencimiento según su tipo de actividad. Se recuerda que las declaraciones de diciembre de 2026, según lo informado el 2 de diciembre, deben realizarse entre el 10 y el 28 de ese mes según el noveno dígito del RUC.
 imageCredit: Ilustración editorial Cholofino · Archivo referencial (cloudflare-flux)
+fbPublished: true
+fbPostId: 1540779625777323_122117744973564475
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-28-sri-publica-el-calendario-tributario-2027-fechas-clave-para-declaraciones-en-e.mp3
 tags:
   - sri
