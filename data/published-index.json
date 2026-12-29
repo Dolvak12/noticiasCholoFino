@@ -6451,5 +6451,32 @@
     "publishedAt": "2026-12-29T06:00:00.000Z",
     "firstPublishedAt": "2026-12-29T14:56:39.064Z",
     "isUpdate": true
+  },
+  {
+    "urlHash": "44fe27aeb8849b91",
+    "sourceUrl": "https://elmercurio.com.ec/ultimas-noticias/2026/12/29/incendio-guachapala-casa-vehiculo-azuay/",
+    "slug": "2026-12-29-guachapala-incendio-forestal-en-san-pedro-amenazo-una-vivienda-y-un-vehiculo",
+    "normalizedTitle": "Guachapala: incendio forestal en San Pedro amenazó una vivienda y un vehículo",
+    "publishedAt": "2026-12-29T16:28:00.000Z",
+    "firstPublishedAt": "2026-12-29T17:16:25.225Z",
+    "summary": "El Cuerpo de Bomberos de Guachapala y socorristas de Paute sofocaron un fuego en un bosque de pino que puso en riesgo un inmueble en la comunidad de San Pedro."
+  },
+  {
+    "urlHash": "c3320206d3665ffd",
+    "sourceUrl": "https://elmercurio.com.ec/ultimas-noticias/2026/12/29/ayuda-donaciones-afectados-elnino-cuenca/",
+    "slug": "2026-12-29-cuenca-suma-puntos-de-acopio-universitarios-y-estatales-por-el-fenomeno-de-el",
+    "normalizedTitle": "Cuenca suma puntos de acopio universitarios y estatales por el fenómeno de El Niño",
+    "publishedAt": "2026-12-29T15:52:24.000Z",
+    "firstPublishedAt": "2026-12-29T17:22:28.677Z",
+    "summary": "La UPS, la Alcaldía y el Gobierno recepcionan agua, alimentos y kits de aseo en diversos sectores de Azuay para ayudar a familias de Molleturo y Chaucha."
+  },
+  {
+    "urlHash": "39ae5edad257ed0b",
+    "sourceUrl": "https://wradio.com.ec/2026/12/29/registro-civil-descarta-vulneracion-de-datos-personales-tras-ataque-cibernetico-en-ecuador/",
+    "slug": "2026-12-27-registro-civil-suspende-emision-de-cedulas-y-pasaportes-en-ecuador-por-ataque",
+    "normalizedTitle": "Registro Civil descarta vulneración de datos personales tras ataque cibernético en Ecuador",
+    "publishedAt": "2026-12-29T15:14:17.000Z",
+    "firstPublishedAt": "2026-12-29T17:23:01.384Z",
+    "isUpdate": true
   }
 ]

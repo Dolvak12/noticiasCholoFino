@@ -2848,5 +2848,25 @@
     "key": "cuenca-bank:cuenca-20261217_145414",
     "usedAt": "2026-12-29T14:32:33.291Z",
     "dhash": "3b0be2b6f4666ce7"
+  },
+  {
+    "key": "ai:2026-12-29-guachapala-incendio-forestal-en-san-pedro-amenazo-una-vivienda-y-un-vehiculo",
+    "usedAt": "2026-12-29T17:08:12.794Z",
+    "dhash": "1c4c4959f2ece842"
+  },
+  {
+    "key": "cuenca-bank:cuenca-20261217_144834",
+    "usedAt": "2026-12-29T17:08:12.794Z",
+    "dhash": "9b85b4354407465c"
+  },
+  {
+    "key": "ai:2026-12-29-cuenca-suma-puntos-de-acopio-universitarios-y-estatales-por-el-fenomeno-de-el:primary-retry",
+    "usedAt": "2026-12-29T17:21:18.692Z",
+    "dhash": "c999a9e9a9ecd890"
+  },
+  {
+    "key": "commons:File:Vista a Cuenca desde el mirador atrás de la Basílica de la Santísima Trinidad - panoramio.jpg",
+    "usedAt": "2026-12-29T17:21:18.692Z",
+    "dhash": "031101e101713367"
   }
 ]
