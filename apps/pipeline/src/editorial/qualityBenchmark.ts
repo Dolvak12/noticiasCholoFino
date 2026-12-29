@@ -343,7 +343,7 @@ export function evaluateEditorialQuality(
   if (ACTIONABLE_UTILITY_RE.test(fullText)) utilityScore += 3;
   utilityScore = Math.min(10, utilityScore);
   if (utilityScore < 7) {
-    recommendations.push('Añadir impacto ciudadano práctico (horarios, rutas alternas, trámites o precauciones).');
+    recommendations.push('Añadir qué hacer o saber (horarios, plazos, trámites) solo si el dossier lo trae; si no, omitir citizenImpact.');
   }
 
   const indicators: Record<EditorialIndicatorKey, EditorialIndicatorResult> = {

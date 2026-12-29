@@ -2,6 +2,7 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 import YAML from 'yaml';
 import { isCrimeOrPoliceNews, quitarDiaEquivocado } from '@cholofino/shared';
+import { consejoRespaldado } from './consejo.js';
 
 /**
  * Cómo se escribe una nota de Cholofino. Vive en un solo lugar porque hay varios caminos que
@@ -15,7 +16,7 @@ export const REGLAS_REDACCION = `CÓMO SE ESCRIBE (manda sobre cualquier otra in
 - No escribas lo que falta como si fuera noticia. Un dato pendiente importante se dice una vez, en una oración.
 - No expliques motivos, efectos ni reacciones que no estén en el dossier ("una estrategia común para", "genera expectativa", "responde a la presión de gremios").
 - "factBox" solo lleva datos que existen. Si no hay cifra, no pongas la fila.
-- "citizenImpact" es una acción concreta de esta noticia. Si no la hay, di qué se sabrá y cuándo.
+- "citizenImpact" es una acción concreta que sale del dossier: un plazo, un requisito, un horario, un lugar, un teléfono. Si el dossier no da ninguna, omite el campo. No inventes vías alternas, canales, trámites ni consejos de prevención, y no escribas "mantenerse informado".
 - "Presunto" va solo con una persona o un delito ("presunto robo"). "Preliminar" va solo con un informe, una cifra o una causa ("según el informe preliminar"). Un derrumbe, un incendio, una lluvia o un cierre ocurrieron: nunca son presuntos ni preliminares.
 - Un despacho puede juntar dos noticias en un titular ("Cierre de la vía y colocación de un puente"). Escribe solo la primera. Nunca digas que una causó la otra si el dossier no lo dice.
 - El día de la semana y la fecha deben coincidir con el calendario. Si dudas, escribe solo la fecha.
@@ -176,6 +177,7 @@ interface NotaRedactada {
   bodyParagraphs: string[];
   sections?: Array<{ heading: string; paragraphs: string[] }>;
   factBox?: Array<{ label: string; value: string }>;
+  citizenImpact?: string;
 }
 
 const oraciones = (p: string): string[] => p.split(/(?<=[.!?])\s+(?=[A-ZÁÉÍÓÚÑ¿¡"“])/).filter(Boolean);
@@ -209,8 +211,21 @@ export function pulirNota<T extends NotaRedactada>(nota: T): T {
     return texto.length >= 40 ? texto : p;
   };
   const fichas = nota.factBox?.map((f) => ({ ...f, value: quitarDiaEquivocado(f.value) })).filter((f) => !DATO_VACIO.test(sinTildes(f.value).trim()));
+  const { citizenImpact, ...resto } = nota;
+  const consejo = consejoRespaldado(
+    citizenImpact,
+    [
+      nota.title,
+      nota.summary,
+      ...(nota.keyPoints ?? []),
+      ...nota.bodyParagraphs,
+      ...(nota.sections ?? []).flatMap((s) => [s.heading, ...s.paragraphs]),
+      ...(nota.factBox ?? []).map((f) => `${f.label}: ${f.value}`),
+    ].join('. ')
+  );
   return {
-    ...nota,
+    ...(resto as T),
+    ...(consejo ? { citizenImpact: consejo } : {}),
     ...(nota.title ? { title: quitarDudaAbsurda(nota.title) } : {}),
     ...(nota.summary ? { summary: quitarDudaAbsurda(nota.summary) } : {}),
     ...(nota.keyPoints ? { keyPoints: nota.keyPoints.map(quitarDudaAbsurda) } : {}),
