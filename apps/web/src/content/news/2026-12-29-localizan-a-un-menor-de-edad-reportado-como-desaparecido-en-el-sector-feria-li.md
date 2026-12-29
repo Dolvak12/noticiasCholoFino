@@ -34,7 +34,10 @@ mapLat: -2.8974
 mapLon: -79.0276
 mapImage: https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-29-localizan-a-un-menor-de-edad-reportado-como-desaparecido-en-el-sector-feria-li-map.webp
 imageCredit: "Mapa sectorial: Feria Libre / El Arenal, Cuenca (Esri · World Imagery · Hybrid) · Cobertura preventiva sin imágenes sensibles · Fuente: Diario El Mercurio"
+facebookVideoUrl: https://www.facebook.com/reel/2100673823968721/
 nativeVideoUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/videos/2026-12-29-localizan-a-un-menor-de-edad-reportado-como-desaparecido-en-el-sector-feria-li.mp4
+videoPublished: true
+fbPostId: "2100673823968721"
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-29-localizan-a-un-menor-de-edad-reportado-como-desaparecido-en-el-sector-feria-li.mp3
 tags:
   - cuenca

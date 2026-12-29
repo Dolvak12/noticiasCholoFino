@@ -1837,10 +1837,14 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-29-localizan-a-un-menor-de-edad-reportado-como-desaparecido-en-el-sector-feria-li-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-29-localizan-a-un-menor-de-edad-reportado-como-desaparecido-en-el-sector-feria-li-story.jpg",
     "id": "2026-12-29-localizan-a-un-menor-de-edad-reportado-como-desaparecido-en-el-sector-feria-li",
-    "status": "pending",
-    "attempts": 0,
+    "status": "posted_needs_story",
+    "attempts": 1,
     "createdAt": "2026-12-29T21:57:55.305Z",
-    "updatedAt": "2026-12-29T21:57:55.305Z"
+    "updatedAt": "2026-12-29T22:15:56.495Z",
+    "dispatchedAt": "2026-12-29T22:16:24.941Z",
+    "postId": "2100673823968721",
+    "videoUrl": "https://www.facebook.com/reel/2100673823968721/",
+    "commentId": "2100673823968721_1843998100228530"
   },
   {
     "slug": "2026-12-29-el-hospital-municipal-de-cuenca-atendio-a-20-063-mascotas-en-2026",
