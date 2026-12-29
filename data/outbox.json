@@ -1,31 +1,5 @@
 [
   {
-    "slug": "2026-12-23-ciudadanos-cuestionan-a-agentes-de-la-emov-por-controles-a-motocicletas-en-el",
-    "articleUrl": "https://cholofino.com/noticias/2026-12-23-ciudadanos-cuestionan-a-agentes-de-la-emov-por-controles-a-motocicletas-en-el/",
-    "mode": "photo",
-    "title": "Ciudadanos cuestionan a agentes de la EMOV por controles a motocicletas en el centro de Cuenca",
-    "caption": "🚧 Agentes de la EMOV EP fueron encarados por ciudadanos en el centro de Cuenca tras sanciones a motocicletas estacionadas. 🚔 El reclamo surge por el tiempo de parqueo en la vía pública. 🚨 Recuerda que los controles municipales se intensificaron en diciembre. ¿Crees que el tiempo de tolerancia para estacionar debería ser mayor?",
-    "tags": [
-      "cuenca",
-      "transito",
-      "ecuador"
-    ],
-    "categoryLabel": "Actualidad",
-    "zone": "Cuenca",
-    "sourceName": "Cuenca 360 (RSSHub)",
-    "priorityScore": 15,
-    "isBreaking": true,
-    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-23-ciudadanos-cuestionan-a-agentes-de-la-emov-por-controles-a-motocicletas-en-el-fb.jpg",
-    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-23-ciudadanos-cuestionan-a-agentes-de-la-emov-por-controles-a-motocicletas-en-el-story.jpg",
-    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-23-ciudadanos-cuestionan-a-agentes-de-la-emov-por-controles-a-motocicletas-en-el-story.jpg",
-    "id": "2026-12-23-ciudadanos-cuestionan-a-agentes-de-la-emov-por-controles-a-motocicletas-en-el",
-    "status": "failed",
-    "attempts": 2,
-    "createdAt": "2026-12-23T20:36:14.688Z",
-    "updatedAt": "2026-12-24T04:44:47.118Z",
-    "lastError": "expired-stale-alert-8h"
-  },
-  {
     "slug": "2026-12-23-cuenca-registra-1-752-conductores-aprehendidos-por-embriaguez-durante-2026",
     "articleUrl": "https://cholofino-noticias.vercel.app/noticias/2026-12-23-cuenca-registra-1-752-conductores-aprehendidos-por-embriaguez-durante-2026/",
     "mode": "video",
@@ -1909,5 +1883,33 @@
     "createdAt": "2026-12-29T13:17:35.332Z",
     "updatedAt": "2026-12-29T13:21:16.078Z",
     "lastError": "cooldown-local-30.6m"
+  },
+  {
+    "slug": "2026-12-29-cuenca-despide-el-2026-entre-la-crisis-de-la-cooperativa-crea-y-el-desorden-ur",
+    "articleUrl": "https://cholofino.com/noticias/2026-12-29-cuenca-despide-el-2026-entre-la-crisis-de-la-cooperativa-crea-y-el-desorden-ur/",
+    "sourceUrl": "https://wradio.com.ec/2026/12/29/el-ano-termina-los-problemas-se-quedan/",
+    "mode": "photo",
+    "title": "Cuenca despide el 2026 entre la crisis de la Cooperativa CREA y el desorden urbano",
+    "caption": "🚨 Cuenca despide el 2026 arrastrando graves problemas ciudadanos, desde la incertidumbre de los ahorristas de la Cooperativa CREA hasta el incumplimiento de normas de tránsito en motocicletas. 🚧 Las calles deterioradas en barrios residenciales y la contaminación por ruido exponen los retos pendientes de la urbe para el próximo año. ¿Qué solución priorizarías en tu barrio? 🏛️",
+    "tags": [
+      "cuenca",
+      "azuay",
+      "cooperativa crea",
+      "movilidad",
+      "ecuador"
+    ],
+    "categoryLabel": "Actualidad",
+    "zone": "Cuenca",
+    "sourceName": "W Radio Cuenca",
+    "priorityScore": 17,
+    "isBreaking": true,
+    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-29-cuenca-despide-el-2026-entre-la-crisis-de-la-cooperativa-crea-y-el-desorden-ur-fb.jpg",
+    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-29-cuenca-despide-el-2026-entre-la-crisis-de-la-cooperativa-crea-y-el-desorden-ur-story.jpg",
+    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-29-cuenca-despide-el-2026-entre-la-crisis-de-la-cooperativa-crea-y-el-desorden-ur-story.jpg",
+    "id": "2026-12-29-cuenca-despide-el-2026-entre-la-crisis-de-la-cooperativa-crea-y-el-desorden-ur",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-29T13:44:12.792Z",
+    "updatedAt": "2026-12-29T13:44:12.792Z"
   }
 ]
