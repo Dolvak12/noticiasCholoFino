@@ -1873,10 +1873,14 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-29-guachapala-incendio-forestal-en-san-pedro-amenazo-una-vivienda-y-un-vehiculo-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-29-guachapala-incendio-forestal-en-san-pedro-amenazo-una-vivienda-y-un-vehiculo-story.jpg",
     "id": "2026-12-29-guachapala-incendio-forestal-en-san-pedro-amenazo-una-vivienda-y-un-vehiculo",
-    "status": "pending",
-    "attempts": 0,
+    "status": "posted_needs_story",
+    "attempts": 1,
     "createdAt": "2026-12-29T17:16:25.299Z",
-    "updatedAt": "2026-12-29T17:16:25.299Z"
+    "updatedAt": "2026-12-29T17:29:53.555Z",
+    "dispatchedAt": "2026-12-29T17:30:16.940Z",
+    "postId": "1925155215142787",
+    "videoUrl": "https://www.facebook.com/reel/1925155215142787/",
+    "commentId": "1925155215142787_1119414331153272"
   },
   {
     "slug": "2026-12-29-cuenca-suma-puntos-de-acopio-universitarios-y-estatales-por-el-fenomeno-de-el",

@@ -37,7 +37,10 @@ mapLat: -2.7650238
 mapLon: -78.7218048
 mapImage: https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-29-guachapala-incendio-forestal-en-san-pedro-amenazo-una-vivienda-y-un-vehiculo-map.webp
 imageCredit: Ilustración editorial Cholofino · Archivo referencial (cloudflare-flux-2-9b-ref)
+facebookVideoUrl: https://www.facebook.com/reel/1925155215142787/
 nativeVideoUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/videos/2026-12-29-guachapala-incendio-forestal-en-san-pedro-amenazo-una-vivienda-y-un-vehiculo.mp4
+videoPublished: true
+fbPostId: "1925155215142787"
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-29-guachapala-incendio-forestal-en-san-pedro-amenazo-una-vivienda-y-un-vehiculo.mp3
 tags:
   - guachapala
