@@ -1685,11 +1685,11 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-28-empresa-electrica-centrosur-desplaza-su-oficina-movil-a-zonas-rurales-de-azuay-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-28-empresa-electrica-centrosur-desplaza-su-oficina-movil-a-zonas-rurales-de-azuay-story.jpg",
     "id": "2026-12-28-empresa-electrica-centrosur-desplaza-su-oficina-movil-a-zonas-rurales-de-azuay",
-    "status": "pending",
+    "status": "failed",
     "attempts": 0,
     "createdAt": "2026-12-28T18:49:06.229Z",
-    "updatedAt": "2026-12-29T03:04:37.921Z",
-    "lastError": "fb-daily-cap-11/8"
+    "updatedAt": "2026-12-29T11:43:08.197Z",
+    "lastError": "expired-stale-prev-day"
   },
   {
     "slug": "2026-12-28-cuenca-hoteleros-denuncian-competencia-desleal-de-2-600-alojamientos-informale",
@@ -1899,10 +1899,10 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-28-rio-tomebamba-sube-de-nivel-en-cuenca-tras-desborde-del-culebrillas-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-28-rio-tomebamba-sube-de-nivel-en-cuenca-tras-desborde-del-culebrillas-story.jpg",
     "id": "2026-12-28-rio-tomebamba-sube-de-nivel-en-cuenca-tras-desborde-del-culebrillas",
-    "status": "pending",
+    "status": "failed",
     "attempts": 0,
     "createdAt": "2026-12-29T01:24:39.281Z",
-    "updatedAt": "2026-12-29T03:04:37.873Z",
-    "lastError": "fb-daily-cap-11/8"
+    "updatedAt": "2026-12-29T11:43:08.196Z",
+    "lastError": "duplicate-already-on-fb-event-1540779625777323_122117757255564475"
   }
 ]
