@@ -37,7 +37,10 @@ mapLat: -3.0524451
 mapLon: -79.2395135
 mapImage: https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-29-san-fernando-leonel-velasquez-priorizara-la-via-a-giron-saneamiento-y-la-lagun-map.webp
 imageCredit: Ilustración editorial Cholofino · Archivo referencial (cloudflare-flux)
+facebookVideoUrl: https://www.facebook.com/reel/1171889235697681/
 nativeVideoUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/videos/2026-12-29-san-fernando-leonel-velasquez-priorizara-la-via-a-giron-saneamiento-y-la-lagun.mp4
+videoPublished: true
+fbPostId: "1171889235697681"
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-29-san-fernando-leonel-velasquez-priorizara-la-via-a-giron-saneamiento-y-la-lagun.mp3
 tags:
   - san fernando

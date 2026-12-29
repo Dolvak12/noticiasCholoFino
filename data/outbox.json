@@ -1901,9 +1901,13 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-29-san-fernando-leonel-velasquez-priorizara-la-via-a-giron-saneamiento-y-la-lagun-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-29-san-fernando-leonel-velasquez-priorizara-la-via-a-giron-saneamiento-y-la-lagun-story.jpg",
     "id": "2026-12-29-san-fernando-leonel-velasquez-priorizara-la-via-a-giron-saneamiento-y-la-lagun",
-    "status": "pending",
-    "attempts": 0,
+    "status": "posted_needs_story",
+    "attempts": 1,
     "createdAt": "2026-12-29T12:33:11.873Z",
-    "updatedAt": "2026-12-29T12:33:11.873Z"
+    "updatedAt": "2026-12-29T12:50:11.708Z",
+    "dispatchedAt": "2026-12-29T12:50:37.124Z",
+    "postId": "1171889235697681",
+    "videoUrl": "https://www.facebook.com/reel/1171889235697681/",
+    "commentId": "1171889235697681_4476445485938010"
   }
 ]
