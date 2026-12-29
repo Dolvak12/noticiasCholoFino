@@ -39,6 +39,7 @@ export const GET: APIRoute = async ({ site }) => {
     ...LOCAL_GUIDES.map((g) => g.href),
     '/resumen-diario/',
     ...(historiasPublicadas(sorted).length > 0 ? ['/seguimiento/'] : []),
+    '/promesas/',
     '/denuncias/',
     '/marca/',
     '/envivo/',

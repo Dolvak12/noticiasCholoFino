@@ -37,6 +37,7 @@ export const GET: APIRoute = async ({ site }) => {
 - [Crónica Cuenca: contexto, barrios, memoria y reportajes locales](${baseUrl}/cronica-cuenca/)
 - [Red de Denuncias Ciudadanas en Cuenca (con moderación y límites de privacidad)](${baseUrl}/denuncias/)
 - [Sobre Cholofino: redacción, principios editoriales y rectificaciones](${baseUrl}/sobre/)
+- [¿Cumplieron? Promesas de alcaldes y prefectos de Azuay y Cañar, con fuente](${baseUrl}/promesas/)
 - [Guías prácticas de Cuenca](${baseUrl}/guias/)
 - [Horario del tranvía de Cuenca: primera y última salida, tarifa y paradas](${baseUrl}/guias/tranvia-cuenca/)
 - [Planillas de ETAPA EP y Centrosur, y líneas 188 / 136](${baseUrl}/guias/servicios-etapa-centrosur-cuenca/)

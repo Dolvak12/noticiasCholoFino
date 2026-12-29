@@ -1,0 +1,36 @@
+---
+import { HOY, PROMESAS, fechaLarga } from '../lib/promesas';
+
+const conPromesas = PROMESAS?.autoridades.filter((a) => a.promesas.length > 0) ?? [];
+// Primero las que tienen plazo: son las que se pueden reclamar.
+const muestra = conPromesas
+  .flatMap((a) => a.promesas.map((p) => ({ ...p, lugar: a.lugar })))
+  .filter((p) => p.plazo && p.fechaLimite && p.fechaLimite >= HOY)
+  .sort((a, b) => a.fechaLimite!.localeCompare(b.fechaLimite!))
+  .slice(0, 3);
+const total = conPromesas.reduce((n, a) => n + a.promesas.length, 0);
+---
+
+{PROMESAS && total > 0 && (
+  <section class="mx-auto mt-14 max-w-7xl px-3 sm:px-4" aria-labelledby="heading-promesas">
+    <div class="section-rule flex items-baseline justify-between gap-3">
+      <h2 id="heading-promesas" class="font-editorial text-[22px] sm:text-[24px] font-semibold text-[var(--ink)]">¿Cumplieron?</h2>
+      <a href="/promesas/" class="shrink-0 text-[13px] font-semibold text-[var(--accent)] hover:underline underline-offset-4">Ver las {total} promesas →</a>
+    </div>
+    <p class="mt-3 text-[15px] leading-relaxed text-[var(--ink-soft)]">
+      {HOY < PROMESAS.asumen
+        ? `Las nuevas autoridades asumen el ${fechaLarga(PROMESAS.asumen)}. Anotamos lo que ofrecieron para revisarlo una por una.`
+        : 'Anotamos lo que ofrecieron las autoridades de Azuay y Cañar y lo revisamos una por una.'}
+    </p>
+    {muestra.length > 0 && (
+      <ul class="mt-4 grid gap-x-6 sm:grid-cols-3">
+        {muestra.map((p) => (
+          <li class="border-t border-[var(--border)] py-4">
+            <p class="text-[12px] font-bold text-[var(--muted)]">{p.lugar} · {p.plazo}</p>
+            <a href={`/promesas/#${p.id}`} class="font-editorial mt-1 block text-[17px] font-semibold leading-snug text-[var(--ink)] hover:text-[var(--accent)]">{p.titulo}</a>
+          </li>
+        ))}
+      </ul>
+    )}
+  </section>
+)}
