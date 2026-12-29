@@ -6342,5 +6342,32 @@
     "publishedAt": "2026-12-28T18:52:34+00:00",
     "firstPublishedAt": "2026-12-29T00:06:44.277Z",
     "isUpdate": true
+  },
+  {
+    "urlHash": "cca84762b1cd020d",
+    "sourceUrl": "https://elmercurio.com.ec/cuenca/2026/12/28/rio-tomebamba-caudal-cuenca-crece/",
+    "slug": "2026-12-28-rio-tomebamba-sube-de-nivel-en-cuenca-tras-desborde-del-culebrillas",
+    "normalizedTitle": "Río Tomebamba sube de nivel en Cuenca tras desborde del Culebrillas",
+    "publishedAt": "2026-12-29T00:48:10.000Z",
+    "firstPublishedAt": "2026-12-29T01:24:39.202Z",
+    "summary": "El caudal del Tomebamba aumentó considerablemente la noche del 28 de diciembre, luego de que el río Culebrillas se desbordara en Sayausí."
+  },
+  {
+    "urlHash": "2d8435e009449f11",
+    "sourceUrl": "https://www.tiktok.com/@cuenca360ec/video/7724519209715141909",
+    "slug": "2026-12-28-rio-tomebamba-sube-de-nivel-en-cuenca-tras-desborde-del-culebrillas",
+    "normalizedTitle": "¡ALERTA EN CUENCA! 😱El río Culebrillas se desborda tras una fuerte acumulación de agua en la parte alta de Sayausí, elevando el riesgo de creci...",
+    "publishedAt": "2026-12-29T00:39:39.000Z",
+    "firstPublishedAt": "2026-12-29T01:24:39.876Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "3124a3c82c5dc7c9",
+    "sourceUrl": "https://www.elcomercio.com/actualidad/ecuador/registro-civil-descarta-filtracion-datos-ataque-cibernetico-ecuador/",
+    "slug": "2026-12-27-registro-civil-suspende-emision-de-cedulas-y-pasaportes-en-ecuador-por-ataque",
+    "normalizedTitle": "Registro Civil descarta filtración de datos personales tras ataque cibernético en Ecuador",
+    "publishedAt": "2026-12-28T23:12:33.000Z",
+    "firstPublishedAt": "2026-12-29T01:30:21.586Z",
+    "isUpdate": true
   }
 ]
