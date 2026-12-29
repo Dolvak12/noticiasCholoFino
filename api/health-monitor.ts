@@ -83,10 +83,93 @@ const SUPABASE_HEALTH_PATHS = [
   '/rest/v1/citizen_report_pulses?select=report_id&limit=1',
 ] as const;
 
-let lastSupabaseAlertState: 'ok' | 'down' | null = null;
+const SUPABASE_STATE_PATH = 'data/supabase-monitor-state.json';
 
-export function resetSupabaseMonitorStateForTest(): void {
-  lastSupabaseAlertState = null;
+interface PersistedSupabaseAlertState {
+  alertState: 'ok' | 'down';
+  lastStatus: SupabaseHealthStatus;
+  updatedAt: string;
+}
+
+async function readSupabaseAlertState(
+  githubRepo: string,
+  githubToken?: string
+): Promise<{ state: 'ok' | 'down' | null; sha: string | null; readable: boolean }> {
+  const headers: Record<string, string> = {
+    Accept: 'application/vnd.github+json',
+    'User-Agent': 'CholofinoHealthMonitor/2.0',
+  };
+  if (githubToken) headers.Authorization = `Bearer ${githubToken}`;
+
+  try {
+    const res = await fetch(
+      `https://api.github.com/repos/${githubRepo}/contents/${SUPABASE_STATE_PATH}?ref=main`,
+      { headers, signal: AbortSignal.timeout(5000) }
+    );
+    if (res.status === 404) {
+      return { state: null, sha: null, readable: true };
+    }
+    if (!res.ok) {
+      return { state: null, sha: null, readable: false };
+    }
+    const json = (await res.json()) as { content?: string; sha?: string };
+    if (typeof json.content !== 'string' || !json.content.trim()) {
+      return { state: null, sha: json.sha ?? null, readable: false };
+    }
+    const decoded = Buffer.from(json.content.replace(/\s+/g, ''), 'base64').toString('utf8');
+    const parsed = JSON.parse(decoded) as Partial<PersistedSupabaseAlertState>;
+    if (parsed.alertState === 'ok' || parsed.alertState === 'down') {
+      return { state: parsed.alertState, sha: json.sha ?? null, readable: true };
+    }
+    return { state: null, sha: json.sha ?? null, readable: false };
+  } catch {
+    return { state: null, sha: null, readable: false };
+  }
+}
+
+async function writeSupabaseAlertState(
+  githubRepo: string,
+  githubToken: string | undefined,
+  nextState: 'ok' | 'down',
+  lastStatus: SupabaseHealthStatus,
+  sha: string | null
+): Promise<boolean> {
+  if (!githubToken) return false;
+  const bodyContent =
+    JSON.stringify(
+      {
+        alertState: nextState,
+        lastStatus,
+        updatedAt: new Date().toISOString(),
+      } satisfies PersistedSupabaseAlertState,
+      null,
+      2
+    ) + '\n';
+
+  try {
+    const res = await fetch(
+      `https://api.github.com/repos/${githubRepo}/contents/${SUPABASE_STATE_PATH}`,
+      {
+        method: 'PUT',
+        signal: AbortSignal.timeout(5000),
+        headers: {
+          Accept: 'application/vnd.github+json',
+          Authorization: `Bearer ${githubToken}`,
+          'Content-Type': 'application/json',
+          'User-Agent': 'CholofinoHealthMonitor/2.0',
+        },
+        body: JSON.stringify({
+          message: 'chore(monitor): actualizar estado alerta Supabase [skip ci]',
+          content: Buffer.from(bodyContent, 'utf8').toString('base64'),
+          branch: 'main',
+          ...(sha ? { sha } : {}),
+        }),
+      }
+    );
+    return res.ok;
+  } catch {
+    return false;
+  }
 }
 
 function getSupabaseEnv(): { url: string; serviceKey: string } {
@@ -314,21 +397,31 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
 
   const supabaseEnv = getSupabaseEnv();
   const supabase = await checkSupabase();
+  let supabaseAlertSent = false;
   if (isVercelCronRequest(req.headers)) {
+    const persisted = await readSupabaseAlertState(githubRepo, githubToken);
     if (supabase.status !== 'ok') {
-      if (lastSupabaseAlertState !== 'down') {
-        await sendTelegramAlert(
+      if (!persisted.readable || persisted.state !== 'down') {
+        supabaseAlertSent = await sendTelegramAlert(
           `[Cholofino Monitor] Denuncias sin base de datos (estado: ${supabase.status}). Si está pausada, entra a Supabase, proyecto cholofino-cuenca, y pulsa Resume project.`
         );
-        lastSupabaseAlertState = 'down';
+        if (supabaseAlertSent) {
+          await writeSupabaseAlertState(
+            githubRepo,
+            githubToken,
+            'down',
+            supabase.status,
+            persisted.sha
+          );
+        }
       }
-    } else if (lastSupabaseAlertState === 'down') {
-      await sendTelegramAlert(
+    } else if (persisted.readable && persisted.state === 'down') {
+      supabaseAlertSent = await sendTelegramAlert(
         `[Cholofino Monitor] Denuncias recuperó conexión con Supabase (estado: ok).`
       );
-      lastSupabaseAlertState = 'ok';
-    } else {
-      lastSupabaseAlertState = 'ok';
+      if (supabaseAlertSent) {
+        await writeSupabaseAlertState(githubRepo, githubToken, 'ok', 'ok', persisted.sha);
+      }
     }
   }
 
@@ -382,5 +475,6 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
     outbox: outboxSummary,
     retryHealth,
     alertSent,
+    supabaseAlertSent,
   });
 }
