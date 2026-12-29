@@ -4,7 +4,7 @@ import { resolve } from 'node:path';
 import { describe, it } from 'node:test';
 import type { ArticleFrontmatter } from '@cholofino/shared';
 import { esHechoDuro } from '../editorial/hechosDuros.js';
-import { buildDigestOutro, buildExpressDigestScript, selectTopDigestArticles } from '../generateDigestVideo.js';
+import { buildDigestOutro, buildExpressDigestScript, LETRAS_DEL_RESUMEN, selectTopDigestArticles } from '../generateDigestVideo.js';
 import { cifraDestacada, escenaParaFrase, escenasParaResumen } from '../media/escenaTinta.js';
 import { classifyIncidentDiagramArchetype } from '../media/incidentDiagramGenerator.js';
 import { planearReelDibujado, titularHablado } from '../media/reelDibujado.js';
@@ -66,6 +66,18 @@ describe('Resumen diario con el motor nuevo', () => {
     assert.equal(e('Mayancela: Bomberos rescatan perrita y cachorro atrapados en drenaje').hecho, 'mascota-rescatada');
     assert.equal(e('Cuenca: Cierre vial en la calle Bolívar por el Pase del Niño de San Alfonso').hecho, 'desvio');
     assert.equal(e('Vía Cuenca-Girón-Pasaje: amplían plazo para presentar ofertas').hecho, 'desvio');
+  });
+
+  it('si el video se pasa de unos 20 segundos, el dato queda solo en el texto', () => {
+    // Las tres notas del 27 de diciembre de 2026: el video duró 29,5 segundos y se vio 2,2.
+    const largas = [
+      nota('10:00', 'Vecinos denuncian ruido de discoteca hasta las 03:30 en la avenida Roberto Crespo', 'Hay quejas.', ['Afectación nocturna reportada hasta las 03:30 en el sector de la avenida Roberto Crespo y Alfonso Cordero']),
+      nota('11:00', 'Lucas Mancinelli renovará un año más con Deportivo Cuenca para la temporada 2027', 'Sigue en el club.'),
+      nota('12:00', 'Análisis en Cuenca examina los principales retos y escenarios previstos para el año 2026', 'Hubo un foro.'),
+    ];
+    assert.ok(datoUtil(largas[0]!));
+    assert.deepEqual(buildExpressDigestScript(largas).map((b) => b.dato), ['', '', '']);
+    assert.ok(LETRAS_DEL_RESUMEN <= 360);
   });
 
   it('con muertes no pregunta cuál afecta más', () => {

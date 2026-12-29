@@ -316,12 +316,13 @@ export function composeSocialCaption(
   articleUrl: string,
   hashtagLine: string,
   category?: string,
-  sourceName?: string
+  sourceName?: string,
+  linkInCaption = true
 ): string {
   const sanitized = sanitizeFacebookCaptionAntiSpam(bodyText);
   const cleanBody = ensureContextualEmojisInCaption(sanitized, category);
   const sourceBlock = /📌\s*fuente:/i.test(cleanBody) ? '' : formatExternalSourceLine(sourceName);
-  const commentOnly = process.env.FB_COMMENT_ONLY_LINK === 'true';
+  const commentOnly = !linkInCaption || process.env.FB_COMMENT_ONLY_LINK === 'true';
   const linkBlock =
     !commentOnly && articleUrl && !cleanBody.includes(articleUrl)
       ? `\n\n🔗 Lee esta y más noticias en nuestra web:\n${articleUrl}`
@@ -855,6 +856,8 @@ export interface FacebookVideoPublishInput {
   category?: string;
   zone?: string;
   sourceName?: string;
+  /** false deja el enlace solo en el primer comentario. */
+  linkInCaption?: boolean;
   dryRun: boolean;
 }
 
@@ -968,7 +971,8 @@ export async function publishVideoToFacebookPage(
     input.articleUrl,
     hashtagLine,
     input.category,
-    input.sourceName
+    input.sourceName,
+    input.linkInCaption
   );
   const commentText = buildFirstCommentText(input.title, input.articleUrl);
 

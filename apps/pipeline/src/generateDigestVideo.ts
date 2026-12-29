@@ -109,12 +109,22 @@ function truncateHeadline(text: string, maxChars: number): string {
   return sliced || clean.slice(0, maxChars).trim();
 }
 
+/** Letras que la voz dice en unos 20 segundos: los resúmenes del 24, 26 y 28 de diciembre de 2026 fueron a 17 o 18 por segundo. */
+export const LETRAS_DEL_RESUMEN = 345;
+
+/** Todo lo que dice la voz, en orden. */
+function letrasDelResumen(bloques: ReadonlyArray<{ titular: string; dato: string }>, top3: readonly NotaResumen[]): number {
+  const invitacion = invitacionDenuncias(top3.map((n) => n.title).join('. '), '').voz;
+  return [...bloques.flatMap((b) => [b.titular, b.dato]), invitacion, buildDigestOutro(top3).voz].filter(Boolean).join(' ').length;
+}
+
 /**
- * Un bloque por nota. Solo la primera, la más fuerte, lleva su dato útil; los demás datos van en el texto de Facebook.
- * Los resúmenes de más de 30 segundos se veían unos dos segundos (diciembre de 2026).
+ * Un bloque por nota. Solo la primera, la más fuerte, lleva su dato útil, y solo si el video no pasa de unos 20 segundos.
+ * El dato nunca se pierde: va siempre en el texto de Facebook.
  */
 export function buildExpressDigestScript(top3: readonly NotaResumen[]): Array<{ titular: string; dato: string }> {
-  return top3.slice(0, 3).map((n, i) => ({ titular: `${paraVoz(titularHablado(n.title))}.`, dato: i === 0 && datoUtil(n) ? `${paraVoz(datoUtil(n))}.` : '' }));
+  const bloques = top3.slice(0, 3).map((n, i) => ({ titular: `${paraVoz(titularHablado(n.title))}.`, dato: i === 0 && datoUtil(n) ? `${paraVoz(datoUtil(n))}.` : '' }));
+  return letrasDelResumen(bloques, top3) <= LETRAS_DEL_RESUMEN ? bloques : bloques.map((b) => ({ ...b, dato: '' }));
 }
 
 export function buildDigestOutro(top3: readonly NotaResumen[]): { voz: string; pregunta: string } {
@@ -130,12 +140,24 @@ export function buildExpressDigestHeadline(
   return `⚡ ${lead} · ${NOMBRE_PROGRAMA}`;
 }
 
+/**
+ * La primera línea es lo único que se lee sin tocar "Ver más": va la noticia más fuerte, no un encabezado igual cada noche.
+ * "Cuenca en 60 segundos" se queda en el texto porque así se reconoce si el resumen de hoy ya salió.
+ */
 export function buildExpressDigestDescription(top3: readonly NotaResumen[]): string {
-  const bloques = top3.slice(0, 3).map((n, i) => {
+  const [primera, ...otras] = top3.slice(0, 3);
+  if (!primera) return NOMBRE_PROGRAMA;
+  const conDato = (n: NotaResumen, marca: string) => {
     const dato = datoUtil(n);
-    return `${i + 1}️⃣ ${titularHablado(n.title)}${dato ? `\n${dato}.` : ''}`;
-  });
-  return ['Lo que pasó hoy en Cuenca y Azuay:', '', ...bloques, '', '👇 ¿Pasa algo en tu barrio? Repórtalo en cholofino.com/denuncias'].join('\n');
+    return `${marca}${titularHablado(n.title)}${dato ? `\n${dato}.` : ''}`;
+  };
+  return [
+    conDato(primera, ''),
+    '',
+    ...(otras.length ? ['También hoy en Cuenca y Azuay:', ...otras.map((n) => conDato(n, '▪️ ')), ''] : []),
+    `${NOMBRE_PROGRAMA}, el resumen de Cholofino Noticias. Síguenos para verlo cada noche.`,
+    '¿Pasa algo en tu barrio? Escríbenos por Messenger.',
+  ].join('\n');
 }
 
 export function toDigestDateStr(d = new Date()): string {
@@ -397,6 +419,8 @@ async function main() {
         title: digestTitle,
         description: buildExpressDigestDescription(top3),
         articleUrl: digestArticleUrl,
+        // El enlace va en el primer comentario, no en el texto.
+        linkInCaption: false,
         tags: ['CuencaEn60s', 'Cuenca', 'Azuay', 'Ecuador'],
         dryRun: false,
       });

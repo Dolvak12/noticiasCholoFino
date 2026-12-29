@@ -117,7 +117,10 @@ test('PR #117 · Digest Express ~30s reduce duración verbal, personaliza titula
 
   const desc = buildExpressDigestDescription(top3);
   assert.equal(/Las 3 noticias clave de Cuenca y Ecuador hoy:/i.test(desc), false);
-  assert.ok(desc.includes('cholofino.com/denuncias'));
+  assert.match(desc.split('\n')[0]!, /Molleturo/);
+  assert.doesNotMatch(desc, /Lo que pasó hoy en Cuenca y Azuay|cholofino\.com/);
+  // Así se reconoce si el resumen de hoy ya salió en Facebook.
+  assert.match(desc, /Cuenca en 60 segundos/);
 });
 
 test('PR #117 · paraphraser.ts exige guion ágil de 30-40 palabras que abre con la pregunta de quien mira', () => {
