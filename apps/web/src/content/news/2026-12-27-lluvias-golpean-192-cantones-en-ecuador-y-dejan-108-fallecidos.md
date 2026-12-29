@@ -7,6 +7,7 @@ category: actualidad
 zone: Ecuador
 badge: Lluvias
 publishedAt: 2026-12-27T15:01:48.000Z
+updatedAt: 2026-12-29T21:59:55.784Z
 author: Redacción Cholofino
 sourceName: Metro Ecuador
 sourceUrl: https://www.metroecuador.com.ec/noticias/2026/12/27/las-lluvias-golpean-a-192-cantones-ninguna-provincia-queda-al-margen/
@@ -64,3 +65,7 @@ El balance incluye además 20 cuerpos hídricos desbordados y 24 con tendencia a
 Ante la magnitud de la emergencia, la CAF anunció el 26 de diciembre un financiamiento de USD 185 millones y USD 300.000 en ayuda humanitaria no reembolsable, recursos que estarán disponibles en menos de 30 días. Ecuador mantiene activa la declaratoria de emergencia nacional emitida el pasado 13 de diciembre por un plazo de 90 días.
 
 Por su parte, el Comité Nacional para el Estudio Regional del Fenómeno El Niño advirtió en su reporte del 22 de diciembre sobre una mayor probabilidad de precipitaciones intensas en la Sierra, especialmente en Pichincha, Bolívar, Loja y Azuay, entre el 26 y el 29 de diciembre. La previsión hidrológica mantiene la alerta por caudales superiores a los habituales en la Costa hasta el 4 de enero de 2027.
+
+## Actualización · 16:59
+
+La cifra de fallecidos se elevó a 111 personas. El reporte actual detalla que existen 193.232 afectados y 191.735 damnificados a nivel nacional. (Fuente: [Diario El Universo](https://eluniverso.com/comunidad/ecuador/el-nino-en-ecuador-111-personas-fallecidas-y-dos-extraviadas-se-registran-por-los-eventos-adversos-causados-por-las-lluvias-nota/))

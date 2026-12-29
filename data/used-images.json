@@ -2903,5 +2903,15 @@
     "key": "pixabay:1863880",
     "usedAt": "2026-12-29T19:43:41.400Z",
     "dhash": "3e9a983986116617"
+  },
+  {
+    "key": "ai:2026-12-29-el-hospital-municipal-de-cuenca-atendio-a-20-063-mascotas-en-2026",
+    "usedAt": "2026-12-29T22:05:23.696Z",
+    "dhash": "0c09323232f03000"
+  },
+  {
+    "key": "ai:2026-12-29-cga-traslada-20-perros-de-arca-por-exceso-de-capacidad-en-cuenca:primary-retry",
+    "usedAt": "2026-12-29T22:08:43.471Z",
+    "dhash": "0bceedadcdec2acf"
   }
 ]

@@ -6533,5 +6533,41 @@
     "firstPublishedAt": "2026-12-29T19:44:58.987Z",
     "summary": "Ríos de Cuenca aumentan su caudal y afecta la producción de agua potable",
     "isUpdate": true
+  },
+  {
+    "urlHash": "689409ef972c8b0b",
+    "sourceUrl": "https://elmercurio.com.ec/ultimas-noticias/2026/12/29/localizan-menor-reportado-desaparecido-cuenca/",
+    "slug": "2026-12-29-localizan-a-un-menor-de-edad-reportado-como-desaparecido-en-el-sector-feria-li",
+    "normalizedTitle": "Localizan a un menor de edad reportado como desaparecido en el sector Feria Libre",
+    "publishedAt": "2026-12-29T21:17:25.000Z",
+    "firstPublishedAt": "2026-12-29T21:57:55.216Z",
+    "summary": "El niño fue hallado en buen estado tras un operativo policial activado este martes en Cuenca. Las autoridades confirmaron su entrega a sus familiares."
+  },
+  {
+    "urlHash": "823e4c04374d0671",
+    "sourceUrl": "https://eluniverso.com/comunidad/ecuador/el-nino-en-ecuador-111-personas-fallecidas-y-dos-extraviadas-se-registran-por-los-eventos-adversos-causados-por-las-lluvias-nota/",
+    "slug": "2026-12-27-lluvias-golpean-192-cantones-en-ecuador-y-dejan-108-fallecidos",
+    "normalizedTitle": "El Niño en Ecuador: 111 personas fallecidas y dos extraviadas se registran por los eventos adversos causados por las lluvias",
+    "publishedAt": "2026-12-29T21:41:11.000Z",
+    "firstPublishedAt": "2026-12-29T21:59:55.940Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "950a059018db33aa",
+    "sourceUrl": "https://elnuevotiempo.com/20-063-atenciones-a-mascotas-registra-el-hospital-municipal-de-cuenca/",
+    "slug": "2026-12-29-el-hospital-municipal-de-cuenca-atendio-a-20-063-mascotas-en-2026",
+    "normalizedTitle": "El Hospital Municipal de Cuenca atendió a 20.063 mascotas en 2026",
+    "publishedAt": "2026-12-29T19:32:59.000Z",
+    "firstPublishedAt": "2026-12-29T22:06:18.078Z",
+    "summary": "El Hospital Municipal de la Mascota en Cuenca realizó 20.063 atenciones veterinarias en 2026, incluyendo consultas, vacunaciones y cirugías."
+  },
+  {
+    "urlHash": "c65da0ae632af7df",
+    "sourceUrl": "https://elmercurio.com.ec/cuenca/2026/12/29/cga-dispone-traslado-perros-arca-exceso-capacidad/",
+    "slug": "2026-12-29-cga-traslada-20-perros-de-arca-por-exceso-de-capacidad-en-cuenca",
+    "normalizedTitle": "CGA traslada 20 perros de ARCA por exceso de capacidad en Cuenca",
+    "publishedAt": "2026-12-29T17:17:46.000Z",
+    "firstPublishedAt": "2026-12-29T22:09:27.407Z",
+    "summary": "La Comisión de Gestión Ambiental del Municipio de Cuenca ordenó el traslado de más de 20 perros de la Fundación ARCA a otro refugio. La medida se tomó tras una inspección que evidenció sobrepoblación."
   }
 ]
