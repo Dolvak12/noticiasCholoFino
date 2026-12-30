@@ -6821,5 +6821,41 @@
     "publishedAt": "2026-12-30T16:09:56.000Z",
     "firstPublishedAt": "2026-12-30T17:46:39.485Z",
     "isUpdate": true
+  },
+  {
+    "urlHash": "1159340e8f358b62",
+    "sourceUrl": "https://elmercurio.com.ec/migracion/2026/12/30/piden-ayuda-para-repatriar-cadaver-de-ecuatoriano-fallecido-en-ee-uu-vivia-en-cuenca/",
+    "slug": "2026-12-29-familia-busca-repatriar-a-un-ecuatoriano-fallecido-en-accidente-en-nueva-york",
+    "normalizedTitle": "Familia busca repatriar a un ecuatoriano fallecido en accidente en Nueva York",
+    "publishedAt": "2026-12-30T04:29:00.000Z",
+    "firstPublishedAt": "2026-12-30T18:18:41.183Z",
+    "summary": "Un hombre de 43 años murió tras la caída de un árbol sobre su vehículo en Nanuet. Sus allegados en Cuenca solicitan apoyo económico para el traslado de sus restos."
+  },
+  {
+    "urlHash": "06ef070a8d8df1c6",
+    "sourceUrl": "https://www.metroecuador.com.ec/noticias/2026/12/30/arcsa-clausura-fabrica-de-arrocitos-en-cuenca-por-insalubridad-esto-encontro/",
+    "slug": "2026-12-30-arcsa-clausura-fabrica-de-cereales-en-cuenca-por-condiciones-insalubres",
+    "normalizedTitle": "Arcsa clausura fábrica de “arrocitos” en Cuenca por insalubridad: esto encontró",
+    "publishedAt": "2026-12-30T17:55:52.000Z",
+    "firstPublishedAt": "2026-12-30T18:20:36.033Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "8ff0cb91a49f4454",
+    "sourceUrl": "https://elmercurio.com.ec/ultimas-noticias/2026/12/30/etapa-recuperar-agua-planta-san-pedro-cuenca/",
+    "slug": "2026-12-30-corte-de-agua-en-el-noroccidente-de-cuenca-por-crecida-del-rio-culebrillas",
+    "normalizedTitle": "ETAPA espera recuperar servicio de agua desde la planta de San Pedro la tarde y noche de este miércoles",
+    "publishedAt": "2026-12-30T15:20:27.000Z",
+    "firstPublishedAt": "2026-12-30T18:21:48.412Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "b01b85e02b08cb33",
+    "sourceUrl": "https://ecuadornews.com.ec/2026/12/30/anos-viejos-despiertan-la-creatividad-de-los-barrios/",
+    "slug": "2026-12-24-cuenca-amistad-club-registra-20-barrios-para-el-concurso-de-anos-viejos",
+    "normalizedTitle": "Años viejos despiertan la creatividad de los barrios",
+    "publishedAt": "2026-12-30T07:35:00.000Z",
+    "firstPublishedAt": "2026-12-30T18:35:41.117Z",
+    "isUpdate": true
   }
 ]

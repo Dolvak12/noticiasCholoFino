@@ -7,7 +7,7 @@ category: cultura
 zone: Cuenca
 badge: Cultura
 publishedAt: 2026-12-24T20:22:44+00:00
-updatedAt: 2026-12-29T23:34:02.868Z
+updatedAt: 2026-12-30T18:35:40.532Z
 author: Redacción Cholofino
 sourceName: Diario El Mercurio Cuenca (YouTube)
 sourceUrl: https://www.youtube.com/watch?v=ITV1F8zYyKA&t=0s
@@ -75,3 +75,7 @@ El concurso repartirá USD 8.000 entre cinco ganadores y las inscripciones se ex
 ## Actualización · 18:34
 
 Hasta el martes 29 de diciembre se han registrado 26 barrios inscritos para el concurso, de los cuales 14 se ubican en el centro histórico de Cuenca y podrían visitarse a pie. (Fuente: [Diario El Mercurio · Cuenca](https://elmercurio.com.ec/cuenca/2026/12/29/ruta-anos-viejos-cuenca-2026/))
+
+## Actualización · 13:35
+
+El concurso es organizado conjuntamente por el Amistad Club y la Unión de Periodistas del Azuay. El barrio El Vergel presentará entre 20 y 21 muñecos con la temática 'El Primer Gran Encuentro de Compañeritos', mientras que el barrio Mutualista Azuay N.º 1, en El Cebollar, incluirá una figura de un caballo para que los visitantes puedan tomarse fotografías. (Fuente: [Semanario Ecuador News](https://ecuadornews.com.ec/2026/12/30/anos-viejos-despiertan-la-creatividad-de-los-barrios/))

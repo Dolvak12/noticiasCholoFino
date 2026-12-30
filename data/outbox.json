@@ -1,36 +1,5 @@
 [
   {
-    "slug": "2026-12-26-ecuador-registra-106-fallecidos-y-mas-de-186-000-afectados-por-lluvias-de-el-n",
-    "articleUrl": "https://cholofino.com/noticias/2026-12-26-ecuador-registra-106-fallecidos-y-mas-de-186-000-afectados-por-lluvias-de-el-n/",
-    "sourceUrl": "https://eluniverso.com/comunidad/ecuador/106-personas-fallecidas-y-tres-extraviadas-se-registran-tras-los-eventos-adversos-causados-por-las-lluvias-asociadas-a-el-nino-nota/",
-    "mode": "photo",
-    "title": "Ecuador registra 106 fallecidos y más de 186.000 afectados por lluvias de El Niño",
-    "caption": "🌧️ 106 personas fallecidas preliminarmente y más de 186.000 afectados deja el invierno asociado a El Niño en Ecuador, según el último reporte de Gestión de Riesgos. 🚨 Las provincias de la Costa concentran el mayor impacto con daños en viviendas, vías y cultivos. 💰 Se han activado más de 76.000 bonos de contingencia para las familias damnificadas en 17 provincias. ¿Cómo se atiende la emergencia en tu sector?",
-    "tags": [
-      "clima",
-      "nino-viajero",
-      "gestion de riesgos",
-      "ecuador",
-      "esmeraldas"
-    ],
-    "categoryLabel": "Actualidad",
-    "zone": "Ecuador",
-    "sourceName": "Diario El Universo",
-    "priorityScore": 14,
-    "isBreaking": true,
-    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-26-ecuador-registra-106-fallecidos-y-mas-de-186-000-afectados-por-lluvias-de-el-n-fb.jpg",
-    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-26-ecuador-registra-106-fallecidos-y-mas-de-186-000-afectados-por-lluvias-de-el-n-story.jpg",
-    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-26-ecuador-registra-106-fallecidos-y-mas-de-186-000-afectados-por-lluvias-de-el-n-story.jpg",
-    "id": "2026-12-26-ecuador-registra-106-fallecidos-y-mas-de-186-000-afectados-por-lluvias-de-el-n",
-    "status": "done",
-    "attempts": 2,
-    "createdAt": "2026-12-26T20:14:28.976Z",
-    "updatedAt": "2026-12-26T21:16:49.881Z",
-    "dispatchedAt": "2026-12-26T21:16:48.137Z",
-    "postId": "1540779625777323_122117083833564475",
-    "commentId": "122117083833564475_1841314870411030"
-  },
-  {
     "slug": "2026-12-26-fiscalia-de-oaxaca-vigilara-tres-regiones-por-riesgo-de-injerencia-criminal-en",
     "articleUrl": "https://cholofino.com/noticias/2026-12-26-fiscalia-de-oaxaca-vigilara-tres-regiones-por-riesgo-de-injerencia-criminal-en/",
     "sourceUrl": "https://www.nvinoticias.com/oaxaca/politica/el-crimen-organizado-buscara-candidaturas-en-oaxaca-fiscalia-lanza-alerta/198160",
@@ -1903,5 +1872,34 @@
     "attempts": 0,
     "createdAt": "2026-12-30T17:45:49.379Z",
     "updatedAt": "2026-12-30T17:45:49.379Z"
+  },
+  {
+    "slug": "2026-12-29-familia-busca-repatriar-a-un-ecuatoriano-fallecido-en-accidente-en-nueva-york",
+    "articleUrl": "https://cholofino.com/noticias/2026-12-29-familia-busca-repatriar-a-un-ecuatoriano-fallecido-en-accidente-en-nueva-york/",
+    "sourceUrl": "https://elmercurio.com.ec/migracion/2026/12/30/piden-ayuda-para-repatriar-cadaver-de-ecuatoriano-fallecido-en-ee-uu-vivia-en-cuenca/",
+    "mode": "video",
+    "title": "Familia busca repatriar a un ecuatoriano fallecido en accidente en Nueva York",
+    "caption": "🚨 Familiares de un ciudadano de 43 años fallecido en un accidente en Nueva York solicitan ayuda para repatriar sus restos a Cuenca. 🚧 El siniestro ocurrió el 28 de diciembre tras la caída de un árbol sobre su vehículo. 💰 Para colaborar, se habilitó la cuenta de ahorros 2216649295 del Banco Pichincha a nombre de Alexandra Urbano. ¿Deseas apoyar a esta familia cuencana en este momento difícil?",
+    "tags": [
+      "cuenca",
+      "ecuador",
+      "migrantes"
+    ],
+    "categoryLabel": "Actualidad",
+    "zone": "Cuenca",
+    "sourceName": "El Mercurio",
+    "priorityScore": 11,
+    "isBreaking": false,
+    "breakingOverflowEligible": true,
+    "videoPath": "/app/apps/pipeline/out/videos/2026-12-29-familia-busca-repatriar-a-un-ecuatoriano-fallecido-en-accidente-en-nueva-york.mp4",
+    "nativeVideoUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/videos/2026-12-29-familia-busca-repatriar-a-un-ecuatoriano-fallecido-en-accidente-en-nueva-york.mp4",
+    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-29-familia-busca-repatriar-a-un-ecuatoriano-fallecido-en-accidente-en-nueva-york-fb.jpg",
+    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-29-familia-busca-repatriar-a-un-ecuatoriano-fallecido-en-accidente-en-nueva-york-story.jpg",
+    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-29-familia-busca-repatriar-a-un-ecuatoriano-fallecido-en-accidente-en-nueva-york-story.jpg",
+    "id": "2026-12-29-familia-busca-repatriar-a-un-ecuatoriano-fallecido-en-accidente-en-nueva-york",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-30T18:18:41.284Z",
+    "updatedAt": "2026-12-30T18:18:41.284Z"
   }
 ]
