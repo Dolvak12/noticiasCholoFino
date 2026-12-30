@@ -7,7 +7,7 @@ category: actualidad
 zone: Cuenca
 badge: Emergencia
 publishedAt: 2026-12-30T20:34:19.000Z
-updatedAt: 2026-12-30T20:52:48.882Z
+updatedAt: 2026-12-30T21:38:13.080Z
 author: Redacción Cholofino
 sourceName: Metro Ecuador
 sourceUrl: https://www.metroecuador.com.ec/noticias/2026/12/30/ultima-hora-reportan-accidente-de-una-aeronave-durante-el-aterrizaje-en-cuenca/
@@ -65,3 +65,11 @@ La ciudadanía puede mantenerse al tanto de los canales oficiales para conocer s
 ## Actualización · 15:52
 
 La emergencia se registró pasadas las 15:00 en el sector de la avenida Hurtado de Mendoza y Núñez de Bonilla. La EMOV confirmó el cierre de la circulación vehicular en dicha zona, por lo que se recomienda tomar vías alternas. (Fuente: [Primicias · Sucesos Azuay](https://www.primicias.ec/sucesos/accidente-aeropuerto-cuenca-mariscal-lamar-avioneta-incendio-140610/))
+
+## Actualización · 16:24
+
+Las operaciones aéreas en el aeropuerto Mariscal La Mar han sido suspendidas indefinidamente, por lo que se recomienda a los pasajeros consultar directamente con sus aerolíneas. El gobernador del Azuay, Xavier Bermúdez, confirmó que la aeronave pertenece a la Fuerza Aérea Ecuatoriana y que los heridos están siendo trasladados a casas de salud. (Fuente: [Metro Ecuador](https://www.metroecuador.com.ec/noticias/2026/12/30/aeropuerto-de-cuenca-suspende-operaciones-tras-siniestro-aereo-esto-se-sabe-de-los-heridos/))
+
+## Actualización · 16:38
+
+El Comité de Operaciones de Emergencia (COE) se instaló en la terminal para coordinar la respuesta y evaluar las afectaciones. La circulación vehicular permanece cerrada en la avenida España, Sebastián de Benalcázar, Hurtado de Mendoza y Río Palora, con restricciones en las avenidas del perímetro sur de la cabecera aeroportuaria. La alerta del ECU 911 se recibió a las 15:10 y las personas heridas están siendo trasladadas a distintas casas de salud. (Fuente: [Diario El Comercio](https://www.elcomercio.com/actualidad/avioneta-en-cuenca-aterrizaje-fallido-mariscal-la-mar-2026/))

@@ -7,6 +7,7 @@ category: actualidad
 zone: Cuenca
 badge: Seguridad
 publishedAt: 2026-12-30T15:40:16.000Z
+updatedAt: 2026-12-30T21:33:37.305Z
 author: Redacción Cholofino
 sourceName: Diario El Mercurio · Cuenca
 sourceUrl: https://elmercurio.com.ec/ultimas-noticias/2026/12/30/camaras-policia-detuvo-implicado-robo-jovenes-cuenca/
@@ -64,3 +65,7 @@ La Policía Nacional precisó que el rastreo técnico del teléfono celular roba
 El robo se registró el lunes 28 de diciembre a las 11:46, tras una alerta emitida a los servicios de emergencia. Los dos adolescentes afectados informaron que dos sujetos a bordo de una motocicleta los abordaron y, bajo amenazas, les arrebataron sus teléfonos celulares.
 
 Los agentes del sector de Totoracocha acudieron al sitio para tomar contacto con los menores y recabar las primeras versiones. El caso se mantiene en investigación para esclarecer la identidad del segundo sujeto involucrado en el delito.
+
+## Actualización · 16:33
+
+El aeropuerto Mariscal La Mar suspendió sus operaciones este 30 de diciembre tras el accidente de una avioneta durante el aterrizaje, lo que ha requerido el traslado de heridos a casas de salud. Adicionalmente, el operativo policial contra el robo en el parque Huagrahuma fue registrado bajo el nombre 'Cero Impunidad N.º 42663', mientras que el Decreto Ejecutivo 575 dispone una reducción temporal de la tarifa eléctrica para el 1, 2 y 3 de enero. (Fuente: [Metro Ecuador](https://www.metroecuador.com.ec/noticias/2026/12/30/robaron-celulares-a-dos-adolescentes-en-cuenca-y-el-rastreo-de-uno-llevo-hasta-un-sospechoso/))

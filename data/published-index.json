@@ -6920,5 +6920,50 @@
     "publishedAt": "2026-12-30T20:02:05.000Z",
     "firstPublishedAt": "2026-12-30T20:56:11.185Z",
     "isUpdate": true
+  },
+  {
+    "urlHash": "70bf981d7a3ca863",
+    "sourceUrl": "https://www.metroecuador.com.ec/noticias/2026/12/30/aeropuerto-de-cuenca-suspende-operaciones-tras-siniestro-aereo-esto-se-sabe-de-los-heridos/",
+    "slug": "2026-12-30-aeronave-se-accidenta-en-la-cabecera-sur-del-aeropuerto-mariscal-la-mar-de-cue",
+    "normalizedTitle": "Aeropuerto de Cuenca suspende operaciones tras siniestro aéreo, esto se sabe de los heridos",
+    "publishedAt": "2026-12-30T21:18:11.000Z",
+    "firstPublishedAt": "2026-12-30T21:24:44.640Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "60a1156a3c251b3b",
+    "sourceUrl": "https://www.facebook.com/Azuay24/posts/pfbid0fmstNbHJ7PZwBwJ1ei4Reuv9T1oi5TjF6g7GcVdM1j4UZngKiMPJca6zoGKWDDhil",
+    "slug": "2026-12-30-cuenca-bomberos-controlaron-incendio-en-local-de-comida-rapida-en-el-centro",
+    "normalizedTitle": "Cuenca: Bomberos controlaron incendio en local de comida rápida en el centro",
+    "publishedAt": "2026-12-30T20:20:40.000Z",
+    "firstPublishedAt": "2026-12-30T21:32:53.616Z",
+    "summary": "Un incendio afectó esta tarde un establecimiento de comida rápida en las calles Simón Bolívar y Tomás Ordóñez. Según el reporte preliminar, no existen personas heridas."
+  },
+  {
+    "urlHash": "e8c2e41b2ab735e1",
+    "sourceUrl": "https://www.metroecuador.com.ec/noticias/2026/12/30/robaron-celulares-a-dos-adolescentes-en-cuenca-y-el-rastreo-de-uno-llevo-hasta-un-sospechoso/",
+    "slug": "2026-12-30-cuenca-policia-detuvo-a-un-hombre-por-presunto-robo-a-dos-adolescentes-en-el-p",
+    "normalizedTitle": "Robaron celulares a dos adolescentes en Cuenca y el rastreo de uno llevó hasta un sospechoso",
+    "publishedAt": "2026-12-30T07:15:00.000Z",
+    "firstPublishedAt": "2026-12-30T21:33:37.379Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "0dc72a4309403444",
+    "sourceUrl": "https://t.me/primiciasec/22225",
+    "slug": "2026-12-30-gobernador-confirma-que-avioneta-accidentada-en-cuenca-es-de-la-fae",
+    "normalizedTitle": "Gobernador confirma que avioneta accidentada en Cuenca es de la FAE",
+    "publishedAt": "2026-12-30T21:18:40.000Z",
+    "firstPublishedAt": "2026-12-30T21:37:46.686Z",
+    "summary": "Xavier Bermúdez verificó la propiedad militar de la aeronave que impactó en el Mariscal La Mar. Hay heridos y un incendio controlado."
+  },
+  {
+    "urlHash": "64bdcfea8948fad9",
+    "sourceUrl": "https://www.elcomercio.com/actualidad/avioneta-en-cuenca-aterrizaje-fallido-mariscal-la-mar-2026/",
+    "slug": "2026-12-30-aeronave-se-accidenta-en-la-cabecera-sur-del-aeropuerto-mariscal-la-mar-de-cue",
+    "normalizedTitle": "Avioneta en Cuenca cae tras aterrizaje fallido en el aeropuerto Mariscal La Mar",
+    "publishedAt": "2026-12-30T20:49:13.000Z",
+    "firstPublishedAt": "2026-12-30T21:38:13.093Z",
+    "isUpdate": true
   }
 ]
