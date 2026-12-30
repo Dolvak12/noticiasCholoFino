@@ -37,6 +37,8 @@ mapLon: -79.5147127
 mapImage: https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-30-unos-400-habitantes-de-pucara-continuan-aislados-por-cierres-viales-tras-desli-map.webp
 youtubeVideoId: _XWBXQcELvI
 imageCredit: Ilustración editorial Cholofino · Archivo referencial (cloudflare-flux-2-ref)
+fbPublished: true
+fbPostId: 1540779625777323_122118285309564475
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-30-unos-400-habitantes-de-pucara-continuan-aislados-por-cierres-viales-tras-desli.mp3
 tags:
   - pucará
