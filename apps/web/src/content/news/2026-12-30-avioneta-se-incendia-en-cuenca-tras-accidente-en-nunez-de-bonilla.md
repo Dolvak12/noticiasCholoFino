@@ -35,7 +35,10 @@ mapLon: -78.99132608115157
 mapImage: https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-30-avioneta-se-incendia-en-cuenca-tras-accidente-en-nunez-de-bonilla-map.webp
 youtubeVideoId: nQS3rCp1FFw
 imageCredit: "Mapa sectorial: Núñez de Bonilla y Hurtado de Mendoza (Esri · World Imagery · Hybrid) · Cobertura preventiva sin imágenes sensibles"
+facebookVideoUrl: https://www.facebook.com/reel/1530377015693461/
 nativeVideoUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/videos/2026-12-30-avioneta-se-incendia-en-cuenca-tras-accidente-en-nunez-de-bonilla.mp4
+videoPublished: true
+fbPostId: "1530377015693461"
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-30-avioneta-se-incendia-en-cuenca-tras-accidente-en-nunez-de-bonilla.mp3
 tags:
   - cuenca
