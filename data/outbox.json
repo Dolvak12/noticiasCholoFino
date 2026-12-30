@@ -1,34 +1,5 @@
 [
   {
-    "slug": "2026-12-26-antonio-valencia-recuerda-su-dificil-etapa-en-el-manchester-united-con-louis-v",
-    "articleUrl": "https://cholofino.com/noticias/2026-12-26-antonio-valencia-recuerda-su-dificil-etapa-en-el-manchester-united-con-louis-v/",
-    "sourceUrl": "https://studiofutbol.com.ec/2026/12/25/video-antonio-valencia-sobre-van-gaal-no-me-quedo-una-bonita-experiencia/?utm_source=rss&utm_medium=rss&utm_campaign=video-antonio-valencia-sobre-van-gaal-no-me-quedo-una-bonita-experiencia",
-    "mode": "photo",
-    "title": "Antonio Valencia recuerda su difícil etapa en el Manchester United con Louis van Gaal",
-    "caption": "⚽ El exfutbolista Antonio Valencia recordó los momentos difíciles que vivió bajo la dirección de Louis van Gaal durante sus dos temporadas en el Manchester United. 📉 El exseleccionado tricolor también se refirió a la situación que atravesó su excompañero Ángel Di María. 💬 ¿Recordabas esta etapa del 'Toño' en Inglaterra?",
-    "tags": [
-      "antonio valencia",
-      "manchester united",
-      "louis van gaal",
-      "ecuador",
-      "futbol"
-    ],
-    "categoryLabel": "Deportes",
-    "zone": "Ecuador",
-    "sourceName": "StudioFútbol Ecuador",
-    "priorityScore": 12,
-    "isBreaking": false,
-    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-26-antonio-valencia-recuerda-su-dificil-etapa-en-el-manchester-united-con-louis-v-fb.jpg",
-    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-26-antonio-valencia-recuerda-su-dificil-etapa-en-el-manchester-united-con-louis-v-story.jpg",
-    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-26-antonio-valencia-recuerda-su-dificil-etapa-en-el-manchester-united-con-louis-v-story.jpg",
-    "id": "2026-12-26-antonio-valencia-recuerda-su-dificil-etapa-en-el-manchester-united-con-louis-v",
-    "status": "failed",
-    "attempts": 0,
-    "createdAt": "2026-12-26T02:10:02.177Z",
-    "updatedAt": "2026-12-26T03:09:50.246Z",
-    "lastError": "fuera-del-enfoque"
-  },
-  {
     "slug": "2026-12-26-agenda-cultural-en-cuenca-ofrece-pesebres-y-rutas-teatrales-este-26-y-27-de-di",
     "articleUrl": "https://cholofino.com/noticias/2026-12-26-agenda-cultural-en-cuenca-ofrece-pesebres-y-rutas-teatrales-este-26-y-27-de-di/",
     "sourceUrl": "https://elmercurio.com.ec/cuenca/2026/12/25/que-hacer-cuenca-26-27-diciembre-2026/",
@@ -1906,5 +1877,35 @@
     "attempts": 0,
     "createdAt": "2026-12-30T13:47:08.882Z",
     "updatedAt": "2026-12-30T13:47:08.882Z"
+  },
+  {
+    "slug": "2026-12-30-las-tarifas-de-los-peajes-en-ecuador-subiran-el-11-de-enero-de-2027-conozca-lo",
+    "articleUrl": "https://cholofino.com/noticias/2026-12-30-las-tarifas-de-los-peajes-en-ecuador-subiran-el-11-de-enero-de-2027-conozca-lo/",
+    "sourceUrl": "https://www.elcomercio.com/actualidad/ecuador/nuevas-tarifas-peajes-ecuador-enero-2027/",
+    "mode": "video",
+    "title": "Las tarifas de los peajes en Ecuador subirán el 11 de enero de 2027: conozca los nuevos precios",
+    "caption": "🚧 Las tarifas de los peajes en las estaciones concesionadas de Ecuador subirán al doble desde el 11 de enero de 2027. Los vehículos livianos pasarán de pagar 1 dólar a 2 dólares, según confirmó el Ministerio de Infraestructura y Tecnología. El incremento forma parte del Plan Nacional de Reconstrucción Vial, que contempla una inversión superior a 1 000 millones de dólares tras los daños del fenómeno de El Niño. El Gobierno anunció descuentos de hasta el 75% para usuarios frecuentes y residentes mediante el Plan Vecino y el Plan Paso Frecuente.",
+    "tags": [
+      "ecuador",
+      "peajes",
+      "vialidad",
+      "transporte",
+      "ministerio-de-gobierno"
+    ],
+    "categoryLabel": "Actualidad",
+    "zone": "Ecuador",
+    "sourceName": "Diario El Comercio / Diario La Hora / Confirmado.net / Extra",
+    "priorityScore": 17,
+    "isBreaking": true,
+    "videoPath": "/app/apps/pipeline/out/videos/2026-12-30-las-tarifas-de-los-peajes-en-ecuador-subiran-el-11-de-enero-de-2027-conozca-lo.mp4",
+    "nativeVideoUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/videos/2026-12-30-las-tarifas-de-los-peajes-en-ecuador-subiran-el-11-de-enero-de-2027-conozca-lo.mp4",
+    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-30-las-tarifas-de-los-peajes-en-ecuador-subiran-el-11-de-enero-de-2027-conozca-lo-fb.jpg",
+    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-30-las-tarifas-de-los-peajes-en-ecuador-subiran-el-11-de-enero-de-2027-conozca-lo-story.jpg",
+    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-30-las-tarifas-de-los-peajes-en-ecuador-subiran-el-11-de-enero-de-2027-conozca-lo-story.jpg",
+    "id": "2026-12-30-las-tarifas-de-los-peajes-en-ecuador-subiran-el-11-de-enero-de-2027-conozca-lo",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-30T15:08:17.384Z",
+    "updatedAt": "2026-12-30T15:08:17.384Z"
   }
 ]
