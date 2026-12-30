@@ -12,6 +12,7 @@ import {
   filterSpecificFactTokens,
   hasConflictingLocationAnchor,
 } from '../store/stateStore.js';
+import { uploadVideoToR2IfConfigured } from '../media/r2Storage.js';
 import { uploadVideoToGitHubRelease } from './videoCloudUpload.js';
 
 /**
@@ -1064,7 +1065,9 @@ export async function publishVideoToFacebookPage(
   }
 
   if (zapierVideoWebhook) {
-    const hostedAssetUrl = await uploadVideoToGitHubRelease(input.videoPath);
+    // Primero el almacén propio: los archivos de GitHub dejan de ser públicos si el repositorio se vuelve privado.
+    const hostedAssetUrl =
+      (await uploadVideoToR2IfConfigured(input.videoPath)) ?? (await uploadVideoToGitHubRelease(input.videoPath));
     const zapierRes = await fetch(zapierVideoWebhook, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },

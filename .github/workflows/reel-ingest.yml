@@ -72,7 +72,7 @@ jobs:
         run: |
           npm run validate
           git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config user.email "135841023+Dolvak12@users.noreply.github.com"
           git add apps/web/src/content/news apps/web/public/images/news apps/web/public/audio data/published-index.json data/used-images.json data/outbox.json
           if ! git diff --staged --quiet; then
             git commit -m "feat(reel): publicación desde nube Cholofino"
@@ -99,7 +99,7 @@ jobs:
       - name: Sync Outbox & article social metadata back to Git
         run: |
           git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config user.email "135841023+Dolvak12@users.noreply.github.com"
           git add apps/web/src/content/news data/outbox.json
           if ! git diff --staged --quiet; then
             git commit -m "chore(outbox): actualizar estado social tras Reel en nube"

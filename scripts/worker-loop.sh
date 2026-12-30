@@ -72,8 +72,9 @@ git config merge.cholofino.driver "node /app/scripts/fusionar-estado.mjs %O %A %
 con_limite() { timeout -k 60 "$1" bash /app/scripts/tarea.sh "${@:2}"; }
 
 if [ -n "${GITHUB_TOKEN:-}" ]; then
+  # Con el repositorio privado, Vercel gratis solo publica lo que firma la cuenta dueña (correo privado de GitHub).
   git config user.name "cholofino-worker[bot]"
-  git config user.email "tecnanosolution@gmail.com"
+  git config user.email "135841023+Dolvak12@users.noreply.github.com"
 fi
 
 alert() {

@@ -3,10 +3,20 @@ set -euo pipefail
 
 # Instalador idempotente para VPS Ubuntu 22.04/24.04 (ARM64 Always Free de Oracle Cloud o x86_64)
 # Uso en el servidor (como usuario con sudo):
-#   curl -fsSL https://raw.githubusercontent.com/Dolvak12/noticiasCholoFino/main/scripts/oracle-vps-bootstrap.sh | bash
+#   GITHUB_TOKEN=... bash oracle-vps-bootstrap.sh
+# Con el repositorio privado hace falta la clave, y este archivo se copia a mano al servidor.
 
 REPO_URL="https://github.com/Dolvak12/noticiasCholoFino.git"
 APP_DIR="/opt/cholofino"
+
+# La clave va solo en esta orden: no queda guardada en .git/config.
+con_clave() {
+  if [ -n "${GITHUB_TOKEN:-}" ]; then
+    git -c "http.extraheader=AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GITHUB_TOKEN" | base64 -w 0)" "$@"
+  else
+    git "$@"
+  fi
+}
 
 echo "=== 1/5 Instalando Docker Engine, Compose y Git ==="
 if ! command -v docker >/dev/null 2>&1; then
@@ -31,10 +41,10 @@ echo "=== 3/5 Clonando / actualizando Cholofino en $APP_DIR ==="
 if [ ! -d "$APP_DIR/.git" ]; then
   sudo mkdir -p "$APP_DIR"
   sudo chown -R "$USER":"$USER" "$APP_DIR"
-  git clone "$REPO_URL" "$APP_DIR"
+  con_clave clone "$REPO_URL" "$APP_DIR"
 else
   cd "$APP_DIR"
-  git pull --rebase origin main || true
+  con_clave pull --rebase origin main || true
 fi
 
 cd "$APP_DIR"

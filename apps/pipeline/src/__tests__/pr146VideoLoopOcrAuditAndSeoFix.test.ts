@@ -114,7 +114,9 @@ describe('PR #146 — Lazo cerrado de aprendizaje de vídeo, auditoría OCR y SE
   it('videos/index.astro protege los enlaces /videos/${slug}/ con hasWatchPage', () => {
     const src = readFileSync(resolve(REPO_ROOT, 'apps/web/src/pages/videos/index.astro'), 'utf-8');
     assert.ok(src.includes('hasWatchPage: boolean'));
-    assert.ok(src.includes('hasWatchPage: Boolean(matched.nativeVideoUrl || matched.facebookVideoUrl)'));
+    // La lista sale solo de notas con video propio, que siempre tienen su página.
+    assert.ok(src.includes('if (!art.nativeVideoUrl) continue;'));
+    assert.equal(src.match(/nativeReels\.push\(/g)?.length, 1);
     assert.ok(src.includes('reel.hasWatchPage ? `/videos/${reel.slug}/` : reel.articleHref'));
     assert.ok(src.includes('{reel.hasWatchPage && ('));
   });
