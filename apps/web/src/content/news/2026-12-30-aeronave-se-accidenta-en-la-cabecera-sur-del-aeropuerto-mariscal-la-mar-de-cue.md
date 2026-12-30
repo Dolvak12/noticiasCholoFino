@@ -7,7 +7,7 @@ category: actualidad
 zone: Cuenca
 badge: Emergencia
 publishedAt: 2026-12-30T20:34:19.000Z
-updatedAt: 2026-12-30T22:25:43.563Z
+updatedAt: 2026-12-30T22:47:56.143Z
 author: Redacción Cholofino
 sourceName: Metro Ecuador
 sourceUrl: https://www.metroecuador.com.ec/noticias/2026/12/30/ultima-hora-reportan-accidente-de-una-aeronave-durante-el-aterrizaje-en-cuenca/
@@ -83,3 +83,7 @@ Tres personas fueron trasladadas a casas de salud y al menos dos vehículos resu
 ## Actualización · 17:25
 
 Se confirmó que la aeronave pertenece a la Fuerza Aérea Ecuatoriana y que hay personas heridas trasladadas a casas de salud. La EMOV amplió las restricciones vehiculares a las intersecciones de Gil Ramírez Dávalos y Sebastián de Benalcázar, Sebastián de Benalcázar y avenida España, Núñez de Bonilla y avenida España, y avenida Hurtado de Mendoza y Octav. (Fuente: [Diario La Prensa Riobamba](https://laprensa.com.ec/avioneta-de-la-fae-se-accidenta-en-cuenca/))
+
+## Actualización · 17:47
+
+El avión involucrado fue identificado como un Beechcraft King Air 350i, matrícula FAE-1141, de la Fuerza Aérea Ecuatoriana, según confirmó el gobernador Xavier Bermúdez. El ECU 911 coordinó la movilización de cinco instituciones: Bomberos de Cuenca, Cruz Roja Ecuatoriana, EMOV, Policía Nacional y el Ministerio de Salud Pública. Además, se activaron el Puesto de Mando Unificado y el COE Aeroportuario, con la participación de la alcaldesa Marisol Peñaloza. (Fuente: [Metro Ecuador](https://www.metroecuador.com.ec/noticias/2026/12/30/accidente-aereo-en-cuenca-los-detalles-que-se-conocen-hasta-el-momento/))

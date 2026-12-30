@@ -7,7 +7,7 @@ category: politica
 zone: Ecuador
 badge: Turismo
 publishedAt: 2026-12-30T20:20:50.000Z
-updatedAt: 2026-12-30T20:56:11.176Z
+updatedAt: 2026-12-30T23:00:22.511Z
 author: Redacción Cholofino
 sourceName: Metro Ecuador / Primicias
 sourceUrl: https://www.metroecuador.com.ec/noticias/2026/12/30/iva-bajara-al-8-para-servicios-turisticos-durante-el-feriado-de-ano-nuevo-2027-en-ecuador/
@@ -67,3 +67,7 @@ La disposición entrará en vigor inmediatamente tras su publicación en el Regi
 ## Actualización · 15:56
 
 La medida reduce la tarifa desde el 15% habitual, aclarando que el decreto utiliza el 13% como referencia legal y fija un tope máximo del 15%. Además, se especificó que la aplicación del beneficio requiere un dictamen favorable previo del Ministerio de Desarrollo Económico y Productivo. (Fuente: [Diario El Comercio](https://www.elcomercio.com/actualidad/negocios/hoteles-restaurantes-iva-8-turismo-feriado-ano-nuevo-2027-2026/))
+
+## Actualización · 18:00
+
+El comunicado de Metro Ecuador fue publicado a las 15:34 hrs del 30 de diciembre 2026 y está firmado por la periodista Adela Araujo. (Fuente: [Metro Ecuador](https://www.metroecuador.com.ec/tags/ultimas-noticias/))

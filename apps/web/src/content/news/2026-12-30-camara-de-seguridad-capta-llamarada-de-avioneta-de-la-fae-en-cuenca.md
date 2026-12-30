@@ -7,7 +7,7 @@ category: actualidad
 zone: Cuenca
 badge: Emergencia
 publishedAt: 2026-12-30T21:05:43.000Z
-updatedAt: 2026-12-30T22:13:12.580Z
+updatedAt: 2026-12-30T22:52:08.319Z
 author: Redacción Cholofino
 sourceName: Metro Ecuador
 sourceUrl: https://www.metroecuador.com.ec/noticias/2026/12/30/captan-el-momento-del-accidente-de-la-fuerza-aerea-ecuatoriana-en-cuenca/
@@ -76,3 +76,7 @@ La identidad de los ocupantes y las causas del accidente permanecen bajo investi
 ## Actualización · 17:13
 
 Las operaciones aéreas en la terminal del aeropuerto Mariscal La Mar fueron suspendidas durante la tarde. El ECU 911 registró la alerta a las 15:10 y se mencionó la intersección de Sebastián de Benalcázar con Hurtado de Mendoza como posible punto del accidente. Además, una adulta mayor falleció en el aeropuerto tras una descompensación médica previa al vuelo a Guayaquil. (Fuente: [El Diario Ecuador](https://www.eldiario.ec/lamarea/avioneta-vinculada-a-la-fae-protagonizo-un-accidente-aereo-en-el-aeropuerto-de-cuenca-30122026/))
+
+## Actualización · 17:52
+
+Una mujer mayor falleció en el aeropuerto de Cuenca este domingo tras una descompensación médica previa al despegue de su vuelo a Guayaquil. (Fuente: [El Diario Ecuador](https://www.eldiario.ec/ecuador/avioneta-vinculada-a-la-fae-protagonizo-un-accidente-aereo-en-el-aeropuerto-de-cuenca-30122026/))
