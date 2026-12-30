@@ -33,7 +33,10 @@ factBox:
     value: En análisis legislativo
 citizenImpact: Los propietarios de predios ubicados en zonas de alta susceptibilidad a deslizamientos deberán cumplir con la revisión técnica previa, trámites de recategorización y permisos de movimientos de tierra antes de avanzar con sus proyectos de construcción.
 imageCredit: "Foto: gregroose (Pixabay) · Archivo visual Cholofino"
+facebookVideoUrl: https://www.facebook.com/reel/1853383002604968/
 nativeVideoUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/videos/2026-12-30-concejo-cantonal-de-cuenca-analiza-actualizar-mapas-de-riesgos-para-nuevas-con.mp4
+videoPublished: true
+fbPostId: "1853383002604968"
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-30-concejo-cantonal-de-cuenca-analiza-actualizar-mapas-de-riesgos-para-nuevas-con.mp3
 tags:
   - cuenca

@@ -1870,10 +1870,14 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-30-concejo-cantonal-de-cuenca-analiza-actualizar-mapas-de-riesgos-para-nuevas-con-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-30-concejo-cantonal-de-cuenca-analiza-actualizar-mapas-de-riesgos-para-nuevas-con-story.jpg",
     "id": "2026-12-30-concejo-cantonal-de-cuenca-analiza-actualizar-mapas-de-riesgos-para-nuevas-con",
-    "status": "pending",
-    "attempts": 0,
+    "status": "posted_needs_story",
+    "attempts": 1,
     "createdAt": "2026-12-30T11:44:05.197Z",
-    "updatedAt": "2026-12-30T11:44:05.197Z"
+    "updatedAt": "2026-12-30T12:52:10.124Z",
+    "dispatchedAt": "2026-12-30T12:52:34.488Z",
+    "postId": "1853383002604968",
+    "videoUrl": "https://www.facebook.com/reel/1853383002604968/",
+    "commentId": "1853383002604968_998418419815181"
   },
   {
     "slug": "2026-12-30-cuenca-reune-donaciones-y-atiende-a-familias-tras-desbordamiento-del-rio-culeb",
