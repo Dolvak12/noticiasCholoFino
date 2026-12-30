@@ -1842,14 +1842,15 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-30-concejo-cantonal-de-cuenca-analiza-actualizar-mapas-de-riesgos-para-nuevas-con-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-30-concejo-cantonal-de-cuenca-analiza-actualizar-mapas-de-riesgos-para-nuevas-con-story.jpg",
     "id": "2026-12-30-concejo-cantonal-de-cuenca-analiza-actualizar-mapas-de-riesgos-para-nuevas-con",
-    "status": "posted_needs_story",
-    "attempts": 1,
+    "status": "done",
+    "attempts": 2,
     "createdAt": "2026-12-30T11:44:05.197Z",
-    "updatedAt": "2026-12-30T12:52:10.124Z",
+    "updatedAt": "2026-12-30T13:20:09.534Z",
     "dispatchedAt": "2026-12-30T12:52:34.488Z",
     "postId": "1853383002604968",
     "videoUrl": "https://www.facebook.com/reel/1853383002604968/",
-    "commentId": "1853383002604968_998418419815181"
+    "commentId": "1853383002604968_998418419815181",
+    "storyId": "1523846419706846"
   },
   {
     "slug": "2026-12-30-cuenca-reune-donaciones-y-atiende-a-familias-tras-desbordamiento-del-rio-culeb",
@@ -1879,7 +1880,8 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-30T12:33:25.628Z",
-    "updatedAt": "2026-12-30T12:33:25.628Z"
+    "updatedAt": "2026-12-30T13:20:10.008Z",
+    "lastError": "cooldown-local-27.6m"
   },
   {
     "slug": "2026-12-30-ruben-calle-detalla-los-pendientes-del-sistema-judicial-en-azuay-para-2026",
@@ -1906,6 +1908,7 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-30T13:15:47.880Z",
-    "updatedAt": "2026-12-30T13:15:47.880Z"
+    "updatedAt": "2026-12-30T13:20:09.823Z",
+    "lastError": "cooldown-local-27.6m"
   }
 ]
