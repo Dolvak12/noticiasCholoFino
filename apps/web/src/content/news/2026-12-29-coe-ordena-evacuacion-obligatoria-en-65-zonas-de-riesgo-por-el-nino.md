@@ -7,6 +7,7 @@ category: actualidad
 zone: Ecuador
 badge: Emergencia
 publishedAt: 2026-12-29T22:17:28.000Z
+updatedAt: 2026-12-30T04:39:32.212Z
 author: Redacción Cholofino
 sourceName: Diario El Universo
 sourceUrl: https://eluniverso.com/politica/ejecutivo/daniel-noboa-lidero-sesion-del-coe-nacional-y-se-insta-a-municipios-a-evacuar-a-poblacion-en-65-zonas-de-riesgo-en-el-pais-nota/
@@ -68,3 +69,7 @@ El MIT amplió sus intervenciones en Esmeraldas y coordinó el traslado de maqui
 Según el reporte oficial, se han entregado 79.000 bonos de contingencia con una inversión de $25 millones por 523 eventos adversos. Sin embargo, el proceso de levantamiento de fichas por parte de los municipios demora en promedio 18 días.
 
 Luque señaló que una vez completada la información, el pago se realiza en un solo día. El Gobierno nacional está brindando apoyo a los GAD para reducir estos tiempos administrativos y agilizar la entrega de los recursos a las familias afectadas.
+
+## Actualización · 23:39
+
+El COE Nacional mantiene activas ocho mesas técnicas de trabajo, entre ellas una auxiliar de seguridad alimentaria liderada por la vicepresidenta María José Pinto. Además, se precisó que las zonas de riesgo incluyen a las provincias de Cañar, Morona Santiago y Zamora Chinchipe, sumándose a las ya conocidas. (Fuente: [Diario Extra Ecuador](https://www.extra.ec/noticia/ecuador/coe-nacional-dispone-evacuaciones-preventivas-ecuador-son-provincias-riesgo-172264.html))

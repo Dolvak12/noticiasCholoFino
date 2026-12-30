@@ -6668,5 +6668,23 @@
     "publishedAt": "2026-12-29T13:07:00.000Z",
     "firstPublishedAt": "2026-12-30T03:04:55.095Z",
     "isUpdate": true
+  },
+  {
+    "urlHash": "94930a6c25bc814b",
+    "sourceUrl": "https://www.extra.ec/noticia/ecuador/coe-nacional-dispone-evacuaciones-preventivas-ecuador-son-provincias-riesgo-172264.html",
+    "slug": "2026-12-29-coe-ordena-evacuacion-obligatoria-en-65-zonas-de-riesgo-por-el-nino",
+    "normalizedTitle": "COE Nacional dispone evacuaciones preventivas en Ecuador: estas son las provincias en riesgo",
+    "publishedAt": "2026-12-30T00:44:52.000Z",
+    "firstPublishedAt": "2026-12-30T04:39:32.490Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "c775aac144d111d3",
+    "sourceUrl": "https://eluniverso.com/comunidad/ecuador/pronostico-del-clima-en-ecuador-para-este-miercoles-30-de-diciembre-lluvias-fuertes-en-ocho-provincias-y-radiacion-uv-de-hasta-10-nota/",
+    "slug": "2026-12-27-inamhi-advierte-lluvias-fuertes-en-canar-el-oro-y-loja-este-27-de-diciembre",
+    "normalizedTitle": "Pronóstico del clima en Ecuador para este miércoles 30 de diciembre: lluvias fuertes en ocho provincias y radiación UV de hasta 10",
+    "publishedAt": "2026-12-30T03:46:23.000Z",
+    "firstPublishedAt": "2026-12-30T04:41:45.919Z",
+    "isUpdate": true
   }
 ]
