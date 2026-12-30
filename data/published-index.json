@@ -7244,5 +7244,68 @@
     "publishedAt": "2026-12-30T22:59:11.000Z",
     "firstPublishedAt": "2026-12-30T23:28:55.894Z",
     "summary": "La Dirección Nacional de Control de Tránsito activó la Estrategia Operacional 3D con cobertura del 82% en vías estatales. El operativo busca reducir la siniestralidad durante el feriado."
+  },
+  {
+    "urlHash": "d786960a4d056728",
+    "sourceUrl": "https://www.metroecuador.com.ec/noticias/2026/12/30/aeropuerto-de-cuenca-sigue-cerrado-tras-accidente-de-la-fae-aerolineas-deberan-reprogramar-los-vuelos-afectados/",
+    "slug": "2026-12-30-camara-de-seguridad-capta-llamarada-de-avioneta-de-la-fae-en-cuenca",
+    "normalizedTitle": "Aeropuerto de Cuenca sigue cerrado tras accidente de la FAE: aerolíneas deberán reprogramar los vuelos afectados",
+    "publishedAt": "2026-12-30T23:33:39.000Z",
+    "firstPublishedAt": "2026-12-30T23:41:41.388Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "a546e6db249bdee4",
+    "sourceUrl": "https://eluniverso.com/comunidad/ecuador/la-aeronave-se-declaro-en-emergencia-por-la-perdida-total-de-controles-de-vuelo-dice-municipio-de-cuenca-tras-accidente-nota/",
+    "slug": "2026-12-30-municipio-de-cuenca-avion-de-la-fae-perdio-controles-de-vuelo-antes-de-estrell",
+    "normalizedTitle": "Municipio de Cuenca: Avión de la FAE perdió controles de vuelo antes de estrellarse",
+    "publishedAt": "2026-12-30T23:30:50.000Z",
+    "firstPublishedAt": "2026-12-30T23:43:45.304Z",
+    "summary": "La autoridad local precisó que el Beechcraft King Air 350i se declaró en emergencia por falla total de controles. El aeropuerto Mariscal La Mar queda cerrado para todo tipo de operaciones."
+  },
+  {
+    "urlHash": "d3de05642d0f4043",
+    "sourceUrl": "https://www.msn.com/es-co/noticias/other/accidente-a%C3%A9reo-en-cuenca-moviliza-a-organismos-de-emergencia-en-ecuador/ar-AA2kD7XT",
+    "slug": "2026-12-30-camara-de-seguridad-capta-llamarada-de-avioneta-de-la-fae-en-cuenca",
+    "normalizedTitle": "Accidente aéreo en Cuenca moviliza a organismos de emergencia en Ecuador",
+    "publishedAt": "2026-12-30T13:45:10.000Z",
+    "firstPublishedAt": "2026-12-30T23:43:48.976Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "21e7d2252104f330",
+    "sourceUrl": "https://www.msn.com/es-co/noticias/mundo/avioneta-militar-se-estrell%C3%B3-en-cuenca-ecuador-hay-heridos-y-el-aeropuerto-est%C3%A1-cerrado/ar-AA2kDd8A",
+    "slug": "2026-12-30-aeronave-se-accidenta-en-la-cabecera-sur-del-aeropuerto-mariscal-la-mar-de-cue",
+    "normalizedTitle": "Avioneta militar se estrelló en Cuenca, Ecuador: hay heridos y el aeropuerto está cerrado",
+    "publishedAt": "2026-12-30T15:06:12.000Z",
+    "firstPublishedAt": "2026-12-30T23:43:54.628Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "f9ec17197a904880",
+    "sourceUrl": "https://eldeber.com.bo/mundo/avioneta-fuerzas-armadas-ecuador-estrella-sur-pais-deja-heridos_1798669993",
+    "slug": "2026-12-30-aeronave-se-accidenta-en-la-cabecera-sur-del-aeropuerto-mariscal-la-mar-de-cue",
+    "normalizedTitle": "Avioneta de las Fuerzas Armadas de Ecuador se estrella en el sur del país y deja heridos",
+    "publishedAt": "2026-12-30T14:32:00.000Z",
+    "firstPublishedAt": "2026-12-30T23:43:57.556Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "4271f2f9e953e9dd",
+    "sourceUrl": "https://www.msn.com/es-co/noticias/mundo/accidente-a%C3%A9reo-en-cuenca-moviliza-a-organismos-de-emergencia-en-ecuador/ar-AA2kD7XT",
+    "slug": "2026-12-30-camara-de-seguridad-capta-llamarada-de-avioneta-de-la-fae-en-cuenca",
+    "normalizedTitle": "Accidente aéreo en Cuenca moviliza a organismos de emergencia en Ecuador",
+    "publishedAt": "2026-12-30T13:45:10.000Z",
+    "firstPublishedAt": "2026-12-30T23:43:58.589Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "4346143d8f99dd66",
+    "sourceUrl": "https://www.critica.com.pa/mundo/avioneta-militar-de-ecuador-se-estrella-en-el-sur-y-deja-varios-heridos-522664",
+    "slug": "2026-12-30-aeronave-se-accidenta-en-la-cabecera-sur-del-aeropuerto-mariscal-la-mar-de-cue",
+    "normalizedTitle": "Avioneta militar de Ecuador se estrella en el sur y deja varios heridos",
+    "publishedAt": "2026-12-30T09:54:00.000Z",
+    "firstPublishedAt": "2026-12-30T23:44:02.109Z",
+    "isUpdate": true
   }
 ]

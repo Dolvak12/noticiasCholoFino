@@ -1,34 +1,5 @@
 [
   {
-    "slug": "2026-12-26-socavon-en-el-kilometro-30-de-la-via-granda-centeno-en-molleturo-pone-en-riesg",
-    "articleUrl": "https://cholofino.com/noticias/2026-12-26-socavon-en-el-kilometro-30-de-la-via-granda-centeno-en-molleturo-pone-en-riesg/",
-    "sourceUrl": "https://www.youtube.com/watch?v=gbGuVlQjYUo&t=0s",
-    "mode": "photo",
-    "title": "Socavón en el kilómetro 30 de la vía Granda Centeno en Molleturo pone en riesgo la ruta alterna",
-    "caption": "🚧 Las intensas lluvias provocaron un socavón en el kilómetro 30 de la vía Granda Centeno, sector Guamal, en Molleturo. 🌧️ La erosión amenaza la mesa de rodadura y pone en riesgo la conectividad de esta ruta alterna interprovincial. ⚠️ Comuneros solicitan la intervención urgente de las autoridades. ¿Transitas habitualmente por esta zona?",
-    "tags": [
-      "cuenca",
-      "molleturo",
-      "vialidad",
-      "clima",
-      "azuay"
-    ],
-    "categoryLabel": "Actualidad",
-    "zone": "Cuenca",
-    "sourceName": "W Radio Cuenca (YouTube)",
-    "priorityScore": 17,
-    "isBreaking": false,
-    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-26-socavon-en-el-kilometro-30-de-la-via-granda-centeno-en-molleturo-pone-en-riesg-fb.jpg",
-    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-26-socavon-en-el-kilometro-30-de-la-via-granda-centeno-en-molleturo-pone-en-riesg-story.jpg",
-    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-26-socavon-en-el-kilometro-30-de-la-via-granda-centeno-en-molleturo-pone-en-riesg-story.jpg",
-    "id": "2026-12-26-socavon-en-el-kilometro-30-de-la-via-granda-centeno-en-molleturo-pone-en-riesg",
-    "status": "failed",
-    "attempts": 0,
-    "createdAt": "2026-12-27T03:21:16.973Z",
-    "updatedAt": "2026-12-27T14:07:06.518Z",
-    "lastError": "expired-stale-prev-day"
-  },
-  {
     "slug": "2026-12-26-gobierno-y-onu-habilitan-plataforma-digital-para-donaciones-desde-usd-15-por-f",
     "articleUrl": "https://cholofino.com/noticias/2026-12-26-gobierno-y-onu-habilitan-plataforma-digital-para-donaciones-desde-usd-15-por-f/",
     "sourceUrl": "https://eluniverso.com/comunidad/ecuador/portal-web-recepta-donaciones-de-alimentos-desde-15-para-familias-damnificadas-por-el-fenomeno-de-el-nino-nota/",
@@ -1898,5 +1869,34 @@
     "createdAt": "2026-12-30T23:28:55.987Z",
     "updatedAt": "2026-12-30T23:33:33.841Z",
     "lastError": "cooldown-local-29.9m"
+  },
+  {
+    "slug": "2026-12-30-municipio-de-cuenca-avion-de-la-fae-perdio-controles-de-vuelo-antes-de-estrell",
+    "articleUrl": "https://cholofino.com/noticias/2026-12-30-municipio-de-cuenca-avion-de-la-fae-perdio-controles-de-vuelo-antes-de-estrell/",
+    "sourceUrl": "https://eluniverso.com/comunidad/ecuador/la-aeronave-se-declaro-en-emergencia-por-la-perdida-total-de-controles-de-vuelo-dice-municipio-de-cuenca-tras-accidente-nota/",
+    "mode": "photo",
+    "title": "Municipio de Cuenca: Avión de la FAE perdió controles de vuelo antes de estrellarse",
+    "caption": "🚨 El Aeropuerto Mariscal La Mar está CERRADO. 🛫 El Municipio de Cuenca confirmó que un avión de la FAE perdió el control total antes de estrellarse contra un inmueble. 📍 El incidente ocurrió en la cabecera sur pasadas las 15:00. No hay vuelos comerciales ni privados por el momento. ¿Tenías vuelo programado para hoy?",
+    "tags": [
+      "cuenca",
+      "aeropuerto",
+      "accidente de transito",
+      "fuerza-aerea",
+      "mariscal-la-mar"
+    ],
+    "categoryLabel": "Actualidad",
+    "zone": "Cuenca",
+    "sourceName": "Diario El Universo",
+    "priorityScore": 17,
+    "isBreaking": true,
+    "breakingOverflowEligible": true,
+    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-30-municipio-de-cuenca-avion-de-la-fae-perdio-controles-de-vuelo-antes-de-estrell-fb.jpg",
+    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-30-municipio-de-cuenca-avion-de-la-fae-perdio-controles-de-vuelo-antes-de-estrell-story.jpg",
+    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-30-municipio-de-cuenca-avion-de-la-fae-perdio-controles-de-vuelo-antes-de-estrell-story.jpg",
+    "id": "2026-12-30-municipio-de-cuenca-avion-de-la-fae-perdio-controles-de-vuelo-antes-de-estrell",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-30T23:43:45.379Z",
+    "updatedAt": "2026-12-30T23:43:45.379Z"
   }
 ]
