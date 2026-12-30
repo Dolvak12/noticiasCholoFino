@@ -1811,7 +1811,8 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-30T13:47:08.882Z",
-    "updatedAt": "2026-12-30T13:47:08.882Z"
+    "updatedAt": "2026-12-30T16:20:12.574Z",
+    "lastError": "cooldown-local-30.3m"
   },
   {
     "slug": "2026-12-30-las-tarifas-de-los-peajes-en-ecuador-subiran-el-11-de-enero-de-2027-conozca-lo",
@@ -1838,10 +1839,15 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-30-las-tarifas-de-los-peajes-en-ecuador-subiran-el-11-de-enero-de-2027-conozca-lo-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-30-las-tarifas-de-los-peajes-en-ecuador-subiran-el-11-de-enero-de-2027-conozca-lo-story.jpg",
     "id": "2026-12-30-las-tarifas-de-los-peajes-en-ecuador-subiran-el-11-de-enero-de-2027-conozca-lo",
-    "status": "pending",
-    "attempts": 0,
+    "status": "posted_needs_story",
+    "attempts": 1,
     "createdAt": "2026-12-30T15:08:17.384Z",
-    "updatedAt": "2026-12-30T15:08:17.384Z"
+    "updatedAt": "2026-12-30T16:50:21.135Z",
+    "lastError": "cooldown-local-30.3m",
+    "dispatchedAt": "2026-12-30T16:50:44.744Z",
+    "postId": "1216448634339161",
+    "videoUrl": "https://www.facebook.com/reel/1216448634339161/",
+    "commentId": "1216448634339161_1924173622269978"
   },
   {
     "slug": "2026-12-30-unos-400-habitantes-de-pucara-continuan-aislados-por-cierres-viales-tras-desli",
@@ -1901,6 +1907,7 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-30T15:43:43.476Z",
-    "updatedAt": "2026-12-30T15:43:43.476Z"
+    "updatedAt": "2026-12-30T16:20:12.492Z",
+    "lastError": "cooldown-local-30.3m"
   }
 ]

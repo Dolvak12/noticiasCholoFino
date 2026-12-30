@@ -41,7 +41,10 @@ additionalSources:
   - name: Extra
     url: https://www.extra.ec/noticia/economia/peajes-ecuador-subiran-doble-11-enero-2027-asi-quedan-tarifas-172271.html
 imageCredit: "Foto: Daniel Noboa (Wikipedia / Wikimedia Commons) · Fuente informativa: Diario El Comercio / Diario La Hora / Confirmado.net / Extra"
+facebookVideoUrl: https://www.facebook.com/reel/1216448634339161/
 nativeVideoUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/videos/2026-12-30-las-tarifas-de-los-peajes-en-ecuador-subiran-el-11-de-enero-de-2027-conozca-lo.mp4
+videoPublished: true
+fbPostId: "1216448634339161"
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-30-las-tarifas-de-los-peajes-en-ecuador-subiran-el-11-de-enero-de-2027-conozca-lo.mp3
 tags:
   - ecuador
