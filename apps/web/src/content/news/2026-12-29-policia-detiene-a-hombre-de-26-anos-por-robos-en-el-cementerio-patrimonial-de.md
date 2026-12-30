@@ -36,7 +36,10 @@ mapLat: -2.8974072
 mapLon: -79.0041726
 mapImage: https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-29-policia-detiene-a-hombre-de-26-anos-por-robos-en-el-cementerio-patrimonial-de-map.webp
 imageCredit: "Mapa sectorial: Cuenca, Azuay (Esri · World Imagery · Hybrid) · Cobertura preventiva sin imágenes sensibles · Fuente: Diario El Mercurio · Cuenca"
+facebookVideoUrl: https://www.facebook.com/reel/1853623755759337/
 nativeVideoUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/videos/2026-12-29-policia-detiene-a-hombre-de-26-anos-por-robos-en-el-cementerio-patrimonial-de.mp4
+videoPublished: true
+fbPostId: "1853623755759337"
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-29-policia-detiene-a-hombre-de-26-anos-por-robos-en-el-cementerio-patrimonial-de.mp3
 tags:
   - cuenca

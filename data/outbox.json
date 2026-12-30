@@ -1370,11 +1370,11 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-29-cuenca-evalua-freno-a-edificaciones-en-altura-y-registra-70-de-obras-informale-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-29-cuenca-evalua-freno-a-edificaciones-en-altura-y-registra-70-de-obras-informale-story.jpg",
     "id": "2026-12-29-cuenca-evalua-freno-a-edificaciones-en-altura-y-registra-70-de-obras-informale",
-    "status": "pending",
+    "status": "failed",
     "attempts": 0,
     "createdAt": "2026-12-29T13:17:35.332Z",
-    "updatedAt": "2026-12-29T13:21:16.078Z",
-    "lastError": "cooldown-local-30.6m"
+    "updatedAt": "2026-12-30T01:23:41.889Z",
+    "lastError": "expired-over-12h"
   },
   {
     "slug": "2026-12-29-cuenca-despide-el-2026-entre-la-crisis-de-la-cooperativa-crea-y-el-desorden-ur",
@@ -1832,10 +1832,10 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-29-isaac-alvarez-lleva-el-robot-da-vinci-a-cuenca-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-29-isaac-alvarez-lleva-el-robot-da-vinci-a-cuenca-story.jpg",
     "id": "2026-12-29-isaac-alvarez-lleva-el-robot-da-vinci-a-cuenca",
-    "status": "posted_needs_story",
-    "attempts": 1,
+    "status": "done",
+    "attempts": 2,
     "createdAt": "2026-12-29T23:54:08.587Z",
-    "updatedAt": "2026-12-30T00:44:55.186Z",
+    "updatedAt": "2026-12-30T01:22:28.189Z",
     "dispatchedAt": "2026-12-30T00:45:19.007Z",
     "postId": "1655993499040280",
     "videoUrl": "https://www.facebook.com/reel/1655993499040280/",
@@ -1894,9 +1894,13 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-29-policia-detiene-a-hombre-de-26-anos-por-robos-en-el-cementerio-patrimonial-de-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-29-policia-detiene-a-hombre-de-26-anos-por-robos-en-el-cementerio-patrimonial-de-story.jpg",
     "id": "2026-12-29-policia-detiene-a-hombre-de-26-anos-por-robos-en-el-cementerio-patrimonial-de",
-    "status": "pending",
-    "attempts": 0,
+    "status": "posted_needs_story",
+    "attempts": 1,
     "createdAt": "2026-12-30T01:04:22.077Z",
-    "updatedAt": "2026-12-30T01:04:22.077Z"
+    "updatedAt": "2026-12-30T01:23:17.830Z",
+    "dispatchedAt": "2026-12-30T01:23:41.149Z",
+    "postId": "1853623755759337",
+    "videoUrl": "https://www.facebook.com/reel/1853623755759337/",
+    "commentId": "1853623755759337_3036406630045794"
   }
 ]
