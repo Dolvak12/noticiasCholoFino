@@ -34,6 +34,8 @@ factBox:
     value: 29 ago - 29 dic 2026
 citizenImpact: El Estado de Emergencia Nacional, vigente desde el 13 de diciembre por 90 días, mantiene activas las medidas de respuesta en todo el país.
 imageCredit: "Placa de alerta ciudadana Cholofino · Fuente: Teleamazonas"
+fbPublished: true
+fbPostId: 1540779625777323_122118190545564475
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-29-el-nino-deja-111-muertos-y-385-000-afectados-en-ecuador-segun-senagrid.mp3
 tags:
   - ecuador

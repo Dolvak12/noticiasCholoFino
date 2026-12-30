@@ -1553,11 +1553,11 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-29-cuenca-recomendaciones-para-proteger-a-las-mascotas-del-ruido-de-la-pirotecnia-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-29-cuenca-recomendaciones-para-proteger-a-las-mascotas-del-ruido-de-la-pirotecnia-story.jpg",
     "id": "2026-12-29-cuenca-recomendaciones-para-proteger-a-las-mascotas-del-ruido-de-la-pirotecnia",
-    "status": "pending",
+    "status": "failed",
     "attempts": 0,
     "createdAt": "2026-12-29T18:07:37.781Z",
-    "updatedAt": "2026-12-29T18:17:33.474Z",
-    "lastError": "cooldown-local-47.3m"
+    "updatedAt": "2026-12-30T11:23:42.701Z",
+    "lastError": "expired-stale-prev-day"
   },
   {
     "slug": "2026-12-29-dos-asaltos-a-mano-armada-en-cuenca-fueron-registrados-por-camaras-de-segurida",
@@ -1650,11 +1650,11 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-29-municipio-de-cuenca-investiga-anomalias-en-contratos-culturales-por-200-000-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-29-municipio-de-cuenca-investiga-anomalias-en-contratos-culturales-por-200-000-story.jpg",
     "id": "2026-12-29-municipio-de-cuenca-investiga-anomalias-en-contratos-culturales-por-200-000",
-    "status": "pending",
+    "status": "failed",
     "attempts": 0,
     "createdAt": "2026-12-29T19:44:46.672Z",
-    "updatedAt": "2026-12-29T20:48:09.082Z",
-    "lastError": "cooldown-local-30.2m"
+    "updatedAt": "2026-12-30T11:23:42.697Z",
+    "lastError": "expired-stale-prev-day"
   },
   {
     "slug": "2026-12-29-localizan-a-un-menor-de-edad-reportado-como-desaparecido-en-el-sector-feria-li",
@@ -1739,11 +1739,11 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-29-cga-traslada-20-perros-de-arca-por-exceso-de-capacidad-en-cuenca-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-29-cga-traslada-20-perros-de-arca-por-exceso-de-capacidad-en-cuenca-story.jpg",
     "id": "2026-12-29-cga-traslada-20-perros-de-arca-por-exceso-de-capacidad-en-cuenca",
-    "status": "pending",
+    "status": "failed",
     "attempts": 0,
     "createdAt": "2026-12-29T22:09:27.497Z",
-    "updatedAt": "2026-12-29T22:47:02.882Z",
-    "lastError": "cooldown-local-30.6m"
+    "updatedAt": "2026-12-30T11:23:42.701Z",
+    "lastError": "expired-stale-prev-day"
   },
   {
     "slug": "2026-12-29-policia-aprehende-a-hombre-con-droga-en-el-centro-de-cuenca",
@@ -1869,11 +1869,14 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-29-el-nino-deja-111-muertos-y-385-000-afectados-en-ecuador-segun-senagrid-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-29-el-nino-deja-111-muertos-y-385-000-afectados-en-ecuador-segun-senagrid-story.jpg",
     "id": "2026-12-29-el-nino-deja-111-muertos-y-385-000-afectados-en-ecuador-segun-senagrid",
-    "status": "pending",
-    "attempts": 0,
+    "status": "done",
+    "attempts": 2,
     "createdAt": "2026-12-30T00:36:28.872Z",
-    "updatedAt": "2026-12-30T01:53:15.188Z",
-    "lastError": "cooldown-local-29.6m"
+    "updatedAt": "2026-12-30T11:26:58.901Z",
+    "dispatchedAt": "2026-12-30T11:23:53.557Z",
+    "postId": "1540779625777323_122118190545564475",
+    "commentId": "122118190545564475_1710596014045442",
+    "storyId": "1704291578030586"
   },
   {
     "slug": "2026-12-29-policia-detiene-a-hombre-de-26-anos-por-robos-en-el-cementerio-patrimonial-de",
