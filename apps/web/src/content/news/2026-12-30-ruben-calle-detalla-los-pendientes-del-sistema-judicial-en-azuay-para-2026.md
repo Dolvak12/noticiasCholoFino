@@ -33,6 +33,8 @@ factBox:
 citizenImpact: Los ciudadanos que mantienen causas en los tribunales deben consultar directamente con sus abogados sobre los plazos específicos de sus trámites ante la persistencia de la mora judicial.
 youtubeVideoId: lEoNDElCpVs
 imageCredit: Ilustración editorial Cholofino · Archivo referencial (huggingface-flux)
+fbPublished: true
+fbPostId: 1540779625777323_122118258279564475
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-30-ruben-calle-detalla-los-pendientes-del-sistema-judicial-en-azuay-para-2026.mp3
 tags:
   - cuenca
