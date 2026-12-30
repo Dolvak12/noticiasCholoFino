@@ -32,6 +32,8 @@ factBox:
     value: En funcionamiento
 citizenImpact: Los dueños de mascotas en Cuenca pueden acceder a servicios veterinarios gratuitos y de bajo costo en el Hospital Municipal de la Mascota.
 imageCredit: Ilustración editorial Cholofino · Archivo referencial (cloudflare-flux)
+fbPublished: true
+fbPostId: 1540779625777323_122118117045564475
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-29-el-hospital-municipal-de-cuenca-atendio-a-20-063-mascotas-en-2026.mp3
 tags:
   - cuenca

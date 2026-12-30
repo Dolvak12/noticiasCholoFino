@@ -1710,11 +1710,13 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-29-el-hospital-municipal-de-cuenca-atendio-a-20-063-mascotas-en-2026-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-29-el-hospital-municipal-de-cuenca-atendio-a-20-063-mascotas-en-2026-story.jpg",
     "id": "2026-12-29-el-hospital-municipal-de-cuenca-atendio-a-20-063-mascotas-en-2026",
-    "status": "pending",
-    "attempts": 0,
+    "status": "done",
+    "attempts": 2,
     "createdAt": "2026-12-29T22:06:18.293Z",
-    "updatedAt": "2026-12-29T22:47:02.673Z",
-    "lastError": "cooldown-local-30.6m"
+    "updatedAt": "2026-12-30T04:50:54.025Z",
+    "dispatchedAt": "2026-12-30T04:50:52.815Z",
+    "postId": "1540779625777323_122118117045564475",
+    "commentId": "122118117045564475_1744156583731152"
   },
   {
     "slug": "2026-12-29-cga-traslada-20-perros-de-arca-por-exceso-de-capacidad-en-cuenca",
