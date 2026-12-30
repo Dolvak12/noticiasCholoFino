@@ -8,7 +8,7 @@ zone: Cuenca
 badge: Investigación
 publishedAt: 2026-12-10T14:30:00.000Z
 updatedAt: 2026-12-10T15:10:00.000Z
-author: Antonio Álvarez
+author: Redacción Cholofino
 authorRole: Director Editorial y Análisis de Datos · Cholofino Noticias
 authorUrl: /sobre/#equipo
 isOriginalInvestigation: true
