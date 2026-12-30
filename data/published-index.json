@@ -6965,5 +6965,77 @@
     "publishedAt": "2026-12-30T20:49:13.000Z",
     "firstPublishedAt": "2026-12-30T21:38:13.093Z",
     "isUpdate": true
+  },
+  {
+    "urlHash": "1e1662c59fa36abf",
+    "sourceUrl": "https://www.youtube.com/watch?v=nQS3rCp1FFw",
+    "slug": "2026-12-30-avioneta-se-incendia-en-cuenca-tras-accidente-en-nunez-de-bonilla",
+    "normalizedTitle": "Avioneta se incendia en Cuenca tras accidente en Núñez de Bonilla",
+    "publishedAt": "2026-12-30T21:15:33+00:00",
+    "firstPublishedAt": "2026-12-30T21:59:44.834Z",
+    "summary": "Un incendio de grandes proporciones consumió una avioneta que se accidentó este miércoles en el centro de Cuenca. Los heridos fueron trasladados a centros de salud."
+  },
+  {
+    "urlHash": "8f469f0ef23fd5e4",
+    "sourceUrl": "https://www.metroecuador.com.ec/noticias/2026/12/30/captan-el-momento-del-accidente-de-la-fuerza-aerea-ecuatoriana-en-cuenca/",
+    "slug": "2026-12-30-camara-de-seguridad-capta-llamarada-de-avioneta-de-la-fae-en-cuenca",
+    "normalizedTitle": "Cámara de seguridad capta llamarada de avioneta de la FAE en Cuenca",
+    "publishedAt": "2026-12-30T21:05:43.000Z",
+    "firstPublishedAt": "2026-12-30T22:08:34.495Z",
+    "summary": "Una grabación muestra el momento exacto del accidente aéreo en el sector del aeropuerto Mariscal La Mar. EMOV cierra intersecciones clave mientras se investiga el incidente."
+  },
+  {
+    "urlHash": "a2a076473daebeeb",
+    "sourceUrl": "https://elmercurio.com.ec/principal/2026/12/30/accidente-avioneta-cuenca-2/",
+    "slug": "2026-12-30-aeronave-se-accidenta-en-la-cabecera-sur-del-aeropuerto-mariscal-la-mar-de-cue",
+    "normalizedTitle": "EN VIVO: Accidente de una aeronave en Cuenca",
+    "publishedAt": "2026-12-30T20:29:58.000Z",
+    "firstPublishedAt": "2026-12-30T22:08:37.970Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "bbd56955d6d04fc3",
+    "sourceUrl": "https://eluniverso.com/comunidad/ecuador/accidente-aereo-se-registra-en-aeropuerto-de-cuenca-nota/",
+    "slug": "2026-12-30-camara-de-seguridad-capta-llamarada-de-avioneta-de-la-fae-en-cuenca",
+    "normalizedTitle": "Accidente aéreo se registra en sector del aeropuerto de Cuenca",
+    "publishedAt": "2026-12-30T21:08:50.000Z",
+    "firstPublishedAt": "2026-12-30T22:08:45.990Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "60ab59fc272db4fb",
+    "sourceUrl": "https://www.lahora.com.ec/seguridad/aeronave-de-la-fae-se-estrello-en-cuenca-hay-dos-sobrevivientes-20261230-0026.html",
+    "slug": "2026-12-30-aeronave-se-accidenta-en-la-cabecera-sur-del-aeropuerto-mariscal-la-mar-de-cue",
+    "normalizedTitle": "Aeronave de la FAE se estrelló en Cuenca, hay dos sobrevivientes",
+    "publishedAt": "2026-12-30T13:33:00.000Z",
+    "firstPublishedAt": "2026-12-30T22:12:11.193Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "4745a3a7209bea62",
+    "sourceUrl": "https://www.eldiario.ec/lamarea/avioneta-vinculada-a-la-fae-protagonizo-un-accidente-aereo-en-el-aeropuerto-de-cuenca-30122026/",
+    "slug": "2026-12-30-camara-de-seguridad-capta-llamarada-de-avioneta-de-la-fae-en-cuenca",
+    "normalizedTitle": "Avioneta vinculada a la FAE protagonizó un accidente aéreo en el aeropuerto de Cuenca",
+    "publishedAt": "2026-12-30T08:21:00.000Z",
+    "firstPublishedAt": "2026-12-30T22:13:12.586Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "da474a077b75e1eb",
+    "sourceUrl": "https://www.youtube.com/watch?v=3p70PkVuCrA",
+    "slug": "2026-12-30-guardia-ciudadana-y-bomberos-atienden-caida-de-avioneta-con-incendio-en-vivien",
+    "normalizedTitle": "Guardia Ciudadana y Bomberos atienden caída de avioneta con incendio en viviendas de Cuenca",
+    "publishedAt": "2026-12-30T21:24:34+00:00",
+    "firstPublishedAt": "2026-12-30T22:22:33.187Z",
+    "summary": "Una avioneta se estrelló contra casas en un sector residencial de Cuenca la mañana del miércoles 30 de diciembre; la Guardia Ciudadana apoyó a Bomberos en la emergencia."
+  },
+  {
+    "urlHash": "126d2fb46d877806",
+    "sourceUrl": "https://laprensa.com.ec/avioneta-de-la-fae-se-accidenta-en-cuenca/",
+    "slug": "2026-12-30-aeronave-se-accidenta-en-la-cabecera-sur-del-aeropuerto-mariscal-la-mar-de-cue",
+    "normalizedTitle": "Avioneta de la FAE se accidenta en Cuenca",
+    "publishedAt": "2026-12-30T13:15:00.000Z",
+    "firstPublishedAt": "2026-12-30T22:25:43.856Z",
+    "isUpdate": true
   }
 ]

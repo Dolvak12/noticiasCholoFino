@@ -3013,5 +3013,25 @@
     "key": "pixabay:940399",
     "usedAt": "2026-12-30T20:54:31.180Z",
     "dhash": "3030222763733457"
+  },
+  {
+    "key": "ai:2026-12-30-camara-de-seguridad-capta-llamarada-de-avioneta-de-la-fae-en-cuenca",
+    "usedAt": "2026-12-30T22:00:52.999Z",
+    "dhash": "1187c3c39293d3c7"
+  },
+  {
+    "key": "ai:2026-12-30-camara-de-seguridad-capta-llamarada-de-avioneta-de-la-fae-en-cuenca:sec",
+    "usedAt": "2026-12-30T22:00:52.999Z",
+    "dhash": "06f6fcbca7e3f09f"
+  },
+  {
+    "key": "ai:2026-12-30-guardia-ciudadana-y-bomberos-atienden-caida-de-avioneta-con-incendio-en-vivien",
+    "usedAt": "2026-12-30T22:16:08.474Z",
+    "dhash": "9f8c880a0b1a8f0f"
+  },
+  {
+    "key": "ai:2026-12-30-guardia-ciudadana-y-bomberos-atienden-caida-de-avioneta-con-incendio-en-vivien:sec",
+    "usedAt": "2026-12-30T22:16:08.474Z",
+    "dhash": "8d2d655d68f1c302"
   }
 ]

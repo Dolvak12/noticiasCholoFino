@@ -7,7 +7,7 @@ category: actualidad
 zone: Cuenca
 badge: Emergencia
 publishedAt: 2026-12-30T20:34:19.000Z
-updatedAt: 2026-12-30T21:38:13.080Z
+updatedAt: 2026-12-30T22:25:43.563Z
 author: Redacción Cholofino
 sourceName: Metro Ecuador
 sourceUrl: https://www.metroecuador.com.ec/noticias/2026/12/30/ultima-hora-reportan-accidente-de-una-aeronave-durante-el-aterrizaje-en-cuenca/
@@ -75,3 +75,11 @@ Las operaciones aéreas en el aeropuerto Mariscal La Mar han sido suspendidas in
 ## Actualización · 16:38
 
 El Comité de Operaciones de Emergencia (COE) se instaló en la terminal para coordinar la respuesta y evaluar las afectaciones. La circulación vehicular permanece cerrada en la avenida España, Sebastián de Benalcázar, Hurtado de Mendoza y Río Palora, con restricciones en las avenidas del perímetro sur de la cabecera aeroportuaria. La alerta del ECU 911 se recibió a las 15:10 y las personas heridas están siendo trasladadas a distintas casas de salud. (Fuente: [Diario El Comercio](https://www.elcomercio.com/actualidad/avioneta-en-cuenca-aterrizaje-fallido-mariscal-la-mar-2026/))
+
+## Actualización · 17:08
+
+Tres personas fueron trasladadas a casas de salud y al menos dos vehículos resultaron afectados por el impacto. El gobernador del Azuay confirmó que se trata de una aeronave de las Fuerzas Armadas y el COE se instaló en el aeropuerto, donde la pista permanece cerrada. (Fuente: [Diario El Mercurio · Cuenca](https://elmercurio.com.ec/principal/2026/12/30/accidente-avioneta-cuenca-2/))
+
+## Actualización · 17:25
+
+Se confirmó que la aeronave pertenece a la Fuerza Aérea Ecuatoriana y que hay personas heridas trasladadas a casas de salud. La EMOV amplió las restricciones vehiculares a las intersecciones de Gil Ramírez Dávalos y Sebastián de Benalcázar, Sebastián de Benalcázar y avenida España, Núñez de Bonilla y avenida España, y avenida Hurtado de Mendoza y Octav. (Fuente: [Diario La Prensa Riobamba](https://laprensa.com.ec/avioneta-de-la-fae-se-accidenta-en-cuenca/))
