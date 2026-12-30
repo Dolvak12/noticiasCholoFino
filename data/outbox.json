@@ -1,35 +1,5 @@
 [
   {
-    "slug": "2026-12-25-arca-continental-ecuador-recibe-distincion-por-sus-20-anos-de-trayectoria",
-    "articleUrl": "https://cholofino.com/noticias/2026-12-25-arca-continental-ecuador-recibe-distincion-por-sus-20-anos-de-trayectoria/",
-    "sourceUrl": "https://elnuevotiempo.com/arca-continental-ecuador-recibe-distincion-por-su-contribucion-a-la-sostenibilidad-y-la-economia-circular/",
-    "mode": "photo",
-    "title": "Arca Continental Ecuador recibe distinción por sus 20 años de trayectoria",
-    "caption": "🏛️ Arca Continental Ecuador recibió una distinción como benefactora por parte de Líderes para Gobernar debido a sus 20 años de trayectoria institucional. ♻️ La empresa participó como jurado técnico en la categoría de Economía Circular del Concurso Prácticas Ejemplares Ecuador, evaluando iniciativas públicas de gestión ambiental. 🤝 ¿Qué iniciativas ambientales conoces en tu localidad?",
-    "tags": [
-      "ecuador",
-      "economía",
-      "sostenibilidad",
-      "arca continental"
-    ],
-    "categoryLabel": "Actualidad",
-    "zone": "Ecuador",
-    "sourceName": "Diario El Nuevo Tiempo (Cuenca)",
-    "priorityScore": 12,
-    "isBreaking": false,
-    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-25-arca-continental-ecuador-recibe-distincion-por-sus-20-anos-de-trayectoria-fb.jpg",
-    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-25-arca-continental-ecuador-recibe-distincion-por-sus-20-anos-de-trayectoria-story.jpg",
-    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-25-arca-continental-ecuador-recibe-distincion-por-sus-20-anos-de-trayectoria-story.jpg",
-    "id": "2026-12-25-arca-continental-ecuador-recibe-distincion-por-sus-20-anos-de-trayectoria",
-    "status": "done",
-    "attempts": 2,
-    "createdAt": "2026-12-25T19:53:44.207Z",
-    "updatedAt": "2026-12-25T20:09:04.776Z",
-    "dispatchedAt": "2026-12-25T20:09:03.372Z",
-    "postId": "1540779625777323_122116756713564475",
-    "commentId": "122116756713564475_1195548916593210"
-  },
-  {
     "slug": "2026-12-25-homicidios-del-24-de-diciembre-bajaron-22-en-colombia-segun-la-policia-naciona",
     "articleUrl": "https://cholofino.com/noticias/2026-12-25-homicidios-del-24-de-diciembre-bajaron-22-en-colombia-segun-la-policia-naciona/",
     "sourceUrl": "https://www.infobae.com/colombia/2026/12/25/la-policia-nacional-entrego-el-balance-de-navidad-en-colombia-los-homicidios-bajaron-22-el-24-de-diciembre/",
@@ -1904,5 +1874,35 @@
     "attempts": 0,
     "createdAt": "2026-12-30T11:44:05.197Z",
     "updatedAt": "2026-12-30T11:44:05.197Z"
+  },
+  {
+    "slug": "2026-12-30-cuenca-reune-donaciones-y-atiende-a-familias-tras-desbordamiento-del-rio-culeb",
+    "articleUrl": "https://cholofino.com/noticias/2026-12-30-cuenca-reune-donaciones-y-atiende-a-familias-tras-desbordamiento-del-rio-culeb/",
+    "sourceUrl": "https://www.youtube.com/watch?v=cn8A8TOVaII&t=0s",
+    "mode": "video",
+    "title": "Cuenca reúne donaciones y atiende a familias tras desbordamiento del río Culebrillas",
+    "caption": "🌧️ Cuenca coordina la entrega de ayuda humanitaria tras el desbordamiento del río Culebrillas en el sector Santa María de Sayausí. La emergencia dejó ocho personas afectadas en dos inmuebles. 📦 La Dirección de Gestión de Riesgos entregó tres kits de asistencia, mientras continúan las donaciones en el Parque La Libertad. ¿Conoces algún otro sector afectado por las lluvias en Cuenca?",
+    "tags": [
+      "cuenca",
+      "clima",
+      "gestion de riesgos",
+      "sayausi",
+      "ecuador"
+    ],
+    "categoryLabel": "Actualidad",
+    "zone": "Cuenca",
+    "sourceName": "Unsión TV Cuenca (YouTube) / Ecuavisa / Teleamazonas",
+    "priorityScore": 17,
+    "isBreaking": false,
+    "videoPath": "/app/apps/pipeline/out/videos/2026-12-30-cuenca-reune-donaciones-y-atiende-a-familias-tras-desbordamiento-del-rio-culeb.mp4",
+    "nativeVideoUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/videos/2026-12-30-cuenca-reune-donaciones-y-atiende-a-familias-tras-desbordamiento-del-rio-culeb.mp4",
+    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-30-cuenca-reune-donaciones-y-atiende-a-familias-tras-desbordamiento-del-rio-culeb-fb.jpg",
+    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-30-cuenca-reune-donaciones-y-atiende-a-familias-tras-desbordamiento-del-rio-culeb-story.jpg",
+    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-30-cuenca-reune-donaciones-y-atiende-a-familias-tras-desbordamiento-del-rio-culeb-story.jpg",
+    "id": "2026-12-30-cuenca-reune-donaciones-y-atiende-a-familias-tras-desbordamiento-del-rio-culeb",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-30T12:33:25.628Z",
+    "updatedAt": "2026-12-30T12:33:25.628Z"
   }
 ]

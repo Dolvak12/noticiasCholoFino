@@ -2943,5 +2943,15 @@
     "key": "pixabay:8227429",
     "usedAt": "2026-12-30T11:35:43.364Z",
     "dhash": "00854a0529140c01"
+  },
+  {
+    "key": "ai:2026-12-30-cuenca-reune-donaciones-y-atiende-a-familias-tras-desbordamiento-del-rio-culeb",
+    "usedAt": "2026-12-30T12:24:33.378Z",
+    "dhash": "8585860656160c2c"
+  },
+  {
+    "key": "ai:2026-12-30-cuenca-reune-donaciones-y-atiende-a-familias-tras-desbordamiento-del-rio-culeb:sec",
+    "usedAt": "2026-12-30T12:24:33.378Z",
+    "dhash": "effbaf9d3364060e"
   }
 ]
