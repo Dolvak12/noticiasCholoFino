@@ -1,35 +1,5 @@
 [
   {
-    "slug": "2026-12-25-catorce-emergencias-preliminares-por-lluvias-y-fuerte-oleaje-marcaron-la-navid",
-    "articleUrl": "https://cholofino.com/noticias/2026-12-25-catorce-emergencias-preliminares-por-lluvias-y-fuerte-oleaje-marcaron-la-navid/",
-    "sourceUrl": "https://www.elcomercio.com/actualidad/inundaciones-y-deslizamientos-marcan-la-navidad-en-la-costa-de-ecuador/",
-    "mode": "photo",
-    "title": "Catorce emergencias preliminares por lluvias y fuerte oleaje marcaron la Navidad en ocho provincias",
-    "caption": "🚨 Catorce emergencias preliminares por lluvias y fuerte oleaje se registraron en ocho provincias del país entre el 24 y el 25 de diciembre de 2026. 🌊 En Tonchigüe, el mar superó el malecón e inundó viviendas del barrio Manila, mientras que en Esmeraldas 10 familias resultaron afectadas. 🌧️ ¿Cómo afectaron las lluvias de Navidad en tu sector?",
-    "tags": [
-      "ecuador",
-      "clima",
-      "esmeraldas"
-    ],
-    "categoryLabel": "Actualidad",
-    "zone": "Ecuador",
-    "sourceName": "Diario El Comercio",
-    "priorityScore": 14,
-    "isBreaking": true,
-    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-25-catorce-emergencias-preliminares-por-lluvias-y-fuerte-oleaje-marcaron-la-navid-fb.jpg",
-    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-25-catorce-emergencias-preliminares-por-lluvias-y-fuerte-oleaje-marcaron-la-navid-story.jpg",
-    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-25-catorce-emergencias-preliminares-por-lluvias-y-fuerte-oleaje-marcaron-la-navid-story.jpg",
-    "id": "2026-12-25-catorce-emergencias-preliminares-por-lluvias-y-fuerte-oleaje-marcaron-la-navid",
-    "status": "done",
-    "attempts": 2,
-    "createdAt": "2026-12-25T14:56:31.893Z",
-    "updatedAt": "2026-12-25T15:15:42.752Z",
-    "dispatchedAt": "2026-12-25T15:12:35.374Z",
-    "postId": "1540779625777323_122116683729564475",
-    "commentId": "122116683729564475_2420805872087174",
-    "storyId": "3839240779581009"
-  },
-  {
     "slug": "2026-12-25-conductor-de-transporte-mixto-fue-detenido-ebrio-en-la-avenida-de-las-americas",
     "articleUrl": "https://cholofino.com/noticias/2026-12-25-conductor-de-transporte-mixto-fue-detenido-ebrio-en-la-avenida-de-las-americas/",
     "sourceUrl": "https://elmercurio.com.ec/ultimas-noticias/2026/12/25/conductor-transporte-mixto-sancionado-alcohol-cuenca/",
@@ -1898,5 +1868,35 @@
     "attempts": 0,
     "createdAt": "2026-12-30T00:36:28.872Z",
     "updatedAt": "2026-12-30T00:36:28.872Z"
+  },
+  {
+    "slug": "2026-12-29-policia-detiene-a-hombre-de-26-anos-por-robos-en-el-cementerio-patrimonial-de",
+    "articleUrl": "https://cholofino.com/noticias/2026-12-29-policia-detiene-a-hombre-de-26-anos-por-robos-en-el-cementerio-patrimonial-de/",
+    "sourceUrl": "https://elmercurio.com.ec/sucesos/2026/12/29/robos-cementerio-detenido-cuenca/",
+    "mode": "video",
+    "title": "Policía detiene a hombre de 26 años por robos en el Cementerio Patrimonial de Cuenca",
+    "caption": "🚔 La Policía Judicial detuvo a un hombre de 26 años por presuntos robos en el Cementerio Patrimonial de Cuenca. 📹 La captura se logró tras analizar cámaras de videovigilancia, según informó el gobernador Xavier Bermúdez. 📦 Se incautó una moto, dos cascos y ropa como indicios. ¿Has notado más seguridad en tu barrio?",
+    "tags": [
+      "cuenca",
+      "policial",
+      "seguridad"
+    ],
+    "categoryLabel": "Actualidad",
+    "zone": "Cuenca",
+    "sourceName": "Diario El Mercurio · Cuenca",
+    "priorityScore": 19,
+    "isBreaking": true,
+    "breakingOverflowEligible": true,
+    "videoOnly": true,
+    "videoPath": "/app/apps/pipeline/out/videos/2026-12-29-policia-detiene-a-hombre-de-26-anos-por-robos-en-el-cementerio-patrimonial-de.mp4",
+    "nativeVideoUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/videos/2026-12-29-policia-detiene-a-hombre-de-26-anos-por-robos-en-el-cementerio-patrimonial-de.mp4",
+    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-29-policia-detiene-a-hombre-de-26-anos-por-robos-en-el-cementerio-patrimonial-de-fb.jpg",
+    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-29-policia-detiene-a-hombre-de-26-anos-por-robos-en-el-cementerio-patrimonial-de-story.jpg",
+    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-29-policia-detiene-a-hombre-de-26-anos-por-robos-en-el-cementerio-patrimonial-de-story.jpg",
+    "id": "2026-12-29-policia-detiene-a-hombre-de-26-anos-por-robos-en-el-cementerio-patrimonial-de",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-30T01:04:22.077Z",
+    "updatedAt": "2026-12-30T01:04:22.077Z"
   }
 ]
