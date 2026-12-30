@@ -7,6 +7,7 @@ category: actualidad
 zone: Cuenca
 badge: Vialidad
 publishedAt: 2026-12-29T00:48:10.000Z
+updatedAt: 2026-12-30T03:04:55.067Z
 author: Redacción Cholofino
 sourceName: Diario El Mercurio · Cuenca
 sourceUrl: https://elmercurio.com.ec/cuenca/2026/12/28/rio-tomebamba-caudal-cuenca-crece/
@@ -59,3 +60,7 @@ El evento comenzó con el desborde del río Culebrillas en Sayausí, un afluente
 ## Evidencia ciudadana del nivel
 
 La información sobre la magnitud del aumento del caudal proviene principalmente de registros audiovisuales compartidos por transeúntes. Estas evidencias permiten visualizar el impacto inmediato del agua en las zonas cercanas al río.
+
+## Actualización · 22:04
+
+En Cuenca, el desbordamiento del río Culebrillas obligó a suspender la potabilización de agua y se activó una prealerta por el nivel del río Tomebamba; además se reportaron daños en infraestructura local. (Fuente: [Teleamazonas](https://www.teleamazonas.com/actualidad/reportajes-24horas/desbordamientos-inundaciones-ecuador-137281/))
