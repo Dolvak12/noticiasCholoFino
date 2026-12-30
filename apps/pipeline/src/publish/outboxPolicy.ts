@@ -29,7 +29,7 @@ export function isTimeSensitiveAlertTitle(title: string): boolean {
 export type EditorialPriorityTier = 'P0' | 'P1' | 'P2' | 'P3';
 
 const P0_URGENT_RE =
-  /(arma de fuego|asesinat|sicariat|homicidi|robo|asalto|hurto|incendio|deslizamiento|derrumbe|inundacion|emergencia|alerta roja|persecucion|aprehende|detenido.*arma)/i;
+  /(arma de fuego|asesinat|sicariat|homicidi|\brobos?\b|asalto|hurto|incendio|deslizamiento|derrumbe|inundacion|emergencia|alerta roja|persecucion|aprehende|detenido.*arma)/i;
 const P3_EVERGREEN_RE = /(reportaje|cronica|guia|analisis|receta|perfil)/i;
 
 /**
@@ -592,6 +592,30 @@ export function resolveEffectiveFacebookGapMinutes(params: {
     return Math.max(5, Math.min(params.minFbGapMinutes, Math.max(MIN_GAP_DESTACADA, params.breakingMinGapMinutes)));
   }
   return Math.max(15, params.minFbGapMinutes);
+}
+
+/** Con tres videos en las últimas seis horas, uno que no es suceso espera tres horas desde el último video. */
+export const VIDEOS_SEGUIDOS = { cuantos: 3, enHoras: 6, espera: 180 };
+
+/**
+ * El 29 de diciembre de 2026 salieron cuatro videos en 77 minutos y Facebook casi no mostró ninguno (0 a 7 vistas en
+ * cinco horas; lo normal pasa de 230). Devuelve los minutos que faltan. Los sucesos y las alertas no esperan nunca.
+ */
+export function minutosDeEsperaPorVideos<
+  T extends { status?: string; mode?: string; dispatchedAt?: string; updatedAt?: string; createdAt?: string },
+>(
+  item: { mode?: string; title: string; caption?: string; zone?: string; videoOnly?: boolean; breakingOverflowEligible?: boolean },
+  items: T[],
+  nowMs = Date.now()
+): number {
+  if (item.mode !== 'video' || item.videoOnly || item.breakingOverflowEligible) return 0;
+  if (isTimeSensitiveAlertTitle(item.title) || tienePase({ title: item.title, summary: item.caption, zone: item.zone })) return 0;
+  const haceMin = items
+    .filter((i) => i.mode === 'video' && DISPATCHED_STATUSES.has(String(i.status || '')))
+    .map((i) => (nowMs - Date.parse(i.dispatchedAt || i.updatedAt || i.createdAt || '')) / 60_000)
+    .filter((m) => m >= 0 && m <= VIDEOS_SEGUIDOS.enHoras * 60);
+  if (haceMin.length < VIDEOS_SEGUIDOS.cuantos) return 0;
+  return Math.max(0, Math.ceil(VIDEOS_SEGUIDOS.espera - Math.min(...haceMin)));
 }
 
 function stripCaptionBoilerplate(text?: string): string {

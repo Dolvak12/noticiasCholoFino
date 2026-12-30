@@ -9,7 +9,7 @@ import {
   type RemotionCaptionWord,
 } from './media/remotionBridge.js';
 import { armarYRevisar, titularHablado, type PlanoDibujado } from './media/reelDibujado.js';
-import { datoUtil, ordenarPorPeso, paraVoz, planosDeNota, type NotaResumen } from './media/resumenDiario.js';
+import { abrirConLoNuevo, datoUtil, ordenarPorPeso, paraVoz, planosDeNota, type NotaResumen } from './media/resumenDiario.js';
 import {
   esNotaDolorosa,
   invitacionDenuncias,
@@ -75,7 +75,7 @@ export function selectTopDigestArticles(articles: ArticleFrontmatter[], hoy = to
     if (elegidas.length >= 3) break;
     if (!elegidas.includes(a)) elegidas.push(a);
   }
-  return elegidas;
+  return abrirConLoNuevo(elegidas, deHoy);
 }
 
 const __dirname = dirname(fileURLToPath(import.meta.url));

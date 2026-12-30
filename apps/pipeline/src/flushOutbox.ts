@@ -33,6 +33,7 @@ import {
   getEcuadorHour,
   getMinutesSinceLastDispatchedOutbox,
   markOutboxDeferredReason,
+  minutosDeEsperaPorVideos,
   resolveEffectiveFacebookGapMinutes,
   resolveOutboxVideoDispatchDecision,
   selectOutboxDispatchOrder,
@@ -359,6 +360,14 @@ async function main() {
               );
               continue;
             }
+          }
+          const esperaVideos = strictViolenceCrime ? 0 : minutosDeEsperaPorVideos(item, items);
+          if (esperaVideos > 0) {
+            if (markOutboxDeferredReason(item, `cooldown-local-videos-${esperaVideos}m`, { stablePrefix: 'cooldown-' })) {
+              changed = true;
+            }
+            console.log(`[Outbox] Ya salieron varios videos seguidos; ${item.slug} espera ${esperaVideos} min más.`);
+            continue;
           }
           const effectiveGapMinutes = resolveEffectiveFacebookGapMinutes({
             minFbGapMinutes,

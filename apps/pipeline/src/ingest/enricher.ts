@@ -161,24 +161,27 @@ export function deobfuscateSocialCrimeText(text: string): string {
   return normalizarVuelco(claro);
 }
 
+// Con límite a los dos lados: "robot" contaba como robo (29 dic 2026, el robot Da Vinci salió como delito) y "aprobar" también.
+const ROBO_RE_PART = '\\brob(?:os?|a[nr]?|ad[oa]s?|aron|aban?|ando|ar\\w+)\\b';
+
 const BREAKING_URGENCY_RE = new RegExp(
-  `(dinased|levantamiento de cadaver|muerte violenta|criminalistica|ecu\\s*911|corte de agua|turbiedad|sustag|corte de luz|apagon|cierre vial|derrumbe|deslizamiento|inundacion|desbordad|aluvion|emergencia|siniestro|choque|vuelco|atropell|accidente de transito|accidente vial|chocan|chocaron|colision|volcamiento|herid[oa]s?\\b|explosion|robo[s]?|roba[nr]?|robad[oa]s?|robaron|asalto|asalt|hurto|asesinat|homicid|sicariat|femicid|balacer|tiroteo|secuestr|extorsion|detenid|aprehend|captur|allanamiento|operativo|narcotrafico|abuso sexual|violacion|sentencian?\\s+a\\s+\\d+|condenad[oa]s?\\s+a\\s+\\d+|prision\\s+preventiva|desaparecid[oa]|incendio|emov|guardia ciudadana|cacm-c|estado etilico|alcohol|clausur|decreto|estado de excepcion|toque de queda|impuesto|iva\\b|decimo|iess|gasolina|combustible|pasaje|tarifa|protesta|paro|huelga|fallec|muert|cadaver|tce|renunci|destituc|fiscalia|peculado|corrupcion|${RURAL_CUENCA_AND_SAFETY_RE_PART})`,
+  `(dinased|levantamiento de cadaver|muerte violenta|criminalistica|ecu\\s*911|corte de agua|turbiedad|sustag|corte de luz|apagon|cierre vial|derrumbe|deslizamiento|inundacion|desbordad|aluvion|emergencia|siniestro|choque|vuelco|atropell|accidente de transito|accidente vial|chocan|chocaron|colision|volcamiento|herid[oa]s?\\b|explosion|${ROBO_RE_PART}|asalto|asalt|hurto|asesinat|homicid|sicariat|femicid|balacer|tiroteo|secuestr|extorsion|detenid|aprehend|captur|allanamiento|operativo|narcotrafico|abuso sexual|violacion|sentencian?\\s+a\\s+\\d+|condenad[oa]s?\\s+a\\s+\\d+|prision\\s+preventiva|desaparecid[oa]|incendio|emov|guardia ciudadana|cacm-c|estado etilico|alcohol|clausur|decreto|estado de excepcion|toque de queda|impuesto|iva\\b|decimo|iess|gasolina|combustible|pasaje|tarifa|protesta|paro|huelga|fallec|muert|cadaver|tce|renunci|destituc|fiscalia|peculado|corrupcion|${RURAL_CUENCA_AND_SAFETY_RE_PART})`,
   'i'
 );
 
 export const CRITICAL_SAFETY_BREAKING_RE = new RegExp(
-  `(dinased|levantamiento de cadaver|muerte violenta|criminalistica|robo[s]?|roba[nr]?|robad[oa]s?|robaron|asalto|asalt|asesinat|homicid|sicariat|femicid|balacer|tiroteo|secuestr|extorsion|atentado|violencia armada|fallec|muert|cadaver|atropell|choque fatal|siniestro|ecu\\s*911|allanamiento|aprehend|detenid|abuso sexual|violacion|sentencian?\\s+a\\s+\\d+|condenad[oa]s?\\s+a\\s+\\d+|prision\\s+preventiva|desaparecid[oa]|incendio\\s+(?:estructural|forestal|en)|deslizamiento|derrumbe|inundacion|aluvion|cierre vial|corte de agua|corte de luz|apagon|${RURAL_CUENCA_AND_SAFETY_RE_PART})`,
+  `(dinased|levantamiento de cadaver|muerte violenta|criminalistica|${ROBO_RE_PART}|asalto|asalt|asesinat|homicid|sicariat|femicid|balacer|tiroteo|secuestr|extorsion|atentado|violencia armada|fallec|muert|cadaver|atropell|choque fatal|siniestro|ecu\\s*911|allanamiento|aprehend|detenid|abuso sexual|violacion|sentencian?\\s+a\\s+\\d+|condenad[oa]s?\\s+a\\s+\\d+|prision\\s+preventiva|desaparecid[oa]|incendio\\s+(?:estructural|forestal|en)|deslizamiento|derrumbe|inundacion|aluvion|cierre vial|corte de agua|corte de luz|apagon|${RURAL_CUENCA_AND_SAFETY_RE_PART})`,
   'i'
 );
 
 export const CRITICAL_VIOLENCE_CRIME_RE = new RegExp(
-  `(dinased|levantamiento de cadaver|muerte violenta|criminalistica|robo[s]?|roba[nr]?|robad[oa]s?|robaron|asalto[s]?|asaltan|asaltaron|asaltante[s]?|atraco[s]?|hurtaron|asesinat\\w*|intento de asesinato|tentativa de (?:asesinato|homicidio|femicidio)|homicid\\w*|sicariat\\w*|femicid\\w*|balacer\\w*|tiroteo|balead[oa]|apunala[dr]|secuestr\\w*|extorsion|abuso[s]? sexual(?:es)?|abuso infantil|abuso a menor|violacion(?:es)?|violencia|atentado|cadaver|sentencian?\\s+a\\s+\\d+|condenad[oa]s?\\s+a\\s+\\d+|prision\\s+preventiva|allanamiento|aprehend|detenid|${RURAL_CUENCA_AND_SAFETY_RE_PART})`,
+  `(dinased|levantamiento de cadaver|muerte violenta|criminalistica|${ROBO_RE_PART}|asalto[s]?|asaltan|asaltaron|asaltante[s]?|atraco[s]?|hurtaron|asesinat\\w*|intento de asesinato|tentativa de (?:asesinato|homicidio|femicidio)|homicid\\w*|sicariat\\w*|femicid\\w*|balacer\\w*|tiroteo|balead[oa]|apunala[dr]|secuestr\\w*|extorsion|abuso[s]? sexual(?:es)?|abuso infantil|abuso a menor|violacion(?:es)?|violencia|atentado|cadaver|sentencian?\\s+a\\s+\\d+|condenad[oa]s?\\s+a\\s+\\d+|prision\\s+preventiva|allanamiento|aprehend|detenid|${RURAL_CUENCA_AND_SAFETY_RE_PART})`,
   'i'
 );
 
 // El \b inicial es obligatorio: sin él, "aprobó" y "aprobar" contaban como robo y la nota no salía en Facebook.
 const STRICT_VIDEO_ONLY_CRIME_RE = new RegExp(
-  `\\b(?:dinased|levantamiento de cadaver|muerte violenta|criminalistica|robo[s]?|roba[nr]?|robad[oa]s?|robaron|asalto[s]?|asaltan|asaltaron|asaltante[s]?|atraco[s]?|hurtaron|asesinat\\w*|intento de asesinato|tentativa de (?:asesinato|homicidio|femicidio)|homicid\\w*|sicariat\\w*|femicid\\w*|balacer\\w*|tiroteo|balead[oa]|apunala[dr]|secuestr\\w*|extorsion|abuso[s]? sexual(?:es)?|abuso infantil|abuso a menor|violacion(?:es)?|atentado|${RURAL_CUENCA_AND_SAFETY_RE_PART})`,
+  `\\b(?:dinased|levantamiento de cadaver|muerte violenta|criminalistica|${ROBO_RE_PART}|asalto[s]?|asaltan|asaltaron|asaltante[s]?|atraco[s]?|hurtaron|asesinat\\w*|intento de asesinato|tentativa de (?:asesinato|homicidio|femicidio)|homicid\\w*|sicariat\\w*|femicid\\w*|balacer\\w*|tiroteo|balead[oa]|apunala[dr]|secuestr\\w*|extorsion|abuso[s]? sexual(?:es)?|abuso infantil|abuso a menor|violacion(?:es)?|atentado|${RURAL_CUENCA_AND_SAFETY_RE_PART})`,
   'i'
 );
 
