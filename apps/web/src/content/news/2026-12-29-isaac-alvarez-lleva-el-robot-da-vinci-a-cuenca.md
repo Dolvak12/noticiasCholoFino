@@ -36,7 +36,10 @@ mapLat: -2.8944112
 mapLon: -78.9622699
 mapImage: https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-29-isaac-alvarez-lleva-el-robot-da-vinci-a-cuenca-map.webp
 imageCredit: Ilustración editorial Cholofino · Archivo referencial (huggingface-flux)
+facebookVideoUrl: https://www.facebook.com/reel/1655993499040280/
 nativeVideoUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/videos/2026-12-29-isaac-alvarez-lleva-el-robot-da-vinci-a-cuenca.mp4
+videoPublished: true
+fbPostId: "1655993499040280"
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-29-isaac-alvarez-lleva-el-robot-da-vinci-a-cuenca.mp3
 tags:
   - cuenca
