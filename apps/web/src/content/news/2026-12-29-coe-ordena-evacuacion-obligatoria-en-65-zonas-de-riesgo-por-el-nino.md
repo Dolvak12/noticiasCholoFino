@@ -36,6 +36,8 @@ mapLat: -2.8974072
 mapLon: -79.0041726
 mapImage: https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-29-coe-ordena-evacuacion-obligatoria-en-65-zonas-de-riesgo-por-el-nino-map.webp
 imageCredit: Ilustración editorial Cholofino · Archivo referencial (huggingface-flux)
+fbPublished: true
+fbPostId: 1540779625777323_122118095895564475
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-29-coe-ordena-evacuacion-obligatoria-en-65-zonas-de-riesgo-por-el-nino.mp3
 tags:
   - cuenca
