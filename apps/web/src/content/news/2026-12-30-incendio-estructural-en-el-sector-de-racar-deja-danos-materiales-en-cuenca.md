@@ -33,7 +33,10 @@ mapLat: -2.855209206781253
 mapLon: -79.03864860534668
 mapImage: https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-30-incendio-estructural-en-el-sector-de-racar-deja-danos-materiales-en-cuenca-map.webp
 imageCredit: "Mapa sectorial: Sector Racar (Esri · World Imagery · Hybrid) · Cobertura preventiva sin imágenes sensibles · Fuente: Diario El Mercurio · Cuenca"
+facebookVideoUrl: https://www.facebook.com/reel/1172600662308970/
 nativeVideoUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/videos/2026-12-30-incendio-estructural-en-el-sector-de-racar-deja-danos-materiales-en-cuenca.mp4
+videoPublished: true
+fbPostId: "1172600662308970"
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-30-incendio-estructural-en-el-sector-de-racar-deja-danos-materiales-en-cuenca.mp3
 tags:
   - cuenca
