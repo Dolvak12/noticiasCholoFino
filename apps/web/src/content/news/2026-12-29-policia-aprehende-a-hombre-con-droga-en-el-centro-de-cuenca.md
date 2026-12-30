@@ -36,7 +36,10 @@ mapLat: -2.888866
 mapLon: -79.0164744
 mapImage: https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-29-policia-aprehende-a-hombre-con-droga-en-el-centro-de-cuenca-map.webp
 imageCredit: "Mapa sectorial: Bicimotos Ecuador, Daniel Alvarado (Esri · World Imagery · Hybrid) · Cobertura preventiva sin imágenes sensibles · Fuente: Diario El Mercurio"
+facebookVideoUrl: https://www.facebook.com/reel/1697424978825974/
 nativeVideoUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/videos/2026-12-29-policia-aprehende-a-hombre-con-droga-en-el-centro-de-cuenca.mp4
+videoPublished: true
+fbPostId: "1697424978825974"
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-29-policia-aprehende-a-hombre-con-droga-en-el-centro-de-cuenca.mp3
 tags:
   - cuenca
