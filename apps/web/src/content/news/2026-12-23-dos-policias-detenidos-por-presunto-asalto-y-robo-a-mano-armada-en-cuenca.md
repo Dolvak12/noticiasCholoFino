@@ -78,4 +78,8 @@ Los dos uniformados recibieron prisión preventiva y la instrucción fiscal del 
 
 ## Actualización · 15:09
 
-Los policías detenidos fueron identificados como Jandry B. y Fredy L. Asimismo, las labores policiales para su localización e intervención se activaron tras recibir una alerta del ECU 911. (Fuente: [Troncal Live · Cañar](https://www.facebook.com/troncallive/posts/pfbid02zRvkFXBLFKf4h3S9GqjvsqNaxh5a1N8LNzwgUinKVWvWqN1mckNbRCuoFBhaRoDml))
+Las labores policiales para localizar e intervenir a los dos detenidos se activaron tras recibir una alerta del ECU 911. (Fuente: [Troncal Live · Cañar](https://www.facebook.com/troncallive/posts/pfbid02zRvkFXBLFKf4h3S9GqjvsqNaxh5a1N8LNzwgUinKVWvWqN1mckNbRCuoFBhaRoDml))
+
+## Corrección
+
+El 30 de diciembre de 2026 se retiraron de esta nota los nombres de las personas detenidas. Cholofino no publica la identidad de detenidos ni sospechosos.
