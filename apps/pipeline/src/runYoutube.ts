@@ -1,3 +1,4 @@
+import { REGLAS_DINERO_PUBLICO, hablaDeDineroPublico } from './editorial/dineroPublico.js';
 import { REGLAS_REDACCION, bloqueAntecedentes, buscarAntecedentes, pulirNota } from './editorial/redaccion.js';
 import dotenv from 'dotenv';
 import { dirname, resolve } from 'node:path';
@@ -204,6 +205,7 @@ ${crossBlock}
 TRANSCRIPT CON MINUTOS:
 ${transcript.fullText || 'Sin subtítulos disponibles.'}
 ${bloqueAntecedentes(buscarAntecedentes(REPO_ROOT, { title: target.title, summary: target.description }))}
+${hablaDeDineroPublico(`${target.title} ${target.description} ${transcript.fullText ?? ''}`) ? REGLAS_DINERO_PUBLICO : ''}
 
 Redacta el JSON completo incluyendo "videoChapters".`;
 

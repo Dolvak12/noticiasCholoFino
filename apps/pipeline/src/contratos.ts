@@ -1,0 +1,54 @@
+import { readFileSync, writeFileSync } from 'node:fs';
+import { dirname, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { getEcuadorDateKey, leerContratos, type Contrato } from '@cholofino/shared';
+import { buscar, fichaDe, provinciaDe, registro, type Hallado } from './ingest/sercop.js';
+
+/**
+ * npm run pipeline:contratos [-- --max=40]
+ * Actualiza la página /contratos/ con los contratos adjudicados más grandes de Azuay y Cañar en el año.
+ * No publica en redes. El portal responde lento: puede tardar cerca de una hora. Conviene correrlo desde Ecuador.
+ */
+const ARCHIVO = resolve(dirname(fileURLToPath(import.meta.url)), '../../web/src/content/contratos.json');
+const PALABRAS = ['azuay', 'cuenca', 'cañar'];
+
+async function main() {
+  const max = Number(process.argv.find((a) => a.startsWith('--max='))?.slice(6)) || 40;
+  const hoy = getEcuadorDateKey();
+  const anio = Number(hoy.slice(0, 4));
+  const vistos = new Map<string, Hallado>();
+  for (const palabra of PALABRAS) {
+    for (const h of await buscar(anio, palabra)) if (provinciaDe(h.region)) vistos.set(h.ocid, h);
+    console.log(`[Contratos] «${palabra}»: ${vistos.size} procesos de Azuay y Cañar`);
+  }
+  // No filtrar por `suppliers`: el buscador lo deja vacío en contratos ya adjudicados. El 29 dic 2026 así se perdían los más grandes.
+  const mayores = [...vistos.values()]
+    .filter((h) => Number(h.amount) > 0)
+    .sort((a, b) => Number(b.amount) - Number(a.amount))
+    .slice(0, max);
+
+  const contratos: Contrato[] = [];
+  for (const h of mayores) {
+    const r = await registro(h.ocid);
+    const ficha = r && fichaDe(r);
+    if (ficha) contratos.push(ficha);
+    else console.warn(`[Contratos] Sin datos suficientes: ${h.ocid}`);
+  }
+  const nuevo = { actualizado: hoy, desde: `${anio}-01-01`, revisados: vistos.size, contratos: contratos.sort((a, b) => b.adjudicado - a.adjudicado) };
+  const { errores } = leerContratos(nuevo);
+  if (errores.length > 0) throw new Error(errores.join('; '));
+
+  // En enero el año recién empieza: no se borra la lista del año anterior hasta que haya con qué reemplazarla.
+  const anterior = leerContratos(JSON.parse(readFileSync(ARCHIVO, 'utf-8'))).datos;
+  if (anterior && contratos.length < Math.min(10, anterior.contratos.length)) {
+    console.log(`[Contratos] Solo ${contratos.length} contratos; se conserva la lista del ${anterior.actualizado}.`);
+    return;
+  }
+  writeFileSync(ARCHIVO, `${JSON.stringify(nuevo, null, 2)}\n`, 'utf-8');
+  console.log(`[Contratos] Guardados ${contratos.length} contratos en contratos.json`);
+}
+
+main().catch((err) => {
+  console.error(`[Contratos] No se actualizó: ${(err as Error).message}. La página sigue con los datos anteriores.`);
+  process.exit(1);
+});
