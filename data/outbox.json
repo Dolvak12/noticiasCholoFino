@@ -1525,11 +1525,11 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-29-cuerpo-de-bomberos-de-cuenca-presenta-balance-de-incendios-del-ano-2026-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-29-cuerpo-de-bomberos-de-cuenca-presenta-balance-de-incendios-del-ano-2026-story.jpg",
     "id": "2026-12-29-cuerpo-de-bomberos-de-cuenca-presenta-balance-de-incendios-del-ano-2026",
-    "status": "pending",
+    "status": "failed",
     "attempts": 0,
     "createdAt": "2026-12-29T18:03:23.083Z",
-    "updatedAt": "2026-12-29T18:17:33.080Z",
-    "lastError": "cooldown-local-47.3m"
+    "updatedAt": "2026-12-30T02:23:38.802Z",
+    "lastError": "expired-stale-alert-8h"
   },
   {
     "slug": "2026-12-29-cuenca-recomendaciones-para-proteger-a-las-mascotas-del-ruido-de-la-pirotecnia",
