@@ -16,7 +16,7 @@ coverImageSm: https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-
 fbCardImage: https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-29-un-hombre-muere-aplastado-por-su-camioneta-en-el-canton-sigsig-fb.jpg
 storyCardImage: https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-29-un-hombre-muere-aplastado-por-su-camioneta-en-el-canton-sigsig-story.jpg
 keyPoints:
-  - El fallecido, Manuel S., intentó frenar su camioneta tras una falla mecánica.
+  - El fallecido intentó frenar su camioneta tras una falla mecánica.
   - El vehículo superó el obstáculo colocado en la vía y rodó hacia una vivienda.
   - La Policía Nacional confirmó el deceso tras el levantamiento del cuerpo por Criminalística.
 factBox:
@@ -34,7 +34,6 @@ facebookVideoUrl: https://www.facebook.com/reel/3389301501253225/
 nativeVideoUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/videos/2026-12-29-un-hombre-muere-aplastado-por-su-camioneta-en-el-canton-sigsig.mp4
 videoPublished: true
 fbPostId: "3389301501253225"
-audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-29-un-hombre-muere-aplastado-por-su-camioneta-en-el-canton-sigsig.mp3
 tags:
   - cuenca
   - ecuador
@@ -44,11 +43,11 @@ featured: false
 readingMinutes: 2
 ---
 
-Manuel S. falleció la mañana del lunes 28 de diciembre en la comunidad de San José de Raranga, en el cantón Sígsig, tras ser aplastado por su propio vehículo. El ciudadano intentaba detener la marcha de su camioneta, la cual comenzó a rodar de forma inesperada.
+Un hombre falleció la mañana del lunes 28 de diciembre en la comunidad de San José de Raranga, en el cantón Sígsig, tras ser aplastado por su propio vehículo. El ciudadano intentaba detener la marcha de su camioneta, la cual comenzó a rodar de forma inesperada.
 
 Según el reporte preliminar, el automotor presentó una avería mecánica y los ocupantes intentaron empujarlo. Ante la imposibilidad de encenderlo, colocaron una piedra para inmovilizarlo, pero el vehículo superó el obstáculo y avanzó hacia una vivienda cercana.
 
-En su intento por frenar el automotor, Manuel S. quedó atrapado entre la puerta del conductor y una zanja. La fuerza del impacto provocó la rotura de la puerta, causándole heridas mortales en el sitio.
+En su intento por frenar el automotor, el hombre quedó atrapado entre la puerta del conductor y una zanja. La fuerza del impacto provocó la rotura de la puerta, causándole heridas mortales en el sitio.
 
 La Policía Nacional confirmó el fallecimiento tras acudir al lugar de los hechos. Posteriormente, el personal de Criminalística realizó el levantamiento del cadáver para los procedimientos legales correspondientes.
 
@@ -63,3 +62,7 @@ La víctima fue hallada sin vida por los moradores, quienes alertaron a las auto
 La Fiscalía y la Policía Nacional mantienen el caso bajo investigación para determinar las circunstancias exactas del percance. El levantamiento del cuerpo fue ejecutado bajo los protocolos de ley para este tipo de sucesos accidentales.
 
 El vehículo involucrado fue retirado del sector para las inspecciones técnicas necesarias. No se reportaron otras personas heridas durante el incidente que afectó a la vivienda colindante.
+
+## Corrección
+
+Esta nota se corrigió el 30 de diciembre de 2026. La primera versión identificaba a la víctima; quitamos ese dato para proteger a su familia y retiramos el audio que lo leía.
