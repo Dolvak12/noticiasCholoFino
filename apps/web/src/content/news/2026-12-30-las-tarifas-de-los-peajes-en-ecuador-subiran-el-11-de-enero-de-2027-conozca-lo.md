@@ -7,6 +7,7 @@ category: actualidad
 zone: Ecuador
 badge: Vialidad
 publishedAt: 2026-12-30T14:43:59.000Z
+updatedAt: 2026-12-30T17:41:33.882Z
 author: Redacción Cholofino
 sourceName: Diario El Comercio / Diario La Hora / Confirmado.net / Extra
 sourceUrl: https://www.elcomercio.com/actualidad/ecuador/nuevas-tarifas-peajes-ecuador-enero-2027/
@@ -81,3 +82,7 @@ Hasta el momento, el comunicado oficial no especifica los requisitos exactos ni 
 El plan vial incluye la intervención en seis corredores dentro del componente de reconstrucción, entre los cuales figuran las rutas Cuenca–Girón–Pasaje, Cuenca–Molleturo–El Empalme, Balbanera–Pallatanga–Cumandá, Mercedes–Los Bancos, Narupa–Huataraco y Montecristi–La Cadena.
 
 Adicionalmente, se prevé la ampliación de cuatro corredores estratégicos y la ejecución de dos proyectos nuevos, como la construcción del corredor Nobol–Progreso y el desarrollo del Quinto Puente de Guayaquil.
+
+## Actualización · 12:41
+
+El Plan Nacional de Reconstrucción Vial ejecutará 12 proyectos en ocho provincias, incluyendo la ampliación de los corredores Tababela-Cusubamba, Machachi-Alóag-Tambillo-El Colibrí, Ambato-Riobamba y el paso lateral de Camilo Ponce Enríquez. Asimismo, se construirán dos nuevas obras: el corredor Nobol-Progreso y el Quinto Puente de Guayaquil. (Fuente: [W Radio Cuenca](https://wradio.com.ec/2026/12/30/gobierno-anuncia-inversion-de-mas-de-usd-1-000-millones-para-reconstruir-carreteras-y-duplica-las-tarifas-de-los-peajes/))

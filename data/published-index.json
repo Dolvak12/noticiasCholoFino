@@ -6767,5 +6767,59 @@
     "publishedAt": "2026-12-30T15:17:36.000Z",
     "firstPublishedAt": "2026-12-30T15:43:43.325Z",
     "summary": "El presidente Daniel Noboa indicó este miércoles 30 de diciembre que la caída de ventas en la Costa se compensa con buenos precios en productos agrícolas y de exportación."
+  },
+  {
+    "urlHash": "b3856844d117249a",
+    "sourceUrl": "https://elmercurio.com.ec/ultimas-noticias/2026/12/30/joven-detenido-arma-fuego-feria-libre/",
+    "slug": "2026-12-30-cuenca-un-joven-de-18-anos-fue-detenido-con-un-revolver-en-la-feria-libre",
+    "normalizedTitle": "Cuenca: Un joven de 18 años fue detenido con un revólver en la Feria Libre",
+    "publishedAt": "2026-12-30T17:03:40.000Z",
+    "firstPublishedAt": "2026-12-30T17:19:36.691Z",
+    "summary": "Agentes de la Policía Nacional aprehendieron al ciudadano durante un operativo ejecutado la madrugada de este 30 de diciembre de 2026."
+  },
+  {
+    "urlHash": "326b1e507022d8c2",
+    "sourceUrl": "https://elmercurio.com.ec/ultimas-noticias/2026/12/30/agentes-pareja-agredida-asaltada-calle-larga-cuenca/",
+    "slug": "2026-12-30-ecu-9-1-1-detiene-a-presuntos-asaltantes-en-la-calle-larga-de-cuenca",
+    "normalizedTitle": "ECU 9-1-1 detiene a presuntos asaltantes en la Calle Larga de Cuenca",
+    "publishedAt": "2026-12-30T16:22:33.000Z",
+    "firstPublishedAt": "2026-12-30T17:29:57.116Z",
+    "summary": "Agentes de la Policía Nacional y la Guardia Ciudadana aprehendieron a un grupo de personas tras el monitoreo de una agresión y presunto robo a una pareja en el centro histórico."
+  },
+  {
+    "urlHash": "1f7a563a7328837f",
+    "sourceUrl": "https://elmercurio.com.ec/ultimas-noticias/2026/12/30/camaras-policia-detuvo-implicado-robo-jovenes-cuenca/",
+    "slug": "2026-12-30-cuenca-policia-detuvo-a-un-hombre-por-presunto-robo-a-dos-adolescentes-en-el-p",
+    "normalizedTitle": "Cuenca: Policía detuvo a un hombre por presunto robo a dos adolescentes en el Parque Huagrahuma",
+    "publishedAt": "2026-12-30T15:40:16.000Z",
+    "firstPublishedAt": "2026-12-30T17:38:29.176Z",
+    "summary": "Tras un seguimiento mediante cámaras de videovigilancia, la Policía Nacional capturó a un hombre de 26 años vinculado al asalto de dos menores de edad ocurrido el pasado lunes."
+  },
+  {
+    "urlHash": "987d36c354621005",
+    "sourceUrl": "https://wradio.com.ec/2026/12/30/gobierno-anuncia-inversion-de-mas-de-usd-1-000-millones-para-reconstruir-carreteras-y-duplica-las-tarifas-de-los-peajes/",
+    "slug": "2026-12-30-las-tarifas-de-los-peajes-en-ecuador-subiran-el-11-de-enero-de-2027-conozca-lo",
+    "normalizedTitle": "Gobierno anuncia inversión de más de USD 1.000 millones para reconstruir carreteras y duplica las tarifas de los peajes",
+    "publishedAt": "2026-12-30T15:51:55.000Z",
+    "firstPublishedAt": "2026-12-30T17:41:34.377Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "825c3bfa81ac8131",
+    "sourceUrl": "https://elmercurio.com.ec/cuenca/2026/12/30/cereales-cuenca-fabrica-clausura/",
+    "slug": "2026-12-30-arcsa-clausura-fabrica-de-cereales-en-cuenca-por-condiciones-insalubres",
+    "normalizedTitle": "Arcsa clausura fábrica de cereales en Cuenca por condiciones insalubres",
+    "publishedAt": "2026-12-30T16:32:50.000Z",
+    "firstPublishedAt": "2026-12-30T17:45:49.137Z",
+    "summary": "La autoridad sanitaria suspendió las actividades de una planta procesadora de cereales en Cuenca tras detectar graves fallas de higiene en su línea de producción."
+  },
+  {
+    "urlHash": "575730565331899b",
+    "sourceUrl": "https://elnuevotiempo.com/arcsa-clausura-planta-insalubre-de-arrocitos-y-cereales-en-cuenca/",
+    "slug": "2026-12-30-arcsa-clausura-fabrica-de-cereales-en-cuenca-por-condiciones-insalubres",
+    "normalizedTitle": "Arcsa clausura planta insalubre de ‘arrocitos’ y cereales en Cuenca",
+    "publishedAt": "2026-12-30T16:09:56.000Z",
+    "firstPublishedAt": "2026-12-30T17:46:39.485Z",
+    "isUpdate": true
   }
 ]

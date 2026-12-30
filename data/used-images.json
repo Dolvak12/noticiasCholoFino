@@ -2978,5 +2978,25 @@
     "key": "pixabay:6631117",
     "usedAt": "2026-12-30T15:42:12.781Z",
     "dhash": "0f07433d3cec0d3f"
+  },
+  {
+    "key": "ai:2026-12-30-arcsa-clausura-fabrica-de-cereales-en-cuenca-por-condiciones-insalubres:primary-retry",
+    "usedAt": "2026-12-30T17:44:27.019Z",
+    "dhash": "4733989c999a98f8"
+  },
+  {
+    "key": "pixabay:6322029",
+    "usedAt": "2026-12-30T17:44:27.019Z",
+    "dhash": "a4c60727424e1646"
+  },
+  {
+    "key": "pixabay:9660570",
+    "usedAt": "2026-12-30T17:44:27.019Z",
+    "dhash": "576b0d2997092f53"
+  },
+  {
+    "key": "pixabay:6322085",
+    "usedAt": "2026-12-30T17:44:27.019Z",
+    "dhash": "1192969f8f3d3d3f"
   }
 ]
