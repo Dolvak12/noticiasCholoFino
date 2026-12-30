@@ -1,42 +1,5 @@
 [
   {
-    "slug": "2026-12-25-conductor-de-transporte-mixto-fue-detenido-ebrio-en-la-avenida-de-las-americas",
-    "articleUrl": "https://cholofino.com/noticias/2026-12-25-conductor-de-transporte-mixto-fue-detenido-ebrio-en-la-avenida-de-las-americas/",
-    "sourceUrl": "https://elmercurio.com.ec/ultimas-noticias/2026/12/25/conductor-transporte-mixto-sancionado-alcohol-cuenca/",
-    "mode": "video",
-    "title": "Conductor de transporte mixto fue detenido ebrio en la avenida De las Américas en Cuenca",
-    "caption": "🚔 Un conductor de transporte mixto fue detenido en la avenida De Las Américas de Cuenca tras marcar 0,42 g/L de alcohol en una prueba de la EMOV EP. 🚨 El resultado cuadruplica el límite de 0,1 g/L permitido para el transporte comercial. La infracción conlleva 90 días de cárcel y 30 puntos menos en la licencia según el COIP. ¿Conoces las sanciones vigentes para conductores ebrios?",
-    "tags": [
-      "cuenca",
-      "transito",
-      "transporte",
-      "alcoholemia",
-      "seguridad vial"
-    ],
-    "categoryLabel": "Actualidad",
-    "zone": "Cuenca",
-    "sourceName": "Diario El Mercurio · Cuenca",
-    "priorityScore": 19,
-    "isBreaking": true,
-    "breakingOverflowEligible": true,
-    "videoOnly": true,
-    "videoPath": "/app/apps/pipeline/out/videos/2026-12-25-conductor-de-transporte-mixto-fue-detenido-ebrio-en-la-avenida-de-las-americas.mp4",
-    "nativeVideoUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/videos/2026-12-25-conductor-de-transporte-mixto-fue-detenido-ebrio-en-la-avenida-de-las-americas.mp4",
-    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-25-conductor-de-transporte-mixto-fue-detenido-ebrio-en-la-avenida-de-las-americas-fb.jpg",
-    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-25-conductor-de-transporte-mixto-fue-detenido-ebrio-en-la-avenida-de-las-americas-story.jpg",
-    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-25-conductor-de-transporte-mixto-fue-detenido-ebrio-en-la-avenida-de-las-americas-story.jpg",
-    "id": "2026-12-25-conductor-de-transporte-mixto-fue-detenido-ebrio-en-la-avenida-de-las-americas",
-    "status": "done",
-    "attempts": 2,
-    "createdAt": "2026-12-25T17:28:10.772Z",
-    "updatedAt": "2026-12-25T18:19:23.575Z",
-    "dispatchedAt": "2026-12-25T17:45:57.234Z",
-    "postId": "1739493160881699",
-    "videoUrl": "https://www.facebook.com/reel/1739493160881699/",
-    "commentId": "1739493160881699_2085329778818636",
-    "storyId": "1268590715831827"
-  },
-  {
     "slug": "2026-12-25-arca-continental-ecuador-recibe-distincion-por-sus-20-anos-de-trayectoria",
     "articleUrl": "https://cholofino.com/noticias/2026-12-25-arca-continental-ecuador-recibe-distincion-por-sus-20-anos-de-trayectoria/",
     "sourceUrl": "https://elnuevotiempo.com/arca-continental-ecuador-recibe-distincion-por-su-contribucion-a-la-sostenibilidad-y-la-economia-circular/",
@@ -1911,5 +1874,35 @@
     "postId": "1853623755759337",
     "videoUrl": "https://www.facebook.com/reel/1853623755759337/",
     "commentId": "1853623755759337_3036406630045794"
+  },
+  {
+    "slug": "2026-12-30-concejo-cantonal-de-cuenca-analiza-actualizar-mapas-de-riesgos-para-nuevas-con",
+    "articleUrl": "https://cholofino.com/noticias/2026-12-30-concejo-cantonal-de-cuenca-analiza-actualizar-mapas-de-riesgos-para-nuevas-con/",
+    "sourceUrl": "https://elmercurio.com.ec/cuenca/2026/12/30/mapa-riesgos-cuenca-construcciones/",
+    "mode": "video",
+    "title": "Concejo Cantonal de Cuenca analiza actualizar mapas de riesgos para nuevas construcciones",
+    "caption": "🗺️ El Concejo Cantonal de Cuenca analizó en primer debate una reforma para actualizar los mapas de riesgos por deslizamientos y las normas de construcción en el cantón.\n\n🏗️ La propuesta modifica la normativa vigente desde julio de 2025 e incorpora nuevos estudios geotécnicos obligatorios para emitir informes de favorabilidad en los predios.\n\n📋 Los propietarios de terrenos con alta susceptibilidad deberán cumplir procesos previos de recategorización y presentar permisos por movimientos de tierra.\n\n¿Consideras que estos controles evitarán construcciones en zonas peligrosas de Cuenca?",
+    "tags": [
+      "cuenca",
+      "concejocantonal",
+      "construccion",
+      "ordenanza",
+      "gestion de riesgos"
+    ],
+    "categoryLabel": "Política",
+    "zone": "Cuenca",
+    "sourceName": "Diario El Mercurio · Cuenca",
+    "priorityScore": 19,
+    "isBreaking": true,
+    "videoPath": "/app/apps/pipeline/out/videos/2026-12-30-concejo-cantonal-de-cuenca-analiza-actualizar-mapas-de-riesgos-para-nuevas-con.mp4",
+    "nativeVideoUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/videos/2026-12-30-concejo-cantonal-de-cuenca-analiza-actualizar-mapas-de-riesgos-para-nuevas-con.mp4",
+    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-30-concejo-cantonal-de-cuenca-analiza-actualizar-mapas-de-riesgos-para-nuevas-con-fb.jpg",
+    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-30-concejo-cantonal-de-cuenca-analiza-actualizar-mapas-de-riesgos-para-nuevas-con-story.jpg",
+    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-30-concejo-cantonal-de-cuenca-analiza-actualizar-mapas-de-riesgos-para-nuevas-con-story.jpg",
+    "id": "2026-12-30-concejo-cantonal-de-cuenca-analiza-actualizar-mapas-de-riesgos-para-nuevas-con",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-30T11:44:05.197Z",
+    "updatedAt": "2026-12-30T11:44:05.197Z"
   }
 ]
