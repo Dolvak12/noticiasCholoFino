@@ -17,6 +17,8 @@ const PERSONA_EXPUESTA = [
   new RegExp(`(?:identificad[oa]s? como|responde al nombre de|de nombre)\\s+(?:alias\\s+)?${NOMBRE}`),
   /\balias\s+[“"«']?[A-ZÁÉÍÓÚÑ]/,
   new RegExp(`${NOMBRE},?\\s+de\\s+\\d{1,2}\\s+años`),
+  // "Juan P. falleció": el 29 de diciembre de 2026 salió así una víctima. "Manuel J. Calle" es una calle y "Serie B." un torneo.
+  /(?<![\p{L}\d])(?!(?:Serie|Grupo|Zona|Bloque|Plan|Clase|Tipo|Categoría|Vitamina|Hepatitis|Influenza|Torre|Edificio|Línea|Ruta|Lote|Manzana|Sala|Liga|Copa|Puerta|Anexo|Planta|Parqueadero)\s)\p{Lu}\p{Ll}{2,}\s\p{Lu}\.(?=\s*(?:$|[,;:)"”»]|(?:\p{Ll}|\d)))/u,
 ];
 
 export const exponeAUnParticular = (texto: string): boolean => PERSONA_EXPUESTA.some((re) => re.test(texto));
@@ -29,6 +31,11 @@ export interface Revision {
 export function revisarSuceso(article: Partial<RewrittenArticle>, raw: Partial<RawNewsItem> | undefined, fuentes: string[]): Revision {
   const cuerpo = [...(article.bodyParagraphs ?? []), ...(article.sections ?? []).flatMap((s) => s.paragraphs)];
   const texto = [article.title, article.summary, ...(article.keyPoints ?? []), ...cuerpo].filter(Boolean).join(' ');
+  // La ficha, Facebook y el video también se publican.
+  const guion = article.videoScript;
+  const todo = [texto, ...(article.factBox ?? []).map((f) => f.value), article.citizenImpact, article.fbCaption, ...(guion ? Object.values(guion).flat() : [])]
+    .filter((t) => typeof t === 'string')
+    .join('\n');
   const calidad = evaluateEditorialQuality({
     title: article.title ?? '',
     summary: article.summary ?? '',
@@ -47,7 +54,7 @@ export function revisarSuceso(article: Partial<RewrittenArticle>, raw: Partial<R
 
   const motivos = [...calidad.safetyFlags];
   if (!oficial && fuentes.length < 2 && !citaAutoridad) motivos.push('No nombra una autoridad ni hay segunda fuente.');
-  if (exponeAUnParticular(texto)) motivos.push('Nombra a una persona particular involucrada.');
+  if (exponeAUnParticular(todo)) motivos.push('Nombra a una persona particular involucrada.');
   if (calidad.score < 70) motivos.push(`Calidad editorial ${calidad.score}/100, mínimo 70.`);
   return { aprobada: motivos.length === 0, motivos };
 }

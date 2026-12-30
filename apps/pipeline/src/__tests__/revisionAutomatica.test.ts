@@ -3,7 +3,8 @@ import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, it } from 'node:test';
-import { anotarRetenida, revisarSuceso, sigueRetenida } from '../editorial/revisionAutomatica.js';
+import { isCrimeOrPoliceNews } from '@cholofino/shared';
+import { anotarRetenida, exponeAUnParticular, revisarSuceso, sigueRetenida } from '../editorial/revisionAutomatica.js';
 
 const nota = (primerParrafo: string) => ({
   title: 'Operativo por presunto robo en el sector Feria Libre de Cuenca',
@@ -47,6 +48,22 @@ describe('Revisión automática de sucesos', () => {
       const r = revisarSuceso(nota(frase), { link: 'https://www.policia.gob.ec/x' }, ['Policía Nacional']);
       assert.ok(r.motivos.some((m) => m.includes('persona particular')), frase);
     }
+  });
+
+  it('un nombre con la inicial del apellido también expone', () => {
+    for (const t of ['El fallecido, Juan P., intentó frenar.', 'Juan P. falleció el lunes.', 'Detuvieron a Ana M. y Luis R. en Cuenca.', 'La víctima es José Luis T.']) {
+      assert.equal(exponeAUnParticular(t), true, t);
+    }
+    for (const t of ['Choque en la avenida Abelardo J. Andrade, en Cuenca.', 'Robo en la escuela Manuel J. Calle.', 'Deportivo Cuenca sigue en la Serie B.', 'La empresa Food S.A.S. (Cuenca) y Centro Sur C.A. ejecuta obras.', 'Alerta N.º 93 vigente.']) {
+      assert.equal(exponeAUnParticular(t), false, t);
+    }
+  });
+
+  it('revisa también la ficha y el texto de Facebook, y toda noticia que diga "muere"', () => {
+    const conNombre = { ...CON_AUTORIDAD, fbCaption: 'Juan P. perdió la vida en Sígsig.' };
+    assert.equal(revisarSuceso(conNombre, prensa, ['Medio local']).aprobada, false);
+    assert.equal(isCrimeOrPoliceNews('Un hombre muere aplastado por su camioneta en el cantón Sígsig'), true);
+    assert.equal(isCrimeOrPoliceNews('Cuenca: murió un ciclista en la vía a Loja'), true);
   });
 
   it('no rehace una nota retenida hasta que la cubren más fuentes', () => {
