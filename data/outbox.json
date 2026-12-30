@@ -1,33 +1,5 @@
 [
   {
-    "slug": "2026-12-25-homicidios-del-24-de-diciembre-bajaron-22-en-colombia-segun-la-policia-naciona",
-    "articleUrl": "https://cholofino.com/noticias/2026-12-25-homicidios-del-24-de-diciembre-bajaron-22-en-colombia-segun-la-policia-naciona/",
-    "sourceUrl": "https://www.infobae.com/colombia/2026/12/25/la-policia-nacional-entrego-el-balance-de-navidad-en-colombia-los-homicidios-bajaron-22-el-24-de-diciembre/",
-    "mode": "photo",
-    "title": "Homicidios del 24 de diciembre bajaron 22% en Colombia según la Policía Nacional",
-    "caption": "🚨 Homicidios del 24 de diciembre bajaron 22% en Colombia según el balance entregado por la Policía Nacional. 🚔 Durante la Nochebuena se registraron 38.894 llamadas de emergencia y se impusieron 104 medidas correctivas por uso de pólvora. 🚧 En las vías nacionales se contabilizaron 31 siniestros viales con ocho personas fallecidas. ¿Viajas por las carreteras del país este fin de semana?",
-    "tags": [
-      "colombia",
-      "policia nacional",
-      "navidad",
-      "seguridad"
-    ],
-    "categoryLabel": "Actualidad",
-    "zone": "Ecuador",
-    "sourceName": "Infobae",
-    "priorityScore": 10,
-    "isBreaking": false,
-    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-25-homicidios-del-24-de-diciembre-bajaron-22-en-colombia-segun-la-policia-naciona-fb.jpg",
-    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-25-homicidios-del-24-de-diciembre-bajaron-22-en-colombia-segun-la-policia-naciona-story.jpg",
-    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-25-homicidios-del-24-de-diciembre-bajaron-22-en-colombia-segun-la-policia-naciona-story.jpg",
-    "id": "2026-12-25-homicidios-del-24-de-diciembre-bajaron-22-en-colombia-segun-la-policia-naciona",
-    "status": "failed",
-    "attempts": 1,
-    "createdAt": "2026-12-25T19:55:49.878Z",
-    "updatedAt": "2026-12-26T03:09:50.247Z",
-    "lastError": "fuera-del-enfoque"
-  },
-  {
     "slug": "2026-12-26-cnel-suspende-el-servicio-electrico-en-cuatro-sectores-de-esmeraldas-y-atacame",
     "articleUrl": "https://cholofino.com/noticias/2026-12-26-cnel-suspende-el-servicio-electrico-en-cuatro-sectores-de-esmeraldas-y-atacame/",
     "sourceUrl": "https://www.elcomercio.com/actualidad/ecuador/cnel-anuncia-cortes-luz-cuatro-sectores-esmeraldas-inundaciones/",
@@ -1908,5 +1880,32 @@
     "attempts": 0,
     "createdAt": "2026-12-30T12:33:25.628Z",
     "updatedAt": "2026-12-30T12:33:25.628Z"
+  },
+  {
+    "slug": "2026-12-30-ruben-calle-detalla-los-pendientes-del-sistema-judicial-en-azuay-para-2026",
+    "articleUrl": "https://cholofino.com/noticias/2026-12-30-ruben-calle-detalla-los-pendientes-del-sistema-judicial-en-azuay-para-2026/",
+    "sourceUrl": "https://www.youtube.com/watch?v=lEoNDElCpVs",
+    "mode": "photo",
+    "title": "Rubén Calle detalla los pendientes del sistema judicial en Azuay para 2026",
+    "caption": "⚖️ ¿Cómo cerró el sistema judicial en Azuay este año? El presidente del Colegio de Abogados del Azuay, Rubén Calle, expuso los casos pendientes y la mora que afecta a los tribunales provinciales. 📋 Los detalles sobre las exigencias del gremio para mejorar la atención ciudadana. ¿Tienes trámites represados en los juzgados?",
+    "tags": [
+      "cuenca",
+      "azuay",
+      "ecuador",
+      "receso judicial"
+    ],
+    "categoryLabel": "Actualidad",
+    "zone": "Azuay",
+    "sourceName": "W Radio Cuenca (YouTube)",
+    "priorityScore": 17,
+    "isBreaking": false,
+    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-30-ruben-calle-detalla-los-pendientes-del-sistema-judicial-en-azuay-para-2026-fb.jpg",
+    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-30-ruben-calle-detalla-los-pendientes-del-sistema-judicial-en-azuay-para-2026-story.jpg",
+    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-30-ruben-calle-detalla-los-pendientes-del-sistema-judicial-en-azuay-para-2026-story.jpg",
+    "id": "2026-12-30-ruben-calle-detalla-los-pendientes-del-sistema-judicial-en-azuay-para-2026",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-30T13:15:47.880Z",
+    "updatedAt": "2026-12-30T13:15:47.880Z"
   }
 ]
