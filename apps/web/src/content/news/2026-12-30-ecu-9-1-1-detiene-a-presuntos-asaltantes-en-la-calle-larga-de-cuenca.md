@@ -36,7 +36,10 @@ mapLat: -2.9016278848843107
 mapLon: -79.00438070297241
 mapImage: https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-30-ecu-9-1-1-detiene-a-presuntos-asaltantes-en-la-calle-larga-de-cuenca-map.webp
 imageCredit: "Mapa sectorial: Larga y Escalinata Juana de Oro (Esri · World Imagery · Hybrid) · Cobertura preventiva sin imágenes sensibles · Fuente: Diario El Mercurio"
+facebookVideoUrl: https://www.facebook.com/reel/2446033726228430/
 nativeVideoUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/videos/2026-12-30-ecu-9-1-1-detiene-a-presuntos-asaltantes-en-la-calle-larga-de-cuenca.mp4
+videoPublished: true
+fbPostId: "2446033726228430"
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-30-ecu-9-1-1-detiene-a-presuntos-asaltantes-en-la-calle-larga-de-cuenca.mp3
 tags:
   - cuenca
