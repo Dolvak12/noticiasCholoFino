@@ -36,7 +36,10 @@ mapLat: -2.9378761
 mapLon: -78.966497
 mapImage: https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-29-familia-busca-repatriar-a-un-ecuatoriano-fallecido-en-accidente-en-nueva-york-map.webp
 imageCredit: "Mapa sectorial: El Valle, Cuenca (Esri · World Imagery · Hybrid) · Cobertura preventiva sin imágenes sensibles · Fuente: El Mercurio"
+facebookVideoUrl: https://www.facebook.com/reel/1575699634608072/
 nativeVideoUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/videos/2026-12-29-familia-busca-repatriar-a-un-ecuatoriano-fallecido-en-accidente-en-nueva-york.mp4
+videoPublished: true
+fbPostId: "1575699634608072"
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-29-familia-busca-repatriar-a-un-ecuatoriano-fallecido-en-accidente-en-nueva-york.mp3
 tags:
   - cuenca
