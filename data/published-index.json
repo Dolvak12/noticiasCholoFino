@@ -6569,5 +6569,68 @@
     "publishedAt": "2026-12-29T17:17:46.000Z",
     "firstPublishedAt": "2026-12-29T22:09:27.407Z",
     "summary": "La Comisión de Gestión Ambiental del Municipio de Cuenca ordenó el traslado de más de 20 perros de la Fundación ARCA a otro refugio. La medida se tomó tras una inspección que evidenció sobrepoblación."
+  },
+  {
+    "urlHash": "54c678bfad07d06e",
+    "sourceUrl": "https://elmercurio.com.ec/ultimas-noticias/2026/12/29/sujeto-aprehendido-centro-cuenca-droga/",
+    "slug": "2026-12-29-policia-aprehende-a-hombre-con-droga-en-el-centro-de-cuenca",
+    "normalizedTitle": "Policía aprehende a hombre con droga en el centro de Cuenca",
+    "publishedAt": "2026-12-29T22:08:00.000Z",
+    "firstPublishedAt": "2026-12-29T23:32:10.706Z",
+    "summary": "Un ecuatoriano de 45 años fue detenido tras ser hallado con fundas de estupefacientes durante un control preventivo en la zona céntrica."
+  },
+  {
+    "urlHash": "26515236a31f887f",
+    "sourceUrl": "https://eluniverso.com/comunidad/ecuador/lluvias-fuertes-se-esperan-en-localidades-de-seis-provincias-entre-esta-noche-y-la-madrugada-del-miercoles-30-de-diciembre-nota/",
+    "slug": "2026-12-27-inamhi-advierte-lluvias-fuertes-en-canar-el-oro-y-loja-este-27-de-diciembre",
+    "normalizedTitle": "Lluvias fuertes se esperan en localidades de seis provincias entre esta noche y la madrugada del miércoles 30 de diciembre",
+    "publishedAt": "2026-12-29T22:50:26.000Z",
+    "firstPublishedAt": "2026-12-29T23:34:01.175Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "8ba702fac2934da7",
+    "sourceUrl": "https://elmercurio.com.ec/cuenca/2026/12/29/ruta-anos-viejos-cuenca-2026/",
+    "slug": "2026-12-24-cuenca-amistad-club-registra-20-barrios-para-el-concurso-de-anos-viejos",
+    "normalizedTitle": "Mapa interactivo para visitar los barrios que participarán en el concurso de Años Viejos en Cuenca 2026",
+    "publishedAt": "2026-12-29T22:37:49.000Z",
+    "firstPublishedAt": "2026-12-29T23:34:02.878Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "b802aa50c88f5829",
+    "sourceUrl": "https://eluniverso.com/politica/ejecutivo/daniel-noboa-lidero-sesion-del-coe-nacional-y-se-insta-a-municipios-a-evacuar-a-poblacion-en-65-zonas-de-riesgo-en-el-pais-nota/",
+    "slug": "2026-12-29-coe-ordena-evacuacion-obligatoria-en-65-zonas-de-riesgo-por-el-nino",
+    "normalizedTitle": "COE ordena evacuación obligatoria en 65 zonas de riesgo por El Niño",
+    "publishedAt": "2026-12-29T22:17:28.000Z",
+    "firstPublishedAt": "2026-12-29T23:39:36.308Z",
+    "summary": "El presidente Daniel Noboa lideró la sesión del COE nacional el 29 de diciembre. Se instruyó a los municipios a evacuar a la población en 65 sectores priorizados ante deslizamientos e inundaciones."
+  },
+  {
+    "urlHash": "3f48a7e5dbd624b3",
+    "sourceUrl": "https://www.forbes.com.ec/negocios/un-da-vinci-liga-n105371",
+    "slug": "2026-12-29-isaac-alvarez-lleva-el-robot-da-vinci-a-cuenca",
+    "normalizedTitle": "Isaac Álvarez lleva el robot Da Vinci a Cuenca",
+    "publishedAt": "2026-12-29T05:09:00.000Z",
+    "firstPublishedAt": "2026-12-29T23:54:08.414Z",
+    "summary": "El presidente de Liga, Isaac Álvarez, anunció que el robot quirúrgico Da Vinci operará en el Hospital del Río, ampliando la cirugía robótica a la ciudad."
+  },
+  {
+    "urlHash": "10bc8f7f8b81562d",
+    "sourceUrl": "https://www.eldiario.ec/ecuador/matriculacion-vehicular-2027-ecuador-contribucion-sri-29122026/",
+    "slug": "2026-12-28-matriculacion-vehicular-2027-propietarios-pagaran-una-nueva-contribucion-del-1",
+    "normalizedTitle": "Matriculación vehicular 2027 en Ecuador: cuánto pagarán los dueños de autos a gasolina y diésel con la nueva contribución del 1%",
+    "publishedAt": "2026-12-29T11:59:00.000Z",
+    "firstPublishedAt": "2026-12-29T23:54:46.189Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "6a70ac0218f8c738",
+    "sourceUrl": "https://www.extra.ec/noticia/servicios-y-tramites/contribucion-vehicular-1-calcular-cuanto-deberas-pagar-sri-172181.html",
+    "slug": "2026-12-28-matriculacion-vehicular-2027-propietarios-pagaran-una-nueva-contribucion-del-1",
+    "normalizedTitle": "Contribución vehicular del 1%: cómo calcular cuánto deberás pagar al SRI",
+    "publishedAt": "2026-12-29T15:08:02.000Z",
+    "firstPublishedAt": "2026-12-30T00:01:09.623Z",
+    "isUpdate": true
   }
 ]

@@ -7,7 +7,7 @@ category: actualidad
 zone: Cañar
 badge: Clima
 publishedAt: 2026-12-27T15:51:19.000Z
-updatedAt: 2026-12-28T19:42:29.885Z
+updatedAt: 2026-12-29T23:34:00.880Z
 author: Redacción Cholofino
 sourceName: Diario El Comercio / Teleamazonas
 sourceUrl: https://www.elcomercio.com/actualidad/ecuador/inamhi-pronostica-lluvias-fuertes-el-oro-loja-canar-27-diciembre/
@@ -85,3 +85,7 @@ El Inamhi emitió la Advertencia Meteorológica N.º 95, que extiende el pronós
 ## Actualización · 14:42
 
 El pronóstico se amplía a 13 provincias y contempla tormentas en El Oro y Loja entre la noche del lunes y la madrugada del martes 29 de diciembre. Además, se incorpora a la provincia de Guayas con tormentas y a las ciudades de Portoviejo, Cuenca y Quito, donde se esperan lluvias moderadas. (Fuente: [Diario El Universo](https://eluniverso.com/comunidad/ecuador/tormentas-y-lluvias-fuertes-se-esperan-en-localidades-de-13-provincias-entre-la-noche-de-este-lunes-y-la-madrugada-del-martes-29-de-diciembre-nota/))
+
+## Actualización · 18:34
+
+El nuevo pronóstico amplía la alerta de lluvias fuertes a las provincias de Guayas y Los Ríos, además de mantener a El Oro, Azuay, Cañar y Loja. Estas precipitaciones intensas se extenderán entre esta noche y la madrugada del miércoles 30 de diciembre. (Fuente: [Diario El Universo](https://eluniverso.com/comunidad/ecuador/lluvias-fuertes-se-esperan-en-localidades-de-seis-provincias-entre-esta-noche-y-la-madrugada-del-miercoles-30-de-diciembre-nota/))

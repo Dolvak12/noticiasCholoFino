@@ -7,7 +7,7 @@ category: cultura
 zone: Cuenca
 badge: Cultura
 publishedAt: 2026-12-24T20:22:44+00:00
-updatedAt: 2026-12-27T15:19:20.849Z
+updatedAt: 2026-12-29T23:34:02.868Z
 author: Redacción Cholofino
 sourceName: Diario El Mercurio Cuenca (YouTube)
 sourceUrl: https://www.youtube.com/watch?v=ITV1F8zYyKA&t=0s
@@ -71,3 +71,7 @@ Los criterios de calificación incluirán el uso de materiales no contaminantes 
 ## Actualización · 10:19
 
 El concurso repartirá USD 8.000 entre cinco ganadores y las inscripciones se extenderán hasta el 28 de diciembre. (Fuente: [Metro Ecuador](https://www.metroecuador.com.ec/noticias/2026/12/27/los-barrios-de-cuenca-van-por-usd-8000-con-sus-anos-viejos/))
+
+## Actualización · 18:34
+
+Hasta el martes 29 de diciembre se han registrado 26 barrios inscritos para el concurso, de los cuales 14 se ubican en el centro histórico de Cuenca y podrían visitarse a pie. (Fuente: [Diario El Mercurio · Cuenca](https://elmercurio.com.ec/cuenca/2026/12/29/ruta-anos-viejos-cuenca-2026/))
