@@ -29,7 +29,7 @@ export interface PublicationPolicyResult {
  * that must undergo human review and must not use automated synthetic AI images or portraits.
  */
 export const CRIME_OR_POLICE_SENSITIVE_RE =
-  /(aprehend|prision preventiva|sentenci|\brobo[s]?\b|\brobaron\b|asalt|femicid|violac|\barma[sd]?\b|\barmad[oa]s?\b|atropell|homicid|asesin|sicariat|fallec|muert|cadaver|detenid|captur|allanamiento|secuestr|extorsion|narcotraf|herid|victima|choque fatal|siniestro|balacera|crimen|delito|policia detiene|fiscalia investiga)/i;
+  /(aprehend|prision preventiva|sentenci|\brobo[s]?\b|\brobaron\b|asalt|femicid|violac|\barma[sd]?\b|\barmad[oa]s?\b|atropell|homicid|asesin|sicariat|fallec|muert|\bmueren?\b|\bmuri(?:o|eron)\b|cadaver|detenid|captur|allanamiento|secuestr|extorsion|narcotraf|herid|victima|choque fatal|siniestro|balacera|crimen|delito|policia detiene|fiscalia investiga)/i;
 
 function normalizeEditorialText(value: string): string {
   return String(value || '')
