@@ -35,7 +35,10 @@ mapLat: -2.8974
 mapLon: -79.0276
 mapImage: https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-30-cuenca-un-joven-de-18-anos-fue-detenido-con-un-revolver-en-la-feria-libre-map.webp
 imageCredit: "Mapa sectorial: Feria Libre (Esri · World Imagery · Hybrid) · Cobertura preventiva sin imágenes sensibles · Fuente: Diario El Mercurio · Cuenca"
+facebookVideoUrl: https://www.facebook.com/reel/1133447439690034/
 nativeVideoUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/videos/2026-12-30-cuenca-un-joven-de-18-anos-fue-detenido-con-un-revolver-en-la-feria-libre.mp4
+videoPublished: true
+fbPostId: "1133447439690034"
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-30-cuenca-un-joven-de-18-anos-fue-detenido-con-un-revolver-en-la-feria-libre.mp3
 tags:
   - cuenca
