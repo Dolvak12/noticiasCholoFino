@@ -45,7 +45,6 @@ export const GET: APIRoute = async ({ site }) => {
     '/envivo/',
     '/videos/',
     '/sobre/',
-    '/autor/antonio-alvarez/',
     '/autor/redaccion-cholofino/',
     '/contacto/',
     '/privacidad/',

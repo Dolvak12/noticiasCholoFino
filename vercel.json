@@ -18,9 +18,20 @@
       "permanent": true
     },
     {
+      "source": "/autor/antonio-alvarez/",
+      "destination": "/autor/redaccion-cholofino/",
+      "permanent": true
+    },
+    {
       "source": "/anunciate/",
       "destination": "/contacto/",
       "permanent": true
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/medios/:ruta*",
+      "destination": "https://cholofino-media-cdn.antonioalvar500.workers.dev/:ruta*"
     }
   ],
   "crons": [
@@ -70,6 +81,12 @@
       "source": "/images/(.*)",
       "headers": [
         { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+      ]
+    },
+    {
+      "source": "/medios/(.*)",
+      "headers": [
+        { "key": "x-vercel-enable-rewrite-caching", "value": "1" }
       ]
     },
     {

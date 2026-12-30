@@ -138,13 +138,6 @@ test('filterGoogleNewsEntries enforces 48h window, eligibility and newest-first 
 });
 
 test('resolveAuthorProfile and resolveAuthorUrl map known authors to /autor/ pages', () => {
-  const antonio = resolveAuthorProfile('Antonio Álvarez');
-  assert.ok(antonio);
-  assert.equal(antonio.type, 'Person');
-  assert.equal(antonio.url, '/autor/antonio-alvarez/');
-  assert.equal(resolveAuthorUrl('Antonio Álvarez'), '/autor/antonio-alvarez/');
-  assert.equal(resolveAuthorUrl('Antonio Álvarez', '/sobre/#equipo'), '/autor/antonio-alvarez/');
-
   const redaccion = resolveAuthorProfile('Redacción Cholofino');
   assert.ok(redaccion);
   assert.equal(redaccion.type, 'Organization');
