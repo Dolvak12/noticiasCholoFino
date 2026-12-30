@@ -7,6 +7,7 @@ category: actualidad
 zone: Cuenca
 badge: Sucesos
 publishedAt: 2026-12-30T21:18:40.000Z
+updatedAt: 2026-12-30T23:19:41.395Z
 author: Redacción Cholofino
 sourceName: Primicias Ecuador (Telegram/RSSHub)
 sourceUrl: https://t.me/primiciasec/22225
@@ -59,3 +60,7 @@ Bermúdez precisó que la unidad voladora es de la institución castrense. Esta 
 ## Incendio y atención a heridos
 
 El impacto provocó fuego en una estructura adyacente a la pista. Los organismos de socorro coordinan la extinción del incendio y la evacuación de la zona para evitar riesgos adicionales para la ciudadanía.
+
+## Actualización · 18:19
+
+El accidente se registró después de las 15:00 y la avioneta impactó un taller y un local comercial en la calle Núñez de Bonilla y la avenida Hurtado de Mendoza. El ECU911 coordinó la movilización del Cuerpo de Bomberos, la Cruz Roja, la EMOV, la Policía Nacional y el Ministerio de Salud para atender a los heridos, mientras la Guardia Ciudadana y la Policía Nacional controlaban el perímetro. Como consecuencia, el aeropuerto Mariscal La Mar permaneció cerrado, suspendiendo todos los vuelos programados hasta que la Fiscalía concluya sus diligencias. (Fuente: [Diario El Universo](https://eluniverso.com/comunidad/ecuador/ministerio-de-defensa-confirma-victimas-fatales-tras-el-accidente-del-beechcraft-king-air-350i-en-cuenca-nota/))

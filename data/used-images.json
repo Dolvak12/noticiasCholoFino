@@ -3033,5 +3033,10 @@
     "key": "ai:2026-12-30-guardia-ciudadana-y-bomberos-atienden-caida-de-avioneta-con-incendio-en-vivien:sec",
     "usedAt": "2026-12-30T22:16:08.474Z",
     "dhash": "8d2d655d68f1c302"
+  },
+  {
+    "key": "ai:2026-12-30-policia-nacional-despliega-2-200-agentes-en-carreteras-para-fin-de-ano:primary-retry",
+    "usedAt": "2026-12-30T23:27:56.063Z",
+    "dhash": "15054d241b5b1317"
   }
 ]

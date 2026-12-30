@@ -1,34 +1,5 @@
 [
   {
-    "slug": "2026-12-26-concejal-jimmy-flores-descarta-favoritismos-en-permisos-de-construccion-en-cue",
-    "articleUrl": "https://cholofino.com/noticias/2026-12-26-concejal-jimmy-flores-descarta-favoritismos-en-permisos-de-construccion-en-cue/",
-    "sourceUrl": "https://unsion.tv/noticias/concejal-jimmy-flores-niega-favoritismos-en-permisos-de-construccion-en-cuenca/",
-    "mode": "photo",
-    "title": "Concejal Jimmy Flores descarta favoritismos en permisos de construcción en Cuenca",
-    "caption": "🏗️ El concejal Jimmy Flores rechazó las denuncias sobre presuntos favoritismos en permisos de construcción en Cuenca y aseguró que los informes técnicos respaldan los trámites. 💧 Según el edil, las obras promedian siete pisos de altura y los planes de agua potable garantizan cobertura para dos décadas más. 👷‍♂️ El sector constructor genera más de 30 000 empleos anuales en el cantón. ¿Cree que se deben revisar los procesos de aprobación?",
-    "tags": [
-      "cuenca",
-      "construccion",
-      "etapa",
-      "municipio-de-cuenca",
-      "ecuador"
-    ],
-    "categoryLabel": "Actualidad",
-    "zone": "Cuenca",
-    "sourceName": "Unsión TV Cuenca",
-    "priorityScore": 14,
-    "isBreaking": false,
-    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-26-concejal-jimmy-flores-descarta-favoritismos-en-permisos-de-construccion-en-cue-fb.jpg",
-    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-26-concejal-jimmy-flores-descarta-favoritismos-en-permisos-de-construccion-en-cue-story.jpg",
-    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-26-concejal-jimmy-flores-descarta-favoritismos-en-permisos-de-construccion-en-cue-story.jpg",
-    "id": "2026-12-26-concejal-jimmy-flores-descarta-favoritismos-en-permisos-de-construccion-en-cue",
-    "status": "failed",
-    "attempts": 0,
-    "createdAt": "2026-12-27T02:27:34.990Z",
-    "updatedAt": "2026-12-27T14:07:06.572Z",
-    "lastError": "expired-stale-prev-day"
-  },
-  {
     "slug": "2026-12-26-socavon-en-el-kilometro-30-de-la-via-granda-centeno-en-molleturo-pone-en-riesg",
     "articleUrl": "https://cholofino.com/noticias/2026-12-26-socavon-en-el-kilometro-30-de-la-via-granda-centeno-en-molleturo-pone-en-riesg/",
     "sourceUrl": "https://www.youtube.com/watch?v=gbGuVlQjYUo&t=0s",
@@ -1897,5 +1868,33 @@
     "postId": "1725577499188899",
     "videoUrl": "https://www.facebook.com/reel/1725577499188899/",
     "commentId": "1725577499188899_1361166496123664"
+  },
+  {
+    "slug": "2026-12-30-policia-nacional-despliega-2-200-agentes-en-carreteras-para-fin-de-ano",
+    "articleUrl": "https://cholofino.com/noticias/2026-12-30-policia-nacional-despliega-2-200-agentes-en-carreteras-para-fin-de-ano/",
+    "sourceUrl": "https://www.elcomercio.com/actualidad/seguridad/mas-de-2200-policias-vigilaran-rutas-feriado-fin-de-ano-2026/",
+    "mode": "photo",
+    "title": "Policía Nacional despliega 2.200 agentes en carreteras para Fin de Año",
+    "caption": "🚔 La Policía Nacional desplegó más de 2.200 agentes y 200 patrulleros en las carreteras para el feriado de Fin de Año. 🚧 La cobertura alcanza el 82% de las vías estatales. ⚠️ Hay desvíos en Manta-San Mateo por erosión y problemas por lluvias en Esmeraldas. ¿Viajas hoy por la costa o la sierra?",
+    "tags": [
+      "policia nacional",
+      "fin de año",
+      "tránsito",
+      "ecuador",
+      "vialidad"
+    ],
+    "categoryLabel": "Actualidad",
+    "zone": "Ecuador",
+    "sourceName": "Diario El Comercio",
+    "priorityScore": 14,
+    "isBreaking": true,
+    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-30-policia-nacional-despliega-2-200-agentes-en-carreteras-para-fin-de-ano-fb.jpg",
+    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-30-policia-nacional-despliega-2-200-agentes-en-carreteras-para-fin-de-ano-story.jpg",
+    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-30-policia-nacional-despliega-2-200-agentes-en-carreteras-para-fin-de-ano-story.jpg",
+    "id": "2026-12-30-policia-nacional-despliega-2-200-agentes-en-carreteras-para-fin-de-ano",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-30T23:28:55.987Z",
+    "updatedAt": "2026-12-30T23:28:55.987Z"
   }
 ]
