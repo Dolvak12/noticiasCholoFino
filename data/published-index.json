@@ -6632,5 +6632,23 @@
     "publishedAt": "2026-12-29T15:08:02.000Z",
     "firstPublishedAt": "2026-12-30T00:01:09.623Z",
     "isUpdate": true
+  },
+  {
+    "urlHash": "eb8dc2b5262a1bfb",
+    "sourceUrl": "https://www.elcomercio.com/actualidad/ecuador/coe-nacional-ordena-evacuaciones-preventivas-el-nino-2026/",
+    "slug": "2026-12-29-coe-ordena-evacuacion-obligatoria-en-65-zonas-de-riesgo-por-el-nino",
+    "normalizedTitle": "COE Nacional ordena evacuaciones preventivas por El Niño en Ecuador",
+    "publishedAt": "2026-12-30T00:11:34.000Z",
+    "firstPublishedAt": "2026-12-30T00:29:49.084Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "e5b5dfd6e6834527",
+    "sourceUrl": "https://www.teleamazonas.com/actualidad/noticias/ecuador/lluvias-ecuador-111-fallecidos-3711-emergencias-provincias-nino-137225/",
+    "slug": "2026-12-29-el-nino-deja-111-muertos-y-385-000-afectados-en-ecuador-segun-senagrid",
+    "normalizedTitle": "El Niño deja 111 muertos y 385.000 afectados en Ecuador según SENAGRID",
+    "publishedAt": "2026-12-29T06:41:00.000Z",
+    "firstPublishedAt": "2026-12-30T00:36:28.425Z",
+    "summary": "El balance oficial del 29 de diciembre confirma 111 fallecidos y 384.967 personas impactadas por lluvias e inundaciones en las 24 provincias del país."
   }
 ]
