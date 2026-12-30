@@ -1875,7 +1875,8 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-30T17:45:49.379Z",
-    "updatedAt": "2026-12-30T17:45:49.379Z"
+    "updatedAt": "2026-12-30T19:41:47.475Z",
+    "lastError": "cooldown-local-30.2m"
   },
   {
     "slug": "2026-12-29-familia-busca-repatriar-a-un-ecuatoriano-fallecido-en-accidente-en-nueva-york",
@@ -1901,10 +1902,10 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-29-familia-busca-repatriar-a-un-ecuatoriano-fallecido-en-accidente-en-nueva-york-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-29-familia-busca-repatriar-a-un-ecuatoriano-fallecido-en-accidente-en-nueva-york-story.jpg",
     "id": "2026-12-29-familia-busca-repatriar-a-un-ecuatoriano-fallecido-en-accidente-en-nueva-york",
-    "status": "posted_needs_story",
-    "attempts": 1,
+    "status": "done",
+    "attempts": 2,
     "createdAt": "2026-12-30T18:18:41.284Z",
-    "updatedAt": "2026-12-30T19:11:06.608Z",
+    "updatedAt": "2026-12-30T19:41:47.111Z",
     "dispatchedAt": "2026-12-30T19:11:33.153Z",
     "postId": "1575699634608072",
     "videoUrl": "https://www.facebook.com/reel/1575699634608072/",
