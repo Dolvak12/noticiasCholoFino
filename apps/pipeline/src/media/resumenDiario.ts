@@ -53,6 +53,18 @@ export function ordenarPorPeso<T extends NotaResumen>(notas: readonly T[]): T[] 
   return [...primeras, ...repetidas];
 }
 
+/** Peso mínimo para abrir: ser de Cuenca (30) no basta, tiene que contar algo que pasó o que afecta a la gente. */
+const PESO_PARA_ABRIR = 45;
+
+/**
+ * Abre la de más peso que todavía no salió en video, aunque no estuviera entre las tres. El 29 de diciembre de 2026 el
+ * resumen abrió con una noticia que ya tenía su propio reel esa tarde. Si no hay otra que valga, el orden no cambia.
+ */
+export function abrirConLoNuevo<T extends NotaResumen & { facebookVideoUrl?: string }>(elegidas: readonly T[], deHoy: readonly T[] = elegidas): T[] {
+  const nueva = ordenarPorPeso(deHoy).find((n) => !n.facebookVideoUrl && pesoDeNota(n) >= PESO_PARA_ABRIR);
+  return nueva ? [nueva, ...elegidas.filter((n) => n !== nueva)].slice(0, elegidas.length) : [...elegidas];
+}
+
 const raices = (s: string) =>
   new Set(
     normalizeForMatch(s)

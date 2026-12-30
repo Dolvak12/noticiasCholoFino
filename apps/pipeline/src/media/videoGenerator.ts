@@ -3151,7 +3151,7 @@ export function buildSafeContextualBrollQueries(input: {
       ];
     }
     if (
-      /(robo|asalto|homicid|asesinat|sicariat|balacer|dinased|policia|operativo|allanamiento|detenid|aprehend)/i.test(
+      /(\brobos?\b|asalto|homicid|asesinat|sicariat|balacer|dinased|policia|operativo|allanamiento|detenid|aprehend)/i.test(
         norm
       )
     ) {

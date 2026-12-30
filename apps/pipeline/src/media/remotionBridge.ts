@@ -685,7 +685,7 @@ export function buildNewsReelProps(input: {
 
   const cleanBadge = (input.badge || '').replace(/\s+/g, ' ').trim().slice(0, 26);
   const isUrgent =
-    /(urgente|ultima hora|alerta|justicia|seguridad|sucesos|emergencia|abuso|violacion|homicid|asesinat|robo|asalto|sentenc|lincham|sicariat)/i.test(
+    /(urgente|ultima hora|alerta|justicia|seguridad|sucesos|emergencia|abuso|violacion|homicid|asesinat|\brobos?\b|asalto|sentenc|lincham|sicariat)/i.test(
       `${input.badge} ${input.title}`
         .normalize('NFD')
         .replace(/[\u0300-\u036f]/g, '')
