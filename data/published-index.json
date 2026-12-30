@@ -6857,5 +6857,68 @@
     "publishedAt": "2026-12-30T07:35:00.000Z",
     "firstPublishedAt": "2026-12-30T18:35:41.117Z",
     "isUpdate": true
+  },
+  {
+    "urlHash": "25284bf6bad950b6",
+    "sourceUrl": "https://www.metroecuador.com.ec/noticias/2026/12/30/ultima-hora-reportan-accidente-de-una-aeronave-durante-el-aterrizaje-en-cuenca/",
+    "slug": "2026-12-30-aeronave-se-accidenta-en-la-cabecera-sur-del-aeropuerto-mariscal-la-mar-de-cue",
+    "normalizedTitle": "Aeronave se accidenta en la cabecera sur del Aeropuerto Mariscal La Mar de Cuenca",
+    "publishedAt": "2026-12-30T20:34:19.000Z",
+    "firstPublishedAt": "2026-12-30T20:44:48.019Z",
+    "summary": "Una avioneta impactó contra una estructura en el sector sur de la terminal aérea este 30 de diciembre. Organismos de socorro trabajan en el lugar para controlar un incendio derivado del percance."
+  },
+  {
+    "urlHash": "e037ff5cab30f4db",
+    "sourceUrl": "https://elmercurio.com.ec/ultimas-noticias/2026/12/30/incendio-vivienda-racar-danos-materiales/",
+    "slug": "2026-12-30-incendio-estructural-en-el-sector-de-racar-deja-danos-materiales-en-cuenca",
+    "normalizedTitle": "Incendio estructural en el sector de Racar deja daños materiales en Cuenca",
+    "publishedAt": "2026-12-30T17:52:14.000Z",
+    "firstPublishedAt": "2026-12-30T20:51:59.507Z",
+    "summary": "Un incendio estructural afectó una vivienda cerca del centro comercial Racar Plaza este miércoles 30 de diciembre. Según el reporte preliminar, no existen personas heridas ni fallecidas."
+  },
+  {
+    "urlHash": "80caae8dd8c5ae6b",
+    "sourceUrl": "https://elmercurio.com.ec/principal/2026/12/30/en-vivo-accidente-de-avioneta-en-cuenca/",
+    "slug": "2026-12-30-aeronave-se-accidenta-en-la-cabecera-sur-del-aeropuerto-mariscal-la-mar-de-cue",
+    "normalizedTitle": "EN VIVO: Accidente de avioneta en Cuenca",
+    "publishedAt": "2026-12-30T20:29:58.000Z",
+    "firstPublishedAt": "2026-12-30T20:52:09.889Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "821556a57cf4cdd0",
+    "sourceUrl": "https://www.primicias.ec/sucesos/accidente-aeropuerto-cuenca-mariscal-lamar-avioneta-incendio-140610/",
+    "slug": "2026-12-30-aeronave-se-accidenta-en-la-cabecera-sur-del-aeropuerto-mariscal-la-mar-de-cue",
+    "normalizedTitle": "Accidente en las inmediaciones del aeropuerto de Cuenca este 30 de diciembre",
+    "publishedAt": "2026-12-30T20:41:00.789Z",
+    "firstPublishedAt": "2026-12-30T20:52:49.186Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "a80346e3cd02feb0",
+    "sourceUrl": "https://elmercurio.com.ec/ultimas-noticias/2026/12/30/dos-incendios-cuenca-danos-materiales-afectados/",
+    "slug": "2026-12-30-incendio-estructural-en-el-sector-de-racar-deja-danos-materiales-en-cuenca",
+    "normalizedTitle": "Dos incendios en Cuenca dejan daños materiales y personas afectadas",
+    "publishedAt": "2026-12-30T20:21:38.000Z",
+    "firstPublishedAt": "2026-12-30T20:52:59.112Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "ab7b4a4a0c69590c",
+    "sourceUrl": "https://www.metroecuador.com.ec/noticias/2026/12/30/iva-bajara-al-8-para-servicios-turisticos-durante-el-feriado-de-ano-nuevo-2027-en-ecuador/",
+    "slug": "2026-12-30-ecuador-reduce-el-iva-al-8-para-servicios-turisticos-durante-el-feriado-de-ano",
+    "normalizedTitle": "Ecuador reduce el IVA al 8% para servicios turísticos durante el feriado de Año Nuevo",
+    "publishedAt": "2026-12-30T20:20:50.000Z",
+    "firstPublishedAt": "2026-12-30T20:55:51.675Z",
+    "summary": "El presidente Daniel Noboa firmó el Decreto Ejecutivo 575 que rebaja el impuesto para actividades turísticas durante el primer fin de semana de enero de 2027."
+  },
+  {
+    "urlHash": "48a156908ab30580",
+    "sourceUrl": "https://www.elcomercio.com/actualidad/negocios/hoteles-restaurantes-iva-8-turismo-feriado-ano-nuevo-2027-2026/",
+    "slug": "2026-12-30-ecuador-reduce-el-iva-al-8-para-servicios-turisticos-durante-el-feriado-de-ano",
+    "normalizedTitle": "Ejecutivo reduce temporalmente al 8% el IVA para actividades turísticas del 1 al 3 de enero de 2027",
+    "publishedAt": "2026-12-30T20:02:05.000Z",
+    "firstPublishedAt": "2026-12-30T20:56:11.185Z",
+    "isUpdate": true
   }
 ]
