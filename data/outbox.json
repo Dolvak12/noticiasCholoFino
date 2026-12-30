@@ -1885,9 +1885,13 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-30-guardia-ciudadana-y-bomberos-atienden-caida-de-avioneta-con-incendio-en-vivien-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-30-guardia-ciudadana-y-bomberos-atienden-caida-de-avioneta-con-incendio-en-vivien-story.jpg",
     "id": "2026-12-30-guardia-ciudadana-y-bomberos-atienden-caida-de-avioneta-con-incendio-en-vivien",
-    "status": "pending",
-    "attempts": 0,
+    "status": "posted_needs_story",
+    "attempts": 1,
     "createdAt": "2026-12-30T22:22:33.400Z",
-    "updatedAt": "2026-12-30T22:22:33.400Z"
+    "updatedAt": "2026-12-30T22:27:11.970Z",
+    "dispatchedAt": "2026-12-30T22:27:37.190Z",
+    "postId": "1725577499188899",
+    "videoUrl": "https://www.facebook.com/reel/1725577499188899/",
+    "commentId": "1725577499188899_1361166496123664"
   }
 ]

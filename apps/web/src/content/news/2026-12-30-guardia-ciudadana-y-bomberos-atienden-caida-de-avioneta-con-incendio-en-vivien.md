@@ -37,7 +37,10 @@ mapLon: -78.9905713
 mapImage: https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-30-guardia-ciudadana-y-bomberos-atienden-caida-de-avioneta-con-incendio-en-vivien-map.webp
 youtubeVideoId: 3p70PkVuCrA
 imageCredit: Ilustración editorial Cholofino · Archivo referencial (huggingface-flux)
+facebookVideoUrl: https://www.facebook.com/reel/1725577499188899/
 nativeVideoUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/videos/2026-12-30-guardia-ciudadana-y-bomberos-atienden-caida-de-avioneta-con-incendio-en-vivien.mp4
+videoPublished: true
+fbPostId: "1725577499188899"
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-30-guardia-ciudadana-y-bomberos-atienden-caida-de-avioneta-con-incendio-en-vivien.mp3
 tags:
   - cuenca
