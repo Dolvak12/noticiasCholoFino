@@ -9,6 +9,10 @@ export const SERCOP = 'https://datosabiertos.compraspublicas.gob.ec/PLATAFORMA/a
 export interface Hallado {
   ocid: string;
   region: string | null;
+  locality: string | null;
+  buyer: string | null;
+  title: string | null;
+  description: string | null;
   amount: string | null;
 }
 
@@ -30,27 +34,50 @@ export interface Registro {
   contracts?: Array<{ awardID?: string; dateSigned?: string; period?: { endDate?: string } }>;
 }
 
-const PROVINCIAS: Record<string, Contrato['provincia']> = { AZUAY: 'Azuay', CANAR: 'Cañar' };
-export const provinciaDe = (region: string | null | undefined): Contrato['provincia'] | undefined =>
-  PROVINCIAS[(region ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase().trim()];
+const plano = (t: string | null | undefined): string => (t ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+
+/** El cantón Cuenca y sus parroquias rurales. */
+const LUGAR_DE_CUENCA =
+  /\b(?:cuenca|banos|chaucha|checa|chiquintad|cumbe|llacao|molleturo|nulti|octavio cordero|paccha|quingeo|ricaurte|san joaquin|santa ana|sayausi|sidcay|sinincay|tarqui|turi|el valle|victoria del portete)\b/;
+const OTRO_CANTON =
+  /\b(?:giron|gualaceo|paute|nabon|ona|pucara|san fernando|santa isabel|sigsig|el pan|sevilla de oro|guachapala|ponce enriquez|chordeleg|azogues|biblian|canar|la troncal|el tambo|deleg|suscal)\b/;
+/** Tienen la oficina en Cuenca, pero compran para toda la provincia o la zona. */
+const COMPRA_PARA_VARIOS = /\b(?:provincial|asfaltar|aridos y asfaltos|subzona|ministerio|zonal|coordinacion|distrital de)\b/;
+
+const tieneSedeEnCuenca = (region: string | null | undefined, localidad: string | null | undefined): boolean =>
+  plano(region) === 'azuay' && plano(localidad) === 'cuenca';
+
+/** Solo el cantón Cuenca. Que la entidad tenga su sede en la ciudad no basta: la Prefectura también compra para Paute o Nabón. */
+export function esDelCantonCuenca(c: { region?: string | null; localidad?: string | null; entidad?: string | null; objeto?: string | null }): boolean {
+  if (!tieneSedeEnCuenca(c.region, c.localidad)) return false;
+  const objeto = plano(c.objeto);
+  const nombraCuenca = LUGAR_DE_CUENCA.test(objeto);
+  const nombraOtro = OTRO_CANTON.test(objeto);
+  return COMPRA_PARA_VARIOS.test(plano(c.entidad)) ? nombraCuenca && !nombraOtro : nombraCuenca || !nombraOtro;
+}
+
+export const esDeEntidadDeCuenca = (h: Hallado): boolean => tieneSedeEnCuenca(h.region, h.locality);
 
 /** El tercer dígito del RUC dice qué es: 9 empresa, 6 entidad pública, 0 a 5 persona natural. Hay RUC de entidades con un dígito de más. */
 export const esPersonaNatural = (idSercop: string | undefined): boolean => !/EC-RUC-\d{2}[69]\d{10,}(?:-|$)/.test(idSercop ?? '');
 
 const MENORES = new Set(['de', 'del', 'la', 'las', 'los', 'el', 'y', 'e', 'en', 'para', 'por', 'con', 'a']);
-const SIGLAS = /^(?:(?:[A-Z]\.){2,}|EP|PVC|TI|AMI|KM|MHZ|EMAC|ETAPA|EMOV|EMUCE|GAD|S\.?A\.?S?\.?|CIA\.?|LTDA\.?|C\.?|IESS|UCUENCA|CELEC|CENTROSUR|[IVX]{2,4})[,.]?$/i;
+const SIGLAS = /^(?:(?:[A-Z]\.){2,}|EP|PVC|TI|AMI|KM|MHZ|EMAC|ETAPA|EMOV|EMUCE|GAD|S\.?A\.?S?\.?|CIA\.?|LTDA\.?|C\.?|IESS|UCUENCA|CELEC|CENTROSUR|LED|IAAS|HV|XDR|VMWARE|[IVX]{2,4})[,.]?$/i;
 
 /** El SERCOP escribe casi todo sin tildes. Solo palabras que no admiten duda y lugares de Azuay y Cañar. */
 const TILDES: Record<string, string> = {
   autonomo: 'autónomo', canton: 'cantón', publica: 'pública', electrica: 'eléctrica', transito: 'tránsito', construccion: 'construcción',
   gestion: 'gestión', comunicacion: 'comunicación', vehiculos: 'vehículos', telefonia: 'telefonía', multiples: 'múltiples', plasticos: 'plásticos',
-  pucara: 'pucará', giron: 'girón', nabon: 'nabón', enriquez: 'enríquez', sayausi: 'sayausí', biblian: 'biblián', delcañar: 'del Cañar',
+  pucara: 'pucará', giron: 'girón', nabon: 'nabón', enriquez: 'enríquez', sayausi: 'sayausí', biblian: 'biblián', contratacion: 'contratación', ampliacion: 'ampliación',
+  ejecucion: 'ejecución', adquisicion: 'adquisición', fiscalizacion: 'fiscalización', corporacion: 'corporación', federacion: 'federación',
+  asociacion: 'asociación', compañia: 'compañía', olimpica: 'olímpica', paraiso: 'paraíso', batan: 'batán', parrroquial: 'parroquial', publico: 'público', delcañar: 'del Cañar',
 };
 /** Lugares que en minúsculas se leerían como un error. */
 const LUGARES = new Set(
   `azuay cañar cuenca azogues girón gualaceo guachapala paute pucará nabón oña sígsig sigsig chordeleg biblián suscal déleg ponce enríquez camilo
   fernando pijilí sayausí tarqui turi ricaurte llacao nulti machángara molle rosaspamba zhucay tutupali chicán guarainag shumiral pan sevilla
-  oro nieves chilpa susudel yaculoma juncal javín paguancay ñuñurco uzhupud yahuarcocha paqui dolorosa moreno mariano`.split(/\s+/)
+  oro nieves chilpa susudel yaculoma juncal javín paguancay ñuñurco uzhupud yahuarcocha paqui dolorosa moreno mariano
+  sinincay yanuncay chiquintad molleturo paccha batán yumate`.split(/\s+/)
 );
 const conTilde = (p: string): string => p.replace(/[\p{L}]+/gu, (x) => TILDES[x] ?? x);
 const mayuscula = (p: string): string => p.replace(/^\P{L}*\p{L}/u, (c) => c.toUpperCase());
@@ -81,6 +108,7 @@ const oracion = (t: string): string => {
   });
   return mayuscula(palabras.join(' '))
     .replace(/\bsan (\p{L})/gu, (_, c: string) => `San ${c.toUpperCase()}`)
+    .replace(/\buniversidad de Cuenca\b/gu, 'Universidad de Cuenca')
     .replace(/\bsanta (\p{L})/gu, (_, c: string) => `Santa ${c.toUpperCase()}`);
 };
 const dia = (f: string | undefined): string | undefined => f?.match(/^\d{4}-\d{2}-\d{2}/)?.[0];
@@ -90,11 +118,12 @@ const suma = (n: Array<number | undefined>): number => Math.round(n.reduce<numbe
 export function fichaDe(r: Registro): Contrato | null {
   const t = r.tender ?? {};
   const comprador = r.parties?.find((p) => p.id === r.buyer?.id);
-  const provincia = provinciaDe(comprador?.address?.region);
+  const dir = comprador?.address;
+  const deCuenca = esDelCantonCuenca({ region: dir?.region, localidad: dir?.locality, entidad: r.buyer?.name, objeto: t.description });
   const awards = (r.awards ?? []).filter((a) => (a.value?.amount ?? 0) > 0);
   const adjudicado = suma(awards.map((a) => a.value?.amount));
   const fechaAdjudicacion = awards.map((a) => dia(a.date)).filter(Boolean).sort().at(-1);
-  if (!provincia || adjudicado <= 0 || !fechaAdjudicacion) return null;
+  if (!deCuenca || adjudicado <= 0 || !fechaAdjudicacion) return null;
 
   const proveedores = new Map(awards.flatMap((a) => a.suppliers ?? []).map((s) => [s.id, s]));
   const unico = proveedores.size === 1 ? [...proveedores.values()][0]! : undefined;
@@ -107,8 +136,7 @@ export function fichaDe(r: Registro): Contrato | null {
     codigo: (t.title ?? r.ocid.replace(/^ocds-[a-z0-9]+-/, '')).replace(/-\d+$/, ''),
     objeto: oracion(t.description ?? '').slice(0, 600),
     entidad: enMinusculas(r.buyer?.name ?? ''),
-    canton: enMinusculas(comprador?.address?.locality ?? ''),
-    provincia,
+    canton: 'Cuenca',
     tipo: t.procurementMethodDetails ?? 'Sin detalle',
     modalidad: t.procurementMethod === 'open' ? 'abierta' : t.procurementMethod === 'direct' ? 'directa' : 'otra',
     adjudicado,

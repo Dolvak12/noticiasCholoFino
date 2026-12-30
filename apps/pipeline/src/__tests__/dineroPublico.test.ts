@@ -6,7 +6,7 @@ import { leerContratos, preguntasDe, type Contrato } from '@cholofino/shared';
 import { evaluateEditorialGuard } from '../ai/guard.js';
 import { acusacionesSinRespaldo, hablaDeDineroPublico } from '../editorial/dineroPublico.js';
 import { hallazgosDeRedaccion } from '../editorial/redaccion.js';
-import { enMinusculas, esPersonaNatural, fichaDe, type Registro } from '../ingest/sercop.js';
+import { enMinusculas, esDelCantonCuenca, esPersonaNatural, fichaDe, type Registro } from '../ingest/sercop.js';
 
 const CONFIG = JSON.parse(readFileSync(resolve(import.meta.dirname, '../../../../apps/web/src/content/contratos.json'), 'utf-8'));
 const nota = (title: string, cuerpo = 'El contrato público fue adjudicado por el Municipio de Cuenca.') => ({ title, summary: 'Contrato público de Cuenca.', bodyParagraphs: [cuerpo] });
@@ -85,9 +85,21 @@ describe('Contratos del SERCOP', () => {
     assert.doesNotMatch(JSON.stringify(f), /persona de prueba/i);
   });
 
-  it('sin adjudicación o fuera de Azuay y Cañar no hay ficha', () => {
+  it('sin adjudicación o fuera de Cuenca no hay ficha', () => {
     assert.equal(fichaDe({ ...ETAPA, awards: [] }), null);
     assert.equal(fichaDe({ ...ETAPA, parties: [{ id: ETAPA.buyer!.id!, address: { region: 'GUAYAS', locality: 'GUAYAQUIL' } }] }), null);
+    assert.equal(fichaDe({ ...ETAPA, parties: [{ id: ETAPA.buyer!.id!, address: { region: 'AZUAY', locality: 'GUALACEO' } }] }), null);
+  });
+
+  it('solo entra lo del cantón Cuenca, aunque la oficina esté en la ciudad', () => {
+    const c = (entidad: string, objeto: string, localidad = 'CUENCA') => esDelCantonCuenca({ region: 'AZUAY', localidad, entidad, objeto });
+    assert.equal(c('EMAC EP', 'Recolección de desechos sólidos'), true);
+    assert.equal(c('GOBIERNO PROVINCIAL DEL AZUAY', 'Mantenimiento de la vía Tarqui - Victoria del Portete'), true);
+    assert.equal(c('GOBIERNO PROVINCIAL DEL AZUAY', 'Mantenimiento de la vía Paute - Guachapala'), false);
+    assert.equal(c('GOBIERNO PROVINCIAL DEL AZUAY', 'Compra de vehículos'), false);
+    assert.equal(c('CENTROSUR', 'Redes eléctricas en el cantón Nabón'), false);
+    assert.equal(c('GAD MUNICIPAL', 'Feria con delegación de Cuenca', 'GUALACEO'), false);
+    assert.equal(esDelCantonCuenca({ region: 'CAÑAR', localidad: 'AZOGUES', entidad: 'EMAPAL', objeto: 'Agua potable' }), false);
   });
 
   it('las preguntas salen de un dato y no insinúan un delito', () => {

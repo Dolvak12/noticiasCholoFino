@@ -2,15 +2,15 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { getEcuadorDateKey, leerContratos, type Contrato } from '@cholofino/shared';
-import { buscar, fichaDe, provinciaDe, registro, type Hallado } from './ingest/sercop.js';
+import { buscar, esDeEntidadDeCuenca, esDelCantonCuenca, fichaDe, registro, type Hallado } from './ingest/sercop.js';
 
 /**
  * npm run pipeline:contratos [-- --max=40]
- * Actualiza la página /contratos/ con los contratos adjudicados más grandes de Azuay y Cañar en el año.
+ * Actualiza la página /contratos/ con los contratos adjudicados más grandes del cantón Cuenca en el año.
  * No publica en redes. El portal responde lento: puede tardar cerca de una hora. Conviene correrlo desde Ecuador.
  */
 const ARCHIVO = resolve(dirname(fileURLToPath(import.meta.url)), '../../web/src/content/contratos.json');
-const PALABRAS = ['azuay', 'cuenca', 'cañar'];
+const PALABRAS = ['cuenca', 'azuay'];
 
 async function main() {
   const max = Number(process.argv.find((a) => a.startsWith('--max='))?.slice(6)) || 40;
@@ -18,12 +18,12 @@ async function main() {
   const anio = Number(hoy.slice(0, 4));
   const vistos = new Map<string, Hallado>();
   for (const palabra of PALABRAS) {
-    for (const h of await buscar(anio, palabra)) if (provinciaDe(h.region)) vistos.set(h.ocid, h);
-    console.log(`[Contratos] «${palabra}»: ${vistos.size} procesos de Azuay y Cañar`);
+    for (const h of await buscar(anio, palabra)) if (esDeEntidadDeCuenca(h)) vistos.set(h.ocid, h);
+    console.log(`[Contratos] «${palabra}»: ${vistos.size} procesos de entidades de Cuenca`);
   }
   // No filtrar por `suppliers`: el buscador lo deja vacío en contratos ya adjudicados. El 29 dic 2026 así se perdían los más grandes.
   const mayores = [...vistos.values()]
-    .filter((h) => Number(h.amount) > 0)
+    .filter((h) => Number(h.amount) > 0 && esDelCantonCuenca({ region: h.region, localidad: h.locality, entidad: h.buyer, objeto: h.description }))
     .sort((a, b) => Number(b.amount) - Number(a.amount))
     .slice(0, max);
 

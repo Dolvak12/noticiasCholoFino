@@ -8,7 +8,7 @@ const contratos = CONTRATOS?.contratos ?? [];
 const total = contratos.reduce((n, c) => n + c.adjudicado, 0);
 const base = (Astro.site?.toString() || 'https://cholofino.com').replace(/\/$/, '');
 const messenger = 'https://m.me/1540779625777323';
-const descripcion = 'Los contratos públicos más grandes de Azuay y Cañar: qué se compró, cuánto costó, quién ganó y cuántos participaron, con datos del SERCOP.';
+const descripcion = 'Los contratos públicos más grandes del cantón Cuenca: qué se compró, cuánto costó, quién ganó y cuántos participaron, con datos del SERCOP.';
 const ancla = (codigo: string) => codigo.toLowerCase().replace(/[^a-z0-9]+/g, '-');
 const compartir = (c: (typeof contratos)[number]) =>
   `https://wa.me/?text=${encodeURIComponent(`${c.entidad} contrató por ${dolares(c.adjudicado)}. Mira en qué: ${base}/contratos/#${ancla(c.codigo)}`)}`;
@@ -16,7 +16,7 @@ const esquema = [
   {
     '@context': 'https://schema.org',
     '@type': 'Dataset',
-    name: '¿En qué se gasta? Contratos públicos de Azuay y Cañar',
+    name: '¿En qué se gasta? Contratos públicos del cantón Cuenca',
     description: descripcion,
     url: `${base}/contratos/`,
     inLanguage: 'es-EC',
@@ -29,7 +29,7 @@ const esquema = [
 ---
 
 <BaseLayout
-  title="¿En qué se gasta? Contratos públicos de Azuay y Cañar — Cholofino"
+  title="¿En qué se gasta? Contratos públicos del cantón Cuenca — Cholofino"
   description={descripcion}
   canonicalPath="/contratos/"
   noindex={contratos.length === 0}
@@ -42,19 +42,18 @@ const esquema = [
   <div class="mx-auto max-w-3xl px-4 pt-8 pb-28 md:pb-12">
     <h1 class="font-editorial text-[36px] sm:text-[48px] font-semibold leading-[1.05] text-[var(--ink)]">¿En qué se gasta?</h1>
     <p class="mt-3 text-base sm:text-lg leading-relaxed text-[var(--ink-soft)]">
-      Contratos públicos de Azuay y Cañar: qué se compró, cuánto costó y quién ganó.
+      Contratos públicos del cantón Cuenca: qué se compró, cuánto costó y quién ganó.
     </p>
     {CONTRATOS && contratos.length > 0 && (
       <p class="mt-3 text-sm leading-relaxed text-[var(--muted)]">
-        Los {contratos.length} contratos adjudicados más grandes que encontramos en {CONTRATOS.revisados} procesos publicados desde el {fechaLarga(CONTRATOS.desde)}. Suman {dolares(total)}. Datos del SERCOP leídos el {fechaLarga(CONTRATOS.actualizado)}.
+        Los {contratos.length} contratos adjudicados más grandes que encontramos en {CONTRATOS.revisados} procesos de entidades con sede en Cuenca, publicados desde el {fechaLarga(CONTRATOS.desde)}. Suman {dolares(total)}. Datos del SERCOP leídos el {fechaLarga(CONTRATOS.actualizado)}.
       </p>
     )}
 
     <ul class="mt-8 border-t-2 border-[var(--ink)]">
       {contratos.map((c) => (
         <li id={ancla(c.codigo)} class="scroll-mt-32 border-b border-[var(--border)] py-6 target:bg-[var(--surface-alt)]">
-          <p class="text-[13px] font-semibold text-[var(--muted)]">{c.canton}, {c.provincia}</p>
-          <h2 class="font-editorial mt-1 text-[24px] font-semibold leading-tight text-[var(--ink)]">{dolares(c.adjudicado)}</h2>
+          <h2 class="font-editorial text-[24px] font-semibold leading-tight text-[var(--ink)]">{dolares(c.adjudicado)}</h2>
           <p class="mt-1 text-[15px] font-semibold text-[var(--ink)]">{c.entidad}</p>
           <p class="mt-1 text-[15px] leading-relaxed text-[var(--ink-soft)] [overflow-wrap:anywhere]">{c.objeto}</p>
           <dl class="mt-3 grid gap-x-6 gap-y-1.5 text-[14px] text-[var(--ink-soft)] sm:grid-cols-2">
@@ -87,7 +86,8 @@ const esquema = [
       <ul class="mt-3 list-disc space-y-2 pl-5 text-[15px] leading-relaxed text-[var(--ink-soft)]">
         <li>Estar en esta lista no significa que haya algo irregular.</li>
         <li>El monto es lo adjudicado. No siempre es lo que se terminó pagando.</li>
-        <li>No están todos los contratos: buscamos «Azuay», «Cuenca» y «Cañar» en el portal del SERCOP y mostramos los más grandes.</li>
+        <li>No están todos los contratos: buscamos «Cuenca» y «Azuay» en el portal del SERCOP y mostramos los más grandes.</li>
+        <li>Quedan fuera las compras de la Prefectura y otras entidades que sirven a toda la provincia, salvo que el objeto nombre a Cuenca o a una de sus parroquias.</li>
         <li>El SERCOP corrige sus registros, así que una cifra puede cambiar después de la fecha de lectura.</li>
         <li>Si gana una persona natural, no publicamos su nombre.</li>
         <li>Si representas a una entidad o empresa y ves un error, <a class="font-semibold text-[var(--accent)] underline" href="/contacto/">escríbenos</a>. Lo corregimos y publicamos tu respuesta.</li>

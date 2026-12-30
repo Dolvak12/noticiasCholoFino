@@ -1,7 +1,7 @@
 import { z } from 'zod';
 
 /**
- * «¿En qué se gasta?»: contratos públicos de Azuay y Cañar, con los datos que publica el SERCOP.
+ * «¿En qué se gasta?»: contratos públicos del cantón Cuenca (decisión del dueño, 29 dic 2026), con los datos que publica el SERCOP.
  *
  * Un contrato grande o con un solo participante no es un delito. Aquí se muestran datos y preguntas, nunca una
  * acusación: por eso las preguntas salen de reglas fijas y no las escribe la IA.
@@ -14,8 +14,7 @@ export const ContratoSchema = z.object({
   /** Lo que se compra, como lo escribió la entidad. */
   objeto: z.string().min(10).max(600),
   entidad: z.string().min(4).max(200),
-  canton: z.string().min(2).max(40),
-  provincia: z.enum(['Azuay', 'Cañar']),
+  canton: z.literal('Cuenca'),
   tipo: z.string().min(3).max(120),
   /** «directa» cuando el SERCOP dice que no hubo concurso abierto. */
   modalidad: z.enum(['abierta', 'directa', 'otra']),
@@ -33,7 +32,7 @@ export type Contrato = z.infer<typeof ContratoSchema>;
 export interface ConfigContratos {
   actualizado: string;
   desde: string;
-  /** Procesos leídos en el SERCOP para sacar esta lista. */
+  /** Procesos de entidades con sede en Cuenca leídos en el SERCOP para sacar esta lista. */
   revisados: number;
   contratos: Contrato[];
 }
