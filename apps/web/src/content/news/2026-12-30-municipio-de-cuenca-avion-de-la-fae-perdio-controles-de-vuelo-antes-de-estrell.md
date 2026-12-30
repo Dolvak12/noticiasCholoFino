@@ -32,6 +32,8 @@ factBox:
     value: Aeropuerto cerrado para operaciones comerciales y privadas
 citizenImpact: El aeropuerto Mariscal La Mar está cerrado para todos los vuelos. Los pasajeros deben contactar a sus aerolíneas para reprogramar o cancelar sus viajes.
 imageCredit: Ilustración editorial Cholofino · Archivo referencial (huggingface-flux)
+fbPublished: true
+fbPostId: 1540779625777323_122118386049564475
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-30-municipio-de-cuenca-avion-de-la-fae-perdio-controles-de-vuelo-antes-de-estrell.mp3
 tags:
   - cuenca

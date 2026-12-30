@@ -1547,11 +1547,11 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-30-ventas-en-la-costa-bajan-por-el-nino-pero-se-compensan-con-precios-altos-de-ba-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-30-ventas-en-la-costa-bajan-por-el-nino-pero-se-compensan-con-precios-altos-de-ba-story.jpg",
     "id": "2026-12-30-ventas-en-la-costa-bajan-por-el-nino-pero-se-compensan-con-precios-altos-de-ba",
-    "status": "pending",
+    "status": "failed",
     "attempts": 0,
     "createdAt": "2026-12-30T15:43:43.476Z",
-    "updatedAt": "2026-12-30T16:20:12.492Z",
-    "lastError": "cooldown-local-30.3m"
+    "updatedAt": "2026-12-30T23:52:47.963Z",
+    "lastError": "expired-stale-alert-8h"
   },
   {
     "slug": "2026-12-30-cuenca-un-joven-de-18-anos-fue-detenido-con-un-revolver-en-la-feria-libre",
@@ -1894,9 +1894,12 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-30-municipio-de-cuenca-avion-de-la-fae-perdio-controles-de-vuelo-antes-de-estrell-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-30-municipio-de-cuenca-avion-de-la-fae-perdio-controles-de-vuelo-antes-de-estrell-story.jpg",
     "id": "2026-12-30-municipio-de-cuenca-avion-de-la-fae-perdio-controles-de-vuelo-antes-de-estrell",
-    "status": "pending",
-    "attempts": 0,
+    "status": "done",
+    "attempts": 2,
     "createdAt": "2026-12-30T23:43:45.379Z",
-    "updatedAt": "2026-12-30T23:43:45.379Z"
+    "updatedAt": "2026-12-30T23:52:47.666Z",
+    "dispatchedAt": "2026-12-30T23:52:46.540Z",
+    "postId": "1540779625777323_122118386049564475",
+    "commentId": "122118386049564475_1200351672473950"
   }
 ]
