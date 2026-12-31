@@ -7559,5 +7559,41 @@
     "publishedAt": "2026-12-30T13:56:00.000Z",
     "firstPublishedAt": "2026-12-31T04:09:23.599Z",
     "isUpdate": true
+  },
+  {
+    "urlHash": "ceba49207b75c440",
+    "sourceUrl": "https://eluniverso.com/politica/ejecutivo/fae-conforma-junta-investigadora-para-esclarecer-accidente-aereo-que-dejo-dos-militares-fallecidos-en-cuenca-nota/",
+    "slug": "2026-12-30-aeronave-se-accidenta-en-la-cabecera-sur-del-aeropuerto-mariscal-la-mar-de-cue",
+    "normalizedTitle": "FAE conforma Junta Investigadora para esclarecer accidente aéreo que dejó dos militares fallecidos en Cuenca",
+    "publishedAt": "2026-12-31T03:55:17.000Z",
+    "firstPublishedAt": "2026-12-31T05:56:13.673Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "277bd75a09a9cea4",
+    "sourceUrl": "https://www.primicias.ec/sucesos/accidente-aereo-cuenca-fae-militares-victimas-muertos-aeropuerto-140643/",
+    "slug": "2026-12-30-camara-de-seguridad-capta-llamarada-de-avioneta-de-la-fae-en-cuenca",
+    "normalizedTitle": "Dos militares de la FAE murieron en accidente aéreo en Cuenca",
+    "publishedAt": "2026-12-30T18:43:00.000Z",
+    "firstPublishedAt": "2026-12-31T05:57:06.995Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "2f1b5203a4d08ba5",
+    "sourceUrl": "https://www.latercera.com/mundo/noticia/ecuador-al-menos-dos-muertos-y-tres-heridos-al-estrellarse-una-avioneta-militar-en-la-ciudad-de-cuenca/",
+    "slug": "2026-12-30-gobernador-confirma-que-avioneta-accidentada-en-cuenca-es-de-la-fae",
+    "normalizedTitle": "Ecuador: al menos dos muertos y tres heridos al estrellarse una avioneta militar en la ciudad de Cuenca",
+    "publishedAt": "2026-12-30T16:00:00.000Z",
+    "firstPublishedAt": "2026-12-31T05:57:10.373Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "be73ea64a3278df9",
+    "sourceUrl": "https://efe.com/mundo/2026-12-30/accidente-avioneta-fuerzas-armadas-ecuador/",
+    "slug": "2026-12-30-aeronave-se-accidenta-en-la-cabecera-sur-del-aeropuerto-mariscal-la-mar-de-cue",
+    "normalizedTitle": "Una avioneta de las Fuerzas Armadas de Ecuador se estrella en el sur del país y deja al menos dos fallecidos",
+    "publishedAt": "2026-12-30T14:57:00.000Z",
+    "firstPublishedAt": "2026-12-31T05:57:13.774Z",
+    "isUpdate": true
   }
 ]
