@@ -1866,11 +1866,13 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-30-policia-nacional-despliega-2-200-agentes-en-carreteras-para-fin-de-ano-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-30-policia-nacional-despliega-2-200-agentes-en-carreteras-para-fin-de-ano-story.jpg",
     "id": "2026-12-30-policia-nacional-despliega-2-200-agentes-en-carreteras-para-fin-de-ano",
-    "status": "pending",
-    "attempts": 0,
+    "status": "done",
+    "attempts": 2,
     "createdAt": "2026-12-30T23:28:55.987Z",
-    "updatedAt": "2026-12-30T23:33:33.841Z",
-    "lastError": "cooldown-local-29.9m"
+    "updatedAt": "2026-12-31T04:47:38.414Z",
+    "dispatchedAt": "2026-12-31T04:47:36.935Z",
+    "postId": "1540779625777323_122118439611564475",
+    "commentId": "122118439611564475_1733015728813314"
   },
   {
     "slug": "2026-12-30-municipio-de-cuenca-avion-de-la-fae-perdio-controles-de-vuelo-antes-de-estrell",
