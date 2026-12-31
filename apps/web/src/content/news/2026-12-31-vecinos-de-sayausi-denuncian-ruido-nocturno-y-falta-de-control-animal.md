@@ -35,7 +35,10 @@ mapLon: -79.0651273727417
 mapImage: https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-31-vecinos-de-sayausi-denuncian-ruido-nocturno-y-falta-de-control-animal-map.webp
 youtubeVideoId: M0KMDDMp41o
 imageCredit: Ilustración editorial Cholofino · Archivo referencial (cloudflare-flux-2-ref)
+facebookVideoUrl: https://www.facebook.com/reel/985338144512962/
 nativeVideoUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/videos/2026-12-31-vecinos-de-sayausi-denuncian-ruido-nocturno-y-falta-de-control-animal.mp4
+videoPublished: true
+fbPostId: "985338144512962"
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-31-vecinos-de-sayausi-denuncian-ruido-nocturno-y-falta-de-control-animal.mp3
 tags:
   - cuenca
