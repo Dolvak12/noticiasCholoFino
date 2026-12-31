@@ -36,7 +36,10 @@ mapLat: -2.8888415
 mapLon: -78.9809442
 mapImage: https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-31-cuenca-mantiene-cierres-viales-este-jueves-tras-el-accidente-aereo-militar-map.webp
 imageCredit: "Mapa sectorial: Avenida Hurtado de Mendoza, Complejo de Totoracocha (Esri · World Imagery · Hybrid) · Cobertura preventiva sin imágenes sensibles"
+facebookVideoUrl: https://www.facebook.com/reel/1065880379889704/
 nativeVideoUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/videos/2026-12-31-cuenca-mantiene-cierres-viales-este-jueves-tras-el-accidente-aereo-militar.mp4
+videoPublished: true
+fbPostId: "1065880379889704"
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-31-cuenca-mantiene-cierres-viales-este-jueves-tras-el-accidente-aereo-militar.mp3
 tags:
   - cuenca

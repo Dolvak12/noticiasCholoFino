@@ -1869,10 +1869,14 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-31-cuenca-mantiene-cierres-viales-este-jueves-tras-el-accidente-aereo-militar-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-31-cuenca-mantiene-cierres-viales-este-jueves-tras-el-accidente-aereo-militar-story.jpg",
     "id": "2026-12-31-cuenca-mantiene-cierres-viales-este-jueves-tras-el-accidente-aereo-militar",
-    "status": "pending",
-    "attempts": 0,
+    "status": "posted_needs_story",
+    "attempts": 1,
     "createdAt": "2026-12-31T13:49:11.805Z",
-    "updatedAt": "2026-12-31T13:49:11.805Z"
+    "updatedAt": "2026-12-31T14:49:19.287Z",
+    "dispatchedAt": "2026-12-31T14:49:42.695Z",
+    "postId": "1065880379889704",
+    "videoUrl": "https://www.facebook.com/reel/1065880379889704/",
+    "commentId": "1065880379889704_2257825648424272"
   },
   {
     "slug": "2026-12-31-vecinos-de-sayausi-denuncian-ruido-nocturno-y-falta-de-control-animal",
