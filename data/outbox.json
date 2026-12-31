@@ -1,40 +1,5 @@
 [
   {
-    "slug": "2026-12-28-retoman-construccion-de-la-upc-en-el-barrio-libertadores-en-yanuncay",
-    "articleUrl": "https://cholofino.com/noticias/2026-12-28-retoman-construccion-de-la-upc-en-el-barrio-libertadores-en-yanuncay/",
-    "sourceUrl": "https://www.youtube.com/watch?v=Ja2DN0wp1cw&t=0s",
-    "mode": "video",
-    "title": "Retoman construcción de la UPC en el barrio Libertadores en Yanuncay",
-    "caption": "🚧 Retoman la construcción de la UPC en el barrio Libertadores en Yanuncay, una obra valorada en 7 millones de dólares que se encontraba suspendida desde diciembre de 2024 por problemas de financiamiento. 👮‍♂️ El proyecto contempla albergar a 200 policías en dos bloques principales y prevé su inauguración para el año 2027. ¿Qué opinas de esta reactivación en el sur de Cuenca?",
-    "tags": [
-      "cuenca",
-      "yanuncay",
-      "policia nacional",
-      "seguridad",
-      "obras"
-    ],
-    "categoryLabel": "Negocios",
-    "zone": "Cuenca",
-    "sourceName": "Telerama Digital (YouTube)",
-    "priorityScore": 17,
-    "isBreaking": false,
-    "videoPath": "/app/apps/pipeline/out/videos/2026-12-28-retoman-construccion-de-la-upc-en-el-barrio-libertadores-en-yanuncay.mp4",
-    "nativeVideoUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/videos/2026-12-28-retoman-construccion-de-la-upc-en-el-barrio-libertadores-en-yanuncay.mp4",
-    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-28-retoman-construccion-de-la-upc-en-el-barrio-libertadores-en-yanuncay-fb.jpg",
-    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-28-retoman-construccion-de-la-upc-en-el-barrio-libertadores-en-yanuncay-story.jpg",
-    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-28-retoman-construccion-de-la-upc-en-el-barrio-libertadores-en-yanuncay-story.jpg",
-    "id": "2026-12-28-retoman-construccion-de-la-upc-en-el-barrio-libertadores-en-yanuncay",
-    "status": "done",
-    "attempts": 2,
-    "createdAt": "2026-12-28T15:27:48.013Z",
-    "updatedAt": "2026-12-28T16:20:41.053Z",
-    "dispatchedAt": "2026-12-28T15:47:21.449Z",
-    "postId": "1202053382375594",
-    "videoUrl": "https://www.facebook.com/reel/1202053382375594/",
-    "commentId": "1202053382375594_1818744525867010",
-    "storyId": "1749075899883296"
-  },
-  {
     "slug": "2026-12-28-delincuentes-robaron-pertenencias-de-dos-vehiculos-en-la-laguna-toreadora-del",
     "articleUrl": "https://cholofino.com/noticias/2026-12-28-delincuentes-robaron-pertenencias-de-dos-vehiculos-en-la-laguna-toreadora-del/",
     "sourceUrl": "https://elmercurio.com.ec/sucesos/2026/12/28/delincuentes-robaron-vehiculos-cajas/",
@@ -1897,5 +1862,32 @@
     "createdAt": "2026-12-31T19:03:43.121Z",
     "updatedAt": "2026-12-31T19:09:11.415Z",
     "lastError": "cooldown-local-59.6m"
+  },
+  {
+    "slug": "2026-12-31-ecuador-ejecutivo-fija-tarifas-del-isd-en-2-5-y-0-para-2027",
+    "articleUrl": "https://cholofino.com/noticias/2026-12-31-ecuador-ejecutivo-fija-tarifas-del-isd-en-2-5-y-0-para-2027/",
+    "sourceUrl": "https://www.elcomercio.com/actualidad/negocios/impuesto-salida-divisas-nuevas-tarifas-2027-2026/",
+    "mode": "photo",
+    "title": "Ecuador: Ejecutivo fija tarifas del ISD en 2,5% y 0% para 2027",
+    "caption": "🏛️ El Gobierno fijó tarifas diferenciadas del Impuesto a la Salida de Divisas para 2027. La medida firmada este 31 de diciembre de 2026 reduce el ISD al 2,5% para el sector productivo y al 0% para medicamentos de uso humano. 💰\n\nEl SRI y la Aduana evaluarán cada tres meses el cupo fiscal disponible. Si el beneficio se agota, se cobrará la tarifa regular del 5%.\n\n¿Consideras que esta rebaja tributaria ayudará a reactivar la producción nacional?",
+    "tags": [
+      "isd",
+      "sri",
+      "ecuador",
+      "daniel noboa"
+    ],
+    "categoryLabel": "Actualidad",
+    "zone": "Ecuador",
+    "sourceName": "Diario El Comercio",
+    "priorityScore": 17,
+    "isBreaking": true,
+    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-31-ecuador-ejecutivo-fija-tarifas-del-isd-en-2-5-y-0-para-2027-fb.jpg",
+    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-31-ecuador-ejecutivo-fija-tarifas-del-isd-en-2-5-y-0-para-2027-story.jpg",
+    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-31-ecuador-ejecutivo-fija-tarifas-del-isd-en-2-5-y-0-para-2027-story.jpg",
+    "id": "2026-12-31-ecuador-ejecutivo-fija-tarifas-del-isd-en-2-5-y-0-para-2027",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-31T21:18:26.922Z",
+    "updatedAt": "2026-12-31T21:18:26.922Z"
   }
 ]
