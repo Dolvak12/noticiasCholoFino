@@ -1803,14 +1803,15 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-31-cuenca-mantiene-cierres-viales-este-jueves-tras-el-accidente-aereo-militar-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-31-cuenca-mantiene-cierres-viales-este-jueves-tras-el-accidente-aereo-militar-story.jpg",
     "id": "2026-12-31-cuenca-mantiene-cierres-viales-este-jueves-tras-el-accidente-aereo-militar",
-    "status": "posted_needs_story",
-    "attempts": 1,
+    "status": "done",
+    "attempts": 2,
     "createdAt": "2026-12-31T13:49:11.805Z",
-    "updatedAt": "2026-12-31T14:49:19.287Z",
+    "updatedAt": "2026-12-31T15:46:20.165Z",
     "dispatchedAt": "2026-12-31T14:49:42.695Z",
     "postId": "1065880379889704",
     "videoUrl": "https://www.facebook.com/reel/1065880379889704/",
-    "commentId": "1065880379889704_2257825648424272"
+    "commentId": "1065880379889704_2257825648424272",
+    "storyId": "1058153326597432"
   },
   {
     "slug": "2026-12-31-vecinos-de-sayausi-denuncian-ruido-nocturno-y-falta-de-control-animal",
@@ -1840,7 +1841,8 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-31T14:30:01.790Z",
-    "updatedAt": "2026-12-31T14:30:01.790Z"
+    "updatedAt": "2026-12-31T15:46:21.200Z",
+    "lastError": "cooldown-local-56.6m"
   },
   {
     "slug": "2026-12-30-avion-militar-se-estrella-en-zona-urbana-de-cuenca-tras-fallar-aterrizaje",
@@ -1867,10 +1869,11 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-30-avion-militar-se-estrella-en-zona-urbana-de-cuenca-tras-fallar-aterrizaje-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-30-avion-militar-se-estrella-en-zona-urbana-de-cuenca-tras-fallar-aterrizaje-story.jpg",
     "id": "2026-12-30-avion-militar-se-estrella-en-zona-urbana-de-cuenca-tras-fallar-aterrizaje",
-    "status": "pending",
+    "status": "failed",
     "attempts": 0,
     "createdAt": "2026-12-31T15:18:01.902Z",
-    "updatedAt": "2026-12-31T15:18:01.902Z"
+    "updatedAt": "2026-12-31T15:46:20.203Z",
+    "lastError": "fuera-del-enfoque"
   },
   {
     "slug": "2026-12-31-cuenca-especialistas-abordan-la-transicion-de-los-excesos-de-diciembre-a-habit",
@@ -1897,6 +1900,7 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-31T15:22:09.608Z",
-    "updatedAt": "2026-12-31T15:22:09.608Z"
+    "updatedAt": "2026-12-31T15:46:20.503Z",
+    "lastError": "cooldown-local-56.6m"
   }
 ]
