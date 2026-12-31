@@ -7,7 +7,7 @@ category: actualidad
 zone: Cuenca
 badge: Emergencia
 publishedAt: 2026-12-30T21:05:43.000Z
-updatedAt: 2026-12-30T22:52:08.319Z
+updatedAt: 2026-12-31T11:05:18.766Z
 author: Redacción Cholofino
 sourceName: Metro Ecuador
 sourceUrl: https://www.metroecuador.com.ec/noticias/2026/12/30/captan-el-momento-del-accidente-de-la-fuerza-aerea-ecuatoriana-en-cuenca/
@@ -80,3 +80,7 @@ Las operaciones aéreas en la terminal del aeropuerto Mariscal La Mar fueron sus
 ## Actualización · 17:52
 
 Una mujer mayor falleció en el aeropuerto de Cuenca este domingo tras una descompensación médica previa al despegue de su vuelo a Guayaquil. (Fuente: [El Diario Ecuador](https://www.eldiario.ec/ecuador/avioneta-vinculada-a-la-fae-protagonizo-un-accidente-aereo-en-el-aeropuerto-de-cuenca-30122026/))
+
+## Actualización · 06:05
+
+La aeronave siniestrada era un modelo Beechcraft King Air 350i del Escuadrón Nro. 114 que despegó desde la Base Aérea Cotopaxi, en Latacunga. Cinco personas viajaban a bordo y tres de ellas sobrevivieron al accidente tras una pérdida total de los controles de vuelo. (Fuente: [defensa.com](https://www.defensa.com/ecuador/beechcraft-king-air-350i-fuerza-aerea-ecuatoriana-estrella-deja))
