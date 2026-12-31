@@ -1,37 +1,5 @@
 [
   {
-    "slug": "2026-12-28-mascaradas-2027-en-cuenca-el-desfile-de-inocentes-se-realizara-el-6-de-enero-e",
-    "articleUrl": "https://cholofino.com/noticias/2026-12-28-mascaradas-2027-en-cuenca-el-desfile-de-inocentes-se-realizara-el-6-de-enero-e/",
-    "sourceUrl": "https://elmercurio.com.ec/cuenca/2026/12/28/dia-inocentes-mascaradas-cuenca-bromas/",
-    "mode": "photo",
-    "title": "Mascaradas 2027 en Cuenca: el desfile de Inocentes se realizará el 6 de enero en la avenida Huayna Cápac",
-    "caption": "🎭 El tradicional desfile de Mascaradas en Cuenca se realizará el miércoles 6 de enero de 2027 a partir de las 18:00 en la avenida Huayna Cápac. 📝 Las inscripciones están abiertas en el Amistad Club hasta el 5 de enero para categorías institucional, comparsas, familiar, infantil e individual. 🏆 En esta edición se entregará la Máscara Dorada a la mejor representación cultural de la jornada. ¿Qué personaje o suceso crees que ridiculizarán este año en las comparsas?",
-    "tags": [
-      "cuenca",
-      "mascaradas",
-      "inocentes",
-      "amistad club",
-      "azuay"
-    ],
-    "categoryLabel": "Actualidad",
-    "zone": "Cuenca",
-    "sourceName": "Diario El Mercurio · Cuenca",
-    "priorityScore": 12,
-    "isBreaking": false,
-    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-28-mascaradas-2027-en-cuenca-el-desfile-de-inocentes-se-realizara-el-6-de-enero-e-fb.jpg",
-    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-28-mascaradas-2027-en-cuenca-el-desfile-de-inocentes-se-realizara-el-6-de-enero-e-story.jpg",
-    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-28-mascaradas-2027-en-cuenca-el-desfile-de-inocentes-se-realizara-el-6-de-enero-e-story.jpg",
-    "id": "2026-12-28-mascaradas-2027-en-cuenca-el-desfile-de-inocentes-se-realizara-el-6-de-enero-e",
-    "status": "done",
-    "attempts": 2,
-    "createdAt": "2026-12-28T13:33:41.397Z",
-    "updatedAt": "2026-12-28T14:15:36.318Z",
-    "dispatchedAt": "2026-12-28T14:12:28.626Z",
-    "postId": "1540779625777323_122117617917564475",
-    "commentId": "122117617917564475_2065495317467180",
-    "storyId": "1186898520373226"
-  },
-  {
     "slug": "2026-12-28-retoman-construccion-de-la-upc-en-el-barrio-libertadores-en-yanuncay",
     "articleUrl": "https://cholofino.com/noticias/2026-12-28-retoman-construccion-de-la-upc-en-el-barrio-libertadores-en-yanuncay/",
     "sourceUrl": "https://www.youtube.com/watch?v=Ja2DN0wp1cw&t=0s",
@@ -1897,5 +1865,32 @@
     "attempts": 0,
     "createdAt": "2026-12-31T18:30:53.185Z",
     "updatedAt": "2026-12-31T18:30:53.185Z"
+  },
+  {
+    "slug": "2026-12-31-cuenca-taller-local-repara-sin-costo-el-motor-de-viajeros-argentinos",
+    "articleUrl": "https://cholofino.com/noticias/2026-12-31-cuenca-taller-local-repara-sin-costo-el-motor-de-viajeros-argentinos/",
+    "sourceUrl": "https://www.youtube.com/watch?v=O2KidIWv7CQ&t=58s",
+    "mode": "photo",
+    "title": "Cuenca: taller local repara sin costo el motor de viajeros argentinos",
+    "caption": "🤝 ¡Gesto de solidaridad en Cuenca! Una familia argentina que recorre el continente en un Chevrolet de 1940 sufrió la avería de su motor al llegar a la ciudad. 🚗🔧\n\nLos empresarios locales Andrés y su hermano Homero abrieron las puertas de su taller, desarmaron la maquinaria y rectificaron el motor sin cobrarles un solo centavo, permitiéndoles reanudar su travesía.\n\n¿Qué opinas de la hospitalidad de los talleres cuencanos?",
+    "tags": [
+      "cuenca",
+      "viajeros",
+      "solidaridad",
+      "ecuador"
+    ],
+    "categoryLabel": "Cultura",
+    "zone": "Cuenca",
+    "sourceName": "Diario El Mercurio Cuenca (YouTube)",
+    "priorityScore": 17,
+    "isBreaking": false,
+    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-31-cuenca-taller-local-repara-sin-costo-el-motor-de-viajeros-argentinos-fb.jpg",
+    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-31-cuenca-taller-local-repara-sin-costo-el-motor-de-viajeros-argentinos-story.jpg",
+    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-31-cuenca-taller-local-repara-sin-costo-el-motor-de-viajeros-argentinos-story.jpg",
+    "id": "2026-12-31-cuenca-taller-local-repara-sin-costo-el-motor-de-viajeros-argentinos",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-31T19:03:43.121Z",
+    "updatedAt": "2026-12-31T19:03:43.121Z"
   }
 ]
