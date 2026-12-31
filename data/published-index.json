@@ -7424,5 +7424,104 @@
     "publishedAt": "2026-12-31T00:00:40.000Z",
     "firstPublishedAt": "2026-12-31T01:05:07.654Z",
     "isUpdate": true
+  },
+  {
+    "urlHash": "92a2702d1979f7fa",
+    "sourceUrl": "https://elmercurio.com.ec/cuenca/2026/12/30/aeropuerto-de-cuenca-retoma-operaciones-accidente/",
+    "slug": "2026-12-30-aeronave-se-accidenta-en-la-cabecera-sur-del-aeropuerto-mariscal-la-mar-de-cue",
+    "normalizedTitle": "Aeropuerto de Cuenca retoma operaciones, mientras que zona donde ocurrió el accidente estará cerrada",
+    "publishedAt": "2026-12-31T02:02:00.000Z",
+    "firstPublishedAt": "2026-12-31T02:33:16.182Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "a259968979e7e1e9",
+    "sourceUrl": "https://www.cronica.com.mx/mundo/2026/12/30/avioneta-militar-se-estrella-en-aeropuerto-de-ecuador/",
+    "slug": "2026-12-30-camara-de-seguridad-capta-llamarada-de-avioneta-de-la-fae-en-cuenca",
+    "normalizedTitle": "Avioneta militar se estrella en aeropuerto de Ecuador",
+    "publishedAt": "2026-12-30T16:00:00.000Z",
+    "firstPublishedAt": "2026-12-31T02:33:18.879Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "086d740bed2b8e2a",
+    "sourceUrl": "https://www.sdpnoticias.com/internacional/aeronave-militar-de-ecuador-se-estrella-en-aeropuerto-de-cuenca/",
+    "slug": "2026-12-30-aeronave-se-accidenta-en-la-cabecera-sur-del-aeropuerto-mariscal-la-mar-de-cue",
+    "normalizedTitle": "Aeronave militar de Ecuador se estrella en aeropuerto de Cuenca",
+    "publishedAt": "2026-12-30T16:00:00.000Z",
+    "firstPublishedAt": "2026-12-31T02:33:19.674Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "d18dd354cc67b6c4",
+    "sourceUrl": "https://la100.cienradios.com/mundo/hay-2-muertos-se-despisto-una-avioneta-militar-en-pleno-aterrizaje-y-choco-contra-varias-casas-en-ecuador/",
+    "slug": "2026-12-30-gobernador-confirma-que-avioneta-accidentada-en-cuenca-es-de-la-fae",
+    "normalizedTitle": "Hay 2 muertos: se despistó una avioneta militar en pleno aterrizaje y chocó contra varias casas en Ecuador",
+    "publishedAt": "2026-12-30T16:00:00.000Z",
+    "firstPublishedAt": "2026-12-31T02:33:22.284Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "81478165b21632ea",
+    "sourceUrl": "https://www.rionegro.com.ar/mundo/accidente-aereo-en-ecuador-una-avioneta-militar-se-estrello-cuenca-hay-muertos-y-heridos-4854845/",
+    "slug": "2026-12-30-aeronave-se-accidenta-en-la-cabecera-sur-del-aeropuerto-mariscal-la-mar-de-cue",
+    "normalizedTitle": "Accidente fatal en Ecuador: una avioneta militar se estrelló Cuenca, hay muertos y heridos",
+    "publishedAt": "2026-12-30T15:15:00.000Z",
+    "firstPublishedAt": "2026-12-31T02:33:25.564Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "bdd99a4d49dd61e1",
+    "sourceUrl": "https://www.eltelegrafo.com.ec/noticias/nacionales/210/aeronave-de-la-fuerza-aerea-ecuatoriana-sufre-un-accidente-en-cuenca",
+    "slug": "2026-12-30-aeronave-se-accidenta-en-la-cabecera-sur-del-aeropuerto-mariscal-la-mar-de-cue",
+    "normalizedTitle": "Aeronave de la Fuerza Aérea Ecuatoriana sufre un accidente en Cuenca",
+    "publishedAt": "2026-12-30T14:28:00.000Z",
+    "firstPublishedAt": "2026-12-31T02:33:28.150Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "1fc4e58831d2e624",
+    "sourceUrl": "https://www.msn.com/es-cl/noticias/other/avioneta-se-accidenta-en-ecuador-reportan-heridos-y-suspenden-operaciones-en-aeropuerto-de-cuenca/ar-AA2kDpKK",
+    "slug": "2026-12-30-aeronave-se-accidenta-en-la-cabecera-sur-del-aeropuerto-mariscal-la-mar-de-cue",
+    "normalizedTitle": "Avioneta se accidenta en Ecuador: reportan heridos y suspenden operaciones en aeropuerto de Cuenca",
+    "publishedAt": "2026-12-30T13:47:38.000Z",
+    "firstPublishedAt": "2026-12-31T02:33:28.792Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "e2380f2ca88b8e5c",
+    "sourceUrl": "https://mvsnoticias.com/mundo/2026/12/30/avioneta-militar-se-desploma-tras-salirse-de-pista-en-cuenca-ecuador-reportan-heridos-758560.html",
+    "slug": "2026-12-30-aeronave-se-accidenta-en-la-cabecera-sur-del-aeropuerto-mariscal-la-mar-de-cue",
+    "normalizedTitle": "Avioneta militar se desploma tras salirse de pista en Cuenca, Ecuador; reportan heridos",
+    "publishedAt": "2026-12-30T11:51:00.000Z",
+    "firstPublishedAt": "2026-12-31T02:33:34.989Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "1c69523cc5245da6",
+    "sourceUrl": "https://www.eldiario.ec/ecuador/el-gobierno-confirmo-que-si-hay-personas-fallecidas-tras-accidente-aeroportuario-en-cuenca-30122026/",
+    "slug": "2026-12-30-aeronave-se-accidenta-en-la-cabecera-sur-del-aeropuerto-mariscal-la-mar-de-cue",
+    "normalizedTitle": "El Gobierno confirmó que sí hay personas fallecidas tras accidente aeroportuario en Cuenca",
+    "publishedAt": "2026-12-30T10:00:00.000Z",
+    "firstPublishedAt": "2026-12-31T02:34:30.931Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "605257fac4374e4f",
+    "sourceUrl": "https://www.eldiario.ec/ecuador/cuenca-dos-muertos-y-tres-sobrevivientes-en-avioneta-de-la-fae-que-se-declaro-en-emergencia-30122026/",
+    "slug": "2026-12-30-aeronave-se-accidenta-en-la-cabecera-sur-del-aeropuerto-mariscal-la-mar-de-cue",
+    "normalizedTitle": "Cuenca: Dos muertos y tres sobrevivientes en avioneta de la FAE que se declaró en emergencia",
+    "publishedAt": "2026-12-30T15:34:06.000Z",
+    "firstPublishedAt": "2026-12-31T02:34:32.932Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "ff61b8fa26af40ab",
+    "sourceUrl": "https://radiomitre.cienradios.com/mundo/murieron-2-se-despisto-una-avioneta-militar-cuando-aterrizaba-choco-contra-varias-casas-y-se-desato-una-tragedia-en-ecuador/",
+    "slug": "2026-12-30-gobernador-confirma-que-avioneta-accidentada-en-cuenca-es-de-la-fae",
+    "normalizedTitle": "Murieron 2: se despistó una avioneta militar cuando aterrizaba, chocó contra varias casas y se desató una tragedia en Ecuador",
+    "publishedAt": "2026-12-30T16:00:00.000Z",
+    "firstPublishedAt": "2026-12-31T02:34:35.999Z",
+    "isUpdate": true
   }
 ]
