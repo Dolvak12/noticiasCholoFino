@@ -1866,10 +1866,14 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-31-cooperativa-azuay-suspende-ruta-hacia-peru-por-colapso-de-puente-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-31-cooperativa-azuay-suspende-ruta-hacia-peru-por-colapso-de-puente-story.jpg",
     "id": "2026-12-31-cooperativa-azuay-suspende-ruta-hacia-peru-por-colapso-de-puente",
-    "status": "pending",
-    "attempts": 0,
+    "status": "done",
+    "attempts": 2,
     "createdAt": "2026-12-31T13:36:38.107Z",
-    "updatedAt": "2026-12-31T13:36:38.107Z"
+    "updatedAt": "2026-12-31T14:12:25.435Z",
+    "dispatchedAt": "2026-12-31T14:09:20.366Z",
+    "postId": "1540779625777323_122118571395564475",
+    "commentId": "122118571395564475_1203782935326910",
+    "storyId": "1145120125057966"
   },
   {
     "slug": "2026-12-31-cuenca-mantiene-cierres-viales-este-jueves-tras-el-accidente-aereo-militar",

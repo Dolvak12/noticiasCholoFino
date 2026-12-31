@@ -35,6 +35,8 @@ mapLon: -78.9890049
 mapImage: https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-31-cooperativa-azuay-suspende-ruta-hacia-peru-por-colapso-de-puente-map.webp
 youtubeVideoId: 3HVTDsEcARo
 imageCredit: Ilustración editorial Cholofino · Archivo referencial (cloudflare-flux)
+fbPublished: true
+fbPostId: 1540779625777323_122118571395564475
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-31-cooperativa-azuay-suspende-ruta-hacia-peru-por-colapso-de-puente.mp3
 tags:
   - cuenca
