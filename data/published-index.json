@@ -7658,5 +7658,41 @@
     "publishedAt": "2026-12-31T11:30:56+00:00",
     "firstPublishedAt": "2026-12-31T12:55:46.784Z",
     "summary": "El jueves 31 de diciembre de 2026 no es feriado nacional en Ecuador, por lo que se mantiene como una jornada laboral ordinaria. El descanso obligatorio por Año Nuevo se aplicará el viernes 1 de enero de 2027."
+  },
+  {
+    "urlHash": "f5d186b6d98185ac",
+    "sourceUrl": "https://www.youtube.com/watch?v=3HVTDsEcARo&t=0s",
+    "slug": "2026-12-31-cooperativa-azuay-suspende-ruta-hacia-peru-por-colapso-de-puente",
+    "normalizedTitle": "Cooperativa Azuay suspende ruta hacia Perú por colapso de puente",
+    "publishedAt": "2026-12-31T12:53:10+00:00",
+    "firstPublishedAt": "2026-12-31T13:36:37.925Z",
+    "summary": "La Cooperativa de Transporte Azuay suspendió temporalmente su ruta internacional desde Cuenca hacia Perú tras el colapso de un puente en Piura."
+  },
+  {
+    "urlHash": "5db5513ebca9bd67",
+    "sourceUrl": "https://www.primicias.ec/sucesos/cierres-viales-accidente-aereo-cuenca-aeropuerto-municipio-140656/",
+    "slug": "2026-12-31-cuenca-mantiene-cierres-viales-este-jueves-tras-el-accidente-aereo-militar",
+    "normalizedTitle": "Cuenca mantiene cierres viales este jueves tras el accidente aéreo militar",
+    "publishedAt": "2026-12-31T13:33:55.664Z",
+    "firstPublishedAt": "2026-12-31T13:49:11.676Z",
+    "summary": "Las vías cercanas al sitio del siniestro aéreo en Cuenca siguen cerradas este jueves 31 de diciembre, con un perímetro de seguridad de 70 metros."
+  },
+  {
+    "urlHash": "83951e2f238eb1a3",
+    "sourceUrl": "https://www.youtube.com/watch?v=scPAhiUUFko&t=0s",
+    "slug": "2026-12-31-cooperativa-azuay-suspende-ruta-hacia-peru-por-colapso-de-puente",
+    "normalizedTitle": "Cooperativa Azuay suspende ruta a Perú por caída de puente en Piura",
+    "publishedAt": "2026-12-31T13:03:36+00:00",
+    "firstPublishedAt": "2026-12-31T13:49:19.175Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "f522aca5fbe35522",
+    "sourceUrl": "https://wradio.com.ec/2026/12/31/dos-accidentes-una-pregunta-sin-respuesta/",
+    "slug": "2026-12-30-aeronave-se-accidenta-en-la-cabecera-sur-del-aeropuerto-mariscal-la-mar-de-cue",
+    "normalizedTitle": "Dos accidentes, una pregunta sin respuesta",
+    "publishedAt": "2026-12-31T11:28:13.000Z",
+    "firstPublishedAt": "2026-12-31T13:49:38.736Z",
+    "isUpdate": true
   }
 ]
