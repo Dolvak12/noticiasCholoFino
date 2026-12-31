@@ -1,35 +1,5 @@
 [
   {
-    "slug": "2026-12-26-gobierno-y-onu-habilitan-plataforma-digital-para-donaciones-desde-usd-15-por-f",
-    "articleUrl": "https://cholofino.com/noticias/2026-12-26-gobierno-y-onu-habilitan-plataforma-digital-para-donaciones-desde-usd-15-por-f/",
-    "sourceUrl": "https://eluniverso.com/comunidad/ecuador/portal-web-recepta-donaciones-de-alimentos-desde-15-para-familias-damnificadas-por-el-fenomeno-de-el-nino-nota/",
-    "mode": "photo",
-    "title": "Gobierno y ONU habilitan plataforma digital para donaciones desde USD 15 por fenómeno de El Niño",
-    "caption": "🚨 El Gobierno y el Programa Mundial de Alimentos habilitaron una plataforma digital para recolectar donaciones dirigidas a los damnificados por el fenómeno de El Niño. 💰 Los aportes van desde los USD 15 hasta los USD 260 en diferentes opciones de asistencia alimentaria. 📊 El registro oficial preliminar detalla más de 186.700 personas damnificadas en el país. ¿Apoyarás esta iniciativa humanitaria?",
-    "tags": [
-      "ecuador",
-      "clima",
-      "donaciones",
-      "programa mundial de alimentos"
-    ],
-    "categoryLabel": "Actualidad",
-    "zone": "Ecuador",
-    "sourceName": "Diario El Universo",
-    "priorityScore": 14,
-    "isBreaking": true,
-    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-26-gobierno-y-onu-habilitan-plataforma-digital-para-donaciones-desde-usd-15-por-f-fb.jpg",
-    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-26-gobierno-y-onu-habilitan-plataforma-digital-para-donaciones-desde-usd-15-por-f-story.jpg",
-    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-26-gobierno-y-onu-habilitan-plataforma-digital-para-donaciones-desde-usd-15-por-f-story.jpg",
-    "id": "2026-12-26-gobierno-y-onu-habilitan-plataforma-digital-para-donaciones-desde-usd-15-por-f",
-    "status": "done",
-    "attempts": 2,
-    "createdAt": "2026-12-27T03:23:49.883Z",
-    "updatedAt": "2026-12-27T03:38:39.617Z",
-    "dispatchedAt": "2026-12-27T03:38:38.363Z",
-    "postId": "1540779625777323_122117157405564475",
-    "commentId": "122117157405564475_2466587970541140"
-  },
-  {
     "slug": "2026-12-27-salario-basico-de-500-dolares-para-empleadas-domesticas-en-ecuador-regira-desd",
     "articleUrl": "https://cholofino.com/noticias/2026-12-27-salario-basico-de-500-dolares-para-empleadas-domesticas-en-ecuador-regira-desd/",
     "sourceUrl": "https://eluniverso.com/estados-unidos/estilo-de-vida/limpiar-casas-cuanto-se-paga-en-eeuu-espana-y-ecuador-nota/",
@@ -1905,5 +1875,35 @@
     "dispatchedAt": "2026-12-30T23:52:46.540Z",
     "postId": "1540779625777323_122118386049564475",
     "commentId": "122118386049564475_1200351672473950"
+  },
+  {
+    "slug": "2026-12-31-salario-basico-2027-en-ecuador-de-482-a-500-dolares-desde-enero",
+    "articleUrl": "https://cholofino.com/noticias/2026-12-31-salario-basico-2027-en-ecuador-de-482-a-500-dolares-desde-enero/",
+    "sourceUrl": "https://elmercurio.com.ec/cuenca/2026/12/31/salario-basico-ecuador-2027-aportes-iess-multas-decimos/",
+    "mode": "video",
+    "title": "Salario Básico 2027 en Ecuador: De 482 a 500 dólares desde enero",
+    "caption": "🚨 El salario básico unificado en Ecuador sube a 500 dólares desde el 1 de enero de 2027. 💼 El incremento de 18 dólares modifica los aportes al IESS, décimos, pensiones alimenticias y techos de vivienda social VIS. 🚧 Las multas de tránsito también se actualizan, como no pagar el tranvía de Cuenca que costará 150 dólares. ¿Cómo afectará este ajuste a tu bolsillo el próximo año?",
+    "tags": [
+      "salario basico",
+      "iess",
+      "cuenca",
+      "ecuador",
+      "economía"
+    ],
+    "categoryLabel": "Actualidad",
+    "zone": "Ecuador",
+    "sourceName": "Diario El Mercurio · Cuenca",
+    "priorityScore": 20,
+    "isBreaking": true,
+    "videoPath": "/app/apps/pipeline/out/videos/2026-12-31-salario-basico-2027-en-ecuador-de-482-a-500-dolares-desde-enero.mp4",
+    "nativeVideoUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/videos/2026-12-31-salario-basico-2027-en-ecuador-de-482-a-500-dolares-desde-enero.mp4",
+    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-31-salario-basico-2027-en-ecuador-de-482-a-500-dolares-desde-enero-fb.jpg",
+    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-31-salario-basico-2027-en-ecuador-de-482-a-500-dolares-desde-enero-story.jpg",
+    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-31-salario-basico-2027-en-ecuador-de-482-a-500-dolares-desde-enero-story.jpg",
+    "id": "2026-12-31-salario-basico-2027-en-ecuador-de-482-a-500-dolares-desde-enero",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-31T12:02:09.238Z",
+    "updatedAt": "2026-12-31T12:02:09.238Z"
   }
 ]
