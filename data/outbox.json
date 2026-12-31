@@ -1,40 +1,5 @@
 [
   {
-    "slug": "2026-12-28-delincuentes-robaron-pertenencias-de-dos-vehiculos-en-la-laguna-toreadora-del",
-    "articleUrl": "https://cholofino.com/noticias/2026-12-28-delincuentes-robaron-pertenencias-de-dos-vehiculos-en-la-laguna-toreadora-del/",
-    "sourceUrl": "https://elmercurio.com.ec/sucesos/2026/12/28/delincuentes-robaron-vehiculos-cajas/",
-    "mode": "video",
-    "title": "Delincuentes robaron pertenencias de dos vehículos en la laguna Toreadora del Cajas",
-    "caption": "🚗 🏔️ Delincuentes robaron las pertenencias de dos vehículos estacionados en el sector de la laguna Toreadora, en el Parque Nacional Cajas, el domingo 27 de diciembre de 2026.\n\n📱 De los automotores sustrajeron una tableta Apple, $150 en efectivo, tarjetas, ropa y teléfonos celulares que posterior aparecieron apagados al intentar rastrearlos.\n\n🚨 La Policía Nacional acudió al sitio tras la alerta del ECU 911 para guiar a los perjudicados en el trámite de la denuncia correspondiente. ¿Dejó objetos de valor en su auto alguna vez?",
-    "tags": [
-      "cuenca",
-      "parque nacional cajas",
-      "seguridad",
-      "ecu 911"
-    ],
-    "categoryLabel": "Actualidad",
-    "zone": "Cuenca",
-    "sourceName": "Diario El Mercurio · Cuenca",
-    "priorityScore": 19,
-    "isBreaking": true,
-    "breakingOverflowEligible": true,
-    "videoOnly": true,
-    "videoPath": "/app/apps/pipeline/out/videos/2026-12-28-delincuentes-robaron-pertenencias-de-dos-vehiculos-en-la-laguna-toreadora-del.mp4",
-    "nativeVideoUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/videos/2026-12-28-delincuentes-robaron-pertenencias-de-dos-vehiculos-en-la-laguna-toreadora-del.mp4",
-    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-28-delincuentes-robaron-pertenencias-de-dos-vehiculos-en-la-laguna-toreadora-del-fb.jpg",
-    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-28-delincuentes-robaron-pertenencias-de-dos-vehiculos-en-la-laguna-toreadora-del-story.jpg",
-    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-28-delincuentes-robaron-pertenencias-de-dos-vehiculos-en-la-laguna-toreadora-del-story.jpg",
-    "id": "2026-12-28-delincuentes-robaron-pertenencias-de-dos-vehiculos-en-la-laguna-toreadora-del",
-    "status": "done",
-    "attempts": 2,
-    "createdAt": "2026-12-28T17:46:21.198Z",
-    "updatedAt": "2026-12-28T18:50:55.203Z",
-    "dispatchedAt": "2026-12-28T18:30:14.070Z",
-    "postId": "1463864485773084",
-    "videoUrl": "https://www.facebook.com/reel/1463864485773084/",
-    "commentId": "1463864485773084_1536551368377506"
-  },
-  {
     "slug": "2026-12-28-guardia-ciudadana-intensifica-operativos-de-control-en-espacios-publicos-de-cu",
     "articleUrl": "https://cholofino.com/noticias/2026-12-28-guardia-ciudadana-intensifica-operativos-de-control-en-espacios-publicos-de-cu/",
     "sourceUrl": "https://elmercurio.com.ec/cuenca/2026/12/28/guardia-ciudadana-controles-festividades-fin-ano/",
@@ -1895,5 +1860,31 @@
     "dispatchedAt": "2026-12-31T21:20:31.323Z",
     "postId": "1540779625777323_122118676071564475",
     "commentId": "122118676071564475_2080747846238809"
+  },
+  {
+    "slug": "2026-12-31-cuenca-prohibe-el-uso-de-pirotecnia-sonora-para-prevenir-la-contaminacion-acus",
+    "articleUrl": "https://cholofino.com/noticias/2026-12-31-cuenca-prohibe-el-uso-de-pirotecnia-sonora-para-prevenir-la-contaminacion-acus/",
+    "sourceUrl": "https://www.cuenca.gob.ec/content/resolucion-prevencion-contaminacion-acustica-por-uso-de-pirotecnia",
+    "mode": "photo",
+    "title": "Cuenca prohíbe el uso de pirotecnia sonora para prevenir la contaminación acústica",
+    "caption": "🚨 El Municipio de Cuenca prohíbe el uso de pirotecnia sonora en todo el cantón desde hoy 31 de diciembre. 🚧 La medida busca reducir la contaminación acústica y proteger a personas vulnerables y mascotas. 🚔 Los agentes municipales realizarán controles para asegurar el cumplimiento de la normativa vigente. ¿Estás de acuerdo con esta restricción para las festividades de fin de año?",
+    "tags": [
+      "cuenca",
+      "pirotecnia",
+      "municipio-de-cuenca"
+    ],
+    "categoryLabel": "Actualidad",
+    "zone": "Cuenca",
+    "sourceName": "Alcaldía de Cuenca",
+    "priorityScore": 12,
+    "isBreaking": false,
+    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-31-cuenca-prohibe-el-uso-de-pirotecnia-sonora-para-prevenir-la-contaminacion-acus-fb.jpg",
+    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-31-cuenca-prohibe-el-uso-de-pirotecnia-sonora-para-prevenir-la-contaminacion-acus-story.jpg",
+    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-31-cuenca-prohibe-el-uso-de-pirotecnia-sonora-para-prevenir-la-contaminacion-acus-story.jpg",
+    "id": "2026-12-31-cuenca-prohibe-el-uso-de-pirotecnia-sonora-para-prevenir-la-contaminacion-acus",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-31T23:43:45.583Z",
+    "updatedAt": "2026-12-31T23:43:45.583Z"
   }
 ]

@@ -3103,5 +3103,15 @@
     "key": "pixabay:4272980",
     "usedAt": "2026-12-31T21:17:01.216Z",
     "dhash": "001c776707454113"
+  },
+  {
+    "key": "ai:2026-12-31-cuenca-prohibe-el-uso-de-pirotecnia-sonora-para-prevenir-la-contaminacion-acus:primary-retry",
+    "usedAt": "2026-12-31T23:42:48.780Z",
+    "dhash": "5b1b5b0f0c091327"
+  },
+  {
+    "key": "pixabay:879461",
+    "usedAt": "2026-12-31T23:42:48.780Z",
+    "dhash": "8d8d8d4969797b11"
   }
 ]

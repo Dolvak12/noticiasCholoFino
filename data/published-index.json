@@ -7874,5 +7874,32 @@
     "publishedAt": "2026-12-31T19:47:13.000Z",
     "firstPublishedAt": "2026-12-31T21:18:26.814Z",
     "summary": "El Gobierno nacional fijó tarifas diferenciadas del Impuesto a la Salida de Divisas para los sectores productivo y farmacéutico desde el 1 de enero de 2027, bajo monitoreo del SRI y Aduana."
+  },
+  {
+    "urlHash": "c918c7cdab5408fa",
+    "sourceUrl": "https://prensamercosur.org/2026/12/31/ecuador-una-avioneta-militar-se-estrello-contra-edificios-en-ecuador-y-hay-heridos/",
+    "slug": "2026-12-30-gobernador-confirma-que-avioneta-accidentada-en-cuenca-es-de-la-fae",
+    "normalizedTitle": "Ecuador — Una avioneta militar se estrelló contra edificios en Ecuador y hay heridos",
+    "publishedAt": "2026-12-31T09:48:00.000Z",
+    "firstPublishedAt": "2026-12-31T23:34:20.387Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "daf6c0e0ac108cfb",
+    "sourceUrl": "https://elexpreso.co/hoy/incendio-y-cierre-de-cinco-calles-en-cuenca-tras-choque-de-avioneta-de-las-fuerzas-armadas-de-ecuador/",
+    "slug": "2026-12-30-aeronave-se-accidenta-en-la-cabecera-sur-del-aeropuerto-mariscal-la-mar-de-cue",
+    "normalizedTitle": "Incendio y cierre de cinco calles en Cuenca tras choque de avioneta de las Fuerzas Armadas de Ecuador",
+    "publishedAt": "2026-12-31T14:00:00.000Z",
+    "firstPublishedAt": "2026-12-31T23:34:22.979Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "abcbf8b152d5e75e",
+    "sourceUrl": "https://www.cuenca.gob.ec/content/resolucion-prevencion-contaminacion-acustica-por-uso-de-pirotecnia",
+    "slug": "2026-12-31-cuenca-prohibe-el-uso-de-pirotecnia-sonora-para-prevenir-la-contaminacion-acus",
+    "normalizedTitle": "Cuenca prohíbe el uso de pirotecnia sonora para prevenir la contaminación acústica",
+    "publishedAt": "2026-12-31T20:20:40.000Z",
+    "firstPublishedAt": "2026-12-31T23:43:44.773Z",
+    "summary": "El Municipio de Cuenca oficializó nuevas restricciones sobre el uso de fuegos artificiales sonoros en el cantón para proteger el bienestar ciudadano y animal."
   }
 ]
