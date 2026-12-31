@@ -1861,10 +1861,15 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-31-intendencia-de-policia-anuncia-operativos-interinstitucionales-por-ano-nuevo-e-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-31-intendencia-de-policia-anuncia-operativos-interinstitucionales-por-ano-nuevo-e-story.jpg",
     "id": "2026-12-31-intendencia-de-policia-anuncia-operativos-interinstitucionales-por-ano-nuevo-e",
-    "status": "pending",
-    "attempts": 0,
+    "status": "posted_needs_story",
+    "attempts": 1,
     "createdAt": "2026-12-31T18:30:53.185Z",
-    "updatedAt": "2026-12-31T18:30:53.185Z"
+    "updatedAt": "2026-12-31T19:39:23.305Z",
+    "lastError": "cooldown-local-58.7m",
+    "dispatchedAt": "2026-12-31T19:39:48.289Z",
+    "postId": "4792102794353671",
+    "videoUrl": "https://www.facebook.com/reel/4792102794353671/",
+    "commentId": "4792102794353671_1803166904077235"
   },
   {
     "slug": "2026-12-31-cuenca-taller-local-repara-sin-costo-el-motor-de-viajeros-argentinos",
@@ -1891,6 +1896,7 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-31T19:03:43.121Z",
-    "updatedAt": "2026-12-31T19:03:43.121Z"
+    "updatedAt": "2026-12-31T19:09:11.415Z",
+    "lastError": "cooldown-local-59.6m"
   }
 ]
