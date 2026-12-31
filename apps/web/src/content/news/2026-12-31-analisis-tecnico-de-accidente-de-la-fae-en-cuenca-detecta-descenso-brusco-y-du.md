@@ -36,7 +36,10 @@ mapLon: -79.0041726
 mapImage: https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-31-analisis-tecnico-de-accidente-de-la-fae-en-cuenca-detecta-descenso-brusco-y-du-map.webp
 youtubeVideoId: 48jxoiUw7z8
 imageCredit: Ilustración editorial Cholofino · Archivo referencial (cloudflare-flux-2-ref)
+facebookVideoUrl: https://www.facebook.com/reel/1028069380367041/
 nativeVideoUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/videos/2026-12-31-analisis-tecnico-de-accidente-de-la-fae-en-cuenca-detecta-descenso-brusco-y-du.mp4
+videoPublished: true
+fbPostId: "1028069380367041"
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-31-analisis-tecnico-de-accidente-de-la-fae-en-cuenca-detecta-descenso-brusco-y-du.mp3
 tags:
   - cuenca

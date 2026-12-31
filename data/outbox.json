@@ -1864,10 +1864,14 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-31-analisis-tecnico-de-accidente-de-la-fae-en-cuenca-detecta-descenso-brusco-y-du-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-31-analisis-tecnico-de-accidente-de-la-fae-en-cuenca-detecta-descenso-brusco-y-du-story.jpg",
     "id": "2026-12-31-analisis-tecnico-de-accidente-de-la-fae-en-cuenca-detecta-descenso-brusco-y-du",
-    "status": "pending",
-    "attempts": 0,
+    "status": "posted_needs_story",
+    "attempts": 1,
     "createdAt": "2026-12-31T16:14:21.530Z",
-    "updatedAt": "2026-12-31T16:14:21.530Z"
+    "updatedAt": "2026-12-31T16:38:22.173Z",
+    "dispatchedAt": "2026-12-31T16:38:46.108Z",
+    "postId": "1028069380367041",
+    "videoUrl": "https://www.facebook.com/reel/1028069380367041/",
+    "commentId": "1028069380367041_1727858675458978"
   },
   {
     "slug": "2026-12-31-municipio-de-cuenca-prepara-reforma-para-endurecer-multas-por-maltrato-animal",
