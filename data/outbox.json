@@ -1,37 +1,5 @@
 [
   {
-    "slug": "2026-12-27-salario-basico-de-500-dolares-para-empleadas-domesticas-en-ecuador-regira-desd",
-    "articleUrl": "https://cholofino.com/noticias/2026-12-27-salario-basico-de-500-dolares-para-empleadas-domesticas-en-ecuador-regira-desd/",
-    "sourceUrl": "https://eluniverso.com/estados-unidos/estilo-de-vida/limpiar-casas-cuanto-se-paga-en-eeuu-espana-y-ecuador-nota/",
-    "mode": "video",
-    "title": "Salario básico de 500 dólares para empleadas domésticas en Ecuador regirá desde enero de 2027",
-    "caption": "💵 ¿Cuánto pagan por limpiar casas en Ecuador, EE. UU. y España? Desde el 1 de enero de 2027, una trabajadora del hogar en Ecuador percibirá un salario básico de 500 dólares al mes.\n\n🇺🇸 En Estados Unidos, la mediana por la misma labor llega a 17,07 dólares por hora, lo que equivale a unos 2.870 dólares mensuales.\n\n🇪🇸 En España, el salario mínimo interprofesional se fijará en 1.286 euros al mes para el próximo año.\n\n¿Cuánto consideras que debería costar esta labor?",
-    "tags": [
-      "ecuador",
-      "empleo",
-      "salarios",
-      "estados unidos",
-      "espana"
-    ],
-    "categoryLabel": "Actualidad",
-    "zone": "Ecuador",
-    "sourceName": "Diario El Universo",
-    "priorityScore": 14,
-    "isBreaking": true,
-    "videoPath": "/builds/antonioalvar500/noticias-cholo-fino/apps/pipeline/out/videos/2026-12-27-salario-basico-de-500-dolares-para-empleadas-domesticas-en-ecuador-regira-desd.mp4",
-    "fbCardPath": "/builds/antonioalvar500/noticias-cholo-fino/apps/web/public/images/news/2026-12-27-salario-basico-de-500-dolares-para-empleadas-domesticas-en-ecuador-regira-desd-fb.jpg",
-    "storyCardPath": "/builds/antonioalvar500/noticias-cholo-fino/apps/web/public/images/news/2026-12-27-salario-basico-de-500-dolares-para-empleadas-domesticas-en-ecuador-regira-desd-story.jpg",
-    "storyImageUrl": "https://cholofino.com/images/news/2026-12-27-salario-basico-de-500-dolares-para-empleadas-domesticas-en-ecuador-regira-desd-story.jpg",
-    "id": "2026-12-27-salario-basico-de-500-dolares-para-empleadas-domesticas-en-ecuador-regira-desd",
-    "status": "done",
-    "attempts": 2,
-    "createdAt": "2026-12-27T11:28:12.289Z",
-    "updatedAt": "2026-12-27T12:09:48.940Z",
-    "dispatchedAt": "2026-12-27T11:29:23.962Z",
-    "commentId": "external-webhook-no-post-id",
-    "storyId": "2179377719604341"
-  },
-  {
     "slug": "2026-12-27-analisis-en-cuenca-examina-los-principales-retos-y-escenarios-previstos-para-e",
     "articleUrl": "https://cholofino.com/noticias/2026-12-27-analisis-en-cuenca-examina-los-principales-retos-y-escenarios-previstos-para-e/",
     "sourceUrl": "https://www.youtube.com/watch?v=So92HDkycmI",
@@ -1909,5 +1877,33 @@
     "postId": "1982244873190247",
     "videoUrl": "https://www.facebook.com/reel/1982244873190247/",
     "commentId": "1982244873190247_4788246291499918"
+  },
+  {
+    "slug": "2026-12-31-jornada-laboral-ordinaria-este-31-de-diciembre-en-ecuador-y-feriado-el-1-de-en",
+    "articleUrl": "https://cholofino.com/noticias/2026-12-31-jornada-laboral-ordinaria-este-31-de-diciembre-en-ecuador-y-feriado-el-1-de-en/",
+    "sourceUrl": "https://www.youtube.com/watch?v=P1e1qS8Q_9s&t=0s",
+    "mode": "photo",
+    "title": "Jornada laboral ordinaria este 31 de diciembre en Ecuador y feriado el 1 de enero de 2027",
+    "caption": "📅 31 de diciembre de 2026 será una jornada laboral ordinaria en Ecuador 🇪🇨 El descanso obligatorio por Año Nuevo se aplicará el viernes 1 de enero de 2027, generando tres días libres consecutivos para quienes descansan fines de semana 🗓️ La normativa no exige reducción de horario ni pago extra 💼 ¿Trabajarás este último día del año?",
+    "tags": [
+      "ecuador",
+      "guayaquil",
+      "feriado",
+      "ano nuevo",
+      "actualidad"
+    ],
+    "categoryLabel": "Actualidad",
+    "zone": "Guayaquil",
+    "sourceName": "Unsión TV Cuenca (YouTube) / Diario Extra Ecuador",
+    "priorityScore": 15,
+    "isBreaking": false,
+    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-31-jornada-laboral-ordinaria-este-31-de-diciembre-en-ecuador-y-feriado-el-1-de-en-fb.jpg",
+    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-31-jornada-laboral-ordinaria-este-31-de-diciembre-en-ecuador-y-feriado-el-1-de-en-story.jpg",
+    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-31-jornada-laboral-ordinaria-este-31-de-diciembre-en-ecuador-y-feriado-el-1-de-en-story.jpg",
+    "id": "2026-12-31-jornada-laboral-ordinaria-este-31-de-diciembre-en-ecuador-y-feriado-el-1-de-en",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-31T12:55:46.896Z",
+    "updatedAt": "2026-12-31T12:55:46.896Z"
   }
 ]
