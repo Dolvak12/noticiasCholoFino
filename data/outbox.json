@@ -1869,14 +1869,15 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-31-salario-basico-2027-en-ecuador-de-482-a-500-dolares-desde-enero-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-31-salario-basico-2027-en-ecuador-de-482-a-500-dolares-desde-enero-story.jpg",
     "id": "2026-12-31-salario-basico-2027-en-ecuador-de-482-a-500-dolares-desde-enero",
-    "status": "posted_needs_story",
-    "attempts": 1,
+    "status": "done",
+    "attempts": 2,
     "createdAt": "2026-12-31T12:02:09.238Z",
-    "updatedAt": "2026-12-31T12:19:51.379Z",
+    "updatedAt": "2026-12-31T13:15:39.241Z",
     "dispatchedAt": "2026-12-31T12:20:16.373Z",
     "postId": "1982244873190247",
     "videoUrl": "https://www.facebook.com/reel/1982244873190247/",
-    "commentId": "1982244873190247_4788246291499918"
+    "commentId": "1982244873190247_4788246291499918",
+    "storyId": "29763204293335111"
   },
   {
     "slug": "2026-12-31-jornada-laboral-ordinaria-este-31-de-diciembre-en-ecuador-y-feriado-el-1-de-en",
@@ -1904,6 +1905,7 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-31T12:55:46.896Z",
-    "updatedAt": "2026-12-31T12:55:46.896Z"
+    "updatedAt": "2026-12-31T13:15:39.514Z",
+    "lastError": "cooldown-local-55.4m"
   }
 ]
