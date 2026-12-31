@@ -1,242 +1,242 @@
 {
-  "updatedAt": "2026-12-31T15:42:37.467Z",
+  "updatedAt": "2026-12-31T16:23:53.288Z",
   "hechosDuros": [
     {
-      "hora": "2026-12-31T15:09:45.781Z",
+      "hora": "2026-12-31T16:14:49.383Z",
       "titulo": "Horas de angustia: pareja fue víctima de secuestro exprés en Cuenca",
       "fuente": "Crónica Cuenca",
       "resultado": "[Filtro Vigencia] Omitida nota antigua (2026-08-04T00:27:54.000Z, stale-age-hours): Horas de angustia: pareja fue víctima de secuestro exprés en Cuenca"
     },
     {
-      "hora": "2026-12-31T15:09:46.497Z",
+      "hora": "2026-12-31T16:14:49.584Z",
       "titulo": "Fiscalía allana el Cuerpo de Bomberos de Cañar por presunto peculado; dos personas fueron detenidas",
       "fuente": "Telerama Noticias · Austro",
       "resultado": "[Filtro Vigencia URL] Omitida nota por fecha en enlace (2026-12-07T12:00:00.000Z, stale-age-hours): Fiscalía allana el Cuerpo de Bomberos de Cañar por presunto peculado; dos person"
     },
     {
-      "hora": "2026-12-31T15:09:49.681Z",
+      "hora": "2026-12-31T16:14:57.200Z",
+      "titulo": "Accidente del avión FAE-1141 en Cuenca: qué revela el video de la aeronave que no logró frenar",
+      "fuente": "Vistazo",
+      "resultado": "Ya publicada: 2026-12-30-municipio-de-cuenca-avion-de-la-fae-perdio-controles-de-vuelo-antes-de-estrell"
+    },
+    {
+      "hora": "2026-12-31T16:14:57.506Z",
       "titulo": "Aeropuerto de Cuenca retoma operaciones, mientras que zona donde ocurrió el accidente estará cerrada",
       "fuente": "Diario El Mercurio · Cuenca",
       "resultado": "Ya publicada: 2026-12-30-aeronave-se-accidenta-en-la-cabecera-sur-del-aeropuerto-mariscal-la-mar-de-cue"
     },
     {
-      "hora": "2026-12-31T15:18:01.904Z",
+      "hora": "2026-12-31T16:14:58.423Z",
       "titulo": "J008-ECUADOR ACCIDENTE DE AVION",
-      "fuente": "Agencia Atlas",
-      "resultado": "publicada"
+      "fuente": "Atlas - Agencia de noticias",
+      "resultado": "Ya publicada: 2026-12-30-avion-militar-se-estrella-en-zona-urbana-de-cuenca-tras-fallar-aterrizaje"
     },
     {
-      "hora": "2026-12-31T15:18:02.426Z",
-      "titulo": "Ministerio de Defensa confirma víctimas fatales en el accidente del Beechcraft King Air 350i en Cuenca",
-      "fuente": "El Universo",
-      "resultado": "[Filtro Vigencia] Omitida nota antigua (2026-12-30T15:02:00.000Z, stale-age-hours): Ministerio de Defensa confirma víctimas fatales en el accidente del Beechcraft King Air 350i en "
-    },
-    {
-      "hora": "2026-12-31T15:18:03.118Z",
+      "hora": "2026-12-31T16:14:58.572Z",
       "titulo": "Dramático accidente aéreo en Ecuador: el video del momento en que una avioneta de la Fuerza Aérea se estrella en el aeropuerto de Cuenca",
       "fuente": "Clarín",
       "resultado": "[Filtro Vigencia] Omitida nota antigua (2026-12-30T06:33:00.000Z, stale-age-hours): Dramático accidente aéreo en Ecuador: el video del momento en que una avioneta de la Fuerza Aére"
     },
     {
-      "hora": "2026-12-31T15:18:03.988Z",
+      "hora": "2026-12-31T16:14:58.704Z",
       "titulo": "Al menos cuatro presos hallados muertos en la cárcel de Turi de Cuenca tras enfrentamientos",
       "fuente": "Teleamazonas · Cárcel de Turi",
       "resultado": "Ya descartada: es vieja o no ocurrió en el Austro"
     },
     {
-      "hora": "2026-12-31T15:18:04.715Z",
+      "hora": "2026-12-31T16:14:58.888Z",
       "titulo": "Nueve personas fueron detenidas en operativos antidrogas en Azuay",
       "fuente": "Diario Extra · Camilo Ponce Enríquez",
       "resultado": "Ya descartada: es vieja o no ocurrió en el Austro"
     },
     {
-      "hora": "2026-12-31T15:18:05.388Z",
+      "hora": "2026-12-31T16:14:59.277Z",
       "titulo": "Tragedia aérea en Cuenca: avioneta de la FAE pierde los controles y deja fallecidos, según Defensa",
       "fuente": "Diario Extra · Cuenca",
       "resultado": "Ya publicada: 2026-12-30-gobernador-confirma-que-avioneta-accidentada-en-cuenca-es-de-la-fae"
     },
     {
-      "hora": "2026-12-31T15:18:06.197Z",
+      "hora": "2026-12-31T16:14:59.673Z",
       "titulo": "Avioneta de las Fuerzas Armadas se accidentó en Cuenca y dejó heridos",
       "fuente": "Diario Extra · Cuenca",
       "resultado": "Ya publicada: 2026-12-30-aeronave-se-accidenta-en-la-cabecera-sur-del-aeropuerto-mariscal-la-mar-de-cue"
     },
     {
-      "hora": "2026-12-31T15:18:06.875Z",
+      "hora": "2026-12-31T16:15:00.088Z",
       "titulo": "Avioneta se accidentó en Cuenca y provocó un voraz incendio cerca del aeropuerto",
       "fuente": "Diario Extra · Cuenca",
       "resultado": "Ya publicada: 2026-12-30-aeronave-se-accidenta-en-la-cabecera-sur-del-aeropuerto-mariscal-la-mar-de-cue"
     },
     {
-      "hora": "2026-12-31T15:18:07.714Z",
+      "hora": "2026-12-31T16:15:00.484Z",
       "titulo": "Robo en condominio de Cuenca salpica a dos policías",
       "fuente": "Diario Extra · Cuenca",
       "resultado": "Ya publicada: 2026-12-23-dos-policias-detenidos-por-presunto-asalto-y-robo-a-mano-armada-en-cuenca"
     },
     {
-      "hora": "2026-12-31T15:18:08.502Z",
-      "titulo": "Un muerto y un herido por choque de dos vehículos en la vía Cuenca-Azogues",
-      "fuente": "Teleamazonas · Azogues",
-      "resultado": "Ya descartada: es vieja o no ocurrió en el Austro"
-    },
-    {
-      "hora": "2026-12-31T15:18:09.224Z",
+      "hora": "2026-12-31T16:15:00.872Z",
       "titulo": "Esto se sabe de la chiva que se volcó en Azogues y dejó personas heridas",
       "fuente": "Teleamazonas · Azogues",
       "resultado": "Ya descartada: es vieja o no ocurrió en el Austro"
     },
     {
-      "hora": "2026-12-31T15:18:10.041Z",
+      "hora": "2026-12-31T16:15:01.480Z",
       "titulo": "Controlan incendio forestal cerca de viviendas en Cruz Loma, Azuay",
       "fuente": "Teleamazonas · Azogues",
       "resultado": "Ya descartada: es vieja o no ocurrió en el Austro"
     },
     {
-      "hora": "2026-12-31T15:18:10.755Z",
+      "hora": "2026-12-31T16:15:02.375Z",
+      "titulo": "Un muerto y un herido por choque de dos vehículos en la vía Cuenca-Azogues",
+      "fuente": "Teleamazonas · Azogues",
+      "resultado": "Ya descartada: es vieja o no ocurrió en el Austro"
+    },
+    {
+      "hora": "2026-12-31T16:15:02.875Z",
       "titulo": "Dos muertos y 13 heridos deja accidente de bus en la autopista Cuenca-Azogues",
       "fuente": "Primicias · Azogues",
       "resultado": "Ya descartada: es vieja o no ocurrió en el Austro"
     },
     {
-      "hora": "2026-12-31T15:18:11.481Z",
+      "hora": "2026-12-31T16:15:03.376Z",
       "titulo": "Condenan a 26 años de prisión a hombre por el femicidio de su pareja embarazada en Azogues",
       "fuente": "Teleamazonas · Azogues",
       "resultado": "Ya descartada: es vieja o no ocurrió en el Austro"
     },
     {
-      "hora": "2026-12-31T15:18:12.217Z",
+      "hora": "2026-12-31T16:15:03.586Z",
       "titulo": "Conmoción en Azogues por la muerte de una mujer de 83 años brutalmente agredida en su casa",
       "fuente": "Teleamazonas · Azogues",
       "resultado": "Ya descartada: es vieja o no ocurrió en el Austro"
     },
     {
-      "hora": "2026-12-31T15:18:12.912Z",
+      "hora": "2026-12-31T16:15:03.899Z",
       "titulo": "Cinco fallecidos y 10 heridos deja accidente de tránsito en Biblián, provincia de Cañar, según el ECU 911",
       "fuente": "Primicias · Cañar",
       "resultado": "Ya descartada: es vieja o no ocurrió en el Austro"
     },
     {
-      "hora": "2026-12-31T15:18:13.622Z",
+      "hora": "2026-12-31T16:15:04.181Z",
       "titulo": "Dos muertos dejan caída de volqueta en La Maná y choque de tráiler en Biblián",
       "fuente": "Primicias · Cañar",
       "resultado": "Ya descartada: es vieja o no ocurrió en el Austro"
     },
     {
-      "hora": "2026-12-31T15:18:14.394Z",
+      "hora": "2026-12-31T16:15:04.810Z",
       "titulo": "Video | Así fue el aparatoso accidente de una 'chiva' repleta de jóvenes en Azogues",
       "fuente": "Primicias · Azogues",
       "resultado": "Ya descartada: es vieja o no ocurrió en el Austro"
     },
     {
-      "hora": "2026-12-31T15:18:15.046Z",
+      "hora": "2026-12-31T16:15:05.383Z",
       "titulo": "Bus con estudiantes se vuelca en Azogues; una niña de 13 años y el chofer fallecieron",
       "fuente": "Primicias · Azogues",
       "resultado": "Ya descartada: es vieja o no ocurrió en el Austro"
     },
     {
-      "hora": "2026-12-31T15:18:15.728Z",
+      "hora": "2026-12-31T16:15:08.296Z",
       "titulo": "Operativo en La Troncal deja ocho allanamientos y siete detenidos: investigan tráfico de drogas",
       "fuente": "Diario Extra · Cañar",
       "resultado": "Ya descartada: es vieja o no ocurrió en el Austro"
     },
     {
-      "hora": "2026-12-31T15:18:16.499Z",
+      "hora": "2026-12-31T16:15:09.284Z",
       "titulo": "Pedidos de justicia en La Troncal: un joven está desaparecido y su padre fue asesinado",
       "fuente": "Diario Extra · Cañar",
       "resultado": "Ya descartada: es vieja o no ocurrió en el Austro"
     },
     {
-      "hora": "2026-12-31T15:18:17.296Z",
+      "hora": "2026-12-31T16:15:10.285Z",
       "titulo": "Decisión judicial en Cañar: Proceso por abuso y muerte de adulta mayor en Tribunal",
       "fuente": "Diario Extra · Azogues",
       "resultado": "Ya descartada: es vieja o no ocurrió en el Austro"
     },
     {
-      "hora": "2026-12-31T15:18:18.009Z",
+      "hora": "2026-12-31T16:15:11.073Z",
       "titulo": "Ataque armado en mercado de Azogues deja dos mujeres muertas",
       "fuente": "Diario Extra · Azogues",
       "resultado": "Ya descartada: es vieja o no ocurrió en el Austro"
     },
     {
-      "hora": "2026-12-31T15:18:18.982Z",
+      "hora": "2026-12-31T16:15:11.692Z",
       "titulo": "Crimen en Déleg: Prisión preventiva para sospechoso de asesinar a adulta mayor",
       "fuente": "Diario Extra · Azogues",
       "resultado": "Ya descartada: es vieja o no ocurrió en el Austro"
     },
     {
-      "hora": "2026-12-31T15:18:20.987Z",
+      "hora": "2026-12-31T16:15:12.496Z",
       "titulo": "Masacre en Ponce Enríquez: Uno de los asesinados fue llevado a Esmeraldas",
       "fuente": "Diario Extra · Camilo Ponce Enríquez",
       "resultado": "Ya descartada: es vieja o no ocurrió en el Austro"
     },
     {
-      "hora": "2026-12-31T15:18:23.516Z",
+      "hora": "2026-12-31T16:15:13.495Z",
       "titulo": "Dos militares de la FAE perdieron la vida en el accidente de aeronave en Cuenca",
       "fuente": "Diario Extra · Cuenca",
       "resultado": "Ya publicada: 2026-12-30-aeronave-se-accidenta-en-la-cabecera-sur-del-aeropuerto-mariscal-la-mar-de-cue"
     },
     {
-      "hora": "2026-12-31T15:18:24.220Z",
-      "titulo": "Cuenca mantiene cierre de vías en zona del accidente de avión militar este jueves",
-      "fuente": "Primicias · Cuenca",
-      "resultado": "Ya publicada: 2026-12-31-cuenca-mantiene-cierres-viales-este-jueves-tras-el-accidente-aereo-militar"
-    },
-    {
-      "hora": "2026-12-31T15:18:25.125Z",
-      "titulo": "Dos militares de la FAE murieron en accidente aéreo en Cuenca",
-      "fuente": "Primicias · Cuenca",
-      "resultado": "Ya publicada: 2026-12-30-camara-de-seguridad-capta-llamarada-de-avioneta-de-la-fae-en-cuenca"
-    },
-    {
-      "hora": "2026-12-31T15:18:25.986Z",
-      "titulo": "Aeropuerto de Cuenca reinicia operaciones tras accidente de aeronave de la FAE",
-      "fuente": "Primicias · Cuenca",
-      "resultado": "Ya publicada: 2026-12-30-camara-de-seguridad-capta-llamarada-de-avioneta-de-la-fae-en-cuenca"
-    },
-    {
-      "hora": "2026-12-31T15:18:26.709Z",
+      "hora": "2026-12-31T16:15:14.376Z",
       "titulo": "Esto se sabe del accidente de la aeronave de la FAE en Cuenca este 30 de diciembre",
       "fuente": "Primicias · Cuenca",
       "resultado": "Ya publicada: 2026-12-30-aeronave-se-accidenta-en-la-cabecera-sur-del-aeropuerto-mariscal-la-mar-de-cue"
     },
     {
-      "hora": "2026-12-31T15:18:27.507Z",
+      "hora": "2026-12-31T16:15:15.284Z",
       "titulo": "Video | Así fue el accidente de una aeronave de la FAE cerca al aeropuerto de Cuenca",
       "fuente": "Primicias · Cuenca",
       "resultado": "Ya publicada: 2026-12-30-aeronave-se-accidenta-en-la-cabecera-sur-del-aeropuerto-mariscal-la-mar-de-cue"
     },
     {
-      "hora": "2026-12-31T15:18:28.141Z",
+      "hora": "2026-12-31T16:15:15.781Z",
+      "titulo": "Cuenca mantiene cierre de vías en zona del accidente de avión militar este jueves",
+      "fuente": "Primicias · Cuenca",
+      "resultado": "Ya publicada: 2026-12-31-cuenca-mantiene-cierres-viales-este-jueves-tras-el-accidente-aereo-militar"
+    },
+    {
+      "hora": "2026-12-31T16:15:16.298Z",
+      "titulo": "Dos militares de la FAE murieron en accidente aéreo en Cuenca",
+      "fuente": "Primicias · Cuenca",
+      "resultado": "Ya publicada: 2026-12-30-camara-de-seguridad-capta-llamarada-de-avioneta-de-la-fae-en-cuenca"
+    },
+    {
+      "hora": "2026-12-31T16:15:16.798Z",
+      "titulo": "Aeropuerto de Cuenca reinicia operaciones tras accidente de aeronave de la FAE",
+      "fuente": "Primicias · Cuenca",
+      "resultado": "Ya publicada: 2026-12-30-camara-de-seguridad-capta-llamarada-de-avioneta-de-la-fae-en-cuenca"
+    },
+    {
+      "hora": "2026-12-31T16:15:17.462Z",
       "titulo": "Tres presos murieron en la cárcel de Turi, Cuenca, desde el lunes 19 de octubre",
       "fuente": "Primicias · Cárcel de Turi",
       "resultado": "Ya descartada: es vieja o no ocurrió en el Austro"
     },
     {
-      "hora": "2026-12-31T15:18:28.862Z",
+      "hora": "2026-12-31T16:15:17.691Z",
       "titulo": "Autoridades investigan atentado contra director de la cárcel de Turi, en Cuenca",
       "fuente": "Primicias · Cárcel de Turi",
       "resultado": "Ya descartada: es vieja o no ocurrió en el Austro"
     },
     {
-      "hora": "2026-12-31T15:18:29.698Z",
-      "titulo": "Tres personas fueron asesinadas en un ataque armado en la terminal terrestre de Azogues",
-      "fuente": "Teleamazonas · Azogues",
-      "resultado": "Ya descartada: es vieja o no ocurrió en el Austro"
-    },
-    {
-      "hora": "2026-12-31T15:18:30.989Z",
+      "hora": "2026-12-31T16:15:18.089Z",
       "titulo": "Familiares de José Luis Barrera exigen investigación tras hallar su cuerpo sin vida en Azogues",
       "fuente": "Teleamazonas · Azogues",
       "resultado": "Ya descartada: es vieja o no ocurrió en el Austro"
     },
     {
-      "hora": "2026-12-31T15:18:31.972Z",
+      "hora": "2026-12-31T16:15:18.598Z",
+      "titulo": "Tres personas fueron asesinadas en un ataque armado en la terminal terrestre de Azogues",
+      "fuente": "Teleamazonas · Azogues",
+      "resultado": "Ya descartada: es vieja o no ocurrió en el Austro"
+    },
+    {
+      "hora": "2026-12-31T16:15:18.902Z",
       "titulo": "Ataque armado se registra en la terminal terrestre de Azogues",
       "fuente": "Primicias · Azogues",
       "resultado": "Ya descartada: es vieja o no ocurrió en el Austro"
     },
     {
-      "hora": "2026-12-31T15:18:32.722Z",
+      "hora": "2026-12-31T16:15:19.672Z",
       "titulo": "Madre y sus dos hijas fueron asesinadas mientras esperaban un bus en Azogues",
       "fuente": "Diario Extra · Azogues",
       "resultado": "Ya descartada: es vieja o no ocurrió en el Austro"
@@ -245,19 +245,19 @@
   "items": [
     {
       "item": {
-        "sourceId": "lavoz-tomebamba-yt-yt",
-        "sourceName": "La Voz del Tomebamba (YouTube)",
+        "sourceId": "wradio-cuenca-yt-yt",
+        "sourceName": "W Radio Cuenca (YouTube)",
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
         "defaultZone": "Cuenca",
-        "title": "Análisis técnico de accidente de la FAE en Cuenca detecta descenso brusco",
-        "link": "https://www.youtube.com/watch?v=48jxoiUw7z8&t=0s",
-        "publishedAt": "2026-12-31T14:17:46+00:00",
-        "rawSummary": "Un análisis técnico sobre el accidente de la FAE ocurrido en Cuenca detectó un descenso brusco y dudas en el sistema de frenado. Lo dicho en el video (transcripción automática; verificar nombres y cifras con otras fuentes antes de afirmar): [00:00] #ENVIVO Análisis técnico de accidente de la FAE en Cuenca detecta descenso brusco y dudas en el frenado",
-        "publisherLabel": "La Voz del Tomebamba (YouTube)"
+        "title": "Refugio de animales en Cumbe cuenta con estudios hidrológicos y socialización con vecinos",
+        "link": "https://www.youtube.com/watch?v=5HDLniOTwXE&t=737s",
+        "publishedAt": "2026-12-31T14:20:15+00:00",
+        "rawSummary": "El proyecto del refugio animal en la parroquia Cumbe cuenta con actas de socialización y estudios de manejo hidrológico y de desechos sólidos. Se utilizarán dos hectáreas del predio, destinando otra hectárea para un vivero parroquial, garantizando el cuidado ambiental y la prevención de contaminación en la zona. Personas citadas: Marcelo Cabrera (exalcalde de Cuenca); Pedro Palacios (exalcalde de Cuenca). Lugares: Cumbe, Cuenca. Lo dicho en el video (transcripción automática; verificar nombres y cifras con otras fuentes antes de afirmar): [12:16] eh a las auditorías ambientales y por otro lado, personal muy pequeño para los temas de una ordenanza que sin duda es un hito histórico para Cuenca, que es la ordenanza de biodiversidad, [12:27] que nos va a permitir controlar de manera mucho más seria y eficiente [12:31] los temas de daños ambientales, pero también requerimos fortalecer esa unidad. [12:36] Entonces, claro, se van generando más normas, pero que estas normas también a la par exigen más manos para poder ejecutar. [12:43] Bien, doctor, concluye esta administración en mayo de 2027. [12:47] ¿Quién garantiza que estos proyectos tengan continuidad y no se quede solo en papeles y buenas intenciones? [12:55] Este es un tema que a todos nos preocupa y nosotros, en mi caso, que he estado ya en las funciones públicas más de dos décadas en diferentes espacios, [13:04] eh esa es una de las preocupaciones mayores, eh de que alguien venga, borrón y cuenta nueva y y se retrasen los proyectos de ciudad. [13:12] Nosotros hemos conversado tanto en la administración actual también con la que viene para que estos temas de la ciudad continúen. [13:20] En realidad, ningún alcalde, por más bueno que sea, inaugura una ciudad [13:26] y el alcalde saliente tiene que entender que la ciudad no se agota cuando se termina su periodo administrativo. [13:31] Esto requiere mucha mayor madurez política, yo espero que el nuevo alcalde Juan Cristóbal Lloret, le conozco de mucho tiempo porque hemos sido amigos durante muchos años, estoy seguro que gran parte de estos proyectos él podrá dar continuidad. [13:45] Creo que nosotros como funcionarios públicos cumplimos un rol. [13:49] En mi caso personal, eh soy un funcionario de libre nombramiento y remoción, es decir, puedo estar hoy, mañana no, de tal manera que lo que hemos logrado es fortalecer más bien al equipo técnico para que se apropien de estas políticas [14:03] que no son de una administración, sino que correspondan a la ciudadanía de manera conjunta.",
+        "publisherLabel": "W Radio Cuenca (YouTube)"
       },
-      "queuedAt": "2026-12-31T15:09:18.977Z",
-      "localScore": 10
+      "queuedAt": "2026-12-31T16:20:10.401Z",
+      "localScore": 6
     },
     {
       "item": {
@@ -273,7 +273,7 @@
         "publisherLabel": "Diario El Mercurio · Cuenca",
         "imageUrl": "https://elmercurio.com.ec/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-30-at-3.08.55-PM-1024x768.jpeg"
       },
-      "queuedAt": "2026-12-31T15:23:01.172Z",
+      "queuedAt": "2026-12-31T16:22:34.884Z",
       "localScore": 6
     },
     {
@@ -283,14 +283,30 @@
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
         "defaultZone": "Cuenca",
-        "title": "Daños en la vía Esperanza-Chilcaplaya afectan a más de 40 familias de Molleturo",
-        "link": "https://elmercurio.com.ec/cuenca/2026/12/31/molleturo-danos-lluvias-via-esperanza-fenomeno-nino/",
-        "publishedAt": "2026-12-31T10:00:00.000Z",
-        "rawSummary": "Más de 40 familias dedicadas a la agricultura en el sector Esperanza-Chilcaplaya, en la zona costanera norte de la parroquia Molleturo, cantón Cuenca, enfrentan dificultades para comercializar sus productos debido al colapso de la vía por las lluvias asociadas al fenómeno de El Niño. Carlos Morales, presidente de la comuna San Felipe, informó que en... La entrada Daños en la vía Esperanza-Chilcaplaya afectan a más de 40 familias de Molleturo se publicó primero en Diario El Mercurio .",
+        "title": "¿Qué líneas de buses circulan en Cuenca el 1 de enero de 2027 y en qué horarios?",
+        "link": "https://elmercurio.com.ec/cuenca/2026/12/31/horarios-buses-cuenca-1-enero-2027/",
+        "publishedAt": "2026-12-31T16:00:45.000Z",
+        "rawSummary": "La Cámara de Transporte de Cuenca informó que diez líneas de buses urbanos operarán el viernes 1 de enero de 2027 con horarios especiales, debido al feriado de Año Nuevo. Las líneas 1, 5, 7, 12, 16, 18, 19, 24, 27 y 28 prestarán servicio desde las 07:30 hasta las 18:30. En cambio, la línea... La entrada ¿Qué líneas de buses circulan en Cuenca el 1 de enero de 2027 y en qué horarios? se publicó primero en Diario El Mercurio .",
         "publisherLabel": "Diario El Mercurio · Cuenca"
       },
-      "queuedAt": "2026-12-31T15:29:33.388Z",
-      "localScore": 6
+      "queuedAt": "2026-12-31T16:21:48.395Z",
+      "localScore": 4
+    },
+    {
+      "item": {
+        "sourceId": "wradio-cuenca-yt-yt",
+        "sourceName": "W Radio Cuenca (YouTube)",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "CGA prevé alcanzar 7.000 esterilizaciones anuales y busca fortalecer su personal técnico en Cuenca",
+        "link": "https://www.youtube.com/watch?v=5HDLniOTwXE&t=921s",
+        "publishedAt": "2026-12-31T14:20:15+00:00",
+        "rawSummary": "El Municipio de Cuenca prevé realizar 7.000 esterilizaciones anuales mediante el Hospital Municipal de la Mascota, brigadas móviles y convenios con universidades y fundaciones. El director de la CGA, Carlos Orellana, señaló además que se requiere fortalecer el personal técnico de la institución para atender el control de ruido, licencias ambientales y el cumplimiento de nuevas ordenanzas frente al crecimiento de la ciudad. Personas citadas: Carlos Orellana (director general de la Comisión de Gestión Ambiental (CGA)); Juan Cristóbal Lloret (alcalde electo / entrante). Lugares: Cuenca. Lo dicho en el video (transcripción automática; verificar nombres y cifras con otras fuentes antes de afirmar):",
+        "publisherLabel": "W Radio Cuenca (YouTube)"
+      },
+      "queuedAt": "2026-12-31T16:21:17.887Z",
+      "localScore": 4
     },
     {
       "item": {
@@ -305,7 +321,7 @@
         "rawSummary": "Informe desde la Av. 12 de abril con Michelle Ávila Facebook: https://www.facebook.com/UnsionTV X: https://X.com/UNSIONTV Instagram: https://www.instagram.com/unsiontv YouTube: https://www.youtube.com/c/TVUnsion/live TikTok: @unsiontv Web: https://unsion.tv/ En vivo: https://unsion.tv/envivo",
         "publisherLabel": "Unsión TV Cuenca (YouTube)"
       },
-      "queuedAt": "2026-12-31T15:22:10.077Z",
+      "queuedAt": "2026-12-31T16:21:18.392Z",
       "localScore": 2
     },
     {
@@ -321,7 +337,7 @@
         "rawSummary": "Tema: Sandra Argudo promociona que se queme el año viejo Sandra Argudo Artista #SandraArgudo #Artista #AñoViejo #FinDeAño #EnFamiliaUnsion Facebook: https://www.facebook.com/UnsionTV X: https://X.com/UNSIONTV Instagram: https://www.instagram.com/unsiontv YouTube: https://www.youtube.com/c/TVUnsion/live TikTok: @unsiontv Web: https://unsion.tv/ En vivo: https://unsion.tv/envivo",
         "publisherLabel": "Unsión TV Cuenca (YouTube)"
       },
-      "queuedAt": "2026-12-31T15:22:11.091Z",
+      "queuedAt": "2026-12-31T16:22:08.517Z",
       "localScore": 2
     },
     {
@@ -338,7 +354,7 @@
         "publisherLabel": "Metro Ecuador",
         "imageUrl": "https://www.metroecuador.com.ec/resizer/v2/VBBYK63P3FC2XC337B4AFVI3XQ.jpeg?auth=d3a558ed82fbb669da401400cd7d8df29de988da8f39ee6a63362a904498f852&smart=true&width=1200&height=675"
       },
-      "queuedAt": "2026-12-31T15:26:54.117Z",
+      "queuedAt": "2026-12-31T16:22:36.696Z",
       "localScore": 0
     },
     {
@@ -354,7 +370,7 @@
         "rawSummary": "Conoce qué trámites retomaron la atención y cuáles continúan suspendidos en Ecuador.",
         "publisherLabel": "Diario El Comercio"
       },
-      "queuedAt": "2026-12-31T15:27:01.701Z",
+      "queuedAt": "2026-12-31T16:23:22.093Z",
       "localScore": 0
     },
     {
@@ -371,7 +387,7 @@
         "publisherLabel": "Metro Ecuador",
         "imageUrl": "https://www.metroecuador.com.ec/resizer/v2/65PQSYAA2BCVFEKNCEJJIILP7M.jpg?auth=81b49ba88e9279ed77b8f9dfb364b91988b850ae2f895e79b4fed13daa9b7e1f&smart=true&width=1200&height=675"
       },
-      "queuedAt": "2026-12-31T15:27:08.993Z",
+      "queuedAt": "2026-12-31T16:23:44.894Z",
       "localScore": 0
     },
     {
@@ -388,7 +404,7 @@
         "publisherLabel": "Metro Ecuador",
         "imageUrl": "https://www.metroecuador.com.ec/resizer/v2/EPODRTHJ7FCO3HVE4YGHO5E5G4.jpg?auth=301fc8402dfc21cec7cb8a8e8242a4e6278708882a04a0db24e678db8fc839f6&smart=true&width=1200&height=675"
       },
-      "queuedAt": "2026-12-31T15:27:14.798Z",
+      "queuedAt": "2026-12-31T16:23:48.275Z",
       "localScore": 0
     },
     {
@@ -405,24 +421,24 @@
         "publisherLabel": "Diario El Universo",
         "imageUrl": "https://eluniverso.com/resizer/b6N7msdtJuH0pyX_LkKHwRFDURU=/cloudfront-us-east-1.images.arcpublishing.com/eluniverso/HTAMFTE47NEHFOPWIA5UFVQSMY.jpeg"
       },
-      "queuedAt": "2026-12-31T15:29:13.594Z",
+      "queuedAt": "2026-12-31T16:23:51.272Z",
       "localScore": 0
     },
     {
       "item": {
-        "sourceId": "el-universo",
-        "sourceName": "Diario El Universo",
+        "sourceId": "el-diario-ecuador",
+        "sourceName": "El Diario Ecuador",
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
         "defaultZone": "Ecuador",
-        "title": "Resumen 2026: El gran debut de ADN en unos comicios seccionales",
-        "link": "https://eluniverso.com/politica/elecciones/resumen-2026-el-gran-debut-de-adn-en-unos-comicios-seccionales-nota/",
-        "publishedAt": "2026-12-31T12:00:00.000Z",
-        "rawSummary": "El movimiento oficialista obtiene un tercio de las prefecturas, más del 10 % de las alcaldías y más de 300 concejales en elecciones del 29 de noviembre.",
-        "publisherLabel": "Diario El Universo",
-        "imageUrl": "https://eluniverso.com/resizer/amIwqYbd5QATAIuMoJHstW8F3vg=/cloudfront-us-east-1.images.arcpublishing.com/eluniverso/YN6ED6VOJNCB7HXSNAUD4A7KVE.jpg"
+        "title": "Cambios en los décimos 2027: cuánto te descontará el IESS y hasta cuándo puedes elegir cómo cobrarlos",
+        "link": "https://www.eldiario.ec/ecuador/cambios-en-los-decimos-2027-cuanto-te-descontara-el-iess-y-hasta-cuando-puedes-elegir-como-cobrarlos-31122026/",
+        "publishedAt": "2026-12-31T05:55:59.000Z",
+        "rawSummary": "Los trabajadores en Ecuador tienen hasta el 15 de enero de 2027 para elegir cómo cobrar sus décimos, los cuales ahora tendrán descuentos del IESS.",
+        "publisherLabel": "El Diario Ecuador",
+        "imageUrl": "https://img.eldiario.ec/upload/2026/12/17161D524C42466D16170F55514941731F141D18524247751510-2000x1125.jpg"
       },
-      "queuedAt": "2026-12-31T15:29:19.984Z",
+      "queuedAt": "2026-12-31T16:23:53.284Z",
       "localScore": 0
     }
   ]

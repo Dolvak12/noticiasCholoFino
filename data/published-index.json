@@ -7775,5 +7775,59 @@
     "publishedAt": "2026-12-31T14:41:27+00:00",
     "firstPublishedAt": "2026-12-31T15:22:09.577Z",
     "summary": "El espacio televisivo Hablemos de Salud analizó el paso de las cenas festivas hacia una alimentación equilibrada en enero."
+  },
+  {
+    "urlHash": "fc019937ad06b7cb",
+    "sourceUrl": "https://elmercurio.com.ec/cuenca/2026/12/31/avioneta-cuenca-fallecidos-identificados/",
+    "slug": "2026-12-30-camara-de-seguridad-capta-llamarada-de-avioneta-de-la-fae-en-cuenca",
+    "normalizedTitle": "Dos tripulantes de la avioneta que se estrelló en Cuenca fallecieron",
+    "publishedAt": "2026-12-31T14:19:00.000Z",
+    "firstPublishedAt": "2026-12-31T16:05:13.987Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "38b147a4fce83480",
+    "sourceUrl": "https://www.youtube.com/watch?v=48jxoiUw7z8&t=0s",
+    "slug": "2026-12-31-analisis-tecnico-de-accidente-de-la-fae-en-cuenca-detecta-descenso-brusco-y-du",
+    "normalizedTitle": "Análisis técnico de accidente de la FAE en Cuenca detecta descenso brusco y dudas en el frenado",
+    "publishedAt": "2026-12-31T14:17:46+00:00",
+    "firstPublishedAt": "2026-12-31T16:14:21.421Z",
+    "summary": "Un informe técnico preliminar sobre el accidente de la FAE en Cuenca señala un descenso brusco y posibles fallas en el sistema de frenado."
+  },
+  {
+    "urlHash": "142ba0b260f832bd",
+    "sourceUrl": "https://elmercurio.com.ec/cuenca/2026/12/31/accidente-avioneta-cuenca-fallecidos-heridos/",
+    "slug": "2026-12-30-aeronave-se-accidenta-en-la-cabecera-sur-del-aeropuerto-mariscal-la-mar-de-cue",
+    "normalizedTitle": "La mañana después del accidente aéreo en Cuenca: escombros, silencio y dudas",
+    "publishedAt": "2026-12-31T15:17:03.000Z",
+    "firstPublishedAt": "2026-12-31T16:14:40.218Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "08bb85b97020f7fd",
+    "sourceUrl": "https://diariocorreo.pe/peru/peru-expresa-condolencias-a-ecuador-por-accidente-de-aeronave-militar-que-dejo-dos-fallecidos-noticia/",
+    "slug": "2026-12-30-aeronave-se-accidenta-en-la-cabecera-sur-del-aeropuerto-mariscal-la-mar-de-cue",
+    "normalizedTitle": "Perú expresa condolencias a Ecuador por accidente de aeronave militar que dejó dos fallecidos",
+    "publishedAt": "2026-12-31T02:48:00.000Z",
+    "firstPublishedAt": "2026-12-31T16:14:42.105Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "7054a122dbe4c046",
+    "sourceUrl": "https://www.vistazo.com/actualidad/2026-12-31-accidente-avion-fae-1141-cuenca-video-aeronave-militar-beechcrft-NK11390629",
+    "slug": "2026-12-30-municipio-de-cuenca-avion-de-la-fae-perdio-controles-de-vuelo-antes-de-estrell",
+    "normalizedTitle": "Accidente del avión FAE-1141 en Cuenca: qué revela el video de la aeronave que no logró frenar",
+    "publishedAt": "2026-12-31T02:30:00.000Z",
+    "firstPublishedAt": "2026-12-31T16:14:57.101Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "6d5ed4f244710fcb",
+    "sourceUrl": "https://www.youtube.com/watch?v=5HDLniOTwXE&t=250s",
+    "slug": "2026-12-31-municipio-de-cuenca-prepara-reforma-para-endurecer-multas-por-maltrato-animal",
+    "normalizedTitle": "Municipio de Cuenca prepara reforma para endurecer multas por maltrato animal",
+    "publishedAt": "2026-12-31T14:20:15+00:00",
+    "firstPublishedAt": "2026-12-31T16:20:09.226Z",
+    "summary": "La Comisión de Gestión Ambiental impulsa una reforma para subir las sanciones actuales y obligar a esterilizar mascotas en tres años."
   }
 ]

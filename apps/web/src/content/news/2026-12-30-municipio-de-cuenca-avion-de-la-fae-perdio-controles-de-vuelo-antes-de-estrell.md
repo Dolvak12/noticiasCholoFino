@@ -7,6 +7,7 @@ category: actualidad
 zone: Cuenca
 badge: Aeronáutico
 publishedAt: 2026-12-30T23:30:50.000Z
+updatedAt: 2026-12-31T16:14:56.986Z
 author: Redacción Cholofino
 sourceName: Diario El Universo
 sourceUrl: https://eluniverso.com/comunidad/ecuador/la-aeronave-se-declaro-en-emergencia-por-la-perdida-total-de-controles-de-vuelo-dice-municipio-de-cuenca-tras-accidente-nota/
@@ -62,3 +63,7 @@ Este cierre se suma a la atención de emergencia en el sitio del choque, donde e
 ## Investigación sobre la falla técnica
 
 La versión oficial señala una falla en los sistemas de control, pero el reporte preliminar de la causa exacta sigue en desarrollo. No se ha confirmado aún el número de personas a bordo ni su estado de salud, datos que permanecen bajo investigación oficial.
+
+## Actualización · 11:14
+
+El aeropuerto Mariscal La Mar reanudó sus operaciones a las 20:03 del mismo 30 de diciembre. El impacto afectó a un almacén de repuestos de vehículos, además de extenderse a un taller de motocicletas y un negocio de comida. (Fuente: [Vistazo](https://www.vistazo.com/actualidad/2026-12-31-accidente-avion-fae-1141-cuenca-video-aeronave-militar-beechcrft-NK11390629))
