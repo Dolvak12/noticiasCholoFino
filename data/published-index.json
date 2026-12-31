@@ -7595,5 +7595,23 @@
     "publishedAt": "2026-12-30T14:57:00.000Z",
     "firstPublishedAt": "2026-12-31T05:57:13.774Z",
     "isUpdate": true
+  },
+  {
+    "urlHash": "ca9f02ae7b421a51",
+    "sourceUrl": "https://www.metroecuador.com.ec/noticias/2026/12/31/accidente-de-aeronave-de-la-fae-en-cuenca-reportan-dos-victimas-mortales-y-tres-sobrevivientes/",
+    "slug": "2026-12-30-aeronave-se-accidenta-en-la-cabecera-sur-del-aeropuerto-mariscal-la-mar-de-cue",
+    "normalizedTitle": "Accidente de aeronave de la FAE en Cuenca: reportan dos víctimas mortales y tres sobrevivientes",
+    "publishedAt": "2026-12-31T02:50:18.000Z",
+    "firstPublishedAt": "2026-12-31T07:34:46.173Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "1fcc5e8f968774b0",
+    "sourceUrl": "https://www.metroecuador.com.ec/noticias/2026/12/31/aeropuerto-de-cuenca-reabre-tras-accidente-aereo-que-deben-hacer-los-pasajeros-con-vuelos-afectados/",
+    "slug": "2026-12-30-camara-de-seguridad-capta-llamarada-de-avioneta-de-la-fae-en-cuenca",
+    "normalizedTitle": "Aeropuerto de Cuenca reabre tras accidente aéreo: qué deben hacer los pasajeros con vuelos afectados",
+    "publishedAt": "2026-12-31T01:28:04.000Z",
+    "firstPublishedAt": "2026-12-31T07:35:19.203Z",
+    "isUpdate": true
   }
 ]
