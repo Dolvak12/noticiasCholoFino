@@ -1,36 +1,5 @@
 [
   {
-    "slug": "2026-12-27-ecuador-recibira-sus-primeros-50-millones-de-caf-antes-de-fin-de-ano-por-el-ni",
-    "articleUrl": "https://cholofino.com/noticias/2026-12-27-ecuador-recibira-sus-primeros-50-millones-de-caf-antes-de-fin-de-ano-por-el-ni/",
-    "sourceUrl": "https://www.eldiario.ec/ecuador/ecuador-recibira-sus-primeros-50-millones-de-caf-por-el-nino-como-se-repartira-el-resto-de-la-ayuda-27122026/",
-    "mode": "photo",
-    "title": "Ecuador recibirá sus primeros $ 50 millones de CAF antes de fin de año por El Niño",
-    "caption": "🌧️ Ecuador recibirá los primeros $ 50 millones de un crédito de CAF para enfrentar El Niño. 💰 El financiamiento total contempla hasta $ 200 millones, $ 85 millones de libre disponibilidad y asistencia humanitaria no reembolsable. 🚜 Las lluvias ya dejan 186.704 afectados a escala nacional. ¿Cómo evalúas la respuesta gubernamental ante el invierno?",
-    "tags": [
-      "ecuador",
-      "clima",
-      "caf",
-      "economía",
-      "emergencia"
-    ],
-    "categoryLabel": "Actualidad",
-    "zone": "Ecuador",
-    "sourceName": "El Diario Ecuador",
-    "priorityScore": 6,
-    "isBreaking": false,
-    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-27-ecuador-recibira-sus-primeros-50-millones-de-caf-antes-de-fin-de-ano-por-el-ni-fb.jpg",
-    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-27-ecuador-recibira-sus-primeros-50-millones-de-caf-antes-de-fin-de-ano-por-el-ni-story.jpg",
-    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-27-ecuador-recibira-sus-primeros-50-millones-de-caf-antes-de-fin-de-ano-por-el-ni-story.jpg",
-    "id": "2026-12-27-ecuador-recibira-sus-primeros-50-millones-de-caf-antes-de-fin-de-ano-por-el-ni",
-    "status": "done",
-    "attempts": 2,
-    "createdAt": "2026-12-27T20:09:38.581Z",
-    "updatedAt": "2026-12-27T20:23:39.297Z",
-    "dispatchedAt": "2026-12-27T20:23:37.704Z",
-    "postId": "1540779625777323_122117394141564475",
-    "commentId": "122117394141564475_1512500521064139"
-  },
-  {
     "slug": "2026-12-27-lucas-mancinelli-renovara-un-ano-mas-con-deportivo-cuenca-para-la-temporada-20",
     "articleUrl": "https://cholofino.com/noticias/2026-12-27-lucas-mancinelli-renovara-un-ano-mas-con-deportivo-cuenca-para-la-temporada-20/",
     "sourceUrl": "https://studiofutbol.com.ec/2026/12/27/se-queda-el-capitan-lucas-mancinelli-renovara-por-un-ano-mas-con-d-cuenca/?utm_source=rss&utm_medium=rss&utm_campaign=se-queda-el-capitan-lucas-mancinelli-renovara-por-un-ano-mas-con-d-cuenca",
@@ -1904,5 +1873,35 @@
     "attempts": 0,
     "createdAt": "2026-12-31T13:49:11.805Z",
     "updatedAt": "2026-12-31T13:49:11.805Z"
+  },
+  {
+    "slug": "2026-12-31-vecinos-de-sayausi-denuncian-ruido-nocturno-y-falta-de-control-animal",
+    "articleUrl": "https://cholofino.com/noticias/2026-12-31-vecinos-de-sayausi-denuncian-ruido-nocturno-y-falta-de-control-animal/",
+    "sourceUrl": "https://www.youtube.com/watch?v=M0KMDDMp41o&t=0s",
+    "mode": "video",
+    "title": "Vecinos de Sayausí denuncian ruido nocturno y falta de control animal",
+    "caption": "🚨 Vecinos del barrio La Libertad, en la parroquia Sayausí, denuncian molestias continuas por música a alto volumen y falta de control en la tenencia de mascotas. 🐕 Los moradores señalan que una vecina deja salir a su perrita en celo durante la madrugada, atrayendo a varios perros a las calles Orégano y Matorral. 🏛️ Los afectados exigen la intervención de las autoridades municipales para verificar el cumplimiento de las ordenanzas locales. ¿En tu barrio se respetan las normas de convivencia nocturna?",
+    "tags": [
+      "cuenca",
+      "sayausi",
+      "mascotas",
+      "seguridad",
+      "actualidad"
+    ],
+    "categoryLabel": "Actualidad",
+    "zone": "Cuenca",
+    "sourceName": "La Voz del Tomebamba (YouTube)",
+    "priorityScore": 17,
+    "isBreaking": false,
+    "videoPath": "/app/apps/pipeline/out/videos/2026-12-31-vecinos-de-sayausi-denuncian-ruido-nocturno-y-falta-de-control-animal.mp4",
+    "nativeVideoUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/videos/2026-12-31-vecinos-de-sayausi-denuncian-ruido-nocturno-y-falta-de-control-animal.mp4",
+    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-31-vecinos-de-sayausi-denuncian-ruido-nocturno-y-falta-de-control-animal-fb.jpg",
+    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-31-vecinos-de-sayausi-denuncian-ruido-nocturno-y-falta-de-control-animal-story.jpg",
+    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-31-vecinos-de-sayausi-denuncian-ruido-nocturno-y-falta-de-control-animal-story.jpg",
+    "id": "2026-12-31-vecinos-de-sayausi-denuncian-ruido-nocturno-y-falta-de-control-animal",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-31T14:30:01.790Z",
+    "updatedAt": "2026-12-31T14:30:01.790Z"
   }
 ]

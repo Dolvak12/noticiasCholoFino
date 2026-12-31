@@ -7694,5 +7694,59 @@
     "publishedAt": "2026-12-31T11:28:13.000Z",
     "firstPublishedAt": "2026-12-31T13:49:38.736Z",
     "isUpdate": true
+  },
+  {
+    "urlHash": "e6d8ba759c85421b",
+    "sourceUrl": "https://www.metroecuador.com.ec/noticias/2026/12/31/quienes-son-los-dos-militares-que-fallecieron-en-el-accidente-de-la-aeronave-de-la-fae-en-cuenca/",
+    "slug": "2026-12-30-aeronave-se-accidenta-en-la-cabecera-sur-del-aeropuerto-mariscal-la-mar-de-cue",
+    "normalizedTitle": "¿Quiénes son los dos militares que fallecieron en el accidente de la aeronave de la FAE en Cuenca?",
+    "publishedAt": "2026-12-31T13:36:03.000Z",
+    "firstPublishedAt": "2026-12-31T14:17:42.987Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "62a02b8c73751070",
+    "sourceUrl": "https://www.elcomercio.com/actualidad/ecuador/accidente-aereo-cuenca-deja-interrogantes-sobre-ocurrido-avion-fae/",
+    "slug": "2026-12-30-camara-de-seguridad-capta-llamarada-de-avioneta-de-la-fae-en-cuenca",
+    "normalizedTitle": "Accidente aéreo en Cuenca deja interrogantes sobre lo ocurrido con el avión de la FAE",
+    "publishedAt": "2026-12-31T13:57:05.000Z",
+    "firstPublishedAt": "2026-12-31T14:17:44.783Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "00b3547ebe9c70b2",
+    "sourceUrl": "https://eluniverso.com/comunidad/ecuador/persisten-los-cierres-viales-en-cuenca-tras-el-accidente-de-un-avion-de-la-fuerza-aerea-ecuatoriana-nota/",
+    "slug": "2026-12-30-camara-de-seguridad-capta-llamarada-de-avioneta-de-la-fae-en-cuenca",
+    "normalizedTitle": "Persisten los cierres viales en Cuenca tras el accidente de un avión de la Fuerza Aérea Ecuatoriana",
+    "publishedAt": "2026-12-31T13:50:43.000Z",
+    "firstPublishedAt": "2026-12-31T14:17:46.673Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "6e138aabb9970d11",
+    "sourceUrl": "https://www.telecinco.es/noticias/sucesos/20261231/avioneta-estrella-cuenca-ecuador-muertos-heridos-momento_18_021080562.html",
+    "slug": "2026-12-30-aeronave-se-accidenta-en-la-cabecera-sur-del-aeropuerto-mariscal-la-mar-de-cue",
+    "normalizedTitle": "El impactante momento en el que una avioneta se estrella en Cuenca, Ecuador, y deja dos muertos y tres heridos",
+    "publishedAt": "2026-12-31T00:50:00.000Z",
+    "firstPublishedAt": "2026-12-31T14:17:50.672Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "76e9ba3832b27812",
+    "sourceUrl": "https://www.eldiario.ec/ecuador/lo-que-se-sabe-del-accidente-aereo-en-cuenca-la-identidad-de-los-fallecidos-y-la-falla-reportada-31122026/",
+    "slug": "2026-12-30-aeronave-se-accidenta-en-la-cabecera-sur-del-aeropuerto-mariscal-la-mar-de-cue",
+    "normalizedTitle": "Lo que se sabe del accidente aéreo en Cuenca: la identidad de los fallecidos y la falla reportada",
+    "publishedAt": "2026-12-31T03:30:26.000Z",
+    "firstPublishedAt": "2026-12-31T14:18:04.479Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "6d5a522af94913b7",
+    "sourceUrl": "https://www.youtube.com/watch?v=M0KMDDMp41o&t=0s",
+    "slug": "2026-12-31-vecinos-de-sayausi-denuncian-ruido-nocturno-y-falta-de-control-animal",
+    "normalizedTitle": "Vecinos de Sayausí denuncian ruido nocturno y falta de control animal",
+    "publishedAt": "2026-12-31T14:08:06+00:00",
+    "firstPublishedAt": "2026-12-31T14:30:01.608Z",
+    "summary": "Moradores del barrio La Libertad reportan música alta y animales sueltos en la vía pública durante la madrugada."
   }
 ]
