@@ -34,6 +34,8 @@ additionalSources:
   - name: Primicias
     url: https://www.primicias.ec/economia/iva-reduccion-enero2027-feriado-turismo-decreto-ecuador-140598/
 imageCredit: Ilustración editorial Cholofino · Archivo referencial (huggingface-flux)
+fbPublished: true
+fbPostId: 1540779625777323_122118426825564475
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-30-ecuador-reduce-el-iva-al-8-para-servicios-turisticos-durante-el-feriado-de-ano.mp3
 tags:
   - ecuador

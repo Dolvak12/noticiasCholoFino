@@ -1769,11 +1769,13 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-30-ecuador-reduce-el-iva-al-8-para-servicios-turisticos-durante-el-feriado-de-ano-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-30-ecuador-reduce-el-iva-al-8-para-servicios-turisticos-durante-el-feriado-de-ano-story.jpg",
     "id": "2026-12-30-ecuador-reduce-el-iva-al-8-para-servicios-turisticos-durante-el-feriado-de-ano",
-    "status": "pending",
-    "attempts": 0,
+    "status": "done",
+    "attempts": 2,
     "createdAt": "2026-12-30T20:55:51.996Z",
-    "updatedAt": "2026-12-30T23:32:45.094Z",
-    "lastError": "cooldown-local-29m"
+    "updatedAt": "2026-12-31T03:14:32.673Z",
+    "dispatchedAt": "2026-12-31T03:14:29.795Z",
+    "postId": "1540779625777323_122118426825564475",
+    "commentId": "122118426825564475_1681792646978176"
   },
   {
     "slug": "2026-12-30-avioneta-se-incendia-en-cuenca-tras-accidente-en-nunez-de-bonilla",
