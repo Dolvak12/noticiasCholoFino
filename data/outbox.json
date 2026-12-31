@@ -1885,9 +1885,12 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-31-ecuador-ejecutivo-fija-tarifas-del-isd-en-2-5-y-0-para-2027-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-31-ecuador-ejecutivo-fija-tarifas-del-isd-en-2-5-y-0-para-2027-story.jpg",
     "id": "2026-12-31-ecuador-ejecutivo-fija-tarifas-del-isd-en-2-5-y-0-para-2027",
-    "status": "pending",
-    "attempts": 0,
+    "status": "done",
+    "attempts": 2,
     "createdAt": "2026-12-31T21:18:26.922Z",
-    "updatedAt": "2026-12-31T21:18:26.922Z"
+    "updatedAt": "2026-12-31T21:20:32.717Z",
+    "dispatchedAt": "2026-12-31T21:20:31.323Z",
+    "postId": "1540779625777323_122118676071564475",
+    "commentId": "122118676071564475_2080747846238809"
   }
 ]

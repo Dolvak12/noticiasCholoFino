@@ -33,6 +33,8 @@ factBox:
     value: SRI y Aduana del Ecuador
 citizenImpact: Los importadores y empresarios deberán revisar el listado de subpartidas que publicará el Ministerio de Desarrollo Económico para confirmar qué insumos se benefician de la tarifa reducida a partir del 1 de enero.
 imageCredit: "Foto: Daniel Noboa (Wikipedia / Wikimedia Commons) · Fuente informativa: Diario El Comercio"
+fbPublished: true
+fbPostId: 1540779625777323_122118676071564475
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-31-ecuador-ejecutivo-fija-tarifas-del-isd-en-2-5-y-0-para-2027.mp3
 tags:
   - isd
