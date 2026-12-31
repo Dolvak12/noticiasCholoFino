@@ -1645,11 +1645,11 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-30-arcsa-clausura-fabrica-de-cereales-en-cuenca-por-condiciones-insalubres-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-30-arcsa-clausura-fabrica-de-cereales-en-cuenca-por-condiciones-insalubres-story.jpg",
     "id": "2026-12-30-arcsa-clausura-fabrica-de-cereales-en-cuenca-por-condiciones-insalubres",
-    "status": "pending",
+    "status": "failed",
     "attempts": 0,
     "createdAt": "2026-12-30T17:45:49.379Z",
-    "updatedAt": "2026-12-30T19:41:47.475Z",
-    "lastError": "cooldown-local-30.2m"
+    "updatedAt": "2026-12-31T01:55:59.256Z",
+    "lastError": "expired-stale-alert-8h"
   },
   {
     "slug": "2026-12-29-familia-busca-repatriar-a-un-ecuatoriano-fallecido-en-accidente-en-nueva-york",
