@@ -33,7 +33,10 @@ factBox:
     value: 1 de enero de 2027
 citizenImpact: Revisa desde enero de 2027 el descuento actualizado de 47,25 dólares por tu aporte al IESS y los nuevos montos en tus obligaciones de tránsito y pensiones.
 imageCredit: Ilustración editorial Cholofino · Archivo referencial (huggingface-flux)
+facebookVideoUrl: https://www.facebook.com/reel/1982244873190247/
 nativeVideoUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/videos/2026-12-31-salario-basico-2027-en-ecuador-de-482-a-500-dolares-desde-enero.mp4
+videoPublished: true
+fbPostId: "1982244873190247"
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-31-salario-basico-2027-en-ecuador-de-482-a-500-dolares-desde-enero.mp3
 tags:
   - salario basico

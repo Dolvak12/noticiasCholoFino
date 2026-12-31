@@ -1901,9 +1901,13 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-31-salario-basico-2027-en-ecuador-de-482-a-500-dolares-desde-enero-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-31-salario-basico-2027-en-ecuador-de-482-a-500-dolares-desde-enero-story.jpg",
     "id": "2026-12-31-salario-basico-2027-en-ecuador-de-482-a-500-dolares-desde-enero",
-    "status": "pending",
-    "attempts": 0,
+    "status": "posted_needs_story",
+    "attempts": 1,
     "createdAt": "2026-12-31T12:02:09.238Z",
-    "updatedAt": "2026-12-31T12:02:09.238Z"
+    "updatedAt": "2026-12-31T12:19:51.379Z",
+    "dispatchedAt": "2026-12-31T12:20:16.373Z",
+    "postId": "1982244873190247",
+    "videoUrl": "https://www.facebook.com/reel/1982244873190247/",
+    "commentId": "1982244873190247_4788246291499918"
   }
 ]
