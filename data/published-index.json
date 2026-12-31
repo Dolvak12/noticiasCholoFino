@@ -7748,5 +7748,32 @@
     "publishedAt": "2026-12-31T14:08:06+00:00",
     "firstPublishedAt": "2026-12-31T14:30:01.608Z",
     "summary": "Moradores del barrio La Libertad reportan música alta y animales sueltos en la vía pública durante la madrugada."
+  },
+  {
+    "urlHash": "b8a4ab285617a0cb",
+    "sourceUrl": "https://www.elperiodico.com/es/internacional/20261231/muertos-heridos-estrellarse-avioneta-militar-137950674",
+    "slug": "2026-12-30-aeronave-se-accidenta-en-la-cabecera-sur-del-aeropuerto-mariscal-la-mar-de-cue",
+    "normalizedTitle": "Al menos dos muertos y varios heridos tras estrellarse una avioneta militar en Ecuador",
+    "publishedAt": "2026-12-31T06:36:00.000Z",
+    "firstPublishedAt": "2026-12-31T15:09:24.011Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "b061ff83a8b535a9",
+    "sourceUrl": "https://www.atlas-news.com/internacional/j008-ecuador-accidente-avion_4_02261684.html",
+    "slug": "2026-12-30-avion-militar-se-estrella-en-zona-urbana-de-cuenca-tras-fallar-aterrizaje",
+    "normalizedTitle": "Avión militar se estrella en zona urbana de Cuenca tras fallar aterrizaje",
+    "publishedAt": "2026-12-31T01:57:00.000Z",
+    "firstPublishedAt": "2026-12-31T15:18:01.824Z",
+    "summary": "Una aeronave de la Fuerza Aérea Ecuatoriana impactó contra el suelo en Cuenca el 30 de diciembre. El Gobernador de Azuay confirmó heridos trasladados a hospitales."
+  },
+  {
+    "urlHash": "ae4244cd12020a6f",
+    "sourceUrl": "https://www.youtube.com/watch?v=LXq2j6QPmoM&t=0s",
+    "slug": "2026-12-31-cuenca-especialistas-abordan-la-transicion-de-los-excesos-de-diciembre-a-habit",
+    "normalizedTitle": "Cuenca: especialistas abordan la transición de los excesos de diciembre a hábitos saludables",
+    "publishedAt": "2026-12-31T14:41:27+00:00",
+    "firstPublishedAt": "2026-12-31T15:22:09.577Z",
+    "summary": "El espacio televisivo Hablemos de Salud analizó el paso de las cenas festivas hacia una alimentación equilibrada en enero."
   }
 ]
