@@ -1,40 +1,5 @@
 [
   {
-    "slug": "2026-12-28-comunicado-gremial-en-cuenca-exige-control-urbano-y-desata-debate-sobre-licenc",
-    "articleUrl": "https://cholofino.com/noticias/2026-12-28-comunicado-gremial-en-cuenca-exige-control-urbano-y-desata-debate-sobre-licenc/",
-    "sourceUrl": "https://wradio.com.ec/2026/12/28/el-comunicado-que-lo-cubre-todo-en-abstracto/",
-    "mode": "video",
-    "title": "Comunicado gremial en Cuenca exige control urbano y desata debate sobre licencias",
-    "caption": "🏛️ Gremios y cámaras de Cuenca emitieron un comunicado de siete puntos sobre planificación, agua y seguridad jurídica. 🚧 El pronunciamiento genera debate sobre la necesidad de abrir archivos municipales y mostrar registros georreferenciados de construcciones. ¿Crees que falta transparencia en las autorizaciones de obras?",
-    "tags": [
-      "cuenca",
-      "ecuador",
-      "urbanismo",
-      "gremios",
-      "planificacion"
-    ],
-    "categoryLabel": "Actualidad",
-    "zone": "Cuenca",
-    "sourceName": "W Radio Cuenca",
-    "priorityScore": 14,
-    "isBreaking": false,
-    "videoPath": "/app/apps/pipeline/out/videos/2026-12-28-comunicado-gremial-en-cuenca-exige-control-urbano-y-desata-debate-sobre-licenc.mp4",
-    "nativeVideoUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/videos/2026-12-28-comunicado-gremial-en-cuenca-exige-control-urbano-y-desata-debate-sobre-licenc.mp4",
-    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-28-comunicado-gremial-en-cuenca-exige-control-urbano-y-desata-debate-sobre-licenc-fb.jpg",
-    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-28-comunicado-gremial-en-cuenca-exige-control-urbano-y-desata-debate-sobre-licenc-story.jpg",
-    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-28-comunicado-gremial-en-cuenca-exige-control-urbano-y-desata-debate-sobre-licenc-story.jpg",
-    "id": "2026-12-28-comunicado-gremial-en-cuenca-exige-control-urbano-y-desata-debate-sobre-licenc",
-    "status": "done",
-    "attempts": 2,
-    "createdAt": "2026-12-28T12:08:36.230Z",
-    "updatedAt": "2026-12-28T12:58:59.684Z",
-    "dispatchedAt": "2026-12-28T12:25:36.981Z",
-    "postId": "1867259974308848",
-    "videoUrl": "https://www.facebook.com/reel/1867259974308848/",
-    "commentId": "1867259974308848_1855965612282491",
-    "storyId": "1042547542239158"
-  },
-  {
     "slug": "2026-12-28-mascaradas-2027-en-cuenca-el-desfile-de-inocentes-se-realizara-el-6-de-enero-e",
     "articleUrl": "https://cholofino.com/noticias/2026-12-28-mascaradas-2027-en-cuenca-el-desfile-de-inocentes-se-realizara-el-6-de-enero-e/",
     "sourceUrl": "https://elmercurio.com.ec/cuenca/2026/12/28/dia-inocentes-mascaradas-cuenca-bromas/",
@@ -1902,5 +1867,35 @@
     "dispatchedAt": "2026-12-31T18:09:33.941Z",
     "postId": "1540779625777323_122118627903564475",
     "commentId": "122118627903564475_1183921267865214"
+  },
+  {
+    "slug": "2026-12-31-intendencia-de-policia-anuncia-operativos-interinstitucionales-por-ano-nuevo-e",
+    "articleUrl": "https://cholofino.com/noticias/2026-12-31-intendencia-de-policia-anuncia-operativos-interinstitucionales-por-ano-nuevo-e/",
+    "sourceUrl": "https://www.youtube.com/watch?v=mqSAls8sgkQ&t=0s",
+    "mode": "video",
+    "title": "Intendencia de Policía anuncia operativos interinstitucionales por Año Nuevo en Cuenca",
+    "caption": "🚔 La Intendencia de Policía activó operativos interinstitucionales en Cuenca para el Año Nuevo. 📍 Se verificará la venta de pirotecnia, caretas y monigotes. 🎆 También se inspeccionarán planes de contingencia en espectáculos y horarios de centros nocturnos. ¿Sabías que la Guardia Ciudadana y el Movp también participarán en las calles? 🏙️",
+    "tags": [
+      "cuenca",
+      "ano nuevo",
+      "operativos",
+      "policia nacional",
+      "pirotecnia"
+    ],
+    "categoryLabel": "Cultura",
+    "zone": "Cuenca",
+    "sourceName": "Diario El Mercurio Cuenca (YouTube)",
+    "priorityScore": 22,
+    "isBreaking": true,
+    "videoPath": "/app/apps/pipeline/out/videos/2026-12-31-intendencia-de-policia-anuncia-operativos-interinstitucionales-por-ano-nuevo-e.mp4",
+    "nativeVideoUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/videos/2026-12-31-intendencia-de-policia-anuncia-operativos-interinstitucionales-por-ano-nuevo-e.mp4",
+    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-31-intendencia-de-policia-anuncia-operativos-interinstitucionales-por-ano-nuevo-e-fb.jpg",
+    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-31-intendencia-de-policia-anuncia-operativos-interinstitucionales-por-ano-nuevo-e-story.jpg",
+    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-31-intendencia-de-policia-anuncia-operativos-interinstitucionales-por-ano-nuevo-e-story.jpg",
+    "id": "2026-12-31-intendencia-de-policia-anuncia-operativos-interinstitucionales-por-ano-nuevo-e",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-31T18:30:53.185Z",
+    "updatedAt": "2026-12-31T18:30:53.185Z"
   }
 ]

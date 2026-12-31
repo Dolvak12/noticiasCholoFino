@@ -7829,5 +7829,32 @@
     "publishedAt": "2026-12-31T14:20:15+00:00",
     "firstPublishedAt": "2026-12-31T16:20:09.226Z",
     "summary": "La Comisión de Gestión Ambiental impulsa una reforma para subir las sanciones actuales y obligar a esterilizar mascotas en tres años."
+  },
+  {
+    "urlHash": "8114d2a61dd6faf8",
+    "sourceUrl": "https://puentelibre.mx/internacional/murieron-dos-personas-tras-accidente-de-aeronave-militar-en-ecuador/",
+    "slug": "2026-12-30-aeronave-se-accidenta-en-la-cabecera-sur-del-aeropuerto-mariscal-la-mar-de-cue",
+    "normalizedTitle": "Murieron dos personas tras accidente de aeronave militar en Ecuador",
+    "publishedAt": "2026-12-31T03:10:00.000Z",
+    "firstPublishedAt": "2026-12-31T18:19:50.971Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "6268cc962a963a62",
+    "sourceUrl": "https://www.youtube.com/watch?v=mqSAls8sgkQ&t=0s",
+    "slug": "2026-12-31-intendencia-de-policia-anuncia-operativos-interinstitucionales-por-ano-nuevo-e",
+    "normalizedTitle": "Intendencia de Policía anuncia operativos interinstitucionales por Año Nuevo en Cuenca",
+    "publishedAt": "2026-12-31T18:04:51+00:00",
+    "firstPublishedAt": "2026-12-31T18:30:53.081Z",
+    "summary": "La Intendencia General de Policía confirmó controles conjuntos con Fuerzas Armadas, Policía Nacional, Guardia Ciudadana y Movp para vigilar la venta de pirotecnia y la seguridad en espectáculos durante el feriado."
+  },
+  {
+    "urlHash": "19b8e0051bbf7dfd",
+    "sourceUrl": "https://www.youtube.com/watch?v=mqSAls8sgkQ&t=136s",
+    "slug": "2026-12-31-intendencia-de-policia-anuncia-operativos-interinstitucionales-por-ano-nuevo-e",
+    "normalizedTitle": "Fuerzas Armadas e Intendencia decomisarán pirotecnia ilegal y de contrabando en Cuenca",
+    "publishedAt": "2026-12-31T18:04:51+00:00",
+    "firstPublishedAt": "2026-12-31T18:32:18.391Z",
+    "isUpdate": true
   }
 ]
