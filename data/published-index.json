@@ -8018,5 +8018,23 @@
     "publishedAt": "2027-01-01T07:02:00.000Z",
     "firstPublishedAt": "2027-01-01T21:22:37.278Z",
     "isUpdate": true
+  },
+  {
+    "urlHash": "e21a5991788096bc",
+    "sourceUrl": "https://massinformacion.com.mx/se-desploma-avioneta-militar-en-ecuador/",
+    "slug": "2026-12-30-aeronave-se-accidenta-en-la-cabecera-sur-del-aeropuerto-mariscal-la-mar-de-cue",
+    "normalizedTitle": "Se desploma avioneta militar en Ecuador",
+    "publishedAt": "2027-01-01T13:25:00.000Z",
+    "firstPublishedAt": "2027-01-01T22:57:44.064Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "bd6d1224410a7049",
+    "sourceUrl": "https://elmercurio.com.ec/cuenca/2027/01/01/cuenca-balance-acontecimientos-2026/",
+    "slug": "2027-01-01-cuenca-en-2026-decisiones-municipales-cine-y-retos-urbanos",
+    "normalizedTitle": "Cuenca en 2026: decisiones municipales, cine y retos urbanos",
+    "publishedAt": "2027-01-01T10:00:00.000Z",
+    "firstPublishedAt": "2027-01-01T23:06:26.924Z",
+    "summary": "El año 2026 dejó en Cuenca un balance marcado por la planificación urbana, reconocimientos al cine local y desafíos en servicios públicos."
   }
 ]

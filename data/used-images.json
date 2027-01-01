@@ -3178,5 +3178,15 @@
     "key": "pixabay:7304257",
     "usedAt": "2027-01-01T20:49:30.619Z",
     "dhash": "8507054441490e17"
+  },
+  {
+    "key": "ai:2027-01-01-cuenca-en-2026-decisiones-municipales-cine-y-retos-urbanos:primary-retry",
+    "usedAt": "2027-01-01T23:05:23.679Z",
+    "dhash": "a8a46166c55c8cc2"
+  },
+  {
+    "key": "pixabay:3481338",
+    "usedAt": "2027-01-01T23:05:23.679Z",
+    "dhash": "e0616747c3c3cb09"
   }
 ]
