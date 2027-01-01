@@ -5,6 +5,7 @@ import {
   fetchFacebookReelsInsights,
   saveVideoInsightsReport,
 } from './publish/videoInsights.js';
+import { recordPipelineTelemetry, recordReelPerformanceBatch } from './store/intelligenceDb.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = resolve(__dirname, '../../..');
@@ -25,6 +26,25 @@ async function main(): Promise<void> {
   }
 
   const s = report.summary;
+  if (report.reels.length > 0) {
+    const dbRes = await recordReelPerformanceBatch(report.reels, report.updatedAt.slice(0, 10));
+    if (dbRes.ok) {
+      console.log(`[Video Insights] Histórico Supabase sincronizado (${dbRes.count ?? 0} Reels).`);
+    }
+  }
+  await recordPipelineTelemetry({
+    service: 'video_insights',
+    stage: 'sync_reels',
+    status: report.permissionStatus === 'ok' ? 'ok' : 'warn',
+    metrics: {
+      reelsAnalyzed: s.reelsAnalyzed,
+      avgWatchSec: s.avgWatchSec,
+      avgRetention3sPct: s.avgRetention3sPct,
+      avgRetention10sPct: s.avgRetention10sPct,
+      avgCompletionPct: s.avgCompletionPct,
+    },
+  });
+
   console.log(
     `[Video Insights] status=${report.permissionStatus} · reels=${s.reelsAnalyzed} · con_retencion=${s.reelsWithRetention} · plays_totales=${s.totalPlays} (inicial=${s.totalInitialPlays}, replays=${s.totalReplays})`
   );

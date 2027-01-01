@@ -11,3 +11,4 @@ export * from './tags.js';
 export * from './historias.js';
 export * from './promesas.js';
 export * from './contratos.js';
+export * from './intelligence.js';

@@ -3,6 +3,7 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { getEcuadorDateKey, leerContratos, type Contrato } from '@cholofino/shared';
 import { buscar, esDeEntidadDeCuenca, esDelCantonCuenca, fichaDe, registro, type Hallado } from './ingest/sercop.js';
+import { recordContractSnapshots, recordPipelineTelemetry } from './store/intelligenceDb.js';
 
 /**
  * npm run pipeline:contratos [-- --max=40]
@@ -46,6 +47,17 @@ async function main() {
   }
   writeFileSync(ARCHIVO, `${JSON.stringify(nuevo, null, 2)}\n`, 'utf-8');
   console.log(`[Contratos] Guardados ${contratos.length} contratos en contratos.json`);
+
+  const dbRes = await recordContractSnapshots(contratos);
+  if (dbRes.ok) {
+    console.log(`[Contratos] Histórico Supabase sincronizado (${dbRes.count ?? 0} snapshots).`);
+  }
+  await recordPipelineTelemetry({
+    service: 'sercop',
+    stage: 'sync_contratos',
+    status: dbRes.ok || dbRes.skipped ? 'ok' : 'warn',
+    metrics: { count: contratos.length, revisados: vistos.size, dbSynced: dbRes.ok },
+  });
 }
 
 main().catch((err) => {

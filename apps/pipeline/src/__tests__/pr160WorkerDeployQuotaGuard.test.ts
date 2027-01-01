@@ -34,12 +34,13 @@ test('worker-loop.sh marca [skip ci] en outbox-mid, outbox y estado diario conso
   assert.ok(!loopSrc.includes('push_main_safe "insights"'));
 });
 
-test('vercel.json conserva ignoreCommand y existen las 8 rutas serverless en api/', () => {
+test('vercel.json conserva ignoreCommand y existen las rutas serverless en api/ (incluyendo control-center)', () => {
   const vercelCfg = JSON.parse(readFileSync(resolve(REPO_ROOT, 'vercel.json'), 'utf8')) as {
     ignoreCommand?: string;
   };
   assert.ok(typeof vercelCfg.ignoreCommand === 'string' && vercelCfg.ignoreCommand.includes('apps/web'));
 
   const apiFiles = readdirSync(resolve(REPO_ROOT, 'api')).filter((f) => f.endsWith('.ts'));
-  assert.equal(apiFiles.length, 8);
+  assert.equal(apiFiles.length, 9);
+  assert.ok(apiFiles.includes('control-center.ts'));
 });

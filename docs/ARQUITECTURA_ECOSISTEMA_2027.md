@@ -1,0 +1,57 @@
+# Arquitectura del Ecosistema Cholofino 2027
+
+Documento técnico vivo. No duplica `CLAUDE.md` ni la auditoría externa: describe cómo se conectan los tres pilares sobre la infraestructura actual (**\$0/mes**).
+
+## 1. Tres pilares sobre un núcleo compartido
+
+```text
+Observatorio Cuenca ─────┐
+  sercop.ts / contratos  ├──▶ Supabase Free (005_cholofino_intelligence_core.sql)
+  promesas.json / mapas  │         ▲            │
+                         │         │            ▼
+Cholofino Investigaciones┤   dossier_links   api/control-center.ts ──▶ /estado/ (en vivo)
+  ocrDocumentParser.ts   │         │
+  expedientes Nivel A/B/C│         ▼
+                         │   intelligenceDb.ts (fail-open)
+Cholofino Medio Digital ─┘         │
+  run.ts / buscarAntecedentes      ▼
+  editorialLiteRenderer.ts   reel_performance_history ──▶ videoLearningSummary.ts
+  cuencaBrollBank.ts
+```
+
+## 2. Matriz de persistencia (sin duplicaciones, \$0/mes)
+
+| Almacén | Qué vive ahí | Por qué |
+|---|---|---|
+| **Git (`apps/web/src/content/`)** | Noticias `.md`, `promesas.json`, `historias.json`, `sponsors.json`, snapshot `contratos.json` | Astro SSG compila rápido y mantiene la web viva aunque Supabase falle. |
+| **Cloudflare R2 (`r2Storage.ts`)** | MP4, MP3, WebP y futuros PDFs originales de SERCOP/OCRia | Free tier 10 GB; evita inflar Git o Supabase con binarios. |
+| **Supabase Free (`001`–`004` ya activas)** | `citizen_profiles`, `citizen_reports`, `citizen_report_confirmations`, `citizen_report_pulses` | Ya en producción para `/denuncias/` y buzón editorial (`editorialTipInbox.ts`). |
+| **Supabase Free (`005_cholofino_intelligence_core.sql`)** | `civic_entities`, `public_contracts_history`, `documents_registry`, `investigation_dossiers`, `dossier_links`, `pipeline_telemetry`, `reel_performance_history` | Estado relacional mutable, histórico de cambios, vínculos cruzados y telemetría en vivo (`< 25 MB` estimados sobre `500 MB`). |
+
+## 3. Gobernanza editorial (compuerta dura en código)
+
+- **Nivel A:** hechos verificados de bajo riesgo con fuente primaria (`canPublishDossierAutonomously` → `allowed: true`).
+- **Nivel B:** investigación con hipótesis abiertas (`hypotheses.length > 0`) exige revisión humana (`humanApproved: true`).
+- **Nivel C:** denuncias sensibles, contratos con señalamientos, posibles delitos o personas identificables. Bloqueado en **dos capas**: `canPublishDossierAutonomously()` en TypeScript y el constraint SQL `dossier_nivel_c_requires_human` en PostgreSQL.
+- **Privacidad:** `civic_entities(entity_type='supplier_org')` y `public_contracts_history.proveedor` excluyen personas naturales (regla del 3.er dígito del RUC en `sercop.ts`). `documents_registry` almacena metadatos y `sha256`, nunca texto crudo confidencial.
+
+## 4. Cómo aplicar la migración `005` en Supabase
+
+1. Abrir el **SQL Editor** del proyecto `cholofino-cuenca` (`ikibqrqelfivpdsgtoum`).
+2. Pegar y ejecutar [005_cholofino_intelligence_core.sql](../supabase/migrations/005_cholofino_intelligence_core.sql).
+   Es idempotente (`CREATE TABLE IF NOT EXISTS`) y no modifica tablas de `001`–`004`.
+3. Verificar `GET /api/control-center/`: `supabaseStatus` debe pasar de `migration_005_pending` a `ok` y `schema005Ready: true`.
+4. Todas las tablas nacen con `RLS` habilitado y acceso revocado a `anon`/`authenticated`; solo `service_role` escribe/lee desde el servidor.
+
+## 5. Registro vivo de PRs y siguientes pasos
+
+| Estado | PR / Rama | Capacidad entregada |
+|---|---|---|
+| Merged (`6ac91a4f`) | **PR #232** `fix/p0-estabilidad-rendimiento-2027` | Meta Graph `v24.0` + Bearer, anti-duplicados FB (`/video_reels` + bloqueo Zapier en `reel_finish` ambiguo), Messenger transparente, retiro de `apps/video-remotion/` (`14 → 7` CVEs), persistencia `video-brand-memory.json`, `outbox.ts` atómico, caché `buscarAntecedentes()` y `-threads 1` FFmpeg. |
+| Merged (`9c935392`) | **PR #227** `chore/listo-para-privado` | Firma de commits de la cuenta dueña, `/videos/` sin GitHub Releases y fallback R2. |
+| Merged (`376848c6`) | **PR #225** `feat/dinero-publico` | Primer módulo de Observatorio Cuenca (`/contratos/`, `sercop.ts`, `dineroPublico.ts`, guardrail anti-acusación en `guard.ts`). |
+| **En revisión** | **Este PR** `feat/nucleo-inteligencia-supabase-y-control-center` | Migración `005`, tipos compartidos + compuerta Nivel C, `intelligenceDb.ts` fail-open conectado a los 3 pilares, `api/control-center.ts` y pulso en vivo en `/estado/`. |
+| Siguiente 1 | `feat/observatorio-cuenca-v2-mapa-y-seguimiento` | Detección de adendas/variaciones en `public_contracts_history` + mapa territorial `leaflet` en `/contratos/` vinculando parroquias y entidades. |
+| Siguiente 2 | `feat/investigaciones-ocria-y-expedientes` | Extracción estructurada ligera (sin OOM en `952 MiB`), conexión `ocrDocumentParser.ts` + `proponerHistorias.ts` → `investigation_dossiers` y `dossier_links` con cola de revisión humana Nivel C. |
+| Siguiente 3 | `feat/medio-digital-video-2-y-orquestador` | Vínculo automático de hallazgos aprobados hacia noticias y Reels, métricas de B-roll real vs sintético en `reel_performance_history`, y las 8 pruebas E2E de escenarios. |
+| Siguiente 4 | `fix/seguridad-linkedom-parser` | Acotar tamaño/profundidad antes de `parseHTML()` en `enricher.ts` y `peopleBank.ts` (`domutils <= 4.0.2`). |
