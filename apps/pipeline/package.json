@@ -21,6 +21,7 @@
     "autonomous-pulse": "tsx src/runAutonomousPulse.ts",
     "osint:verify": "tsx src/verifyMediaOsint.ts",
     "board-audit": "tsx src/boardAudit.ts",
+    "monetization-audit": "tsx src/monetizationAudit.ts",
     "ping-seo": "tsx src/pingSeo.ts",
     "dedup-covers": "tsx src/dedupCovers.ts",
     "community-pulse": "tsx src/publishCommunityPulse.ts",
