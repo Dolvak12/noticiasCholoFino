@@ -1668,11 +1668,11 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-31-cuenca-especialistas-abordan-la-transicion-de-los-excesos-de-diciembre-a-habit-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-31-cuenca-especialistas-abordan-la-transicion-de-los-excesos-de-diciembre-a-habit-story.jpg",
     "id": "2026-12-31-cuenca-especialistas-abordan-la-transicion-de-los-excesos-de-diciembre-a-habit",
-    "status": "pending",
+    "status": "failed",
     "attempts": 0,
     "createdAt": "2026-12-31T15:22:09.608Z",
-    "updatedAt": "2026-12-31T15:46:20.503Z",
-    "lastError": "cooldown-local-56.6m"
+    "updatedAt": "2027-01-01T03:41:11.907Z",
+    "lastError": "expired-over-12h"
   },
   {
     "slug": "2026-12-31-analisis-tecnico-de-accidente-de-la-fae-en-cuenca-detecta-descenso-brusco-y-du",
