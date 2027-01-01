@@ -12,6 +12,7 @@ import {
   isPromotionalAdvertorial,
   scoreCuencaAzuayRelevance,
 } from '@cholofino/shared';
+import { acusacionesSinRespaldo } from '../editorial/dineroPublico.js';
 import { tienePase } from '../editorial/hechosDuros.js';
 import type { RawNewsItem } from '../ingest/rssIngestor.js';
 import type { RewrittenArticle } from './paraphraser.js';
@@ -148,6 +149,12 @@ export function evaluateEditorialGuard(
       approved: false,
       reason: 'Término penal sensible sin respaldo directo de dominio .gob.ec',
     };
+  }
+
+  // En contratos y dinero público, una acusación necesita que alguien identificado la haga.
+  const acusacion = acusacionesSinRespaldo(article)[0];
+  if (acusacion) {
+    return { approved: false, reason: `Acusación sin decir quién la hace: "${acusacion.slice(0, 120)}"` };
   }
 
   return { approved: true };

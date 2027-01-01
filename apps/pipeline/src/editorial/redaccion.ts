@@ -3,6 +3,7 @@ import { resolve } from 'node:path';
 import YAML from 'yaml';
 import { isCrimeOrPoliceNews, quitarDiaEquivocado } from '@cholofino/shared';
 import { consejoRespaldado } from './consejo.js';
+import { acusacionesSinRespaldo } from './dineroPublico.js';
 
 /**
  * Cómo se escribe una nota de Cholofino. Vive en un solo lugar porque hay varios caminos que
@@ -270,6 +271,9 @@ export function hallazgosDeRedaccion(nota: NotaRedactada): string[] {
   }
   for (const f of nota.factBox ?? []) {
     if (DATO_VACIO.test(sinTildes(f.value).trim())) salida.push(`Ficha sin dato: "${f.label}: ${f.value}". Quita la fila.`);
+  }
+  for (const o of acusacionesSinRespaldo({ title: '', summary: '', ...nota })) {
+    salida.push(`Acusación sin respaldo: "${o.slice(0, 110)}". Di quién lo afirma en esa misma oración o quítala.`);
   }
   return salida;
 }

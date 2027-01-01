@@ -7,6 +7,7 @@ import {
   type Zone,
 } from '@cholofino/shared';
 import { MAX_ARTICLE_TAGS, normalizeArticleTags } from '../editorial/tagNormalizer.js';
+import { REGLAS_DINERO_PUBLICO, hablaDeDineroPublico } from '../editorial/dineroPublico.js';
 import type { RawNewsItem } from '../ingest/rssIngestor.js';
 import type { EnrichedCluster } from '../ingest/enricher.js';
 import type { EditorialQualityBenchmarkReport } from '../editorial/qualityBenchmark.js';
@@ -486,7 +487,7 @@ TITULAR INICIAL: ${raw.title}
 DOSSIER VERIFICADO:
 ${dossier}
 ${bloqueAntecedentes(antecedentes)}
-
+${hablaDeDineroPublico(`${raw.title} ${dossier}`) ? `\n${REGLAS_DINERO_PUBLICO}\n` : ''}
 RECORDATORIO DE CALIDAD:
 - Extensión para este dossier: entre ${extension.min} y ${extension.max} palabras sumando "bodyParagraphs" y "sections", con ${extension.secciones}.
 - Incluye al menos 2 verbos de atribución neutral hacia la entidad/organismo/reporte oficial (sin nombrar medios externos en el cuerpo).

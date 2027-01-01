@@ -1,6 +1,7 @@
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
 import { CategorySchema, getTagCounts, MIN_TAG_ARTICLES, slugify } from '@cholofino/shared';
+import { CONTRATOS } from '../lib/contratos';
 import { historiasPublicadas } from '../lib/historias';
 import { fechaDeLaGuia, LOCAL_GUIDES } from '../lib/guides';
 import { noticiasDelEnfoque } from '../lib/noticias';
@@ -40,6 +41,7 @@ export const GET: APIRoute = async ({ site }) => {
     '/resumen-diario/',
     ...(historiasPublicadas(sorted).length > 0 ? ['/seguimiento/'] : []),
     '/promesas/',
+    ...(CONTRATOS?.contratos.length ? ['/contratos/'] : []),
     '/denuncias/',
     '/marca/',
     '/envivo/',

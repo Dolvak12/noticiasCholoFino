@@ -3,7 +3,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import YAML from 'yaml';
-import { ArticleFrontmatterSchema, leerPromesas, revisarHistorias, SponsorsConfigSchema, type ArticleFrontmatter } from '@cholofino/shared';
+import { ArticleFrontmatterSchema, leerContratos, leerPromesas, revisarHistorias, SponsorsConfigSchema, type ArticleFrontmatter } from '@cholofino/shared';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = resolve(__dirname, '../../..');
@@ -93,6 +93,13 @@ function main() {
     errors.push(`promesas.json: ${(err as Error).message}`);
   }
 
+  try {
+    const contratos = JSON.parse(readFileSync(resolve(REPO_ROOT, 'apps/web/src/content/contratos.json'), 'utf-8'));
+    for (const p of leerContratos(contratos).errores) errors.push(`contratos.json: ${p}`);
+  } catch (err) {
+    errors.push(`contratos.json: ${(err as Error).message}`);
+  }
+
   if (errors.length > 0) {
     console.error('❌ Validación fallida:');
     for (const e of errors) console.error(' -', e);
@@ -105,7 +112,7 @@ function main() {
     }
   }
 
-  console.log(`✅ Validación OK: ${files.length} noticias, sponsors.json, historias.json y promesas.json cumplen las reglas.`);
+  console.log(`✅ Validación OK: ${files.length} noticias, sponsors.json, historias.json, promesas.json y contratos.json cumplen las reglas.`);
 }
 
 main();
