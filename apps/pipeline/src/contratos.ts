@@ -1,9 +1,22 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { getEcuadorDateKey, leerContratos, type Contrato } from '@cholofino/shared';
+import {
+  detectContractChanges,
+  extractCivicEntitiesFromContract,
+  getEcuadorDateKey,
+  leerContratos,
+  slugifyCivicEntity,
+  type Contrato,
+} from '@cholofino/shared';
 import { buscar, esDeEntidadDeCuenca, esDelCantonCuenca, fichaDe, registro, type Hallado } from './ingest/sercop.js';
-import { recordContractSnapshots, recordPipelineTelemetry } from './store/intelligenceDb.js';
+import {
+  fetchLatestContractsFromDb,
+  recordContractSnapshots,
+  recordPipelineTelemetry,
+  upsertCivicEntities,
+  upsertInvestigationDossier,
+} from './store/intelligenceDb.js';
 
 /**
  * npm run pipeline:contratos [-- --max=40]
@@ -45,18 +58,48 @@ async function main() {
     console.log(`[Contratos] Solo ${contratos.length} contratos; se conserva la lista del ${anterior.actualizado}.`);
     return;
   }
-  writeFileSync(ARCHIVO, `${JSON.stringify(nuevo, null, 2)}\n`, 'utf-8');
-  console.log(`[Contratos] Guardados ${contratos.length} contratos en contratos.json`);
+  const previosDb = await fetchLatestContractsFromDb(200);
+  const previos = previosDb.length > 0 ? previosDb : (anterior?.contratos ?? []);
+  const cambios = detectContractChanges(previos, contratos);
+  const entidades = contratos.flatMap(extractCivicEntitiesFromContract);
 
+  writeFileSync(ARCHIVO, `${JSON.stringify(nuevo, null, 2)}\n`, 'utf-8');
+  console.log(`[Contratos] Guardados ${contratos.length} contratos en contratos.json (${cambios.length} novedades detectadas).`);
+
+  const entRes = await upsertCivicEntities(entidades);
   const dbRes = await recordContractSnapshots(contratos);
   if (dbRes.ok) {
-    console.log(`[Contratos] Histórico Supabase sincronizado (${dbRes.count ?? 0} snapshots).`);
+    console.log(`[Contratos] Histórico Supabase sincronizado (${dbRes.count ?? 0} snapshots, ${entRes.count ?? 0} entidades).`);
   }
+
+  let reviewDrafts = 0;
+  for (const cambio of cambios.filter((c) => c.suggestedAutonomyLevel === 'C')) {
+    const draftRes = await upsertInvestigationDossier({
+      slug: slugifyCivicEntity('contrato', `${cambio.codigo}-${cambio.changeType}`),
+      title: `Revisión Nivel C: ${cambio.entidad} · ${cambio.codigo}`.slice(0, 220),
+      autonomyLevel: 'C',
+      status: 'review_required',
+      humanApproved: false,
+      summary: cambio.summary,
+      facts: [{ statement: cambio.summary, sourceRef: cambio.ocid }],
+      hypotheses: [],
+      timeline: [{ date: hoy, event: cambio.summary, sourceRef: cambio.ocid }],
+    });
+    if (draftRes.ok) reviewDrafts++;
+  }
+
   await recordPipelineTelemetry({
     service: 'sercop',
     stage: 'sync_contratos',
     status: dbRes.ok || dbRes.skipped ? 'ok' : 'warn',
-    metrics: { count: contratos.length, revisados: vistos.size, dbSynced: dbRes.ok },
+    metrics: {
+      count: contratos.length,
+      revisados: vistos.size,
+      entitiesCount: entRes.count ?? 0,
+      changesDetected: cambios.length,
+      reviewDraftsCreated: reviewDrafts,
+      dbSynced: dbRes.ok,
+    },
   });
 }
 
