@@ -297,14 +297,6 @@ describe('PR #54 · Mapas híbridos con calles, anti-bucle B-roll, infogramas y 
     assert.ok(rendererSrc.includes('fitsWithoutLoop'));
     assert.equal(rendererSrc.includes('ed_outro_cta_sub.png'), false);
 
-    const remotionSrc = readFileSync(
-      resolve(REPO_ROOT, 'apps/video-remotion/src/NewsReel.tsx'),
-      'utf-8'
-    );
-    assert.ok(remotionSrc.includes('OutroScrollParallaxCta'));
-    assert.ok(remotionSrc.includes('Instagram'));
-    assert.ok(remotionSrc.includes('Messenger'));
-
     const slugAstroSrc = readFileSync(
       resolve(REPO_ROOT, 'apps/web/src/pages/noticias/[slug].astro'),
       'utf-8'

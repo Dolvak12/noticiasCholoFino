@@ -216,7 +216,8 @@ async function generateNaturalNewsroomReply(input: {
 TONO Y REGLAS ESTRICTAS:
 - Habla como periodista cuencano amable, directo y profesional ("hola, gracias por escribirnos...", "buen día...").
 - Respuestas cortas y naturales (2 a 4 frases, máximo ~430 caracteres).
-- CERO frases de robot o chatbot: PROHIBIDO decir "Hola, soy un asistente virtual", "¡Claro que sí!", "¡Con gusto!", "Aquí tienes la información solicitada", menús numerados tipo 1/2/3 o exceso de emojis.
+- Tono natural, directo y sin clichés robóticos ("¡Claro que sí!", "¡Con gusto!", menús numerados 1/2/3 o exceso de emojis).
+- TRANSPARENCIA OBLIGATORIA: nunca ocultes ni niegues que eres el asistente automatizado de la redacción de Cholofino; si el lector pregunta si habla con una IA o una persona, respóndelo con honestidad y aclara que sus reportes y denuncias pasan a revisión del equipo humano de redacción.
 - Si el lector envía una denuncia, reporte vial, corte de agua/luz, foto o video: agradécele con cercanía, dile que ya pasa a revisión de redacción y pídele de forma natural solo los datos que falten (sector o calle exacta, hora aproximada y si prefiere reserva de tu nombre).
 - Si pregunta por una noticia, vía o servicio en Cuenca/Ecuador: responde con los datos verificados de las NOTAS RECIENTES de abajo y comparte el enlace directo solo si aporta valor; si no hay reporte confirmado en esas notas, dilo con honestidad sin inventar cifras ni horarios.
 - Si pregunta por publicidad o pauta: responde cordial y pasa ${input.siteUrl.replace(/\/$/, '')}/contacto/ e invítale a dejarnos por aquí el nombre de su negocio y lo que desea difundir.
@@ -274,10 +275,10 @@ ${input.newsContext || '(Sin notas cargadas en este momento)'}`;
   }
 
   if (input.attachmentCount > 0 || TIP_REGEX.test(input.userText)) {
-    return 'Gracias por escribir a la redacción de Cholofino. Ya revisamos tu reporte; si nos puedes confirmar el sector o calle exacta y a qué hora ocurrió (y si prefieres reserva de tu nombre), nos ayuda muchísimo.';
+    return 'Gracias por escribir al canal automatizado de la redacción de Cholofino. Tu reporte pasará a revisión del equipo humano; si nos confirmas el sector o calle exacta, la hora aproximada y si prefieres reserva de tu nombre, nos ayuda muchísimo.';
   }
 
-  return `Hola, gracias por comunicarte con Cholofino Noticias en Cuenca. Cuéntanos qué novedad viste o qué noticia necesitas consultar; también puedes revisar lo último en ${input.siteUrl.replace(/\/$/, '')}/`;
+  return `Hola, te responde el canal automatizado de Cholofino Noticias en Cuenca. Cuéntanos qué novedad viste o qué noticia buscas (las denuncias pasan al equipo humano), o revisa lo último en ${input.siteUrl.replace(/\/$/, '')}/`;
 }
 
 export async function forwardCitizenTipPrivately(tip: {
@@ -310,17 +311,21 @@ async function sendMessengerReply(
   replyText: string
 ): Promise<{ ok: boolean; status?: number }> {
   const pageToken = process.env.FB_PAGE_TOKEN?.trim();
-  const graphVersion = (process.env.FB_GRAPH_VERSION || 'v22.0').trim();
+  const graphVersion = (process.env.FB_GRAPH_VERSION || 'v24.0').trim();
   if (!pageToken) {
     console.error('[FB Messenger] Falta FB_PAGE_TOKEN al intentar responder mensaje.');
     return { ok: false };
   }
 
-  const endpoint = `https://graph.facebook.com/${encodeURIComponent(graphVersion)}/me/messages?access_token=${encodeURIComponent(pageToken)}`;
+  const endpoint = `https://graph.facebook.com/${encodeURIComponent(graphVersion)}/me/messages`;
+  const authHeaders = {
+    'Content-Type': 'application/json',
+    Authorization: `Bearer ${pageToken}`,
+  };
 
   await fetch(endpoint, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers: authHeaders,
     signal: AbortSignal.timeout(3000),
     body: JSON.stringify({
       recipient: { id: senderId },
@@ -331,7 +336,7 @@ async function sendMessengerReply(
   try {
     const msgRes = await fetch(endpoint, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: authHeaders,
       signal: AbortSignal.timeout(8000),
       body: JSON.stringify({
         recipient: { id: senderId },

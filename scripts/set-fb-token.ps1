@@ -22,8 +22,8 @@ if (-not $FbPageToken) {
   throw "FB_PAGE_TOKEN vacio."
 }
 
-Write-Output "1/4 Verificando token directo contra Meta Graph API v22.0..."
-$verifyRes = Invoke-RestMethod -Uri ("https://graph.facebook.com/v22.0/" + $PageId + "?fields=id,name&access_token=" + [Uri]::EscapeDataString($FbPageToken)) -Method Get
+Write-Output "1/4 Verificando token directo contra Meta Graph API v24.0..."
+$verifyRes = Invoke-RestMethod -Uri ("https://graph.facebook.com/v24.0/" + $PageId + "?fields=id,name") -Headers @{ Authorization = "Bearer $FbPageToken" } -Method Get
 Write-Output ("Token valido para pagina: " + $verifyRes.name + " (" + $verifyRes.id + ")")
 
 Write-Output "2/4 Guardando FB_PAGE_TOKEN en .env local..."

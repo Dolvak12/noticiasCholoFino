@@ -220,6 +220,8 @@ export async function fetchWithRetry(
   const startedAt = Date.now();
   const safeUrl = redactSecrets(url);
 
+  const maxAttempts = Math.max(1, options.maxAttempts ?? 3);
+
   try {
     const response = await retryWithBackoff<Response>(
       async (attempt) => {
@@ -230,8 +232,10 @@ export async function fetchWithRetry(
         if (isRetryableHttpStatus(res.status)) {
           const retryHeader = typeof res.headers?.get === 'function' ? res.headers.get('retry-after') : null;
           const retryAfterMs = parseRetryAfterMs(retryHeader) ?? undefined;
-          // Drain body to avoid socket leaks before retrying
-          await res.text().catch(() => '');
+          // Drain body only before retrying; on final attempt preserve body for caller error messages.
+          if (attempt < maxAttempts) {
+            await res.text().catch(() => '');
+          }
           throw new RetryableHttpResponseError(res, retryAfterMs);
         }
 

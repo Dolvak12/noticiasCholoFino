@@ -111,7 +111,7 @@ jobs:
           ZAPIER_VIDEO_WEBHOOK_URL: ${{ secrets.ZAPIER_VIDEO_WEBHOOK_URL }}
           FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
           FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
-          FB_GRAPH_VERSION: ${{ vars.FB_GRAPH_VERSION || 'v22.0' }}
+          FB_GRAPH_VERSION: ${{ vars.FB_GRAPH_VERSION || 'v24.0' }}
           INDEXNOW_KEY: ${{ vars.INDEXNOW_KEY || '4de76885df404c009951119532889243' }}
           INDEXNOW_ENABLED: ${{ vars.INDEXNOW_ENABLED || 'true' }}
           MAX_ARTICLES_PER_RUN: ${{ inputs.max_articles || '1' }}
@@ -152,7 +152,7 @@ jobs:
           SITE_URL: ${{ vars.SITE_URL || 'https://cholofino.com' }}
           FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
           FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
-          FB_GRAPH_VERSION: ${{ vars.FB_GRAPH_VERSION || 'v22.0' }}
+          FB_GRAPH_VERSION: ${{ vars.FB_GRAPH_VERSION || 'v24.0' }}
           ZAPIER_VIDEO_WEBHOOK_URL: ${{ secrets.ZAPIER_VIDEO_WEBHOOK_URL }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_REPO: ${{ github.repository }}

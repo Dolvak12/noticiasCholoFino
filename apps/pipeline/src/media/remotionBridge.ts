@@ -893,7 +893,9 @@ export async function renderNewsReelViaRemotion(input: {
   mkdirSync(resolve(input.outMp4Path, '..'), { recursive: true });
   const renderEntry = resolve(input.repoRoot, 'apps/video-remotion/src/render.ts');
   if (!existsSync(renderEntry)) {
-    throw new Error(`No existe @cholofino/video-remotion en ${renderEntry}`);
+    throw new Error(
+      `El workspace @cholofino/video-remotion fue retirado en favor de VIDEO_ENGINE=editorial (${renderEntry})`
+    );
   }
   const mod = (await import(pathToFileURL(renderEntry).href)) as {
     renderNewsReelWithRemotion: (opts: {

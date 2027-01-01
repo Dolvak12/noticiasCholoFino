@@ -24,6 +24,7 @@ import {
   postFacebookCommentWithRetry,
   publishVideoToFacebookPage,
 } from './publish/fbPublisher.js';
+import { metaAuthHeaders, resolveFbGraphVersion } from './publish/metaGraph.js';
 import { fetchWithRetry } from './utils/retryPolicy.js';
 import { respetarTurnoDelRespaldo } from './utils/turnoDelRespaldo.js';
 
@@ -189,7 +190,7 @@ function saveDigestState(state: DigestState, repoRoot = REPO_ROOT): void {
 async function hasDigestPublishedOnFacebookToday(todayEc: string): Promise<boolean> {
   const pageId = process.env.FB_PAGE_ID?.trim();
   const pageToken = process.env.FB_PAGE_TOKEN?.trim();
-  const graphVersion = process.env.FB_GRAPH_VERSION?.trim() || 'v22.0';
+  const graphVersion = resolveFbGraphVersion();
   if (!pageId || !pageToken) return false;
 
   const isDigestText = (text?: string): boolean => {
@@ -207,13 +208,13 @@ async function hasDigestPublishedOnFacebookToday(todayEc: string): Promise<boole
   try {
     const [postsRes, reelsRes] = await Promise.all([
       fetchWithRetry(
-        `https://graph.facebook.com/${graphVersion}/${encodeURIComponent(pageId)}/published_posts?fields=created_time,message&limit=10&access_token=${encodeURIComponent(pageToken)}`,
-        { method: 'GET' },
+        `https://graph.facebook.com/${graphVersion}/${encodeURIComponent(pageId)}/published_posts?fields=created_time,message&limit=10`,
+        { method: 'GET', headers: metaAuthHeaders(pageToken) },
         { operation: 'digest_check_posts', service: 'facebook', maxAttempts: 3, timeoutMs: 8000 }
       ).catch(() => null),
       fetchWithRetry(
-        `https://graph.facebook.com/${graphVersion}/${encodeURIComponent(pageId)}/video_reels?fields=created_time,description&limit=6&access_token=${encodeURIComponent(pageToken)}`,
-        { method: 'GET' },
+        `https://graph.facebook.com/${graphVersion}/${encodeURIComponent(pageId)}/video_reels?fields=created_time,description&limit=6`,
+        { method: 'GET', headers: metaAuthHeaders(pageToken) },
         { operation: 'digest_check_reels', service: 'facebook', maxAttempts: 3, timeoutMs: 8000 }
       ).catch(() => null),
     ]);

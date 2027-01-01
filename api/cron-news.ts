@@ -576,7 +576,7 @@ async function tryPublishCronToFacebook(input: {
 }): Promise<{ published: boolean; postId?: string }> {
   const pageId = (process.env.FB_PAGE_ID || '1540779625777323').trim();
   const pageToken = process.env.FB_PAGE_TOKEN?.trim();
-  const graphVersion = (process.env.FB_GRAPH_VERSION || 'v22.0').trim();
+  const graphVersion = (process.env.FB_GRAPH_VERSION || 'v24.0').trim();
   if (!pageId || !pageToken) {
     return { published: false };
   }

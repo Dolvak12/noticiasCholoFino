@@ -13,6 +13,7 @@ import {
   type EditorialCardVariant,
 } from './media/cardGenerator.js';
 import { composeSocialCaption } from './publish/fbPublisher.js';
+import { metaAuthHeaders, resolveFbGraphVersion } from './publish/metaGraph.js';
 
 const require = createRequire(import.meta.url);
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -1194,7 +1195,7 @@ async function main() {
 
   const pageId = process.env.FB_PAGE_ID?.trim();
   const pageToken = process.env.FB_PAGE_TOKEN?.trim();
-  const graphVersion = process.env.FB_GRAPH_VERSION?.trim() || 'v22.0';
+  const graphVersion = resolveFbGraphVersion();
   const siteUrl = (process.env.SITE_URL || 'https://cholofino.com').replace(/\/$/, '');
 
   if (!pageId || !pageToken) {
@@ -1205,8 +1206,8 @@ async function main() {
   if (!force) {
     try {
       const checkRes = await fetch(
-        `https://graph.facebook.com/${graphVersion}/${encodeURIComponent(pageId)}/posts?fields=created_time,message&limit=8&access_token=${encodeURIComponent(pageToken)}`,
-        { signal: AbortSignal.timeout(8000) }
+        `https://graph.facebook.com/${graphVersion}/${encodeURIComponent(pageId)}/posts?fields=created_time,message&limit=8`,
+        { headers: metaAuthHeaders(pageToken), signal: AbortSignal.timeout(8000) }
       );
       if (checkRes.ok) {
         const checkJson = (await checkRes.json()) as {
