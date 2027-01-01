@@ -20,6 +20,7 @@ import {
   type DossierBundle,
 } from './editorial/patternDetector.js';
 import { buildIntelligenceSeedSummary } from './syncIntelligenceSeed.js';
+import { auditPromisesTracker } from './editorial/promisesTracker.js';
 import {
   fetchLatestContractsFromDb,
   recordContractSnapshots,
@@ -77,6 +78,11 @@ export interface AutonomousPulseReport {
     dossiersPrepared: number;
     nivelCPrepared: number;
     dossiersPersisted: number;
+  };
+  promises: {
+    total: number;
+    overdue: number;
+    upcoming30d: number;
   };
   telegram: {
     attempted: boolean;
@@ -271,6 +277,20 @@ export async function runAutonomousPulse(
     buildDossierFromContractChange(c, todayEc)
   );
 
+  // 2b. Seguimiento continuo de promesas y plazos vencidos (fail-open)
+  let promisesSummary = { total: 0, overdue: 0, upcoming30d: 0 };
+  try {
+    const promisesReport = auditPromisesTracker(repoRoot, todayEc, { upcomingWindowDays: 30 });
+    promisesSummary = {
+      total: promisesReport.counts.total,
+      overdue: promisesReport.counts.plazoVencido,
+      upcoming30d: promisesReport.upcomingWithinWindow.length,
+    };
+    bundles.push(...promisesReport.overdueDossiers);
+  } catch (err) {
+    errors.push(`promises:${err instanceof Error ? err.name : 'error'}`);
+  }
+
   if (!options.skipInvestigar) {
     const notas = options.articlesOverride ?? leerNotas(resolve(repoRoot, 'apps/web/src/content/news'));
     articlesScanned = notas.length;
@@ -371,6 +391,9 @@ export async function runAutonomousPulse(
         dossiersPrepared: bundles.length,
         dossiersPersisted,
         nivelCPrepared: nivelCBundles.length,
+        promisesTotal: promisesSummary.total,
+        promisesOverdue: promisesSummary.overdue,
+        promisesUpcoming30d: promisesSummary.upcoming30d,
         telegramSent: telegram.sent,
       },
     });
@@ -402,6 +425,7 @@ export async function runAutonomousPulse(
       nivelCPrepared: nivelCBundles.length,
       dossiersPersisted,
     },
+    promises: promisesSummary,
     telegram,
     errors,
   };
