@@ -1539,11 +1539,11 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-31-jornada-laboral-ordinaria-este-31-de-diciembre-en-ecuador-y-feriado-el-1-de-en-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-31-jornada-laboral-ordinaria-este-31-de-diciembre-en-ecuador-y-feriado-el-1-de-en-story.jpg",
     "id": "2026-12-31-jornada-laboral-ordinaria-este-31-de-diciembre-en-ecuador-y-feriado-el-1-de-en",
-    "status": "pending",
+    "status": "failed",
     "attempts": 0,
     "createdAt": "2026-12-31T12:55:46.896Z",
-    "updatedAt": "2026-12-31T13:15:39.514Z",
-    "lastError": "cooldown-local-55.4m"
+    "updatedAt": "2027-01-01T01:15:59.979Z",
+    "lastError": "expired-over-12h"
   },
   {
     "slug": "2026-12-31-cooperativa-azuay-suspende-ruta-hacia-peru-por-colapso-de-puente",
