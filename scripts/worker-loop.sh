@@ -259,6 +259,8 @@ if [ -n "${CHANGEDETECTION_BASE_URL:-}" ]; then
   (sleep 10 && npm run seed:changedetection --workspace=@cholofino/pipeline || true) >> /app/apps/pipeline/out/changedetection-seed.log 2>&1 &
 fi
 
+STARTED_LOOP_HASH=$(sha256sum /app/scripts/worker-loop.sh 2>/dev/null | awk '{print $1}' || true)
+
 while true; do
   start_yt_watch
   if [ -n "${GITHUB_TOKEN:-}" ]; then
@@ -280,7 +282,8 @@ while true; do
         git reset --hard origin/main || echo "WARN: git sync fallo, continuando..."
     fi
     NEW_LOOP_HASH=$(sha256sum /app/scripts/worker-loop.sh 2>/dev/null | awk '{print $1}' || true)
-    if [ -n "$OLD_LOOP_HASH" ] && [ -n "$NEW_LOOP_HASH" ] && [ "$OLD_LOOP_HASH" != "$NEW_LOOP_HASH" ] && [ "${WORKER_SELF_RELOADED:-0}" != "1" ]; then
+    REF_LOOP_HASH="${STARTED_LOOP_HASH:-$OLD_LOOP_HASH}"
+    if [ -n "$REF_LOOP_HASH" ] && [ -n "$NEW_LOOP_HASH" ] && [ "$REF_LOOP_HASH" != "$NEW_LOOP_HASH" ] && [ "${WORKER_SELF_RELOADED:-0}" != "1" ]; then
       echo "[$(date -Iseconds)] worker-loop.sh actualizado desde GitHub: recargando proceso..."
       export WORKER_SELF_RELOADED=1
       exec bash /app/scripts/worker-loop.sh
@@ -290,6 +293,23 @@ while true; do
 
   HOUR=$((10#$(date +%H)))
   TODAY=$(date +%Y-%m-%d)
+
+  if [ ! -f data/autonomous-pulse-state.json ] && [ "$LAST_AUTONOMOUS_PULSE_DATE" != "$TODAY" ]; then
+    echo "[$(date -Iseconds)] Bootstrap inicial de pulso autónomo 2027 (sembrando Supabase 005 y digest Nivel C)..."
+    if con_limite 10m npm run pipeline:autonomous-pulse; then
+      LAST_AUTONOMOUS_PULSE_DATE="$TODAY"
+    else
+      echo "WARN: bootstrap autonomous-pulse fallo"
+      LAST_AUTONOMOUS_PULSE_DATE="$TODAY"
+    fi
+    if [ -e data/autonomous-pulse-state.json ]; then
+      git add data/autonomous-pulse-state.json || true
+      if ! git diff --staged --quiet; then
+        git commit -m "chore(worker-l1): bootstrap pulso autonomo 2027 [skip ci]" || true
+        push_main_safe "bootstrap-pulso" || true
+      fi
+    fi
+  fi
 
   if [ "$HOUR" -lt "$QUIET_UNTIL" ]; then
     CYCLE_COUNT=$((CYCLE_COUNT + 1))
