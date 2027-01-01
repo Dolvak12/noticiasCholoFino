@@ -2,6 +2,7 @@ import {
   canPublishDossierAutonomously,
   computeContractSnapshotHash,
   ContratoSchema,
+  DossierLinkSchema,
   InvestigationDossierSchema,
   type CivicEntity,
   type Contrato,
@@ -224,6 +225,95 @@ export async function upsertInvestigationDossier(
     ],
     'resolution=merge-duplicates,return=minimal'
   );
+}
+
+/**
+ * Persiste un expediente periodístico y devuelve su UUID para encadenar `dossier_links`.
+ * Aplica la compuerta dura de Nivel C antes de tocar la red.
+ */
+export async function upsertInvestigationDossierWithLinks(
+  input: InvestigationDossier,
+  links: readonly DossierLink[]
+): Promise<IntelligenceDbWriteResult & { dossierId?: string; linkedCount?: number }> {
+  const parsed = InvestigationDossierSchema.safeParse(input);
+  if (!parsed.success) {
+    return { ok: false, skipped: true, reason: 'invalid_dossier_schema' };
+  }
+  const dossier = parsed.data;
+  if (dossier.status === 'published') {
+    const gate = canPublishDossierAutonomously(dossier);
+    if (!gate.allowed) {
+      return { ok: false, skipped: true, reason: gate.reason };
+    }
+  }
+
+  const validLinks: DossierLink[] = [];
+  for (const link of links) {
+    const lp = DossierLinkSchema.safeParse(link);
+    if (lp.success) validLinks.push(lp.data);
+  }
+
+  const creds = getSupabaseCredentials();
+  if (!creds) {
+    return { ok: false, skipped: true, reason: 'supabase_env_missing' };
+  }
+
+  try {
+    const res = await fetch(
+      `${creds.url}/rest/v1/investigation_dossiers?on_conflict=slug&select=id,slug`,
+      {
+        method: 'POST',
+        signal: AbortSignal.timeout(SUPABASE_TIMEOUT_MS),
+        headers: {
+          apikey: creds.serviceKey,
+          Authorization: `Bearer ${creds.serviceKey}`,
+          'Content-Type': 'application/json',
+          Prefer: 'resolution=merge-duplicates,return=representation',
+        },
+        body: JSON.stringify([
+          {
+            slug: dossier.slug,
+            title: dossier.title,
+            autonomy_level: dossier.autonomyLevel,
+            status: dossier.status,
+            human_approved: dossier.humanApproved,
+            human_approved_at: dossier.humanApprovedAt ?? null,
+            summary: dossier.summary ?? null,
+            facts_json: dossier.facts,
+            hypotheses_json: dossier.hypotheses,
+            timeline_json: dossier.timeline,
+            updated_at: new Date().toISOString(),
+          },
+        ]),
+      }
+    );
+
+    if (!res.ok) {
+      console.warn(
+        `[intelligenceDb] Supabase respondió HTTP ${res.status} en /rest/v1/investigation_dossiers.`
+      );
+      return { ok: false, reason: `http_${res.status}` };
+    }
+
+    const rows = (await res.json()) as Array<{ id?: unknown }>;
+    const dossierId = typeof rows?.[0]?.id === 'string' ? rows[0].id : undefined;
+    if (!dossierId || validLinks.length === 0) {
+      return { ok: true, count: 1, ...(dossierId ? { dossierId } : {}), linkedCount: 0 };
+    }
+
+    const linkRes = await linkDossierItems(dossierId, validLinks);
+    return {
+      ok: linkRes.ok,
+      count: 1,
+      dossierId,
+      linkedCount: linkRes.ok ? (linkRes.count ?? validLinks.length) : 0,
+      ...(linkRes.ok ? {} : { reason: linkRes.reason }),
+    };
+  } catch (err) {
+    const kind = err instanceof Error ? err.name : 'network_error';
+    console.warn(`[intelligenceDb] Error de red (${kind}) en /rest/v1/investigation_dossiers.`);
+    return { ok: false, reason: kind };
+  }
 }
 
 /**
