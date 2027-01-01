@@ -1828,14 +1828,15 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2027-01-01-cuenca-cristian-zamora-enfrenta-prision-preventiva-y-pedido-de-extradicion-des-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2027-01-01-cuenca-cristian-zamora-enfrenta-prision-preventiva-y-pedido-de-extradicion-des-story.jpg",
     "id": "2027-01-01-cuenca-cristian-zamora-enfrenta-prision-preventiva-y-pedido-de-extradicion-des",
-    "status": "posted_needs_story",
-    "attempts": 1,
+    "status": "done",
+    "attempts": 2,
     "createdAt": "2027-01-01T13:18:18.502Z",
-    "updatedAt": "2027-01-01T13:33:28.213Z",
+    "updatedAt": "2027-01-01T14:38:58.686Z",
     "dispatchedAt": "2027-01-01T13:33:53.010Z",
     "postId": "1210700278585917",
     "videoUrl": "https://www.facebook.com/reel/1210700278585917/",
-    "commentId": "1210700278585917_1655110929152870"
+    "commentId": "1210700278585917_1655110929152870",
+    "storyId": "30469375099326601"
   },
   {
     "slug": "2027-01-01-juan-cristobal-lloret-gana-la-alcaldia-de-cuenca-en-comicios-de-noviembre",
@@ -1863,7 +1864,8 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2027-01-01T13:46:35.588Z",
-    "updatedAt": "2027-01-01T13:46:35.588Z"
+    "updatedAt": "2027-01-01T14:38:59.695Z",
+    "lastError": "cooldown-local-65.1m"
   },
   {
     "slug": "2027-01-01-ley-de-seguridad-social-de-la-policia-nacional-rige-en-ecuador-con-nuevos-requ",
@@ -1891,6 +1893,7 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2027-01-01T13:49:46.040Z",
-    "updatedAt": "2027-01-01T13:49:46.040Z"
+    "updatedAt": "2027-01-01T14:38:59.485Z",
+    "lastError": "cooldown-local-65.1m"
   }
 ]
