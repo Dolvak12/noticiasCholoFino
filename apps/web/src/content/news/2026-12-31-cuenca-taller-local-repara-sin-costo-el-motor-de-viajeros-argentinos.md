@@ -32,6 +32,8 @@ factBox:
     value: Motor reparado para continuar viaje
 youtubeVideoId: O2KidIWv7CQ
 imageCredit: Ilustración editorial Cholofino · Archivo referencial (cloudflare-flux-2-9b-ref)
+fbPublished: true
+fbPostId: 1540779625777323_122118757299564475
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-31-cuenca-taller-local-repara-sin-costo-el-motor-de-viajeros-argentinos.mp3
 tags:
   - cuenca

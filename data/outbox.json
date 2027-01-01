@@ -1794,11 +1794,13 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-31-cuenca-taller-local-repara-sin-costo-el-motor-de-viajeros-argentinos-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-31-cuenca-taller-local-repara-sin-costo-el-motor-de-viajeros-argentinos-story.jpg",
     "id": "2026-12-31-cuenca-taller-local-repara-sin-costo-el-motor-de-viajeros-argentinos",
-    "status": "pending",
-    "attempts": 0,
+    "status": "done",
+    "attempts": 2,
     "createdAt": "2026-12-31T19:03:43.121Z",
-    "updatedAt": "2026-12-31T19:09:11.415Z",
-    "lastError": "cooldown-local-59.6m"
+    "updatedAt": "2027-01-01T04:17:09.940Z",
+    "dispatchedAt": "2027-01-01T04:17:08.183Z",
+    "postId": "1540779625777323_122118757299564475",
+    "commentId": "122118757299564475_29475219508837077"
   },
   {
     "slug": "2026-12-31-ecuador-ejecutivo-fija-tarifas-del-isd-en-2-5-y-0-para-2027",
