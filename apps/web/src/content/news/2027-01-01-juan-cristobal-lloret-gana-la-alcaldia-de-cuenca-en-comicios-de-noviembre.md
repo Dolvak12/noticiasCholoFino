@@ -36,6 +36,8 @@ additionalSources:
   - name: Diario El Mercurio (Cuenca)
     url: https://elmercurio.com.ec/cuenca/2027/01/01/cuenca-escenario-politico-2027
 imageCredit: "Cuenca y Azuay · Archivo fotográfico Cholofino · Fuente: Unsión TV Cuenca (YouTube) / Diario El Mercurio (Cuenca)"
+fbPublished: true
+fbPostId: 1540779625777323_122118946569564475
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2027-01-01-juan-cristobal-lloret-gana-la-alcaldia-de-cuenca-en-comicios-de-noviembre.mp3
 tags:
   - cuenca

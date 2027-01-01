@@ -1861,11 +1861,13 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2027-01-01-juan-cristobal-lloret-gana-la-alcaldia-de-cuenca-en-comicios-de-noviembre-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2027-01-01-juan-cristobal-lloret-gana-la-alcaldia-de-cuenca-en-comicios-de-noviembre-story.jpg",
     "id": "2027-01-01-juan-cristobal-lloret-gana-la-alcaldia-de-cuenca-en-comicios-de-noviembre",
-    "status": "pending",
-    "attempts": 0,
+    "status": "done",
+    "attempts": 2,
     "createdAt": "2027-01-01T13:46:35.588Z",
-    "updatedAt": "2027-01-01T14:38:59.695Z",
-    "lastError": "cooldown-local-65.1m"
+    "updatedAt": "2027-01-01T17:12:29.144Z",
+    "dispatchedAt": "2027-01-01T17:12:27.554Z",
+    "postId": "1540779625777323_122118946569564475",
+    "commentId": "122118946569564475_1534919188516574"
   },
   {
     "slug": "2027-01-01-ley-de-seguridad-social-de-la-policia-nacional-rige-en-ecuador-con-nuevos-requ",
