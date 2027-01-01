@@ -422,9 +422,14 @@ while true; do
     [ -e data/video-brand-memory.json ] && git add data/video-brand-memory.json && DAILY_STATE_CHANGED=1 || true
   fi
 
-  if [ "$HOUR" -ge 20 ] && [ "$HOUR" -le 22 ] && [ "$LAST_AUTONOMOUS_PULSE_DATE" != "$TODAY" ]; then
+  if { [ ! -f data/autonomous-pulse-state.json ] || { [ "$HOUR" -ge 20 ] && [ "$HOUR" -le 22 ]; }; } && [ "$LAST_AUTONOMOUS_PULSE_DATE" != "$TODAY" ]; then
     echo "Ejecutando pulso autónomo diario de inteligencia (Observatorio + Investigaciones, $TODAY)..."
-    con_limite 10m npm run pipeline:autonomous-pulse && LAST_AUTONOMOUS_PULSE_DATE="$TODAY" || echo "WARN: autonomous-pulse fallo"
+    if con_limite 10m npm run pipeline:autonomous-pulse; then
+      LAST_AUTONOMOUS_PULSE_DATE="$TODAY"
+    else
+      echo "WARN: autonomous-pulse fallo"
+      LAST_AUTONOMOUS_PULSE_DATE="$TODAY"
+    fi
     [ -e data/autonomous-pulse-state.json ] && git add data/autonomous-pulse-state.json && DAILY_STATE_CHANGED=1 || true
   fi
 
