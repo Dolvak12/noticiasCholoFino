@@ -87,6 +87,7 @@ import {
 } from './editorial/advertorialFilter.js';
 import { evaluateEditorialQuality } from './editorial/qualityBenchmark.js';
 import { buscarAntecedentes, hallazgosDeRedaccion } from './editorial/redaccion.js';
+import { enriquecerAntecedentesConObservatorio } from './editorial/civicContextBridge.js';
 import { asegurarCoherencia } from './editorial/coherencia.js';
 import {
   cupoDelDia,
@@ -713,7 +714,11 @@ async function main() {
       }
 
       // 3. Redacción periodística propia y validada con Zod
-      const antecedentes = buscarAntecedentes(REPO_ROOT, { title: raw.title, summary: raw.rawSummary.slice(0, 600) });
+      const antecedentes = enriquecerAntecedentesConObservatorio(
+        REPO_ROOT,
+        { title: raw.title, summary: raw.rawSummary.slice(0, 600) },
+        buscarAntecedentes(REPO_ROOT, { title: raw.title, summary: raw.rawSummary.slice(0, 600) })
+      );
       let rewritten = await paraphraseArticle(raw, llm, enrichment, antecedentes);
       const qualitySources = [
         { name: raw.sourceName, url: raw.link },
@@ -1184,6 +1189,7 @@ async function main() {
       let videoPublishedSocial = false;
       let fbCooldownActive = false;
       let generatedVideoPath: string | undefined;
+      let generatedVideoBrollRatio: number | undefined;
 
       if (!args.skipFb && !args.dryRun && !args.forceFb && !args.deferSocial) {
         const recentFb = await hasRecentFacebookPost(25);
@@ -1240,6 +1246,7 @@ async function main() {
             fotosOficiales: enrichment.officialImageUrls,
           });
           generatedVideoPath = videoRes.videoAbsolutePath;
+          generatedVideoBrollRatio = videoRes.brollRealRatio;
           videosGeneratedThisRun++;
           console.log(`[Video] Generado MP4 (${videoRes.durationSeconds}s): ${videoRes.videoAbsolutePath}`);
 
@@ -1421,6 +1428,7 @@ async function main() {
             ...(effectiveBreakingOverflow ? { breakingOverflowEligible: true } : {}),
             ...(forceViolenceVideo ? { videoOnly: true } : {}),
             ...(generatedVideoPath ? { videoPath: generatedVideoPath } : {}),
+            ...(typeof generatedVideoBrollRatio === 'number' ? { brollRealRatio: generatedVideoBrollRatio } : {}),
             ...(offloadedMedia.nativeVideoUrl ? { nativeVideoUrl: offloadedMedia.nativeVideoUrl } : {}),
             ...(enableCarousel && media.carouselAbsolutePaths
               ? { carouselPaths: media.carouselAbsolutePaths }

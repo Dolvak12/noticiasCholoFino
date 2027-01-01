@@ -444,6 +444,18 @@ export interface VideoGenerateResult {
   voice: string;
   qaStatus?: 'passed' | 'repaired' | 'skipped' | 'failed';
   qaNote?: string;
+  brollRealRatio?: number;
+  brollRealClips?: number;
+  brollTotalScenes?: number;
+}
+
+/**
+ * Calcula la fracción real de escenas cubiertas con B-roll de video [0..1].
+ */
+export function computeBrollRealRatio(realClipsCount: number, totalScenes: number): number {
+  const safeTotal = Math.max(1, Number.isFinite(totalScenes) ? totalScenes : 1);
+  const safeReal = Math.max(0, Number.isFinite(realClipsCount) ? realClipsCount : 0);
+  return Number(Math.min(1, safeReal / safeTotal).toFixed(2));
 }
 
 export interface LoadedFonts {
@@ -3513,7 +3525,16 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
     });
     console.log(`[Video Dibujado] Revisión automática: ${qaStatus === 'repaired' ? 'corregido y aprobado' : 'aprobado'} (${duracionTotal}s)`);
     rmSync(workDir, { recursive: true, force: true, maxRetries: 6, retryDelay: 80 });
-    return { videoAbsolutePath: outMp4Path, durationSeconds: duracionTotal, voice: usedVoiceLabel, qaStatus, qaNote: 'video dibujado' };
+    return {
+      videoAbsolutePath: outMp4Path,
+      durationSeconds: duracionTotal,
+      voice: usedVoiceLabel,
+      qaStatus,
+      qaNote: 'video dibujado',
+      brollRealRatio: 0,
+      brollRealClips: 0,
+      brollTotalScenes: 4,
+    };
   }
 
   let cleanSlot1: string | undefined;
@@ -4282,12 +4303,16 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
       // Mejor esfuerzo limpiando archivos temporales
     }
 
+    const editorialTotalScenes = Math.max(4, scenePhotos.length + brollClips.length);
     return {
       videoAbsolutePath: outMp4Path,
       durationSeconds: totalEditorialDuration,
       voice: usedVoiceLabel,
       qaStatus,
       qaNote: `${videoEngine === 'remotion' ? 'remotion' : 'editorial-lite'} render ${(renderRes.renderMs / 1000).toFixed(1)}s`,
+      brollRealRatio: computeBrollRealRatio(brollClips.length, editorialTotalScenes),
+      brollRealClips: brollClips.length,
+      brollTotalScenes: editorialTotalScenes,
     };
   }
 
@@ -4855,6 +4880,9 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
     voice: usedVoiceLabel,
     qaStatus,
     ...(qaNote ? { qaNote } : {}),
+    brollRealRatio: computeBrollRealRatio(brollFiles.length, 4),
+    brollRealClips: brollFiles.length,
+    brollTotalScenes: 4,
   };
 }
 

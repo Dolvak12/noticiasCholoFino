@@ -43,6 +43,7 @@ export interface ReelInsightRecord extends ParsedMetaVideoInsights {
   categoryLabel?: string;
   zone?: string;
   isBreaking?: boolean;
+  brollRealRatio?: number;
   insightsAvailable: boolean;
 }
 
@@ -521,6 +522,7 @@ export async function fetchFacebookReelsInsights(options: {
       ...(matched?.categoryLabel ? { categoryLabel: matched.categoryLabel } : {}),
       ...(matched?.zone ? { zone: matched.zone } : {}),
       ...(typeof matched?.isBreaking === 'boolean' ? { isBreaking: matched.isBreaking } : {}),
+      ...(typeof matched?.brollRealRatio === 'number' ? { brollRealRatio: matched.brollRealRatio } : {}),
       insightsAvailable,
       ...parsedMetrics,
     });

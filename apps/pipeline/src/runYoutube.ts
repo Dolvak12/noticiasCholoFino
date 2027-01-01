@@ -1,5 +1,6 @@
 import { REGLAS_DINERO_PUBLICO, hablaDeDineroPublico } from './editorial/dineroPublico.js';
 import { REGLAS_REDACCION, bloqueAntecedentes, buscarAntecedentes, pulirNota } from './editorial/redaccion.js';
+import { enriquecerAntecedentesConObservatorio } from './editorial/civicContextBridge.js';
 import dotenv from 'dotenv';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -204,7 +205,7 @@ ${crossBlock}
 
 TRANSCRIPT CON MINUTOS:
 ${transcript.fullText || 'Sin subtítulos disponibles.'}
-${bloqueAntecedentes(buscarAntecedentes(REPO_ROOT, { title: target.title, summary: target.description }))}
+${bloqueAntecedentes(enriquecerAntecedentesConObservatorio(REPO_ROOT, { title: target.title, summary: target.description }, buscarAntecedentes(REPO_ROOT, { title: target.title, summary: target.description })))}
 ${hablaDeDineroPublico(`${target.title} ${target.description} ${transcript.fullText ?? ''}`) ? REGLAS_DINERO_PUBLICO : ''}
 
 Redacta el JSON completo incluyendo "videoChapters".`;

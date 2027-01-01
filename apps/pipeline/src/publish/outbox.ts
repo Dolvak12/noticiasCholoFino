@@ -25,6 +25,7 @@ export interface OutboxReceipt {
   videoPath?: string;
   nativeVideoUrl?: string;
   videoOnly?: boolean;
+  brollRealRatio?: number;
   carouselPaths?: string[];
   fbCardPath: string;
   storyCardPath: string;

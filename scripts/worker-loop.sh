@@ -58,6 +58,7 @@ if command -v python3 >/dev/null 2>&1; then
 fi
 LAST_DIGEST_DATE=""
 LAST_INSIGHTS_DATE=""
+LAST_AUTONOMOUS_PULSE_DATE=""
 LAST_PULSE_DATE=""
 LAST_YT_SLOT=""
 CYCLE_COUNT=0
@@ -419,6 +420,12 @@ while true; do
     con_limite 10m npm run pipeline:video-insights && LAST_INSIGHTS_DATE="$TODAY" || echo "WARN: video-insights fallo"
     [ -e data/video-insights.json ] && git add data/video-insights.json && DAILY_STATE_CHANGED=1 || true
     [ -e data/video-brand-memory.json ] && git add data/video-brand-memory.json && DAILY_STATE_CHANGED=1 || true
+  fi
+
+  if [ "$HOUR" -ge 20 ] && [ "$HOUR" -le 22 ] && [ "$LAST_AUTONOMOUS_PULSE_DATE" != "$TODAY" ]; then
+    echo "Ejecutando pulso autónomo diario de inteligencia (Observatorio + Investigaciones, $TODAY)..."
+    con_limite 10m npm run pipeline:autonomous-pulse && LAST_AUTONOMOUS_PULSE_DATE="$TODAY" || echo "WARN: autonomous-pulse fallo"
+    [ -e data/autonomous-pulse-state.json ] && git add data/autonomous-pulse-state.json && DAILY_STATE_CHANGED=1 || true
   fi
 
   if [ "$DAILY_STATE_CHANGED" -eq 1 ] && ! git diff --staged --quiet; then
