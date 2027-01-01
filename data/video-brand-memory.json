@@ -1,7 +1,7 @@
 {
   "version": 1,
   "schemaVersion": "1.1.0",
-  "updatedAt": "2026-12-21",
+  "updatedAt": "2027-01-01",
   "status": "active",
   "brandName": "Cholofino Noticias",
   "cityFocus": "Cuenca y Azuay",
@@ -15,7 +15,7 @@
     "scene4MinSec": 3,
     "transitionSec": 0.16,
     "jCutPreRollSec": 0.18,
-    "maxNarrationChars": 480,
+    "maxNarrationChars": 400,
     "targetMaxDurationSec": 22
   },
   "audio": {
@@ -45,15 +45,15 @@
     "Mezcla broadcast a -14 LUFS con ducking automático."
   ],
   "baselineSnapshot": {
-    "reelsAnalyzed": 34,
-    "avgDurationSec": 31.72,
-    "avgWatchSec": 4.96,
-    "avgRetention3sPct": 99.4,
-    "avgRetention10sPct": 28.3,
-    "avgCompletionPct": 13.9,
-    "avgReplayRatePct": 8.9
+    "reelsAnalyzed": 50,
+    "avgDurationSec": 18.93,
+    "avgWatchSec": 3.65,
+    "avgRetention3sPct": 98,
+    "avgRetention10sPct": 29.1,
+    "avgCompletionPct": 19.6,
+    "avgReplayRatePct": 9.5
   },
-  "diagnosedBottleneck": "Caída fuerte de 71.1 puntos entre 3s y 10s: adelantar segundo dato duro y cambio de plano antes del segundo 5.",
+  "diagnosedBottleneck": "Caída fuerte de 68.9 puntos entre 3s y 10s: adelantar segundo dato duro y cambio de plano antes del segundo 5.",
   "editorialRules": [
     "Duración objetivo de Reels estándar: 15–22 segundos; solo sucesos complejos o investigaciones hasta 26–32 segundos.",
     "Lanzar un segundo dato duro verificable o cambio de plano antes del segundo 5 para cortar la caída 3s→10s.",
@@ -78,6 +78,15 @@
         "audio.enableJCutOverlap=true",
         "pacing.maxNarrationChars:560->480",
         "pacing.targetMaxDurationSec=22"
+      ]
+    },
+    {
+      "syncedAt": "2027-01-01T17:37:48.478Z",
+      "insightsUpdatedAt": "2027-01-01T02:40:43.383Z",
+      "bottleneck": "mid_3_10s",
+      "dropOff3to10PctPoints": 68.9,
+      "appliedAdjustments": [
+        "pacing.maxNarrationChars:480->400"
       ]
     }
   ]
