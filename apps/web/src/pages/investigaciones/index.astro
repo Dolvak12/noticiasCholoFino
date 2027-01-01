@@ -1,0 +1,195 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const articulos = (await getCollection('news'))
+  .map((e) => e.data)
+  .sort((a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime());
+
+const descripcion =
+  'Expedientes de investigación pública de Cuenca y el Azuay con respaldo documental, contratos SERCOP y revisión editorial humana Nivel C.';
+---
+
+<BaseLayout
+  title="Cholofino Investigaciones — Expedientes verificados de Cuenca y Azuay"
+  description={descripcion}
+  canonicalPath="/investigaciones/"
+  tickerItems={articulos.slice(0, 4).map((a) => ({ title: a.title, slug: a.slug }))}
+  breadcrumbs={[
+    { name: 'Portada', path: '/' },
+    { name: 'Investigaciones', path: '/investigaciones/' },
+  ]}
+>
+  <section class="mx-auto max-w-4xl px-4 pt-8 pb-14">
+    <p class="text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--accent)]">
+      Unidad de datos · Cuenca y Azuay
+    </p>
+    <h1 class="font-editorial mt-2 text-[34px] sm:text-[46px] font-semibold leading-[1.06] text-[var(--ink)]">
+      Cholofino Investigaciones
+    </h1>
+    <p class="mt-3 max-w-2xl text-base leading-relaxed text-[var(--ink-soft)]">
+      {descripcion}
+    </p>
+
+    <div class="mt-8 grid gap-4 sm:grid-cols-3">
+      <div class="border border-[var(--border)] bg-[var(--surface)] p-4">
+        <p class="text-xs font-bold uppercase tracking-wider text-[var(--accent)]">Paso 1</p>
+        <h2 class="font-editorial mt-1 text-lg font-semibold text-[var(--ink)]">Fuentes primarias</h2>
+        <p class="mt-1.5 text-sm leading-relaxed text-[var(--ink-soft)]">
+          Cruces de contratos SERCOP, resoluciones municipales, OCRia ligero y archivo histórico de Cuenca.
+        </p>
+      </div>
+      <div class="border border-[var(--border)] bg-[var(--surface)] p-4">
+        <p class="text-xs font-bold uppercase tracking-wider text-[var(--accent)]">Paso 2</p>
+        <h2 class="font-editorial mt-1 text-lg font-semibold text-[var(--ink)]">Hechos vs hipótesis</h2>
+        <p class="mt-1.5 text-sm leading-relaxed text-[var(--ink-soft)]">
+          Separación estricta entre datos verificables, preguntas abiertas y redacción de datos personales (LOPDP).
+        </p>
+      </div>
+      <div class="border border-[var(--border)] bg-[var(--surface)] p-4">
+        <p class="text-xs font-bold uppercase tracking-wider text-[var(--accent)]">Paso 3</p>
+        <h2 class="font-editorial mt-1 text-lg font-semibold text-[var(--ink)]">Compuerta Nivel C</h2>
+        <p class="mt-1.5 text-sm leading-relaxed text-[var(--ink-soft)]">
+          Ningún expediente se publica sin aprobación humana explícita y trazable antes de salir a portada.
+        </p>
+      </div>
+    </div>
+
+    <div class="mt-10">
+      <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-[var(--border)] pb-2">
+        <h2 class="font-editorial text-2xl font-semibold text-[var(--ink)]">
+          Expedientes publicados
+        </h2>
+        <span id="cf-inv-status" class="text-xs font-semibold text-[var(--muted)]">
+          Consultando archivo en vivo…
+        </span>
+      </div>
+
+      <div id="cf-inv-list" class="mt-4 space-y-4">
+        <p class="text-sm text-[var(--ink-soft)]">
+          Cargando expedientes con aprobación humana Nivel C…
+        </p>
+      </div>
+    </div>
+
+    <div class="mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      <a href="/contratos/" class="block border border-[var(--border)] p-4 hover:border-[var(--accent)] transition-colors">
+        <p class="font-editorial text-lg font-semibold text-[var(--ink)]">¿En qué se gasta?</p>
+        <p class="mt-1 text-sm text-[var(--ink-soft)]">Mapa y registro SERCOP por parroquia y entidad.</p>
+      </a>
+      <a href="/promesas/" class="block border border-[var(--border)] p-4 hover:border-[var(--accent)] transition-colors">
+        <p class="font-editorial text-lg font-semibold text-[var(--ink)]">¿Cumplieron?</p>
+        <p class="mt-1 text-sm text-[var(--ink-soft)]">Seguimiento de obras y plazos comprometidos.</p>
+      </a>
+      <a href="/seguimiento/" class="block border border-[var(--border)] p-4 hover:border-[var(--accent)] transition-colors">
+        <p class="font-editorial text-lg font-semibold text-[var(--ink)]">Seguimiento</p>
+        <p class="mt-1 text-sm text-[var(--ink-soft)]">Cronologías abiertas de noticias clave de Cuenca.</p>
+      </a>
+      <a href="/denuncias/" class="block border border-[var(--border)] p-4 hover:border-[var(--accent)] transition-colors">
+        <p class="font-editorial text-lg font-semibold text-[var(--ink)]">Denuncias Cuenca</p>
+        <p class="mt-1 text-sm text-[var(--ink-soft)]">Envía reportes y documentación de tu sector.</p>
+      </a>
+      <a href="/estado/" class="block border border-[var(--border)] p-4 hover:border-[var(--accent)] transition-colors">
+        <p class="font-editorial text-lg font-semibold text-[var(--ink)]">Estado del sistema</p>
+        <p class="mt-1 text-sm text-[var(--ink-soft)]">Pulso operativo en vivo del núcleo de datos.</p>
+      </a>
+    </div>
+  </section>
+
+  <script>
+    (async function () {
+      const listEl = document.getElementById('cf-inv-list');
+      const statusEl = document.getElementById('cf-inv-status');
+      if (!listEl) return;
+
+      function clearEl(el) {
+        while (el.firstChild) el.removeChild(el.firstChild);
+      }
+
+      function renderEmpty(message) {
+        clearEl(listEl);
+        const box = document.createElement('div');
+        box.className = 'border border-[var(--border)] bg-[var(--surface)] p-5';
+        const p1 = document.createElement('p');
+        p1.className = 'font-semibold text-[var(--ink)]';
+        p1.textContent = message;
+        const p2 = document.createElement('p');
+        p2.className = 'mt-2 text-sm text-[var(--ink-soft)]';
+        p2.textContent = 'Consulta mientras tanto el ';
+        const a1 = document.createElement('a');
+        a1.href = '/contratos/';
+        a1.className = 'font-semibold text-[var(--accent)] hover:underline';
+        a1.textContent = 'Observatorio de Contratos';
+        const mid = document.createTextNode(' y el tablero de ');
+        const a2 = document.createElement('a');
+        a2.href = '/promesas/';
+        a2.className = 'font-semibold text-[var(--accent)] hover:underline';
+        a2.textContent = 'Promesas';
+        const end = document.createTextNode('.');
+        p2.appendChild(a1);
+        p2.appendChild(mid);
+        p2.appendChild(a2);
+        p2.appendChild(end);
+        box.appendChild(p1);
+        box.appendChild(p2);
+        listEl.appendChild(box);
+      }
+
+      try {
+        const res = await fetch('/api/control-center/?view=public-dossiers', {
+          headers: { Accept: 'application/json' },
+        });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        const items = Array.isArray(data && data.publishedDossiers)
+          ? data.publishedDossiers
+          : [];
+
+        if (statusEl) {
+          statusEl.textContent = items.length > 0
+            ? items.length + ' expediente(s) verificado(s)'
+            : 'Sin expedientes publicados aún';
+        }
+
+        if (items.length === 0) {
+          renderEmpty('Expedientes en verificación Nivel C.');
+          return;
+        }
+
+        clearEl(listEl);
+        for (const d of items) {
+          const card = document.createElement('article');
+          card.className = 'border border-[var(--border)] bg-[var(--surface)] p-5';
+
+          const h3 = document.createElement('h3');
+          h3.className = 'font-editorial text-xl font-semibold text-[var(--ink)]';
+          h3.textContent = d && d.title ? String(d.title) : 'Expediente verificado';
+
+          const summary = document.createElement('p');
+          summary.className = 'mt-2 text-sm leading-relaxed text-[var(--ink-soft)]';
+          summary.textContent = d && d.summary ? String(d.summary) : '';
+
+          const factsCount = Array.isArray(d && d.facts_json) ? d.facts_json.length : 0;
+          const approvedDate = d && d.human_approved_at
+            ? String(d.human_approved_at).slice(0, 10)
+            : d && d.updated_at
+              ? String(d.updated_at).slice(0, 10)
+              : 's/f';
+
+          const meta = document.createElement('p');
+          meta.className = 'mt-3 text-xs font-medium text-[var(--muted)]';
+          meta.textContent =
+            'Aprobado Nivel C: ' + approvedDate + ' · ' + factsCount + ' hecho(s) documental(es)';
+
+          card.appendChild(h3);
+          if (summary.textContent) card.appendChild(summary);
+          card.appendChild(meta);
+          listEl.appendChild(card);
+        }
+      } catch {
+        if (statusEl) statusEl.textContent = 'Archivo temporalmente no disponible';
+        renderEmpty('No se pudo consultar el archivo en vivo en este momento.');
+      }
+    })();
+  </script>
+</BaseLayout>

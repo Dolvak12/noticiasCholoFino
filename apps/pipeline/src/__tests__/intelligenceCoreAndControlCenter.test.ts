@@ -36,7 +36,7 @@ function mockRes() {
   return { res, get: () => ({ statusCode, headers, body }) };
 }
 
-function resolveHandler(): (req: { method?: string; headers: Record<string, string | string[] | undefined> }, res: ReturnType<typeof mockRes>['res']) => Promise<unknown> {
+function resolveHandler(): (req: { method?: string; url?: string; query?: Record<string, string | string[] | undefined>; headers: Record<string, string | string[] | undefined> }, res: ReturnType<typeof mockRes>['res']) => Promise<unknown> {
   const raw = controlCenterMod as unknown as {
     default?: ((req: unknown, res: unknown) => Promise<unknown>) | { default?: (req: unknown, res: unknown) => Promise<unknown> };
   };
@@ -348,5 +348,81 @@ describe('Cholofino 2027 · Núcleo compartido Supabase + Control Center en vivo
     assert.equal(src.includes('innerHTML'), false);
     assert.ok(src.includes('/api/control-center/'));
     assert.ok(src.includes('textContent'));
+  });
+
+  it('api/control-center.ts?view=public-dossiers devuelve solo expedientes publicados con aprobación humana', async () => {
+    const origFetch = globalThis.fetch;
+    const prevUrl = process.env.SUPABASE_URL;
+    const prevKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+    const dossierUrls: string[] = [];
+
+    try {
+      process.env.SUPABASE_URL = 'https://example.supabase.co';
+      process.env.SUPABASE_SERVICE_ROLE_KEY = 'sr_test_secret_pub';
+
+      globalThis.fetch = (async (input: string | URL | Request, init?: RequestInit) => {
+        const url = String(input);
+        if (init?.method === 'HEAD') {
+          return new Response('', { status: 200, headers: { 'content-range': '0-0/3' } });
+        }
+        if (url.includes('investigation_dossiers')) {
+          dossierUrls.push(url);
+          return new Response(
+            JSON.stringify([
+              {
+                id: 'aaaa-bbbb',
+                slug: 'caso-agua',
+                title: 'Revisión de red de agua',
+                summary: 'Resumen aprobado.',
+                facts_json: [{ statement: 'Hecho 1' }],
+                timeline_json: [],
+                human_approved_at: '2027-01-01T12:00:00Z',
+                updated_at: '2027-01-01T12:00:00Z',
+              },
+            ]),
+            { status: 200, headers: { 'Content-Type': 'application/json' } }
+          );
+        }
+        return new Response('[]', { status: 200 });
+      }) as typeof fetch;
+
+      const mNormal = mockRes();
+      await controlCenterHandler({ method: 'GET', headers: {} }, mNormal.res);
+      const normalBody = mNormal.get().body as Record<string, unknown>;
+      assert.equal('publishedDossiers' in normalBody, false);
+      assert.equal(dossierUrls.length, 0);
+
+      const mPub = mockRes();
+      await controlCenterHandler(
+        {
+          method: 'GET',
+          url: '/api/control-center/?view=public-dossiers',
+          headers: {},
+        },
+        mPub.res
+      );
+      const body = mPub.get().body as Record<string, unknown>;
+      assert.equal(mPub.get().statusCode, 200);
+      assert.equal((body.publishedDossiers as unknown[]).length, 1);
+      assert.equal(dossierUrls.length, 1);
+      assert.ok(dossierUrls[0]!.includes('status=eq.published'));
+      assert.ok(dossierUrls[0]!.includes('human_approved=eq.true'));
+      assert.equal(JSON.stringify(body).includes('sr_test_secret_pub'), false);
+
+      const invSrc = readFileSync(
+        resolve(REPO_ROOT, 'apps/web/src/pages/investigaciones/index.astro'),
+        'utf-8'
+      );
+      assert.equal(invSrc.includes('define:vars'), false);
+      assert.equal(invSrc.includes('innerHTML'), false);
+      assert.ok(invSrc.includes('/api/control-center/?view=public-dossiers'));
+      assert.ok(invSrc.includes('textContent'));
+    } finally {
+      globalThis.fetch = origFetch;
+      if (prevUrl === undefined) delete process.env.SUPABASE_URL;
+      else process.env.SUPABASE_URL = prevUrl;
+      if (prevKey === undefined) delete process.env.SUPABASE_SERVICE_ROLE_KEY;
+      else process.env.SUPABASE_SERVICE_ROLE_KEY = prevKey;
+    }
   });
 });

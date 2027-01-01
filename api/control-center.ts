@@ -20,6 +20,8 @@ function isAuthorizedBearerSecret(
 
 interface ApiRequest {
   method?: string;
+  url?: string;
+  query?: Record<string, string | string[] | undefined>;
   headers: Record<string, string | string[] | undefined>;
 }
 
@@ -121,6 +123,11 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
   const hasSupabase = Boolean(supabaseUrl && serviceKey);
   const checkedAt = new Date().toISOString();
 
+  const wantPublicDossiers =
+    req.query?.view === 'public-dossiers' ||
+    (Array.isArray(req.query?.view) && req.query.view.includes('public-dossiers')) ||
+    String(req.url || '').includes('view=public-dossiers');
+
   if (!hasSupabase) {
     return res.status(200).json({
       ok: true,
@@ -135,6 +142,7 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
         investigationDossiers: null,
         reelPerformanceHistory: null,
       },
+      ...(wantPublicDossiers ? { publishedDossiers: [] } : {}),
       ...(isAuthorized
         ? {
             envReady: {
@@ -196,6 +204,16 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
       reelPerformanceHistory: reelHistory.count,
     },
   };
+
+  if (wantPublicDossiers) {
+    body.publishedDossiers = schema005Ready
+      ? await fetchRecentRows<Record<string, unknown>>(
+          supabaseUrl,
+          serviceKey,
+          '/rest/v1/investigation_dossiers?select=id,slug,title,summary,facts_json,timeline_json,human_approved_at,updated_at&status=eq.published&human_approved=eq.true&order=updated_at.desc&limit=20'
+        )
+      : [];
+  }
 
   if (isAuthorized) {
     const [recentTelemetry, recentReels] = schema005Ready

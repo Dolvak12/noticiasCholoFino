@@ -600,4 +600,225 @@ describe('PR #237 — Aprobación 1-toque Nivel C en Telegram y puenteo hacia re
     assert.equal(serialized.includes(HOOK_SECRET), false);
     assert.equal(serialized.includes('tg_bot_pr237'), false);
   });
+
+  it('/investigar crea expediente Nivel C con botones 1-toque para admin y hace 0 llamadas Supabase para no-admin', async () => {
+    setBaseEnv();
+    const supabaseCalls: Array<{ url: string; method: string; body?: Record<string, unknown> }> = [];
+    const tgPayloads: Array<Record<string, unknown>> = [];
+
+    globalThis.fetch = (async (url: string | URL | Request, init?: RequestInit) => {
+      const s = String(url);
+      if (s.includes('example.supabase.co')) {
+        const method = init?.method || 'GET';
+        supabaseCalls.push({
+          url: s,
+          method,
+          body: init?.body ? (JSON.parse(String(init.body)) as Record<string, unknown>) : undefined,
+        });
+        if (method === 'POST' && s.includes('/investigation_dossiers')) {
+          return new Response(JSON.stringify([{ id: DOSSIER_UUID }]), {
+            status: 201,
+            headers: { 'Content-Type': 'application/json' },
+          });
+        }
+        if (s.includes('/public_contracts_history')) {
+          return new Response(
+            JSON.stringify([
+              {
+                codigo: 'SIE-ETAPA-2026-100',
+                entidad: 'ETAPA EP',
+                objeto: 'Agua potable Sayausí',
+                adjudicado: 120000,
+                fecha_adjudicacion: '2026-11-10',
+              },
+            ]),
+            { status: 200, headers: { 'Content-Type': 'application/json' } }
+          );
+        }
+        return new Response('[]', { status: 200, headers: { 'Content-Type': 'application/json' } });
+      }
+      if (s.includes('/sendMessage')) {
+        tgPayloads.push(JSON.parse(String(init?.body ?? '{}')) as Record<string, unknown>);
+        return new Response(JSON.stringify({ ok: true }), { status: 200 });
+      }
+      return new Response('[]', { status: 200 });
+    }) as typeof fetch;
+
+    // 1. No-admin -> 0 llamadas a Supabase
+    await tgHandler(
+      {
+        method: 'POST',
+        headers: { 'x-telegram-bot-api-secret-token': HOOK_SECRET },
+        body: {
+          message: {
+            chat: { id: 999111222, type: 'private' },
+            from: { id: 999111222 },
+            text: '/investigar etapa sayausi',
+          },
+        },
+      },
+      createMockResponse().res
+    );
+    assert.equal(supabaseCalls.length, 0);
+
+    // 2. Admin -> consulta contratos y crea expediente Nivel C con inline keyboard
+    tgPayloads.length = 0;
+    await tgHandler(
+      {
+        method: 'POST',
+        headers: { 'x-telegram-bot-api-secret-token': HOOK_SECRET },
+        body: {
+          message: {
+            chat: { id: Number(ADMIN_CHAT), type: 'private' },
+            from: { id: Number(ADMIN_CHAT) },
+            text: '/investigar etapa sayausi',
+          },
+        },
+      },
+      createMockResponse().res
+    );
+
+    const postCall = supabaseCalls.find(
+      (c) => c.method === 'POST' && c.url.includes('/investigation_dossiers')
+    );
+    assert.ok(postCall);
+    assert.equal(postCall.body!.autonomy_level, 'C');
+    assert.equal(postCall.body!.status, 'review_required');
+    assert.equal(postCall.body!.human_approved, false);
+
+    assert.equal(tgPayloads.length, 1);
+    const markup = (
+      tgPayloads[0] as {
+        reply_markup?: { inline_keyboard: Array<Array<{ callback_data: string }>> };
+      }
+    ).reply_markup;
+    assert.ok(markup);
+    assert.equal(markup.inline_keyboard[0]![0]!.callback_data, `approve_dossier:${DOSSIER_UUID}`);
+    assert.equal(markup.inline_keyboard[0]![1]!.callback_data, `archive_dossier:${DOSSIER_UUID}`);
+  });
+
+  it('/contratos sanea metacaracteres PostgREST para admin y bloquea no-admin', async () => {
+    setBaseEnv();
+    const calledUrls: string[] = [];
+    const replies: string[] = [];
+
+    globalThis.fetch = (async (url: string | URL | Request, init?: RequestInit) => {
+      const s = String(url);
+      if (s.includes('example.supabase.co')) {
+        calledUrls.push(s);
+        return new Response(
+          JSON.stringify([
+            {
+              codigo: 'LICO-ETAPA-1',
+              entidad: 'ETAPA EP',
+              objeto: 'Planta de tratamiento',
+              adjudicado: 550000,
+              fecha_adjudicacion: '2026-09-01',
+            },
+          ]),
+          { status: 200, headers: { 'Content-Type': 'application/json' } }
+        );
+      }
+      if (s.includes('/sendMessage')) {
+        const b = JSON.parse(String(init?.body ?? '{}')) as { text?: string };
+        replies.push(String(b.text || ''));
+      }
+      return new Response(JSON.stringify({ ok: true }), { status: 200 });
+    }) as typeof fetch;
+
+    await tgHandler(
+      {
+        method: 'POST',
+        headers: { 'x-telegram-bot-api-secret-token': HOOK_SECRET },
+        body: {
+          message: {
+            chat: { id: 123456, type: 'private' },
+            from: { id: 123456 },
+            text: '/contratos etapa,foo(bar)',
+          },
+        },
+      },
+      createMockResponse().res
+    );
+    assert.equal(calledUrls.length, 0);
+
+    await tgHandler(
+      {
+        method: 'POST',
+        headers: { 'x-telegram-bot-api-secret-token': HOOK_SECRET },
+        body: {
+          message: {
+            chat: { id: Number(ADMIN_CHAT), type: 'private' },
+            from: { id: Number(ADMIN_CHAT) },
+            text: '/contratos etapa,foo(bar)*',
+          },
+        },
+      },
+      createMockResponse().res
+    );
+    assert.equal(calledUrls.length, 1);
+    assert.equal(calledUrls[0]!.includes('etapa,foo(bar)'), false);
+    assert.equal(decodeURIComponent(calledUrls[0]!).includes('etapa foo bar'), true);
+    assert.ok(replies.some((r) => r.includes('ETAPA EP') && r.includes('550,000')));
+  });
+
+  it('/estado devuelve conteos en vivo y stack de 7 roles solo para admin', async () => {
+    setBaseEnv();
+    let supabaseHits = 0;
+    const replies: string[] = [];
+
+    globalThis.fetch = (async (url: string | URL | Request, init?: RequestInit) => {
+      const s = String(url);
+      if (s.includes('example.supabase.co')) {
+        supabaseHits += 1;
+        if (init?.method === 'HEAD') {
+          return new Response('', { status: 200, headers: { 'content-range': '0-0/12' } });
+        }
+        return new Response(
+          JSON.stringify([
+            { service: 'pulse', stage: 'sync', status: 'ok', duration_ms: 420, created_at: '2027-01-01T18:00:00Z' },
+          ]),
+          { status: 200, headers: { 'Content-Type': 'application/json' } }
+        );
+      }
+      if (s.includes('/sendMessage')) {
+        const b = JSON.parse(String(init?.body ?? '{}')) as { text?: string };
+        replies.push(String(b.text || ''));
+      }
+      return new Response(JSON.stringify({ ok: true }), { status: 200 });
+    }) as typeof fetch;
+
+    await tgHandler(
+      {
+        method: 'POST',
+        headers: { 'x-telegram-bot-api-secret-token': HOOK_SECRET },
+        body: {
+          message: {
+            chat: { id: 222333, type: 'private' },
+            from: { id: 222333 },
+            text: '/estado',
+          },
+        },
+      },
+      createMockResponse().res
+    );
+    assert.equal(supabaseHits, 0);
+
+    await tgHandler(
+      {
+        method: 'POST',
+        headers: { 'x-telegram-bot-api-secret-token': HOOK_SECRET },
+        body: {
+          message: {
+            chat: { id: Number(ADMIN_CHAT), type: 'private' },
+            from: { id: Number(ADMIN_CHAT) },
+            text: '/estado',
+          },
+        },
+      },
+      createMockResponse().res
+    );
+    assert.ok(supabaseHits >= 5);
+    assert.ok(replies.some((r) => r.includes('Entidades cívicas: 12') && r.includes('Redacción 7 roles')));
+  });
 });
