@@ -2,7 +2,7 @@ import { normalizarVuelco } from '../editorial/vuelcos.js';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { Readability } from '@mozilla/readability';
-import { parseHTML } from 'linkedom';
+import { safeParseHtml } from '../security/safeHtmlParser.js';
 import {
   CUENCA_STRONG_TERMS,
   OTHER_CITY_HYPERLOCAL_REGEX,
@@ -534,14 +534,16 @@ export function extractArticleTextAndImage(
 
   let readabilityText = '';
   try {
-    const { document } = parseHTML(html);
-    Object.defineProperty(document, 'documentURI', { value: baseUrl, configurable: true });
-    const parsed = new Readability(document as unknown as Document).parse();
-    if (parsed?.textContent) {
-      readabilityText = parsed.textContent
-        .replace(/\r?\n\s*\r?\n+/g, '\n\n')
-        .replace(/[ \t]+/g, ' ')
-        .trim();
+    const dom = safeParseHtml(html);
+    if (dom.ok) {
+      Object.defineProperty(dom.document, 'documentURI', { value: baseUrl, configurable: true });
+      const parsed = new Readability(dom.document as unknown as Document).parse();
+      if (parsed?.textContent) {
+        readabilityText = parsed.textContent
+          .replace(/\r?\n\s*\r?\n+/g, '\n\n')
+          .replace(/[ \t]+/g, ' ')
+          .trim();
+      }
     }
   } catch {
     readabilityText = '';

@@ -16,6 +16,7 @@ import {
   parseDocumentWithOcriaNano,
   type OcrExtractionResult,
 } from './ingest/ocrDocumentParser.js';
+import { extractDigitalPdfText } from './ingest/lightweightPdfExtractor.js';
 import { buildDossierFromDocumentDiff } from './editorial/patternDetector.js';
 import {
   recordDocumentRegistryEntry,
@@ -36,7 +37,7 @@ function isPlainTextDocument(filePath: string): boolean {
   return ext === '.txt' || ext === '.md';
 }
 
-async function loadDocumentResult(params: {
+export async function loadOfficialDocumentForAnalysis(params: {
   filePath: string;
   institution?: string;
   sourceUrl?: string;
@@ -74,12 +75,43 @@ async function loadDocumentResult(params: {
     };
   }
 
-  return parseDocumentWithOcriaNano({
+  const ocrResult = await parseDocumentWithOcriaNano({
     filePath: params.filePath,
     ...(params.institution ? { institution: params.institution } : {}),
     ...(params.sourceUrl ? { sourceUrl: params.sourceUrl } : {}),
     ...(params.documentDate ? { documentDate: params.documentDate } : {}),
   });
+
+  if (
+    ocrResult.status === 'runtime_unavailable' &&
+    extname(params.filePath).toLowerCase() === '.pdf'
+  ) {
+    const pdf = extractDigitalPdfText(params.filePath);
+    if (pdf.status === 'ok') {
+      return {
+        engine: 'lightweight-pdf-zlib',
+        modelId: 'llamaindex/OCRia-nano',
+        status: 'ok',
+        sha256: ocrResult.sha256,
+        isDuplicate: ocrResult.isDuplicate,
+        markdownText: pdf.text,
+        confidenceEstimate: estimateOcrTextConfidence(pdf.text),
+        requiresHumanReview: true,
+        warnings: [
+          ...ocrResult.warnings,
+          ...pdf.warnings,
+          'Fallback ligero activado: texto extraído de capa digital PDF sin ONNX.',
+        ],
+        metadata: ocrResult.metadata,
+      };
+    }
+    return {
+      ...ocrResult,
+      warnings: [...ocrResult.warnings, ...pdf.warnings],
+    };
+  }
+
+  return ocrResult;
 }
 
 export function analyzeOfficialDocumentText(
@@ -126,7 +158,7 @@ async function main() {
   const documentDate = readArg(argv, '--date=');
   const compareWithPath = readArg(argv, '--compare-with=');
 
-  const result = await loadDocumentResult({
+  const result = await loadOfficialDocumentForAnalysis({
     filePath,
     ...(institution ? { institution } : {}),
     ...(sourceUrl ? { sourceUrl } : {}),
@@ -168,7 +200,7 @@ async function main() {
   let dossierPersisted = false;
 
   if (compareWithPath && result.status === 'ok' && result.sha256 && intel) {
-    const previousResult = await loadDocumentResult({
+    const previousResult = await loadOfficialDocumentForAnalysis({
       filePath: compareWithPath,
       ...(institution ? { institution } : {}),
     });
