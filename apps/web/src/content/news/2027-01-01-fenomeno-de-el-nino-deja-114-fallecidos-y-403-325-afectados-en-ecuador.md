@@ -37,7 +37,10 @@ additionalSources:
   - name: Extra
     url: https://www.extra.ec/noticia/ecuador/nino-ecuador-114-fallecidos-403-000-personas-afectadas-cierre-2026-172467.html
 imageCredit: "Placa de alerta ciudadana Cholofino · Fuente: Diario El Comercio / Noticias SIN / Extra"
+facebookVideoUrl: https://www.facebook.com/reel/1904252007587197/
 nativeVideoUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/videos/2027-01-01-fenomeno-de-el-nino-deja-114-fallecidos-y-403-325-afectados-en-ecuador.mp4
+videoPublished: true
+fbPostId: "1904252007587197"
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2027-01-01-fenomeno-de-el-nino-deja-114-fallecidos-y-403-325-afectados-en-ecuador.mp3
 tags:
   - clima
