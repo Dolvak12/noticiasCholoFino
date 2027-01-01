@@ -295,7 +295,7 @@ while true; do
     MAX_DAILY_ARTICLES="${MAX_DAILY_ARTICLES:-14}" ENABLE_HOURLY_PACING="true" DEFER_SEO_PING=true DEFER_SOCIAL_PUBLISH=true con_limite 60m npm run pipeline:run -- --limit="${WEB_NIGHT_LIMIT:-1}" || echo "WARN: pipeline:run nocturno devolvio error"
     con_limite 5m npm run validate || echo "WARN: validate nocturno devolvio error"
     mkdir -p apps/web/public/audio/news
-    for p in apps/web/src/content/news apps/web/public/images/news apps/web/public/audio data/published-index.json data/used-images.json data/outbox.json data/editorial-queue.json data/people-bank.json; do
+    for p in apps/web/src/content/news apps/web/public/images/news apps/web/public/audio data/published-index.json data/used-images.json data/outbox.json data/video-brand-memory.json data/editorial-queue.json data/people-bank.json; do
       [ -e "$p" ] && git add -- "$p" || true
     done
     if ! git diff --staged --quiet; then
@@ -358,7 +358,7 @@ while true; do
 
   CYCLE_PUBLISHED=0
   mkdir -p apps/web/public/audio/news
-  for p in apps/web/src/content/news apps/web/public/images/news apps/web/public/audio data/published-index.json data/used-images.json data/pulse-state.json data/digest-state.json data/outbox.json data/editorial-queue.json data/people-bank.json; do
+  for p in apps/web/src/content/news apps/web/public/images/news apps/web/public/audio data/published-index.json data/used-images.json data/pulse-state.json data/digest-state.json data/outbox.json data/video-brand-memory.json data/editorial-queue.json data/people-bank.json; do
     [ -e "$p" ] && git add -- "$p" || true
   done
   if ! git diff --staged --quiet; then
@@ -417,14 +417,15 @@ while true; do
     echo "Recolectando métricas de retención Reels en Meta ($TODAY)..."
     con_limite 10m npm run pipeline:video-insights && LAST_INSIGHTS_DATE="$TODAY" || echo "WARN: video-insights fallo"
     [ -e data/video-insights.json ] && git add data/video-insights.json && DAILY_STATE_CHANGED=1 || true
+    [ -e data/video-brand-memory.json ] && git add data/video-brand-memory.json && DAILY_STATE_CHANGED=1 || true
   fi
 
   if [ "$DAILY_STATE_CHANGED" -eq 1 ] && ! git diff --staged --quiet; then
-    if git diff --staged --name-only | grep -q '^data/pulse-state\.json$' && ! git diff --staged --name-only | grep -qE '^data/(digest-state|video-insights)\.json$'; then
+    if git diff --staged --name-only | grep -q '^data/pulse-state\.json$' && ! git diff --staged --name-only | grep -qE '^data/(digest-state|video-insights|video-brand-memory)\.json$'; then
       DAILY_COMMIT_MSG="chore(worker-l1): registrar pulso ciudadano [skip ci]"
-    elif git diff --staged --name-only | grep -q '^data/digest-state\.json$' && ! git diff --staged --name-only | grep -qE '^data/(pulse-state|video-insights)\.json$'; then
+    elif git diff --staged --name-only | grep -q '^data/digest-state\.json$' && ! git diff --staged --name-only | grep -qE '^data/(pulse-state|video-insights|video-brand-memory)\.json$'; then
       DAILY_COMMIT_MSG="chore(worker-l1): registrar resumen diario [skip ci]"
-    elif git diff --staged --name-only | grep -q '^data/video-insights\.json$' && ! git diff --staged --name-only | grep -qE '^data/(pulse-state|digest-state)\.json$'; then
+    elif git diff --staged --name-only | grep -qE '^data/(video-insights|video-brand-memory)\.json$' && ! git diff --staged --name-only | grep -qE '^data/(pulse-state|digest-state)\.json$'; then
       DAILY_COMMIT_MSG="chore(worker-l1): actualizar metricas de retencion Reels [skip ci]"
     else
       DAILY_COMMIT_MSG="chore(worker-l1): registrar estado diario (pulso/digest/insights) [skip ci]"

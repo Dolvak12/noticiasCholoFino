@@ -1,4 +1,4 @@
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { findOutboxDuplicateEvent } from './outboxPolicy.js';
 
@@ -50,6 +50,8 @@ function getOutboxPath(repoRoot: string): string {
   return resolve(repoRoot, 'data/outbox.json');
 }
 
+export const OUTBOX_MAX_ITEMS = 150;
+
 export function loadOutbox(repoRoot: string): OutboxReceipt[] {
   const path = getOutboxPath(repoRoot);
   if (!existsSync(path)) return [];
@@ -57,6 +59,14 @@ export function loadOutbox(repoRoot: string): OutboxReceipt[] {
     const parsed = JSON.parse(readFileSync(path, 'utf-8'));
     return Array.isArray(parsed) ? (parsed as OutboxReceipt[]) : [];
   } catch (err) {
+    try {
+      const backupStamp = new Date().toISOString().replace(/[:.]/g, '-');
+      const backupPath = resolve(dirname(path), `outbox.corrupt.${backupStamp}.json`);
+      copyFileSync(path, backupPath);
+      console.warn(`[Outbox] Respaldo de outbox corrupto guardado en ${backupPath}`);
+    } catch {
+      // Best-effort backup; never crash loader
+    }
     console.warn(`[Outbox] outbox.json ilegible (${(err as Error).message}); iniciando vacío.`);
     return [];
   }
@@ -65,8 +75,10 @@ export function loadOutbox(repoRoot: string): OutboxReceipt[] {
 export function saveOutbox(repoRoot: string, items: OutboxReceipt[]): void {
   const path = getOutboxPath(repoRoot);
   mkdirSync(dirname(path), { recursive: true });
-  const trimmed = items.slice(-60);
-  writeFileSync(path, JSON.stringify(trimmed, null, 2) + '\n', 'utf-8');
+  const trimmed = items.slice(-OUTBOX_MAX_ITEMS);
+  const tmpPath = `${path}.tmp.${process.pid}.${Date.now()}`;
+  writeFileSync(tmpPath, JSON.stringify(trimmed, null, 2) + '\n', 'utf-8');
+  renameSync(tmpPath, path);
 }
 
 export function enqueueOutboxItem(

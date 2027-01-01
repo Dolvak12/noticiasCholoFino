@@ -13,6 +13,24 @@ import {
   hasConflictingLocationAnchor,
 } from '../store/stateStore.js';
 import { uploadVideoToGitHubRelease } from './videoCloudUpload.js';
+import { metaAuthHeaders, resolveFbGraphVersion } from './metaGraph.js';
+
+export class ReelPublishError extends Error {
+  stage: 'start' | 'upload' | 'finish';
+  httpStatus?: number;
+  videoId?: string;
+
+  constructor(
+    message: string,
+    details: { stage: 'start' | 'upload' | 'finish'; httpStatus?: number; videoId?: string }
+  ) {
+    super(message);
+    this.name = 'ReelPublishError';
+    this.stage = details.stage;
+    this.httpStatus = details.httpStatus;
+    this.videoId = details.videoId;
+  }
+}
 
 /**
  * Shared circuit breaker for Meta Graph API endpoints to prevent hammering Facebook during outages.
@@ -356,8 +374,8 @@ async function resolveVideoPostTargetId(
   try {
     const metaRes = await metaGraphFetch(
       'resolve_video_post_id',
-      `https://graph.facebook.com/${graphVersion}/${encodeURIComponent(videoId)}?fields=post_id&access_token=${encodeURIComponent(pageToken)}`,
-      {},
+      `https://graph.facebook.com/${graphVersion}/${encodeURIComponent(videoId)}?fields=post_id`,
+      { headers: metaAuthHeaders(pageToken) },
       8000,
       2
     );
@@ -383,7 +401,7 @@ export async function postFacebookCommentWithRetry(
 }> {
   const pageId = process.env.FB_PAGE_ID?.trim();
   const pageToken = process.env.FB_PAGE_TOKEN?.trim();
-  const graphVersion = process.env.FB_GRAPH_VERSION?.trim() || 'v22.0';
+  const graphVersion = resolveFbGraphVersion();
   if (!pageToken || !targetId) {
     return { ok: false, lastError: 'missing-fb-page-token-or-target' };
   }
@@ -490,7 +508,7 @@ export async function publishToFacebookPage(
 ): Promise<FacebookPublishResult> {
   const pageId = process.env.FB_PAGE_ID?.trim();
   const pageToken = process.env.FB_PAGE_TOKEN?.trim();
-  const graphVersion = process.env.FB_GRAPH_VERSION?.trim() || 'v22.0';
+  const graphVersion = resolveFbGraphVersion();
 
   const hashtagLine = buildSmartHashtags(input.tags, input.category, input.zone, input.caption);
 
@@ -533,7 +551,7 @@ export async function publishToFacebookPage(
     `https://graph.facebook.com/${graphVersion}/${encodeURIComponent(pageId)}/photos`,
     { method: 'POST', body: form },
     20_000,
-    3
+    1
   );
 
   if (!photoRes.ok) {
@@ -579,14 +597,14 @@ export async function hasRecentFacebookPost(
 ): Promise<{ recent: boolean; minutesAgo?: number }> {
   const pageId = process.env.FB_PAGE_ID?.trim();
   const pageToken = process.env.FB_PAGE_TOKEN?.trim();
-  const graphVersion = process.env.FB_GRAPH_VERSION?.trim() || 'v22.0';
+  const graphVersion = resolveFbGraphVersion();
   if (!pageId || !pageToken) return { recent: false };
 
   try {
     const res = await metaGraphFetch(
       'check_recent_post',
-      `https://graph.facebook.com/${graphVersion}/${encodeURIComponent(pageId)}/posts?limit=1&fields=created_time&access_token=${encodeURIComponent(pageToken)}`,
-      {},
+      `https://graph.facebook.com/${graphVersion}/${encodeURIComponent(pageId)}/posts?limit=1&fields=created_time`,
+      { headers: metaAuthHeaders(pageToken) },
       5000,
       2
     );
@@ -703,14 +721,14 @@ export async function findDuplicateInRecentFacebookPosts(
 ): Promise<{ duplicate: boolean; matchedPostId?: string; reason?: string }> {
   const pageId = process.env.FB_PAGE_ID?.trim();
   const pageToken = process.env.FB_PAGE_TOKEN?.trim();
-  const graphVersion = process.env.FB_GRAPH_VERSION?.trim() || 'v22.0';
+  const graphVersion = resolveFbGraphVersion();
   if (!pageId || !pageToken) return { duplicate: false };
 
   try {
     const res = await metaGraphFetch(
       'check_recent_posts_dedup',
-      `https://graph.facebook.com/${graphVersion}/${encodeURIComponent(pageId)}/posts?limit=${Math.max(1, Math.min(25, lookbackLimit))}&fields=id,created_time,message&access_token=${encodeURIComponent(pageToken)}`,
-      {},
+      `https://graph.facebook.com/${graphVersion}/${encodeURIComponent(pageId)}/posts?limit=${Math.max(1, Math.min(25, lookbackLimit))}&fields=id,created_time,message`,
+      { headers: metaAuthHeaders(pageToken) },
       6000,
       2
     );
@@ -730,7 +748,7 @@ export async function publishCarouselToFacebookPage(
 ): Promise<FacebookPublishResult> {
   const pageId = process.env.FB_PAGE_ID?.trim();
   const pageToken = process.env.FB_PAGE_TOKEN?.trim();
-  const graphVersion = process.env.FB_GRAPH_VERSION?.trim() || 'v22.0';
+  const graphVersion = resolveFbGraphVersion();
 
   const hashtagLine = buildSmartHashtags(input.tags, input.category, input.zone, input.caption);
   const fullCaption = composeSocialCaption(
@@ -822,7 +840,7 @@ export async function publishCarouselToFacebookPage(
     `https://graph.facebook.com/${graphVersion}/${encodeURIComponent(pageId)}/feed`,
     { method: 'POST', body: feedForm },
     20_000,
-    3
+    1
   );
   if (!feedRes.ok) {
     throw new Error(`Meta Graph API /feed carrusel HTTP ${feedRes.status}: ${await feedRes.text()}`);
@@ -883,42 +901,65 @@ async function publishNativeFacebookReel(
   startForm.set('upload_phase', 'start');
   startForm.set('access_token', pageToken);
 
-  const startRes = await metaGraphFetch(
-    'reel_start',
-    `https://graph.facebook.com/${graphVersion}/${encodeURIComponent(pageId)}/video_reels`,
-    { method: 'POST', body: startForm },
-    15_000,
-    3,
-    reelTraceId
-  );
+  let startRes: Response;
+  try {
+    startRes = await metaGraphFetch(
+      'reel_start',
+      `https://graph.facebook.com/${graphVersion}/${encodeURIComponent(pageId)}/video_reels`,
+      { method: 'POST', body: startForm },
+      15_000,
+      3,
+      reelTraceId
+    );
+  } catch (err) {
+    throw new ReelPublishError(`Meta /video_reels start error: ${(err as Error).message}`, {
+      stage: 'start',
+    });
+  }
   if (!startRes.ok) {
-    throw new Error(`Meta /video_reels start HTTP ${startRes.status}: ${await startRes.text()}`);
+    throw new ReelPublishError(
+      `Meta /video_reels start HTTP ${startRes.status}: ${await startRes.text().catch(() => '')}`,
+      { stage: 'start', httpStatus: startRes.status }
+    );
   }
 
   const startJson = (await startRes.json()) as { video_id?: string; upload_url?: string };
   if (!startJson.video_id || !startJson.upload_url) {
-    throw new Error('Meta /video_reels start no devolvió video_id ni upload_url');
+    throw new ReelPublishError('Meta /video_reels start no devolvió video_id ni upload_url', {
+      stage: 'start',
+    });
   }
 
-  const uploadRes = await metaGraphFetch(
-    'reel_upload',
-    startJson.upload_url,
-    {
-      method: 'POST',
-      headers: {
-        Authorization: `OAuth ${pageToken}`,
-        offset: '0',
-        file_size: String(videoBytes.length),
-        'Content-Type': 'application/octet-stream',
+  let uploadRes: Response;
+  try {
+    uploadRes = await metaGraphFetch(
+      'reel_upload',
+      startJson.upload_url,
+      {
+        method: 'POST',
+        headers: {
+          Authorization: `OAuth ${pageToken}`,
+          offset: '0',
+          file_size: String(videoBytes.length),
+          'Content-Type': 'application/octet-stream',
+        },
+        body: new Uint8Array(videoBytes),
       },
-      body: new Uint8Array(videoBytes),
-    },
-    45_000,
-    2,
-    reelTraceId
-  );
+      45_000,
+      2,
+      reelTraceId
+    );
+  } catch (err) {
+    throw new ReelPublishError(`Meta /video_reels upload error: ${(err as Error).message}`, {
+      stage: 'upload',
+      videoId: startJson.video_id,
+    });
+  }
   if (!uploadRes.ok) {
-    throw new Error(`Meta /video_reels upload HTTP ${uploadRes.status}: ${await uploadRes.text()}`);
+    throw new ReelPublishError(
+      `Meta /video_reels upload HTTP ${uploadRes.status}: ${await uploadRes.text().catch(() => '')}`,
+      { stage: 'upload', httpStatus: uploadRes.status, videoId: startJson.video_id }
+    );
   }
 
   const finishForm = new URLSearchParams();
@@ -928,16 +969,27 @@ async function publishNativeFacebookReel(
   finishForm.set('description', fullDescription);
   finishForm.set('access_token', pageToken);
 
-  const finishRes = await metaGraphFetch(
-    'reel_finish',
-    `https://graph.facebook.com/${graphVersion}/${encodeURIComponent(pageId)}/video_reels`,
-    { method: 'POST', body: finishForm },
-    20_000,
-    3,
-    reelTraceId
-  );
+  let finishRes: Response;
+  try {
+    finishRes = await metaGraphFetch(
+      'reel_finish',
+      `https://graph.facebook.com/${graphVersion}/${encodeURIComponent(pageId)}/video_reels`,
+      { method: 'POST', body: finishForm },
+      20_000,
+      1,
+      reelTraceId
+    );
+  } catch (err) {
+    throw new ReelPublishError(`Meta /video_reels finish error: ${(err as Error).message}`, {
+      stage: 'finish',
+      videoId: startJson.video_id,
+    });
+  }
   if (!finishRes.ok) {
-    throw new Error(`Meta /video_reels finish HTTP ${finishRes.status}: ${await finishRes.text()}`);
+    throw new ReelPublishError(
+      `Meta /video_reels finish HTTP ${finishRes.status}: ${await finishRes.text().catch(() => '')}`,
+      { stage: 'finish', httpStatus: finishRes.status, videoId: startJson.video_id }
+    );
   }
 
   return {
@@ -957,7 +1009,7 @@ export async function publishVideoToFacebookPage(
   const pageId = process.env.FB_PAGE_ID?.trim();
   const pageToken = process.env.FB_PAGE_TOKEN?.trim();
   const zapierVideoWebhook = process.env.ZAPIER_VIDEO_WEBHOOK_URL?.trim();
-  const graphVersion = process.env.FB_GRAPH_VERSION?.trim() || 'v22.0';
+  const graphVersion = resolveFbGraphVersion();
 
   const hashtagLine = buildSmartHashtags(
     input.tags,
@@ -1010,6 +1062,18 @@ export async function publishVideoToFacebookPage(
         videoUrl = reelRes.videoUrl;
         console.log(`[Facebook Reel] Nivel 1A (/video_reels) publicado: ${videoUrl}`);
       } catch (reelErr) {
+        const isAmbiguousFinish =
+          reelErr instanceof ReelPublishError &&
+          reelErr.stage === 'finish' &&
+          !(reelErr.httpStatus !== undefined && reelErr.httpStatus >= 400 && reelErr.httpStatus < 500);
+        if (isAmbiguousFinish) {
+          const msg = `reel_finish_ambiguous_no_fallback: ${reelErr.message}`;
+          console.warn(
+            `[Facebook Reel] ${msg} (video_id=${reelErr.videoId ?? 'desconocido'}); NO se ejecuta fallback /videos para evitar duplicados.`
+          );
+          throw new Error(msg);
+        }
+
         console.warn(
           `[Facebook Reel] Nivel 1A (/video_reels) falló (${(reelErr as Error).message}); cayendo a Nivel 1B (/videos)...`
         );
@@ -1025,7 +1089,7 @@ export async function publishVideoToFacebookPage(
           `https://graph.facebook.com/${graphVersion}/${encodeURIComponent(pageId)}/videos`,
           { method: 'POST', body: form },
           45_000,
-          2
+          1
         );
 
         if (!res.ok) {
@@ -1121,7 +1185,7 @@ export async function publishPhotoStoryToFacebookPage(input: {
   const pageId = process.env.FB_PAGE_ID?.trim();
   const pageToken = process.env.FB_PAGE_TOKEN?.trim();
   const zapierStoryWebhook = process.env.ZAPIER_STORY_WEBHOOK_URL?.trim();
-  const graphVersion = process.env.FB_GRAPH_VERSION?.trim() || 'v22.0';
+  const graphVersion = resolveFbGraphVersion();
 
   if (input.dryRun) {
     return {
@@ -1168,7 +1232,7 @@ export async function publishPhotoStoryToFacebookPage(input: {
         `https://graph.facebook.com/${graphVersion}/${encodeURIComponent(pageId)}/photo_stories`,
         { method: 'POST', body: storyForm },
         20_000,
-        3
+        1
       );
       if (!storyRes.ok) {
         throw new Error(`Meta /photo_stories HTTP ${storyRes.status}: ${await storyRes.text()}`);

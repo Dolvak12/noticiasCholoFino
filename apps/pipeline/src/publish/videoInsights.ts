@@ -1,6 +1,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { loadOutbox, type OutboxReceipt } from './outbox.js';
+import { metaAuthHeaders, resolveFbGraphVersion } from './metaGraph.js';
 
 export type VideoInsightsPermissionStatus =
   | 'ok'
@@ -391,7 +392,7 @@ export async function fetchFacebookReelsInsights(options: {
 }): Promise<VideoInsightsReport> {
   const pageId = process.env.FB_PAGE_ID?.trim() || '';
   const pageToken = process.env.FB_PAGE_TOKEN?.trim() || '';
-  const graphVersion = process.env.FB_GRAPH_VERSION?.trim() || 'v22.0';
+  const graphVersion = resolveFbGraphVersion();
   const fetchFn = options.fetchFn || globalThis.fetch;
   const limit = Math.max(1, Math.min(40, options.limit ?? 20));
   const updatedAt = new Date().toISOString();
@@ -411,8 +412,8 @@ export async function fetchFacebookReelsInsights(options: {
   let listRes: Response;
   try {
     listRes = await fetchFn(
-      `https://graph.facebook.com/${graphVersion}/${encodeURIComponent(pageId)}/video_reels?limit=${limit}&fields=id,created_time,length,views,description,permalink_url&access_token=${encodeURIComponent(pageToken)}`,
-      { signal: AbortSignal.timeout(15_000) }
+      `https://graph.facebook.com/${graphVersion}/${encodeURIComponent(pageId)}/video_reels?limit=${limit}&fields=id,created_time,length,views,description,permalink_url`,
+      { headers: metaAuthHeaders(pageToken), signal: AbortSignal.timeout(15_000) }
     );
   } catch (err) {
     return {
@@ -484,10 +485,10 @@ export async function fetchFacebookReelsInsights(options: {
 
     if (permissionStatus === 'ok') {
       try {
-        // Sin parámetro ?metric=...: Meta Graph v22.0 devuelve el paquete completo válido de Reels.
+        // Sin parámetro ?metric=...: Meta Graph devuelve el paquete completo válido de Reels.
         const insRes = await fetchFn(
-          `https://graph.facebook.com/${graphVersion}/${encodeURIComponent(reel.id)}/video_insights?access_token=${encodeURIComponent(pageToken)}`,
-          { signal: AbortSignal.timeout(12_000) }
+          `https://graph.facebook.com/${graphVersion}/${encodeURIComponent(reel.id)}/video_insights`,
+          { headers: metaAuthHeaders(pageToken), signal: AbortSignal.timeout(12_000) }
         );
         const insBody = await insRes.text();
         if (insRes.ok) {

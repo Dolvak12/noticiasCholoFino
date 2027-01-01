@@ -26,6 +26,16 @@
       "source": "/anunciate/",
       "destination": "/contacto/",
       "permanent": true
+    },
+    {
+      "source": "/nosotros/",
+      "destination": "/sobre/",
+      "permanent": true
+    },
+    {
+      "source": "/metodologia/",
+      "destination": "/sobre/#principios",
+      "permanent": true
     }
   ],
   "rewrites": [

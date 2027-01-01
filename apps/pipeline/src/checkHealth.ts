@@ -2,6 +2,7 @@ import dotenv from 'dotenv';
 import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { metaAuthHeaders, resolveFbGraphVersion } from './publish/metaGraph.js';
 import { loadOutbox, type OutboxReceipt } from './publish/outbox.js';
 import { createTraceId, logPipelineEvent } from './utils/structuredLogger.js';
 
@@ -157,10 +158,11 @@ async function main(): Promise<void> {
     apiChecks.github = ghRes;
 
     const fbToken = process.env.FB_PAGE_TOKEN?.trim();
-    const graphVersion = process.env.FB_GRAPH_VERSION?.trim() || 'v22.0';
+    const graphVersion = resolveFbGraphVersion();
     if (fbToken) {
       const fbRes = await checkExternalEndpoint(
-        `https://graph.facebook.com/${graphVersion}/me?fields=id,name&access_token=${encodeURIComponent(fbToken)}`
+        `https://graph.facebook.com/${graphVersion}/me?fields=id,name`,
+        metaAuthHeaders(fbToken)
       );
       apiChecks.facebook = fbRes;
       if (!fbRes.ok && (fbRes.status === 401 || /190|OAuthException/i.test(fbRes.error || ''))) {

@@ -36,7 +36,7 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
   }
 
   const pageToken = process.env.FB_PAGE_TOKEN?.trim();
-  const graphVersion = (process.env.FB_GRAPH_VERSION || 'v22.0').trim();
+  const graphVersion = (process.env.FB_GRAPH_VERSION || 'v24.0').trim();
   if (!pageToken) {
     return res.status(200).json({
       ok: false,

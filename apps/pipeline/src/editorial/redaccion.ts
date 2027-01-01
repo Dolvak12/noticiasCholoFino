@@ -1,4 +1,4 @@
-import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { closeSync, existsSync, openSync, readSync, readdirSync, statSync } from 'node:fs';
 import { resolve } from 'node:path';
 import YAML from 'yaml';
 import { isCrimeOrPoliceNews, quitarDiaEquivocado } from '@cholofino/shared';
@@ -64,6 +64,98 @@ export interface Antecedente {
   keyPoints: string[];
 }
 
+interface AntecedenteCacheEntry extends Antecedente {
+  publishedAtMs: number;
+  suTitulo: Set<string>;
+  suTexto: Set<string>;
+}
+
+interface AntecedentesCache {
+  dir: string;
+  signature: string;
+  items: AntecedenteCacheEntry[];
+}
+
+let antecedentesCache: AntecedentesCache | null = null;
+
+export function limpiarCacheAntecedentes(): void {
+  antecedentesCache = null;
+}
+
+/** Lee únicamente el bloque YAML inicial (--- ... ---) para evitar cargar el cuerpo completo en RAM. */
+function leerFrontmatterRapido(filePath: string): string {
+  const MAX_HEADER_BYTES = 16 * 1024;
+  const buf = Buffer.alloc(MAX_HEADER_BYTES);
+  let fd: number | null = null;
+  try {
+    fd = openSync(filePath, 'r');
+    const bytesRead = readSync(fd, buf, 0, MAX_HEADER_BYTES, 0);
+    if (bytesRead <= 0) return '';
+    const head = buf.subarray(0, bytesRead).toString('utf-8');
+    if (!head.startsWith('---')) return '';
+    const match = head.match(/^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/);
+    return match?.[1] ?? '';
+  } finally {
+    if (fd !== null) closeSync(fd);
+  }
+}
+
+function cargarAntecedentesDesdeDisco(dir: string): AntecedenteCacheEntry[] {
+  const archivos = readdirSync(dir).filter((f) => f.endsWith('.md'));
+  let maxMtimeMs = 0;
+  let totalSize = 0;
+  const metas: Array<{ filePath: string; mtimeMs: number; size: number }> = [];
+
+  for (const archivo of archivos) {
+    const filePath = resolve(dir, archivo);
+    try {
+      const st = statSync(filePath);
+      if (st.mtimeMs > maxMtimeMs) maxMtimeMs = st.mtimeMs;
+      totalSize += st.size;
+      metas.push({ filePath, mtimeMs: st.mtimeMs, size: st.size });
+    } catch {
+      // Un archivo borrado durante el barrido se ignora.
+    }
+  }
+
+  const signature = `${metas.length}:${maxMtimeMs}:${totalSize}`;
+  if (antecedentesCache && antecedentesCache.dir === dir && antecedentesCache.signature === signature) {
+    return antecedentesCache.items;
+  }
+
+  const items: AntecedenteCacheEntry[] = [];
+  for (const meta of metas) {
+    try {
+      const yamlBlock = leerFrontmatterRapido(meta.filePath);
+      if (!yamlBlock) continue;
+      const fm = YAML.parse(yamlBlock) as Record<string, unknown>;
+      const fecha = new Date(String(fm.publishedAt ?? ''));
+      const publishedAtMs = fecha.getTime();
+      if (!Number.isFinite(publishedAtMs)) continue;
+      const title = String(fm.title ?? '');
+      const summary = String(fm.summary ?? '');
+      // Un suceso anterior no es contexto: mezclarlo podría atribuirle a alguien un hecho ajeno.
+      if (isCrimeOrPoliceNews(title, summary)) continue;
+      const keyPoints = Array.isArray(fm.keyPoints) ? fm.keyPoints.map(String).slice(0, 4) : [];
+      items.push({
+        slug: String(fm.slug ?? ''),
+        fecha: fecha.toISOString().slice(0, 10),
+        title,
+        summary,
+        keyPoints,
+        publishedAtMs,
+        suTitulo: raices(title),
+        suTexto: raices([title, summary, ...keyPoints].join(' ')),
+      });
+    } catch {
+      // Una nota ilegible no detiene la redacción.
+    }
+  }
+
+  antecedentesCache = { dir, signature, items };
+  return items;
+}
+
 /** Notas propias de los últimos días sobre lo mismo, para no contradecirlas ni olvidar lo que ya se contó. */
 export function buscarAntecedentes(
   repoRoot: string,
@@ -78,38 +170,17 @@ export function buscarAntecedentes(
   const todo = raices(`${nota.title} ${nota.summary ?? ''}`);
   if (todo.size === 0) return [];
 
-  const recientes: Array<Antecedente & { suTitulo: Set<string>; suTexto: Set<string> }> = [];
-  for (const archivo of readdirSync(dir)) {
-    if (!archivo.endsWith('.md')) continue;
-    try {
-      const fm = YAML.parse(readFileSync(resolve(dir, archivo), 'utf-8').split(/^---$/m)[1] ?? '') as Record<string, unknown>;
-      const fecha = new Date(String(fm.publishedAt ?? ''));
-      const edad = ahora - fecha.getTime();
-      if (!Number.isFinite(edad) || edad < 0 || edad > limite) continue;
-      const title = String(fm.title ?? '');
-      const summary = String(fm.summary ?? '');
-      // Un suceso anterior no es contexto: mezclarlo podría atribuirle a alguien un hecho ajeno.
-      if (isCrimeOrPoliceNews(title, summary)) continue;
-      const keyPoints = Array.isArray(fm.keyPoints) ? fm.keyPoints.map(String).slice(0, 4) : [];
-      recientes.push({
-        slug: String(fm.slug ?? ''),
-        fecha: fecha.toISOString().slice(0, 10),
-        title,
-        summary,
-        keyPoints,
-        suTitulo: raices(title),
-        suTexto: raices([title, summary, ...keyPoints].join(' ')),
-      });
-    } catch {
-      // Una nota ilegible no detiene la redacción.
-    }
-  }
+  const todos = cargarAntecedentesDesdeDisco(dir);
+  const recientes = todos.filter((r) => {
+    const edad = ahora - r.publishedAtMs;
+    return Number.isFinite(edad) && edad >= 0 && edad <= limite;
+  });
 
   // Una palabra que sale en pocas notas ("ordenanza", "moto") pesa más que una que sale en todas ("controles").
   const peso = (w: string): number =>
     Math.log((recientes.length + 1) / (1 + recientes.filter((r) => r.suTexto.has(w)).length)) + 0.3;
   return recientes
-    .map(({ suTitulo, suTexto, ...resto }) => {
+    .map(({ suTitulo, suTexto, publishedAtMs: _omit, ...resto }) => {
       const comunes = [...todo].filter((w) => suTexto.has(w));
       const temaComun = [...titulo].some((w) => suTitulo.has(w));
       const puntos = comunes.reduce((n, w) => n + peso(w) * (suTitulo.has(w) && titulo.has(w) ? 1.5 : 1), 0);

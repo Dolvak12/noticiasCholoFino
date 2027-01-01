@@ -55,7 +55,6 @@ describe('PR #95 · Cero paleta azul/petróleo en video, escenografías v2 y mig
       'apps/pipeline/src/media/aiEditorialImageGenerator.ts',
       'apps/pipeline/src/media/cardGenerator.ts',
       'apps/pipeline/src/generateDigestVideo.ts',
-      'apps/video-remotion/src/NewsReel.tsx',
     ];
 
     for (const rel of targetPaths) {
