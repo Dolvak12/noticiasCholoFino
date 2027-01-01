@@ -111,11 +111,12 @@ const ROLE_DEFINITIONS: ReadonlyArray<{
       'apps/pipeline/src/publish/fbPublisher.ts',
       'apps/pipeline/src/publish/multichannelDistributor.ts',
       'apps/pipeline/src/publish/igPublisher.ts',
+      'apps/pipeline/src/publish/youtubeShortsPublisher.ts',
       'apps/pipeline/src/publish/telegramPublisher.ts',
       'apps/pipeline/src/flushOutbox.ts',
     ],
     gaps: [
-      'Instagram y TikTok requieren activar ENABLE_IG_AUTOPUBLISH / ENABLE_TIKTOK_AUTOPUBLISH y credenciales vigentes.',
+      'Instagram, TikTok y YouTube Shorts requieren activar ENABLE_IG_AUTOPUBLISH / ENABLE_TIKTOK_AUTOPUBLISH / ENABLE_YT_SHORTS_AUTOPUBLISH y credenciales vigentes.',
     ],
     forcePartial: true,
   },

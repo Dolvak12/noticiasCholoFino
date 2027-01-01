@@ -257,6 +257,7 @@ export function lookupOfflineEcuadorCoord(
     ' persona_omitida '
   );
   if (!norm) return null;
+  const normSpaced = norm.replace(/[-–—]+/g, ' ').replace(/\s+/g, ' ').trim();
 
   const keys = Object.keys(ECUADOR_KNOWN_COORDS).sort((a, b) => b.length - a.length);
   for (const key of keys) {
@@ -271,7 +272,7 @@ export function lookupOfflineEcuadorCoord(
     }
     const escaped = key.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
     const re = new RegExp(`(?:^|[^a-z0-9])${escaped}(?:$|[^a-z0-9])`, 'i');
-    if (re.test(norm)) {
+    if (re.test(norm) || re.test(normSpaced)) {
       const hit = ECUADOR_KNOWN_COORDS[key];
       return { lat: hit.lat, lon: hit.lon, shortLabel: hit.shortLabel };
     }

@@ -44,6 +44,8 @@ export interface OutboxReceipt {
   igPublishedAt?: string;
   tiktokPublishId?: string;
   tiktokPublishedAt?: string;
+  ytShortVideoId?: string;
+  ytShortPublishedAt?: string;
   attempts: number;
   createdAt: string;
   dispatchedAt?: string;

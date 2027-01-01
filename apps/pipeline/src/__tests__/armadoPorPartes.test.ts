@@ -4,6 +4,7 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { resolve } from 'node:path';
 import { it } from 'node:test';
+import { fileURLToPath } from 'node:url';
 import { armarPorPartes, grafoDelTramo, planearTramos, type CapaParaArmar, type PlanoParaArmar } from '../media/armadoPorPartes.js';
 
 const FPS = 24;
@@ -95,15 +96,28 @@ it('las imágenes fijas se leen una vez y cada compresión usa un solo hilo', ()
 });
 
 it('las tareas del servidor corren sin npm en memoria y conservan sus opciones', () => {
-  const raiz = resolve(new URL('../../../..', import.meta.url).pathname);
+  const raiz = resolve(fileURLToPath(new URL('../../../..', import.meta.url)));
+  const toBash = (p: string) =>
+    process.platform === 'win32'
+      ? p.replace(/\\/g, '/').replace(/^([A-Za-z]):/, (_m, d: string) => `/${d.toLowerCase()}`)
+      : p;
   const dir = mkdtempSync(resolve(tmpdir(), 'tarea-'));
   try {
     // Un "node" de mentira que solo cuenta cómo lo llamaron.
-    writeFileSync(resolve(dir, 'node'), `#!/bin/bash\nif [ "$1" = "-p" ]; then exec "${process.execPath}" "$@"; fi\necho "$PWD|$*"\n`, { mode: 0o755 });
+    const nodeExec = toBash(process.execPath);
+    writeFileSync(resolve(dir, 'node'), `#!/bin/bash\nif [ "$1" = "-p" ]; then exec "${nodeExec}" "$@"; fi\necho "$PWD|$*"\n`, { mode: 0o755 });
+    const normOut = (s: string) => s.replace(/\\/g, '/').replace(/^\/([a-z])\//i, (_m, d: string) => `${d.toUpperCase()}:/`);
+    const raizPosix = normOut(toBash(raiz));
+    const pathSep = process.platform === 'win32' ? ';' : ':';
     const correr = (...args: string[]) =>
-      execFileSync('bash', [resolve(raiz, 'scripts/tarea.sh'), ...args], { encoding: 'utf-8', env: { ...process.env, PATH: `${dir}:${process.env.PATH}` } }).trim();
-    assert.equal(correr('npm', 'run', 'pipeline:run', '--', '--limit=1', '--with-video'), `${raiz}/apps/pipeline|--import tsx src/run.ts --limit=1 --with-video`);
-    assert.equal(correr('npm', 'run', '--silent', 'pipeline:yt-watch'), `${raiz}/apps/pipeline|--import tsx src/runYoutubeWatch.ts`);
+      normOut(
+        execFileSync('bash', [toBash(resolve(raiz, 'scripts/tarea.sh')), ...args], {
+          encoding: 'utf-8',
+          env: { ...process.env, PATH: `${toBash(dir)}${pathSep}${process.env.PATH}` },
+        }).trim()
+      );
+    assert.equal(correr('npm', 'run', 'pipeline:run', '--', '--limit=1', '--with-video'), `${raizPosix}/apps/pipeline|--import tsx src/run.ts --limit=1 --with-video`);
+    assert.equal(correr('npm', 'run', '--silent', 'pipeline:yt-watch'), `${raizPosix}/apps/pipeline|--import tsx src/runYoutubeWatch.ts`);
     assert.equal(correr('echo', 'npm run', 'a b'), 'npm run a b');
   } finally {
     rmSync(dir, { recursive: true, force: true });

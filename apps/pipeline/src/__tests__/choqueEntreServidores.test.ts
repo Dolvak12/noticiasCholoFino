@@ -78,7 +78,7 @@ it('repite el choque del 23 de diciembre: todo sube, sin perder ni duplicar nada
     // Sin el programa se atasca, como pasó. Con él, sube todo.
     assert.throws(() => git('oracle', 'pull', '-q', '--rebase', 'origin', 'main'));
     git('oracle', 'rebase', '--abort');
-    git('oracle', 'config', 'merge.cholofino.driver', `node ${PROGRAMA} %O %A %B %P`);
+    git('oracle', 'config', 'merge.cholofino.driver', `node "${PROGRAMA.replace(/\\/g, '/')}" %O %A %B %P`);
     git('oracle', 'pull', '-q', '--rebase', '--autostash', 'origin', 'main');
     git('oracle', 'push', '-q', 'origin', 'main');
 
