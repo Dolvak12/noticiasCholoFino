@@ -35,6 +35,8 @@ additionalSources:
   - name: Lexis Ecuador
     url: https://news.google.com/rss/articles/CBMiqAFBVV95cUxPYWM4NFEwMHNfVG56TDdNelBiRlBBVFlmX0I1ek9BLTl0NTJ0X185ZG5LUFdLelBWM1E2UWxqa0w5b3hZRUpBRVJCa3YyVDA5Z0pFQWtfa1RoRW5IN3lKelJGM3VDdGpnaVBiVU1Nakp5R1IxeWVFS21GZEs4a0VWcVB6R0tick5BR29CaTdvdmxocm9rdjN3UG16RE0xT01BSFhpWjlGclE?oc=5
 imageCredit: Ilustración editorial Cholofino · Archivo referencial (cloudflare-flux)
+fbPublished: true
+fbPostId: 1540779625777323_122118908553564475
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2027-01-01-ley-de-seguridad-social-de-la-policia-nacional-rige-en-ecuador-con-nuevos-requ.mp3
 tags:
   - isspol
