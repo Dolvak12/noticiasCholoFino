@@ -36,7 +36,10 @@ mapLat: -2.8974072
 mapLon: -79.0041726
 mapImage: https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2027-01-01-cuenca-cristian-zamora-enfrenta-prision-preventiva-y-pedido-de-extradicion-des-map.webp
 imageCredit: "Foto: Black_Sea (Pixabay) · Archivo visual Cholofino"
+facebookVideoUrl: https://www.facebook.com/reel/1210700278585917/
 nativeVideoUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/videos/2027-01-01-cuenca-cristian-zamora-enfrenta-prision-preventiva-y-pedido-de-extradicion-des.mp4
+videoPublished: true
+fbPostId: "1210700278585917"
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2027-01-01-cuenca-cristian-zamora-enfrenta-prision-preventiva-y-pedido-de-extradicion-des.mp3
 tags:
   - cuenca
