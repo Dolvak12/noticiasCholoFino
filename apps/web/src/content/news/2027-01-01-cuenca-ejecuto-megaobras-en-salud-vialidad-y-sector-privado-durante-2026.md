@@ -33,6 +33,8 @@ factBox:
     value: Obras ejecutadas, inauguradas y algunas en fase final
 citizenImpact: Las personas que transitan por la autopista Cuenca-Azogues deben considerar que el intercambiador de Monay continuará en obras hasta agosto de 2027.
 imageCredit: Ilustración editorial Cholofino · Archivo referencial (cloudflare-flux)
+fbPublished: true
+fbPostId: 1540779625777323_122118858861564475
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2027-01-01-cuenca-ejecuto-megaobras-en-salud-vialidad-y-sector-privado-durante-2026.mp3
 tags:
   - cuenca
