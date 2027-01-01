@@ -1,36 +1,5 @@
 [
   {
-    "slug": "2026-12-28-guardia-ciudadana-intensifica-operativos-de-control-en-espacios-publicos-de-cu",
-    "articleUrl": "https://cholofino.com/noticias/2026-12-28-guardia-ciudadana-intensifica-operativos-de-control-en-espacios-publicos-de-cu/",
-    "sourceUrl": "https://elmercurio.com.ec/cuenca/2026/12/28/guardia-ciudadana-controles-festividades-fin-ano/",
-    "mode": "photo",
-    "title": "Guardia Ciudadana intensifica operativos de control en espacios públicos de Cuenca",
-    "caption": "🚨 La Guardia Ciudadana intensifica los operativos de control en parques y orillas de ríos en Cuenca por las festividades de Fin de Año. 🚔 Durante las intervenciones recientes, ciudadanos fueron retirados de sectores como El Otorongo y el Parque del Arco por consumir alcohol. 💰 Recuerde que la multa por ingerir bebidas en espacios públicos es de 241 dólares y asciende a 482 dólares en caso de reincidencia. ¿Sabe cuáles son las zonas con mayor presencia de agentes?",
-    "tags": [
-      "cuenca",
-      "guardia ciudadana",
-      "seguridad",
-      "espacio publico",
-      "multas"
-    ],
-    "categoryLabel": "Actualidad",
-    "zone": "Cuenca",
-    "sourceName": "Diario El Mercurio · Cuenca",
-    "priorityScore": 19,
-    "isBreaking": true,
-    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-28-guardia-ciudadana-intensifica-operativos-de-control-en-espacios-publicos-de-cu-fb.jpg",
-    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-28-guardia-ciudadana-intensifica-operativos-de-control-en-espacios-publicos-de-cu-story.jpg",
-    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-28-guardia-ciudadana-intensifica-operativos-de-control-en-espacios-publicos-de-cu-story.jpg",
-    "id": "2026-12-28-guardia-ciudadana-intensifica-operativos-de-control-en-espacios-publicos-de-cu",
-    "status": "done",
-    "attempts": 2,
-    "createdAt": "2026-12-28T17:50:57.872Z",
-    "updatedAt": "2026-12-28T21:27:17.895Z",
-    "dispatchedAt": "2026-12-28T21:27:16.415Z",
-    "postId": "1540779625777323_122117722773564475",
-    "commentId": "122117722773564475_1167290065942830"
-  },
-  {
     "slug": "2026-12-28-gobernacion-del-azuay-investiga-a-banda-presuntamente-dedicada-al-robo-de-acce",
     "articleUrl": "https://cholofino.com/noticias/2026-12-28-gobernacion-del-azuay-investiga-a-banda-presuntamente-dedicada-al-robo-de-acce/",
     "sourceUrl": "https://www.youtube.com/watch?v=UwDudYmKwZQ&t=0s",
@@ -1889,5 +1858,34 @@
     "dispatchedAt": "2027-01-01T00:45:48.338Z",
     "postId": "1540779625777323_122118718899564475",
     "commentId": "122118718899564475_1201285852548759"
+  },
+  {
+    "slug": "2026-12-31-deportivo-cuenca-oficializa-la-contratacion-de-adolfo-munoz-para-la-temporada",
+    "articleUrl": "https://cholofino.com/noticias/2026-12-31-deportivo-cuenca-oficializa-la-contratacion-de-adolfo-munoz-para-la-temporada/",
+    "sourceUrl": "https://studiofutbol.com.ec/2026/12/31/de-forma-oficial-deportivo-cuenca-anuncia-el-fichaje-de-adolfo-munoz-para-2027/?utm_source=rss&utm_medium=rss&utm_campaign=de-forma-oficial-deportivo-cuenca-anuncia-el-fichaje-de-adolfo-munoz-para-2027",
+    "mode": "video",
+    "title": "Deportivo Cuenca oficializa la contratación de Adolfo Muñoz para la temporada 2027",
+    "caption": "🚨 ¡Nuevo refuerzo en el Expreso Austral! El Deportivo Cuenca confirmó oficialmente la llegada de Adolfo Muñoz para la temporada 2027. 🚂 El volante ecuatoriano se une al equipo tras la reciente renovación de Lucas Mancinelli. 🔴⚫ El club busca fortalecer su plantilla para el próximo torneo de la LigaPro. ¿Qué te parece esta nueva incorporación para el equipo morlaco?",
+    "tags": [
+      "cuenca",
+      "ecuador",
+      "deportivo cuenca",
+      "futbol"
+    ],
+    "categoryLabel": "Deportes",
+    "zone": "Cuenca",
+    "sourceName": "StudioFútbol Ecuador",
+    "priorityScore": 19,
+    "isBreaking": true,
+    "videoPath": "/app/apps/pipeline/out/videos/2026-12-31-deportivo-cuenca-oficializa-la-contratacion-de-adolfo-munoz-para-la-temporada.mp4",
+    "nativeVideoUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/videos/2026-12-31-deportivo-cuenca-oficializa-la-contratacion-de-adolfo-munoz-para-la-temporada.mp4",
+    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-31-deportivo-cuenca-oficializa-la-contratacion-de-adolfo-munoz-para-la-temporada-fb.jpg",
+    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-31-deportivo-cuenca-oficializa-la-contratacion-de-adolfo-munoz-para-la-temporada-story.jpg",
+    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-31-deportivo-cuenca-oficializa-la-contratacion-de-adolfo-munoz-para-la-temporada-story.jpg",
+    "id": "2026-12-31-deportivo-cuenca-oficializa-la-contratacion-de-adolfo-munoz-para-la-temporada",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2027-01-01T02:08:44.781Z",
+    "updatedAt": "2027-01-01T02:08:44.781Z"
   }
 ]

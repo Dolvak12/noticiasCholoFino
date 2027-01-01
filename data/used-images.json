@@ -3113,5 +3113,15 @@
     "key": "pixabay:879461",
     "usedAt": "2026-12-31T23:42:48.780Z",
     "dhash": "8d8d8d4969797b11"
+  },
+  {
+    "key": "ai:2026-12-31-deportivo-cuenca-oficializa-la-contratacion-de-adolfo-munoz-para-la-temporada:primary-retry",
+    "usedAt": "2027-01-01T02:01:04.120Z",
+    "dhash": "4b36637975d5e14b"
+  },
+  {
+    "key": "ai:2026-12-31-deportivo-cuenca-oficializa-la-contratacion-de-adolfo-munoz-para-la-temporada:sec",
+    "usedAt": "2027-01-01T02:01:04.120Z",
+    "dhash": "7e5e07bf78325e9c"
   }
 ]

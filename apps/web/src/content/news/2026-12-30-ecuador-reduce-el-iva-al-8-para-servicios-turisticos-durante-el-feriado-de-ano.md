@@ -7,7 +7,7 @@ category: politica
 zone: Ecuador
 badge: Turismo
 publishedAt: 2026-12-30T20:20:50.000Z
-updatedAt: 2026-12-30T23:00:22.511Z
+updatedAt: 2027-01-01T02:08:52.429Z
 author: Redacción Cholofino
 sourceName: Metro Ecuador / Primicias
 sourceUrl: https://www.metroecuador.com.ec/noticias/2026/12/30/iva-bajara-al-8-para-servicios-turisticos-durante-el-feriado-de-ano-nuevo-2027-en-ecuador/
@@ -73,3 +73,7 @@ La medida reduce la tarifa desde el 15% habitual, aclarando que el decreto utili
 ## Actualización · 18:00
 
 El comunicado de Metro Ecuador fue publicado a las 15:34 hrs del 30 de diciembre 2026 y está firmado por la periodista Adela Araujo. (Fuente: [Metro Ecuador](https://www.metroecuador.com.ec/tags/ultimas-noticias/))
+
+## Actualización · 21:08
+
+Durante el feriado, la EMAC EP mantendrá la recolección de basura y barrido con normalidad, mientras que los bancos operarán mediante canales electrónicos y cajeros automáticos. El Hospital Vicente Corral Moscoso contará con 271 profesionales en emergencia, la Policía Nacional desplegará 850 efectivos en la zona y el Ministerio de Infraestructura dispondrá de 20 equipos de maquinaria para atender la red vial. (Fuente: [Diario El Mercurio · Cuenca](https://elmercurio.com.ec/cuenca/2026/12/31/feriado-ano-nuevo-2027-cuenca-servicios-horarios/))
