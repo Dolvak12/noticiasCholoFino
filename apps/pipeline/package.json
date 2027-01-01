@@ -16,6 +16,7 @@
     "validate": "tsx src/validate.ts",
     "historias": "tsx src/historias.ts",
     "contratos": "tsx src/contratos.ts",
+    "sync-intelligence": "tsx src/syncIntelligenceSeed.ts",
     "ping-seo": "tsx src/pingSeo.ts",
     "dedup-covers": "tsx src/dedupCovers.ts",
     "community-pulse": "tsx src/publishCommunityPulse.ts",

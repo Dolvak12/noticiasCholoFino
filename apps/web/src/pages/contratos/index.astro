@@ -1,11 +1,19 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { enlaceOficial, preguntasDe } from '@cholofino/shared';
+import ContratosMapObservatorio from '../../components/ContratosMapObservatorio.astro';
+import { enlaceOficial, locateCuencaTerritory, preguntasDe } from '@cholofino/shared';
 import { CONTRATOS, dolares } from '../../lib/contratos';
 import { HOY, fechaLarga } from '../../lib/promesas';
 
 const contratos = CONTRATOS?.contratos ?? [];
 const total = contratos.reduce((n, c) => n + c.adjudicado, 0);
+const entidadesUnicas = [...new Set(contratos.map((c) => c.entidad))].sort((a, b) => a.localeCompare(b, 'es'));
+const territoriosUnicos = [...new Map(
+  contratos.map((c) => {
+    const geo = locateCuencaTerritory(`${c.objeto} ${c.entidad}`);
+    return [geo.id, geo.name] as const;
+  })
+).entries()].sort((a, b) => a[1].localeCompare(b[1], 'es'));
 const base = (Astro.site?.toString() || 'https://cholofino.com').replace(/\/$/, '');
 const messenger = 'https://m.me/1540779625777323';
 const descripcion = 'Los contratos públicos más grandes del cantón Cuenca: qué se compró, cuánto costó, quién ganó y cuántos participaron, con datos del SERCOP.';
@@ -50,9 +58,66 @@ const esquema = [
       </p>
     )}
 
-    <ul class="mt-8 border-t-2 border-[var(--ink)]">
-      {contratos.map((c) => (
-        <li id={ancla(c.codigo)} class="scroll-mt-32 border-b border-[var(--border)] py-6 target:bg-[var(--surface-alt)]">
+    {contratos.length > 0 && <ContratosMapObservatorio contratos={contratos} />}
+
+    {contratos.length > 0 && (
+      <section class="mt-6 rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4" aria-label="Filtros de contratos">
+        <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <label class="text-[12px] font-semibold text-[var(--ink-soft)]">
+            Entidad
+            <select id="cf-filter-entidad" class="mt-1 w-full rounded-lg border border-[var(--border)] bg-[var(--surface)] px-2.5 py-2 text-[13px] text-[var(--ink)]">
+              <option value="">Todas</option>
+              {entidadesUnicas.map((ent) => (
+                <option value={ent}>{ent}</option>
+              ))}
+            </select>
+          </label>
+          <label class="text-[12px] font-semibold text-[var(--ink-soft)]">
+            Modalidad
+            <select id="cf-filter-modalidad" class="mt-1 w-full rounded-lg border border-[var(--border)] bg-[var(--surface)] px-2.5 py-2 text-[13px] text-[var(--ink)]">
+              <option value="">Todas</option>
+              <option value="abierta">Abierta</option>
+              <option value="directa">Directa</option>
+              <option value="otra">Otra</option>
+            </select>
+          </label>
+          <label class="text-[12px] font-semibold text-[var(--ink-soft)]">
+            Participantes
+            <select id="cf-filter-participantes" class="mt-1 w-full rounded-lg border border-[var(--border)] bg-[var(--surface)] px-2.5 py-2 text-[13px] text-[var(--ink)]">
+              <option value="">Todos</option>
+              <option value="1">Un solo participante</option>
+            </select>
+          </label>
+          <label class="text-[12px] font-semibold text-[var(--ink-soft)]">
+            Territorio
+            <select id="cf-filter-territorio" class="mt-1 w-full rounded-lg border border-[var(--border)] bg-[var(--surface)] px-2.5 py-2 text-[13px] text-[var(--ink)]">
+              <option value="">Todo el cantón</option>
+              {territoriosUnicos.map(([id, name]) => (
+                <option value={id}>{name}</option>
+              ))}
+            </select>
+          </label>
+        </div>
+        <div class="mt-3 flex flex-wrap items-center justify-between gap-2 text-[13px] text-[var(--muted)]">
+          <p id="cf-filter-summary">Mostrando {contratos.length} de {contratos.length} contratos · {dolares(total)}</p>
+          <button id="cf-filter-reset" type="button" class="font-semibold text-[var(--accent)] hover:underline">Limpiar filtros</button>
+        </div>
+      </section>
+    )}
+
+    <ul id="cf-contratos-list" class="mt-6 border-t-2 border-[var(--ink)]">
+      {contratos.map((c) => {
+        const geo = locateCuencaTerritory(`${c.objeto} ${c.entidad}`);
+        return (
+        <li
+          id={ancla(c.codigo)}
+          data-entidad={c.entidad}
+          data-modalidad={c.modalidad}
+          data-participantes={c.participantes ? String(c.participantes) : ''}
+          data-territorio={geo.id}
+          data-monto={String(c.adjudicado)}
+          class="scroll-mt-32 border-b border-[var(--border)] py-6 target:bg-[var(--surface-alt)]"
+        >
           <h2 class="font-editorial text-[24px] font-semibold leading-tight text-[var(--ink)]">{dolares(c.adjudicado)}</h2>
           <p class="mt-1 text-[15px] font-semibold text-[var(--ink)]">{c.entidad}</p>
           <p class="mt-1 text-[15px] leading-relaxed text-[var(--ink-soft)] [overflow-wrap:anywhere]">{c.objeto}</p>
@@ -72,7 +137,8 @@ const esquema = [
             <a class="inline-flex min-h-[44px] items-center font-semibold text-[var(--accent)] hover:underline" href={compartir(c)} target="_blank" rel="noopener noreferrer" data-track-event="share_click" data-track-label={`contrato_${ancla(c.codigo)}`} aria-label={`Compartir por WhatsApp el contrato ${c.codigo}`}>Compartir por WhatsApp</a>
           </p>
         </li>
-      ))}
+      );
+      })}
     </ul>
 
     <section class="mt-12 rounded-xl bg-[var(--surface-alt)] p-5" aria-labelledby="codigo">
@@ -95,4 +161,52 @@ const esquema = [
       <p class="mt-4 text-[13px] text-[var(--muted)]">Fuente: <a class="underline" href="https://datosabiertos.compraspublicas.gob.ec/PLATAFORMA" target="_blank" rel="noopener noreferrer">datos abiertos del SERCOP</a>, licencia CC BY 3.0 Ecuador.</p>
     </section>
   </div>
+
+  <script>
+    const entSel = document.getElementById('cf-filter-entidad') as HTMLSelectElement | null;
+    const modSel = document.getElementById('cf-filter-modalidad') as HTMLSelectElement | null;
+    const partSel = document.getElementById('cf-filter-participantes') as HTMLSelectElement | null;
+    const terSel = document.getElementById('cf-filter-territorio') as HTMLSelectElement | null;
+    const resetBtn = document.getElementById('cf-filter-reset');
+    const summaryEl = document.getElementById('cf-filter-summary');
+    const listEl = document.getElementById('cf-contratos-list');
+
+    if (listEl && summaryEl) {
+      const items = [...listEl.querySelectorAll<HTMLLIElement>('li')];
+      const fmtUsd = (val: number) =>
+        new Intl.NumberFormat('es-EC', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(val);
+
+      const applyFilters = () => {
+        const ent = entSel?.value || '';
+        const mod = modSel?.value || '';
+        const part = partSel?.value || '';
+        const ter = terSel?.value || '';
+
+        let visible = 0;
+        let sum = 0;
+        for (const li of items) {
+          const matchEnt = !ent || li.getAttribute('data-entidad') === ent;
+          const matchMod = !mod || li.getAttribute('data-modalidad') === mod;
+          const matchPart = !part || li.getAttribute('data-participantes') === part;
+          const matchTer = !ter || li.getAttribute('data-territorio') === ter;
+          const show = matchEnt && matchMod && matchPart && matchTer;
+          li.hidden = !show;
+          if (show) {
+            visible += 1;
+            sum += Number(li.getAttribute('data-monto') || 0);
+          }
+        }
+        summaryEl.textContent = `Mostrando ${visible} de ${items.length} contratos · ${fmtUsd(sum)}`;
+      };
+
+      [entSel, modSel, partSel, terSel].forEach((sel) => sel?.addEventListener('change', applyFilters));
+      resetBtn?.addEventListener('click', () => {
+        if (entSel) entSel.value = '';
+        if (modSel) modSel.value = '';
+        if (partSel) partSel.value = '';
+        if (terSel) terSel.value = '';
+        applyFilters();
+      });
+    }
+  </script>
 </BaseLayout>

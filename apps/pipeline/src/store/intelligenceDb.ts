@@ -1,8 +1,11 @@
 import {
   canPublishDossierAutonomously,
   computeContractSnapshotHash,
+  ContratoSchema,
   InvestigationDossierSchema,
+  type CivicEntity,
   type Contrato,
+  type DossierLink,
   type InvestigationDossier,
   type PipelineTelemetry,
 } from '@cholofino/shared';
@@ -221,4 +224,117 @@ export async function upsertInvestigationDossier(
     ],
     'resolution=merge-duplicates,return=minimal'
   );
+}
+
+/**
+ * Registra o actualiza entidades cívicas y territoriales deduplicando por slug.
+ */
+export async function upsertCivicEntities(
+  entities: readonly CivicEntity[]
+): Promise<IntelligenceDbWriteResult> {
+  if (entities.length === 0) {
+    return { ok: true, count: 0, skipped: true, reason: 'empty_batch' };
+  }
+  const bySlug = new Map<string, CivicEntity>();
+  for (const entity of entities) {
+    bySlug.set(entity.slug, entity);
+  }
+  const rows = [...bySlug.values()].map((e) => ({
+    slug: e.slug,
+    entity_type: e.entityType,
+    display_name: e.displayName,
+    ruc_or_code: e.rucOrCode ?? null,
+    canton: e.canton,
+    parish_or_sector: e.parishOrSector ?? null,
+    lat: e.lat ?? null,
+    lng: e.lng ?? null,
+    metadata: e.metadata ?? {},
+    updated_at: new Date().toISOString(),
+  }));
+  return postRest(
+    '/rest/v1/civic_entities?on_conflict=slug',
+    rows,
+    'resolution=merge-duplicates,return=minimal'
+  );
+}
+
+/**
+ * Crea vínculos cruzados idempotentes entre un expediente y artículos, contratos, documentos, denuncias o entidades.
+ */
+export async function linkDossierItems(
+  dossierId: string,
+  links: readonly DossierLink[]
+): Promise<IntelligenceDbWriteResult> {
+  if (!dossierId || links.length === 0) {
+    return { ok: true, count: 0, skipped: true, reason: 'empty_batch' };
+  }
+  const rows = links.map((l) => ({
+    dossier_id: dossierId,
+    target_type: l.targetType,
+    target_ref: l.targetRef,
+    relation: l.relation,
+    note: l.note ?? null,
+  }));
+  return postRest(
+    '/rest/v1/dossier_links?on_conflict=dossier_id,target_type,target_ref',
+    rows,
+    'resolution=ignore-duplicates,return=minimal'
+  );
+}
+
+/**
+ * Lee el último snapshot conocido por OCID desde Supabase en modo fail-open.
+ */
+export async function fetchLatestContractsFromDb(limit = 200): Promise<Contrato[]> {
+  const creds = getSupabaseCredentials();
+  if (!creds) return [];
+  const clamped = Math.max(1, Math.min(500, limit));
+  const query =
+    `/rest/v1/public_contracts_history?select=ocid,codigo,entidad,objeto,canton,tipo,modalidad,referencial,adjudicado,fecha_adjudicacion,proveedor,participantes,firmado,termina_plazo,captured_at&order=captured_at.desc&limit=${clamped}`;
+  try {
+    const res = await fetch(`${creds.url}${query}`, {
+      method: 'GET',
+      signal: AbortSignal.timeout(SUPABASE_TIMEOUT_MS),
+      headers: {
+        apikey: creds.serviceKey,
+        Authorization: `Bearer ${creds.serviceKey}`,
+        Accept: 'application/json',
+      },
+    });
+    if (!res.ok) {
+      console.warn(`[intelligenceDb] Supabase GET respondió HTTP ${res.status} en public_contracts_history.`);
+      return [];
+    }
+    const raw = await res.json();
+    if (!Array.isArray(raw)) return [];
+    const seen = new Set<string>();
+    const out: Contrato[] = [];
+    for (const row of raw as Array<Record<string, unknown>>) {
+      const ocid = String(row.ocid || '');
+      if (!ocid || seen.has(ocid)) continue;
+      seen.add(ocid);
+      const parsed = ContratoSchema.safeParse({
+        ocid,
+        codigo: row.codigo,
+        objeto: row.objeto,
+        entidad: row.entidad,
+        canton: row.canton ?? 'Cuenca',
+        tipo: row.tipo,
+        modalidad: row.modalidad,
+        ...(row.referencial != null ? { referencial: Number(row.referencial) } : {}),
+        adjudicado: Number(row.adjudicado),
+        fechaAdjudicacion: row.fecha_adjudicacion,
+        ...(row.proveedor ? { proveedor: String(row.proveedor) } : {}),
+        ...(row.participantes != null ? { participantes: Number(row.participantes) } : {}),
+        ...(row.firmado ? { firmado: String(row.firmado) } : {}),
+        ...(row.termina_plazo ? { terminaPlazo: String(row.termina_plazo) } : {}),
+      });
+      if (parsed.success) out.push(parsed.data);
+    }
+    return out;
+  } catch (err) {
+    const kind = err instanceof Error ? err.name : 'network_error';
+    console.warn(`[intelligenceDb] Error de red (${kind}) leyendo public_contracts_history.`);
+    return [];
+  }
 }

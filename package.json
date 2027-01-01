@@ -32,6 +32,7 @@
     "pipeline:reel": "npm --workspace @cholofino/pipeline run reel",
     "pipeline:historias": "npm --workspace @cholofino/pipeline run historias",
     "pipeline:contratos": "npm --workspace @cholofino/pipeline run contratos",
+    "pipeline:sync-intelligence": "npm --workspace @cholofino/pipeline run sync-intelligence",
     "validate": "npm --workspace @cholofino/pipeline run validate",
     "validate:seo": "npm --workspace @cholofino/web run validate:seo",
     "test": "npm --workspace @cholofino/pipeline run test",

@@ -1,0 +1,264 @@
+---
+import { locateCuencaTerritory, type Contrato } from '@cholofino/shared';
+import { dolares } from '../lib/contratos';
+
+interface Props {
+  contratos: Contrato[];
+}
+
+const { contratos = [] } = Astro.props;
+
+const ancla = (codigo: string) => codigo.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+
+interface MapContractItem {
+  codigo: string;
+  ancla: string;
+  entidad: string;
+  adjudicado: number;
+  adjudicadoLabel: string;
+  modalidad: string;
+  participantes: number | null;
+}
+
+interface TerritoryGroup {
+  id: string;
+  name: string;
+  kind: string;
+  lat: number;
+  lng: number;
+  cantonal: boolean;
+  count: number;
+  totalUsd: number;
+  totalLabel: string;
+  items: MapContractItem[];
+}
+
+const grouped = new Map<string, TerritoryGroup>();
+for (const c of contratos) {
+  const geo = locateCuencaTerritory(`${c.objeto} ${c.entidad}`);
+  let group = grouped.get(geo.id);
+  if (!group) {
+    group = {
+      id: geo.id,
+      name: geo.name,
+      kind: geo.kind,
+      lat: geo.lat,
+      lng: geo.lng,
+      cantonal: geo.cantonal,
+      count: 0,
+      totalUsd: 0,
+      totalLabel: '',
+      items: [],
+    };
+    grouped.set(geo.id, group);
+  }
+  group.count += 1;
+  group.totalUsd = Number((group.totalUsd + c.adjudicado).toFixed(2));
+  group.items.push({
+    codigo: c.codigo,
+    ancla: ancla(c.codigo),
+    entidad: c.entidad,
+    adjudicado: c.adjudicado,
+    adjudicadoLabel: dolares(c.adjudicado),
+    modalidad: c.modalidad,
+    participantes: c.participantes ?? null,
+  });
+}
+
+const territories = [...grouped.values()]
+  .map((t) => ({ ...t, totalLabel: dolares(t.totalUsd) }))
+  .sort((a, b) => b.totalUsd - a.totalUsd);
+---
+
+{territories.length > 0 && (
+  <section
+    id="contratosMapRoot"
+    data-payload={JSON.stringify(territories)}
+    class="mt-6 rounded-2xl border border-[var(--border)] bg-[var(--surface-alt)] p-4 sm:p-5"
+    aria-labelledby="mapa-contratos-titulo"
+  >
+    <div class="flex flex-wrap items-baseline justify-between gap-2 mb-3">
+      <div>
+        <h2 id="mapa-contratos-titulo" class="font-editorial text-[22px] font-semibold text-[var(--ink)]">
+          Mapa territorial de contratos
+        </h2>
+        <p class="text-[13px] text-[var(--muted)]">
+          Distribución estimada según la parroquia o sector nombrado en el objeto contractual. Las compras cantonales generales se ubican en el centro urbano.
+        </p>
+      </div>
+      <span class="text-[12px] font-semibold text-[var(--ink-soft)]">
+        {territories.length} {territories.length === 1 ? 'territorio' : 'territorios'}
+      </span>
+    </div>
+
+    <div
+      id="contratosLeafletCanvas"
+      class="h-[320px] sm:h-[380px] w-full rounded-xl border border-[var(--border)] overflow-hidden bg-[var(--surface)]"
+      role="region"
+      aria-label="Mapa interactivo de contratos públicos en el cantón Cuenca"
+    ></div>
+
+    <div class="mt-3 flex flex-wrap gap-2" role="group" aria-label="Filtrar lista por territorio">
+      <button
+        type="button"
+        data-territory-filter=""
+        class="rounded-full border border-[var(--ink)] bg-[var(--ink)] px-3 py-1.5 text-[12px] font-semibold text-white transition"
+      >
+        Todo el cantón ({contratos.length})
+      </button>
+      {territories.map((t) => (
+        <button
+          type="button"
+          data-territory-filter={t.id}
+          class="rounded-full border border-[var(--border)] bg-[var(--surface)] px-3 py-1.5 text-[12px] font-semibold text-[var(--ink-soft)] hover:border-[var(--ink)] hover:text-[var(--ink)] transition"
+        >
+          {t.cantonal ? 'General Cuenca' : t.name} ({t.count}) · {t.totalLabel}
+        </button>
+      ))}
+    </div>
+  </section>
+)}
+
+<style>
+  #contratosLeafletCanvas :global(.leaflet-container),
+  #contratosLeafletCanvas.leaflet-container {
+    font-family: inherit;
+    background: var(--surface);
+  }
+  :global(html.dark) #contratosLeafletCanvas :global(.leaflet-tile-pane) {
+    filter: brightness(0.84) contrast(1.08) saturate(0.9);
+  }
+</style>
+
+<script>
+  import L from 'leaflet';
+  import 'leaflet/dist/leaflet.css';
+
+  interface MapItem {
+    codigo: string;
+    ancla: string;
+    entidad: string;
+    adjudicado: number;
+    adjudicadoLabel: string;
+    modalidad: string;
+    participantes: number | null;
+  }
+
+  interface Territory {
+    id: string;
+    name: string;
+    kind: string;
+    lat: number;
+    lng: number;
+    cantonal: boolean;
+    count: number;
+    totalUsd: number;
+    totalLabel: string;
+    items: MapItem[];
+  }
+
+  const root = document.getElementById('contratosMapRoot');
+  const canvas = document.getElementById('contratosLeafletCanvas');
+  if (root && canvas) {
+    const raw = root.getAttribute('data-payload') || '[]';
+    let territories: Territory[] = [];
+    try {
+      const parsed = JSON.parse(raw);
+      territories = Array.isArray(parsed) ? parsed : [];
+    } catch {
+      territories = [];
+    }
+
+    if (territories.length > 0) {
+      const map = L.map(canvas, { scrollWheelZoom: false }).setView([-2.9001, -79.0059], 11);
+      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; OpenStreetMap',
+        maxZoom: 18,
+      }).addTo(map);
+
+      const maxTotal = Math.max(1, ...territories.map((t) => t.totalUsd));
+      const bounds: Array<[number, number]> = [];
+      const markers = new Map<string, L.CircleMarker>();
+
+      for (const t of territories) {
+        const radius = 10 + Math.round((Math.sqrt(t.totalUsd / maxTotal)) * 22);
+        const marker = L.circleMarker([t.lat, t.lng], {
+          radius,
+          color: t.cantonal ? '#1d5c7a' : '#b45309',
+          weight: 2,
+          fillColor: t.cantonal ? '#38bdf8' : '#f59e0b',
+          fillOpacity: 0.45,
+        }).addTo(map);
+
+        const popup = document.createElement('div');
+        popup.style.maxWidth = '240px';
+        const heading = document.createElement('strong');
+        heading.textContent = t.name;
+        heading.style.display = 'block';
+        heading.style.marginBottom = '4px';
+        popup.appendChild(heading);
+
+        const summary = document.createElement('div');
+        summary.textContent = `${t.count} ${t.count === 1 ? 'contrato' : 'contratos'} · ${t.totalLabel}`;
+        summary.style.fontSize = '12px';
+        summary.style.marginBottom = '6px';
+        popup.appendChild(summary);
+
+        const list = document.createElement('ul');
+        list.style.margin = '0';
+        list.style.paddingLeft = '16px';
+        list.style.fontSize = '12px';
+        for (const item of t.items.slice(0, 4)) {
+          const li = document.createElement('li');
+          const link = document.createElement('a');
+          link.href = `#${item.ancla}`;
+          link.textContent = `${item.codigo} · ${item.adjudicadoLabel}`;
+          link.style.textDecoration = 'underline';
+          li.appendChild(link);
+          list.appendChild(li);
+        }
+        if (t.items.length > 4) {
+          const more = document.createElement('li');
+          more.textContent = `+${t.items.length - 4} más en la lista`;
+          list.appendChild(more);
+        }
+        popup.appendChild(list);
+
+        marker.bindPopup(popup);
+        markers.set(t.id, marker);
+        bounds.push([t.lat, t.lng]);
+      }
+
+      if (bounds.length > 1) {
+        map.fitBounds(bounds, { padding: [28, 28], maxZoom: 13 });
+      }
+
+      const buttons = root.querySelectorAll<HTMLButtonElement>('[data-territory-filter]');
+      buttons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const territoryId = btn.getAttribute('data-territory-filter') || '';
+          const select = document.getElementById('cf-filter-territorio') as HTMLSelectElement | null;
+          if (select) {
+            select.value = territoryId;
+            select.dispatchEvent(new Event('change'));
+          }
+          buttons.forEach((b) => {
+            const active = b === btn;
+            b.className = active
+              ? 'rounded-full border border-[var(--ink)] bg-[var(--ink)] px-3 py-1.5 text-[12px] font-semibold text-white transition'
+              : 'rounded-full border border-[var(--border)] bg-[var(--surface)] px-3 py-1.5 text-[12px] font-semibold text-[var(--ink-soft)] hover:border-[var(--ink)] hover:text-[var(--ink)] transition';
+          });
+          if (territoryId) {
+            const m = markers.get(territoryId);
+            if (m) {
+              map.setView(m.getLatLng(), Math.max(map.getZoom(), 12), { animate: true });
+              m.openPopup();
+            }
+          } else if (bounds.length > 1) {
+            map.fitBounds(bounds, { padding: [28, 28], maxZoom: 13 });
+          }
+        });
+      });
+    }
+  }
+</script>
