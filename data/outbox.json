@@ -1932,5 +1932,32 @@
     "postId": "1904252007587197",
     "videoUrl": "https://www.facebook.com/reel/1904252007587197/",
     "commentId": "1904252007587197_1159029850078606"
+  },
+  {
+    "slug": "2027-01-01-sri-fija-retencion-del-3-del-iva-para-usuarios-de-plataformas-de-pronosticos-d",
+    "articleUrl": "https://cholofino.com/noticias/2027-01-01-sri-fija-retencion-del-3-del-iva-para-usuarios-de-plataformas-de-pronosticos-d/",
+    "sourceUrl": "https://www.eldiario.ec/ecuador/nueva-retencion-del-sri-como-afectara-el-cobro-del-3-a-quienes-usan-plataformas-de-pronosticos-deportivos-01012027/",
+    "mode": "photo",
+    "title": "SRI fija retención del 3% del IVA para usuarios de plataformas de pronósticos deportivos",
+    "caption": "💰 El SRI dispuso una retención del 3% del IVA para usuarios de plataformas de pronósticos deportivos en Ecuador desde el 30 de diciembre de 2026. 💳 El descuento se aplica a través de tarjetas de crédito, débito o empresas de courier según el medio de pago. 📋 El catastro oficial incluye 118 operadores autorizados en el país. ¿Utilizas estas plataformas de pronósticos?",
+    "tags": [
+      "ecuador",
+      "sri",
+      "apuestas deportivas",
+      "economía"
+    ],
+    "categoryLabel": "Negocios",
+    "zone": "Ecuador",
+    "sourceName": "El Diario Ecuador",
+    "priorityScore": 10,
+    "isBreaking": false,
+    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2027-01-01-sri-fija-retencion-del-3-del-iva-para-usuarios-de-plataformas-de-pronosticos-d-fb.jpg",
+    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2027-01-01-sri-fija-retencion-del-3-del-iva-para-usuarios-de-plataformas-de-pronosticos-d-story.jpg",
+    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2027-01-01-sri-fija-retencion-del-3-del-iva-para-usuarios-de-plataformas-de-pronosticos-d-story.jpg",
+    "id": "2027-01-01-sri-fija-retencion-del-3-del-iva-para-usuarios-de-plataformas-de-pronosticos-d",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2027-01-01T20:50:43.788Z",
+    "updatedAt": "2027-01-01T20:50:43.788Z"
   }
 ]

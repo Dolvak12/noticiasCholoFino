@@ -7,6 +7,7 @@ category: actualidad
 zone: Ecuador
 badge: Tributos
 publishedAt: 2026-12-31T19:47:13.000Z
+updatedAt: 2027-01-01T20:44:16.050Z
 author: Redacción Cholofino
 sourceName: Diario El Comercio
 sourceUrl: https://www.elcomercio.com/actualidad/negocios/impuesto-salida-divisas-nuevas-tarifas-2027-2026/
@@ -70,3 +71,7 @@ Cuando las cifras oficiales confirmen que el monto asignado para 2027 se ha cons
 Las instituciones de control financiero mantendrán una vigilancia continua para verificar el correcto uso de los beneficios arancelarios. El SRI y el Servicio Nacional de Aduana del Ecuador ejecutarán auditorías previas y posteriores a las operaciones de exportación de capitales.
 
 Ambas entidades deberán remitir informes semestrales de fiscalización dentro de los 15 días posteriores al cierre de cada semestre del año 2027 para garantizar el seguimiento transparente del flujo de divisas.
+
+## Actualización · 15:44
+
+El Decreto Ejecutivo N.º 577 incorpora la Ley de Alivio Financiero publicada el 31 de diciembre de 2026, la cual incluye la incorporación de los décimos a los aportes al IESS, la remisión de obligaciones con el SRI, la suspensión de coactivas por 90 días y el diferimiento de cuotas de créditos. Además, se anunció la duplicación de tarifas de peajes concesionados a 2,00 dólares desde el 11 de enero de 2027 y un Plan Nacional de Reconstrucción Vial superior a los 1.000 millones de dólares para doce proyectos en ocho provincias. (Fuente: [Diario Extra Ecuador](https://www.extra.ec/noticia/economia/noboa-mantiene-isd-0-medicinas-2-5-produccion-2027-172500.html))

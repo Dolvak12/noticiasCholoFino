@@ -7982,5 +7982,32 @@
     "publishedAt": "2027-01-01T17:14:32.000Z",
     "firstPublishedAt": "2027-01-01T19:34:44.996Z",
     "summary": "Las lluvias vinculadas al fenómeno de El Niño suman 114 muertes preliminares en Ecuador desde el inicio de la alerta roja en agosto de 2026, según el último reporte de la Secretaría Nacional de Gestión de Riesgos."
+  },
+  {
+    "urlHash": "f9d4dba343bd8355",
+    "sourceUrl": "https://www.extra.ec/noticia/economia/noboa-mantiene-isd-0-medicinas-2-5-produccion-2027-172500.html",
+    "slug": "2026-12-31-ecuador-ejecutivo-fija-tarifas-del-isd-en-2-5-y-0-para-2027",
+    "normalizedTitle": "Noboa mantiene el ISD en 0 % para medicinas y 2,5 % para producción en 2027",
+    "publishedAt": "2027-01-01T20:04:20.000Z",
+    "firstPublishedAt": "2027-01-01T20:44:16.327Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "735f01537c2ef4e0",
+    "sourceUrl": "https://www.facebook.com/ManteteInformado/posts/mantenteinformado-cuenca-las-c%C3%A1maras-de-videovigilanciaecu911-registraron-el-fin/1855523603248055",
+    "slug": "2027-01-01-las-camaras-del-ecu-911-monitorearon-los-festejos-de-fin-de-ano-en-cuenca",
+    "normalizedTitle": "Las cámaras del ECU 911 monitorearon los festejos de fin de año en Cuenca",
+    "publishedAt": "2027-01-01T06:02:34.000Z",
+    "firstPublishedAt": "2027-01-01T20:48:50.801Z",
+    "summary": "El Servicio Integrado de Seguridad vigiló distintos sectores de Cuenca durante las celebraciones de cierre de año."
+  },
+  {
+    "urlHash": "779716d108692050",
+    "sourceUrl": "https://www.eldiario.ec/ecuador/nueva-retencion-del-sri-como-afectara-el-cobro-del-3-a-quienes-usan-plataformas-de-pronosticos-deportivos-01012027/",
+    "slug": "2027-01-01-sri-fija-retencion-del-3-del-iva-para-usuarios-de-plataformas-de-pronosticos-d",
+    "normalizedTitle": "SRI fija retención del 3% del IVA para usuarios de plataformas de pronósticos deportivos",
+    "publishedAt": "2027-01-01T09:40:51.000Z",
+    "firstPublishedAt": "2027-01-01T20:50:43.697Z",
+    "summary": "El Servicio de Rentas Internas dispuso un mecanismo de retención tributaria que se aplica mediante tarjetas o couriers para operadoras autorizadas en el país."
   }
 ]
