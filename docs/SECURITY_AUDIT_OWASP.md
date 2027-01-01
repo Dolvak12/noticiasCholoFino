@@ -30,3 +30,8 @@
 ## 3. Verificación directa en Supabase (`cholofino-cuenca` / `ikibqrqelfivpdsgtoum`)
 - **RLS activo** y badge `API Disabled` en `citizen_profiles`, `citizen_reports`, `citizen_report_confirmations` (únicamente política `*_select_own` para `authenticated`) y `citizen_report_pulses` (RLS activo, 0 políticas).
 - **Historial de migraciones:** `/database/migrations` muestra `"No migrations"` porque `001`–`004` se aplicaron manualmente fuera del tracking de Supabase CLI; las tablas y políticas ya existen y protegen escritura vía `service_role`.
+
+## 4. Actualización 2027-01-01 (PR #232 y PR #238)
+- **Retiro de Remotion abandonado (PR #232):** `npm audit` bajó de **14 → 7** vulnerabilidades (`0 critical`, `4 high`, `3 moderate`), eliminando la cadena `@remotion/*` y reduciendo el árbol de `640 → 429` paquetes.
+- **Mitigación runtime para `linkedom`/`domutils <= 4.0.2` (PR #238):** se creó `apps/pipeline/src/security/safeHtmlParser.ts` como único punto autorizado a `parseHTML()`, imponiendo techo de `2 MB` crudo / `512 KB` limpio, eliminación previa de `<script>`/`<style>`/`<svg>`/`<iframe>`/`<template>`/comentarios, profundidad máxima de `96` niveles y tope de `12,000` etiquetas abiertas.
+- **Extractor PDF digital ligero anti-zip-bomb (PR #238):** `lightweightPdfExtractor.ts` procesa PDFs digitales con `node:zlib` (`maxOutputLength: 2 MB` por stream, `12 MB` acumulados, rechazo de `/Encrypt` y archivos `> 8 MB`) sin cargar ONNX en Oracle (`952 MiB` RAM).

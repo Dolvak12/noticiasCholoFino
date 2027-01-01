@@ -1,7 +1,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { parseHTML } from 'linkedom';
+import { safeParseHtml } from '../security/safeHtmlParser.js';
 import { isCrimeOrPoliceNews } from '@cholofino/shared';
 import type { FeaturedPersonCandidate } from './entityPortraitResolver.js';
 
@@ -142,7 +142,9 @@ export function harvestOfficialPortraits(
 
   let added = 0;
   try {
-    const { document } = parseHTML(html);
+    const dom = safeParseHtml(html);
+    if (!dom.ok) return 0;
+    const { document } = dom;
     for (const img of Array.from(document.querySelectorAll('img')).slice(0, 60)) {
       const srcRaw = img.getAttribute('src') || img.getAttribute('data-src') || '';
       if (!srcRaw || BAD_IMAGE_RE.test(srcRaw)) continue;
