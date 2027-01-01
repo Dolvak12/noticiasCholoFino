@@ -14,6 +14,7 @@ import { searchOpenNewsEcuador } from './ingest/googleNewsRadar.js';
 import { createLLMProvider } from './ai/provider.js';
 import { paraphraseArticle } from './ai/paraphraser.js';
 import { buscarAntecedentes } from './editorial/redaccion.js';
+import { enriquecerAntecedentesConObservatorio } from './editorial/civicContextBridge.js';
 import { asegurarCoherencia } from './editorial/coherencia.js';
 import { diaEnEcuador, evaluateFreshnessIso } from './ingest/freshnessGuard.js';
 import { evaluateEditorialGuard } from './ai/guard.js';
@@ -117,10 +118,17 @@ async function main() {
 
   const llm = createLLMProvider(args.provider);
   const enrichment = await enrichCluster(topCluster, llm);
-  const antecedentes = buscarAntecedentes(REPO_ROOT, {
-    title: topCluster.primary.title,
-    summary: topCluster.primary.rawSummary.slice(0, 600),
-  });
+  const antecedentes = enriquecerAntecedentesConObservatorio(
+    REPO_ROOT,
+    {
+      title: topCluster.primary.title,
+      summary: topCluster.primary.rawSummary.slice(0, 600),
+    },
+    buscarAntecedentes(REPO_ROOT, {
+      title: topCluster.primary.title,
+      summary: topCluster.primary.rawSummary.slice(0, 600),
+    })
+  );
   const coherencia = await asegurarCoherencia(
     await paraphraseArticle(topCluster.primary, llm, enrichment, antecedentes),
     antecedentes,

@@ -162,6 +162,7 @@ export async function recordReelPerformanceBatch(
     retention_3s_pct: r.retention?.retentionAt3sPct ?? null,
     retention_10s_pct: r.retention?.retentionAt10sPct ?? null,
     completion_pct: r.completionRatePct ?? null,
+    broll_real_ratio: typeof r.brollRealRatio === 'number' ? r.brollRealRatio : null,
     snapshot_date: snapshotDate,
   }));
   return postRest(

@@ -18,6 +18,7 @@
     "investigar": "tsx src/investigarPatrones.ts",
     "contratos": "tsx src/contratos.ts",
     "sync-intelligence": "tsx src/syncIntelligenceSeed.ts",
+    "autonomous-pulse": "tsx src/runAutonomousPulse.ts",
     "ping-seo": "tsx src/pingSeo.ts",
     "dedup-covers": "tsx src/dedupCovers.ts",
     "community-pulse": "tsx src/publishCommunityPulse.ts",

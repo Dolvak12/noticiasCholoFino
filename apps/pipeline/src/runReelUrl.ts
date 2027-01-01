@@ -10,6 +10,7 @@ import {
 import { createLLMProvider } from './ai/provider.js';
 import { paraphraseArticle } from './ai/paraphraser.js';
 import { buscarAntecedentes } from './editorial/redaccion.js';
+import { enriquecerAntecedentesConObservatorio } from './editorial/civicContextBridge.js';
 import { asegurarCoherencia } from './editorial/coherencia.js';
 import { diaEnEcuador } from './ingest/freshnessGuard.js';
 import { evaluateEditorialGuard, isCuencaAzuayOrHighImpact } from './ai/guard.js';
@@ -137,7 +138,11 @@ async function main() {
   }
 
   const llm = createLLMProvider();
-  const antecedentes = buscarAntecedentes(REPO_ROOT, { title: raw.title, summary: raw.rawSummary.slice(0, 600) });
+  const antecedentes = enriquecerAntecedentesConObservatorio(
+    REPO_ROOT,
+    { title: raw.title, summary: raw.rawSummary.slice(0, 600) },
+    buscarAntecedentes(REPO_ROOT, { title: raw.title, summary: raw.rawSummary.slice(0, 600) })
+  );
   const borrador = await paraphraseArticle(raw, llm, {
     cluster: {
       primary: raw,
