@@ -339,11 +339,169 @@ async function enqueueEditorialTipInSupabase(
   }
 }
 
+async function moderateInvestigationDossierInSupabase(
+  dossierIdOrPrefix: string,
+  decision: 'ready' | 'archived'
+): Promise<{ ok: boolean; message: string }> {
+  const supabaseUrl = (process.env.SUPABASE_URL || process.env.PUBLIC_SUPABASE_URL || '')
+    .trim()
+    .replace(/\/$/, '');
+  const serviceKey = (process.env.SUPABASE_SERVICE_ROLE_KEY || '').trim();
+  if (!supabaseUrl || !serviceKey) {
+    return { ok: false, message: 'Supabase no está configurado en variables de entorno.' };
+  }
+
+  const cleanTarget = dossierIdOrPrefix.trim().toLowerCase();
+  if (!/^[a-f0-9-]{6,36}$/.test(cleanTarget)) {
+    return { ok: false, message: 'ID o prefijo de expediente inválido.' };
+  }
+
+  const headers = {
+    apikey: serviceKey,
+    Authorization: `Bearer ${serviceKey}`,
+    'Content-Type': 'application/json',
+  };
+
+  let targetId = cleanTarget;
+  try {
+    if (cleanTarget.length < 36) {
+      const listRes = await fetch(
+        `${supabaseUrl}/rest/v1/investigation_dossiers?select=id,slug,title,status,autonomy_level&order=updated_at.desc&limit=50`,
+        { headers, signal: AbortSignal.timeout(5000) }
+      );
+      if (!listRes.ok) {
+        return { ok: false, message: 'Error consultando expedientes pendientes en Supabase.' };
+      }
+      const rows = (await listRes.json()) as Array<{
+        id: string;
+        slug: string;
+        title: string;
+        status: string;
+      }>;
+      const matched = rows.find((r) => r.id.toLowerCase().startsWith(cleanTarget));
+      if (!matched) {
+        return { ok: false, message: `No se encontró ningún expediente con prefijo ${cleanTarget}.` };
+      }
+      targetId = matched.id;
+    }
+
+    const nowIso = new Date().toISOString();
+    const payload =
+      decision === 'ready'
+        ? {
+            status: 'ready',
+            human_approved: true,
+            human_approved_at: nowIso,
+            updated_at: nowIso,
+          }
+        : {
+            status: 'archived',
+            human_approved: false,
+            updated_at: nowIso,
+          };
+
+    const patchRes = await fetch(
+      `${supabaseUrl}/rest/v1/investigation_dossiers?id=eq.${encodeURIComponent(targetId)}`,
+      {
+        method: 'PATCH',
+        headers: { ...headers, Prefer: 'return=representation' },
+        body: JSON.stringify(payload),
+        signal: AbortSignal.timeout(5000),
+      }
+    );
+    if (!patchRes.ok) {
+      return { ok: false, message: `No se pudo actualizar el expediente (HTTP ${patchRes.status}).` };
+    }
+    const updated = (await patchRes.json()) as Array<{
+      id: string;
+      title: string;
+      status: string;
+      autonomy_level?: string;
+    }>;
+    if (!updated[0]) {
+      return { ok: false, message: `No existe el expediente ${targetId.slice(0, 8)}.` };
+    }
+    const verb =
+      decision === 'ready'
+        ? 'APROBADO (listo para redacción automática)'
+        : 'ARCHIVADO (fuera de publicación)';
+    return {
+      ok: true,
+      message: `Expediente "${updated[0].title}" (${updated[0].id.slice(0, 8)}) marcado como ${verb}.`,
+    };
+  } catch (err) {
+    const kind = err instanceof Error ? err.name : 'network_error';
+    return { ok: false, message: `Error conectando con Supabase (${kind}).` };
+  }
+}
+
+async function listPendingInvestigationDossiersInSupabase(
+  limit = 5
+): Promise<{ ok: boolean; message: string; replyMarkup?: unknown }> {
+  const supabaseUrl = (process.env.SUPABASE_URL || process.env.PUBLIC_SUPABASE_URL || '')
+    .trim()
+    .replace(/\/$/, '');
+  const serviceKey = (process.env.SUPABASE_SERVICE_ROLE_KEY || '').trim();
+  if (!supabaseUrl || !serviceKey) {
+    return { ok: false, message: 'Supabase no está configurado en variables de entorno.' };
+  }
+
+  const clamped = Math.max(1, Math.min(5, limit));
+  try {
+    const res = await fetch(
+      `${supabaseUrl}/rest/v1/investigation_dossiers?status=eq.review_required&order=updated_at.desc&limit=${clamped}&select=id,slug,title,autonomy_level,updated_at`,
+      {
+        headers: {
+          apikey: serviceKey,
+          Authorization: `Bearer ${serviceKey}`,
+          Accept: 'application/json',
+        },
+        signal: AbortSignal.timeout(5000),
+      }
+    );
+    if (!res.ok) {
+      return { ok: false, message: `Error consultando expedientes (HTTP ${res.status}).` };
+    }
+    const rows = (await res.json()) as Array<{
+      id: string;
+      slug: string;
+      title: string;
+      autonomy_level: string;
+    }>;
+    if (!Array.isArray(rows) || rows.length === 0) {
+      return { ok: true, message: 'No hay expedientes pendientes de revisión en este momento.' };
+    }
+
+    const lines = [
+      `Expedientes pendientes de revisión (${rows.length}):`,
+      ...rows.map(
+        (r, i) =>
+          `${i + 1}. [Nivel ${r.autonomy_level || 'C'}] ${r.title} (${r.id.slice(0, 8)})`
+      ),
+      '',
+      'Toca un botón para aprobar (pasa a redacción) o archivar:',
+    ];
+    const inlineKeyboard = rows.map((r, i) => [
+      { text: `✅ Aprobar #${i + 1}`, callback_data: `approve_dossier:${r.id}` },
+      { text: `🗂️ Archivar #${i + 1}`, callback_data: `archive_dossier:${r.id}` },
+    ]);
+    return {
+      ok: true,
+      message: lines.join('\n'),
+      replyMarkup: { inline_keyboard: inlineKeyboard },
+    };
+  } catch (err) {
+    const kind = err instanceof Error ? err.name : 'network_error';
+    return { ok: false, message: `Error conectando con Supabase (${kind}).` };
+  }
+}
+
 async function sendTelegramMessage(
   botToken: string,
   chatId: number | string,
   text: string,
-  disablePreview = false
+  disablePreview = false,
+  replyMarkup?: unknown
 ): Promise<void> {
   await fetch(`https://api.telegram.org/bot${botToken}/sendMessage`, {
     method: 'POST',
@@ -353,6 +511,7 @@ async function sendTelegramMessage(
       chat_id: chatId,
       text,
       disable_web_page_preview: disablePreview,
+      ...(replyMarkup ? { reply_markup: replyMarkup } : {}),
     }),
   });
 }
@@ -409,10 +568,17 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
     const isAdmin = Boolean(adminChatId && senderId === String(adminChatId));
     const data = String(cb.data || '');
     const reportMatch = data.match(/^(approve_report|reject_report):([a-f0-9-]+)$/i);
+    const dossierMatch = data.match(/^(approve_dossier|archive_dossier):([a-f0-9-]{6,36})$/i);
     const match = data.match(/^(approve|reject):([a-z0-9-]+)$/i);
     let ackText = 'Acción registrada.';
     if (!isAdmin) {
-      ackText = 'Solo el administrador autorizado puede revisar notas o denuncias.';
+      ackText = 'Solo el administrador autorizado puede revisar notas, expedientes o denuncias.';
+    } else if (dossierMatch) {
+      const modRes = await moderateInvestigationDossierInSupabase(
+        dossierMatch[2],
+        dossierMatch[1].toLowerCase() === 'approve_dossier' ? 'ready' : 'archived'
+      );
+      ackText = modRes.message;
     } else if (reportMatch) {
       const modRes = await moderateCitizenReportInSupabase(
         reportMatch[2],
@@ -432,7 +598,7 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
       body: JSON.stringify({ callback_query_id: cb.id, text: ackText.slice(0, 180) }),
     }).catch(() => {});
 
-    if (isAdmin && (match || reportMatch)) {
+    if (isAdmin && (match || reportMatch || dossierMatch)) {
       await sendTelegramMessage(botToken, adminChatId, ackText, true).catch(() => {});
     }
     return res.status(200).json({ ok: true });
@@ -451,15 +617,27 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
     : msg.from?.first_name || String(chatId);
 
   let reply = '';
+  let replyMarkup: unknown;
   const lower = text.toLowerCase();
+  const isAdminPrivate = Boolean(adminChatId && String(chatId) === String(adminChatId));
 
+  const cmdDossierMod = text.match(/^\/(aprobar_expediente|archivar_expediente)\s+([a-f0-9-]{6,36})/i);
+  const cmdDossierList = /^\/(?:expedientes|pendientes)\b/i.test(text);
   const cmdMod = text.match(/^\/(aprobar|rechazar)\s+([a-f0-9-]{6,36})/i);
   const cmdAlert = text.match(/^\/(?:alerta|p0)\s+([\s\S]+)$/i);
-  if (cmdMod && adminChatId && String(chatId) === String(adminChatId)) {
+  if (cmdDossierMod && isAdminPrivate) {
+    const decision = cmdDossierMod[1].toLowerCase() === 'aprobar_expediente' ? 'ready' : 'archived';
+    const modRes = await moderateInvestigationDossierInSupabase(cmdDossierMod[2], decision);
+    reply = modRes.message;
+  } else if (cmdDossierList && isAdminPrivate) {
+    const listRes = await listPendingInvestigationDossiersInSupabase(5);
+    reply = listRes.message;
+    replyMarkup = listRes.replyMarkup;
+  } else if (cmdMod && isAdminPrivate) {
     const decision = cmdMod[1].toLowerCase() === 'aprobar' ? 'approved' : 'rejected';
     const modRes = await moderateCitizenReportInSupabase(cmdMod[2], decision);
     reply = modRes.message;
-  } else if (cmdAlert && adminChatId && String(chatId) === String(adminChatId)) {
+  } else if (cmdAlert && isAdminPrivate) {
     const tipRes = await enqueueEditorialTipInSupabase(cmdAlert[1], senderLabel);
     reply = tipRes.message;
   } else if (lower.startsWith('/start')) {
@@ -496,7 +674,7 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
     });
   }
 
-  await sendTelegramMessage(botToken, chatId, reply, true).catch(() => {});
+  await sendTelegramMessage(botToken, chatId, reply, true, replyMarkup).catch(() => {});
 
   // Reenviar alerta a la redacción cuando sea reporte ciudadano, pauta o adjunto (y no sea el mismo admin probando)
   if (
