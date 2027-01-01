@@ -1883,9 +1883,13 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-31-deportivo-cuenca-oficializa-la-contratacion-de-adolfo-munoz-para-la-temporada-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-31-deportivo-cuenca-oficializa-la-contratacion-de-adolfo-munoz-para-la-temporada-story.jpg",
     "id": "2026-12-31-deportivo-cuenca-oficializa-la-contratacion-de-adolfo-munoz-para-la-temporada",
-    "status": "pending",
-    "attempts": 0,
+    "status": "posted_needs_story",
+    "attempts": 1,
     "createdAt": "2027-01-01T02:08:44.781Z",
-    "updatedAt": "2027-01-01T02:08:44.781Z"
+    "updatedAt": "2027-01-01T02:25:26.452Z",
+    "dispatchedAt": "2027-01-01T02:25:49.476Z",
+    "postId": "1036327616212542",
+    "videoUrl": "https://www.facebook.com/reel/1036327616212542/",
+    "commentId": "1036327616212542_1077846558671258"
   }
 ]

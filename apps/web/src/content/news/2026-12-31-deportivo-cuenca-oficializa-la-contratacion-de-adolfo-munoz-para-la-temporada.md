@@ -30,7 +30,10 @@ factBox:
     value: 31 de diciembre de 2026
 citizenImpact: Los aficionados del Deportivo Cuenca pueden seguir las novedades de la pretemporada y la presentación oficial de los nuevos integrantes a través de los canales digitales del club.
 imageCredit: Ilustración editorial Cholofino · Archivo referencial (cloudflare-flux-2-ref)
+facebookVideoUrl: https://www.facebook.com/reel/1036327616212542/
 nativeVideoUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/videos/2026-12-31-deportivo-cuenca-oficializa-la-contratacion-de-adolfo-munoz-para-la-temporada.mp4
+videoPublished: true
+fbPostId: "1036327616212542"
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-31-deportivo-cuenca-oficializa-la-contratacion-de-adolfo-munoz-para-la-temporada.mp3
 tags:
   - cuenca
