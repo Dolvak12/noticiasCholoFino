@@ -4,6 +4,7 @@ import {
   appendOcrAuditRecord,
   parseDocumentWithOcriaNano,
 } from './ingest/ocrDocumentParser.js';
+import { recordDocumentRegistryEntry } from './store/intelligenceDb.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = resolve(__dirname, '../../..');
@@ -42,6 +43,8 @@ async function main() {
       err instanceof Error ? err.message : String(err)
     );
   }
+
+  await recordDocumentRegistryEntry(result);
 
   console.log(JSON.stringify(result, null, 2));
   if (result.status !== 'ok') {

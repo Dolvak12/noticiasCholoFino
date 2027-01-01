@@ -268,6 +268,51 @@ const statusBadge = (status: string): string => {
       </div>
     )}
 
+    <div class="mt-6 rounded-2xl border border-stone-800 bg-[#181715] p-6 text-white">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+        <div>
+          <h2 class="text-lg font-extrabold">Pulso en vivo — Núcleo Cholofino 2027 (Supabase)</h2>
+          <p class="text-xs text-slate-400">Conteos agregados en tiempo real de los tres pilares conectados (Observatorio, Investigaciones y Medio Digital).</p>
+        </div>
+        <span id="cf-live-status" class="rounded-full border border-slate-700 bg-slate-800/80 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-slate-300">
+          Consultando…
+        </span>
+      </div>
+      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3 text-center">
+        <div class="rounded-xl border border-slate-800 bg-[#11100e] p-3">
+          <p class="text-[10px] font-bold uppercase tracking-wider text-amber-300">Contratos</p>
+          <p id="cf-cnt-contracts" class="mt-1 text-xl font-extrabold text-white">—</p>
+          <p class="text-[10px] text-slate-500">Observatorio</p>
+        </div>
+        <div class="rounded-xl border border-slate-800 bg-[#11100e] p-3">
+          <p class="text-[10px] font-bold uppercase tracking-wider text-sky-300">Entidades</p>
+          <p id="cf-cnt-entities" class="mt-1 text-xl font-extrabold text-white">—</p>
+          <p class="text-[10px] text-slate-500">Memoria cívica</p>
+        </div>
+        <div class="rounded-xl border border-slate-800 bg-[#11100e] p-3">
+          <p class="text-[10px] font-bold uppercase tracking-wider text-violet-300">Documentos</p>
+          <p id="cf-cnt-documents" class="mt-1 text-xl font-extrabold text-white">—</p>
+          <p class="text-[10px] text-slate-500">OCRia-nano</p>
+        </div>
+        <div class="rounded-xl border border-slate-800 bg-[#11100e] p-3">
+          <p class="text-[10px] font-bold uppercase tracking-wider text-emerald-300">Expedientes</p>
+          <p id="cf-cnt-dossiers" class="mt-1 text-xl font-extrabold text-white">—</p>
+          <p class="text-[10px] text-slate-500">Investigaciones</p>
+        </div>
+        <div class="rounded-xl border border-slate-800 bg-[#11100e] p-3">
+          <p class="text-[10px] font-bold uppercase tracking-wider text-rose-300">Denuncias</p>
+          <p id="cf-cnt-reports" class="mt-1 text-xl font-extrabold text-white">—</p>
+          <p class="text-[10px] text-slate-500">Aprobadas</p>
+        </div>
+        <div class="rounded-xl border border-slate-800 bg-[#11100e] p-3">
+          <p class="text-[10px] font-bold uppercase tracking-wider text-orange-300">Reels hist.</p>
+          <p id="cf-cnt-reels" class="mt-1 text-xl font-extrabold text-white">—</p>
+          <p class="text-[10px] text-slate-500">Medio digital</p>
+        </div>
+      </div>
+      <p id="cf-live-meta" class="mt-3 text-[11px] text-slate-500">Esperando respuesta de /api/control-center/…</p>
+    </div>
+
     <div class="mt-6 rounded-2xl border border-stone-800 bg-[#181715] p-6 text-white overflow-x-auto">
       <h2 class="text-lg font-extrabold mb-4">Últimos 15 movimientos en Outbox</h2>
       <table class="w-full min-w-[680px] text-left text-xs sm:text-sm">
@@ -310,4 +355,45 @@ const statusBadge = (status: string): string => {
       </table>
     </div>
   </section>
+
+  <script>
+    (async () => {
+      const setText = (id: string, value: string) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = value;
+      };
+      const fmt = (n: unknown) => (typeof n === 'number' && Number.isFinite(n) ? String(n) : '—');
+      const statusEl = document.getElementById('cf-live-status');
+      try {
+        const res = await fetch('/api/control-center/', { headers: { Accept: 'application/json' } });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        const counts = data && typeof data.counts === 'object' ? data.counts : {};
+        setText('cf-cnt-contracts', fmt(counts.contractsHistory));
+        setText('cf-cnt-entities', fmt(counts.civicEntities));
+        setText('cf-cnt-documents', fmt(counts.documentsRegistry));
+        setText('cf-cnt-dossiers', fmt(counts.investigationDossiers));
+        setText('cf-cnt-reports', fmt(counts.approvedCitizenReports));
+        setText('cf-cnt-reels', fmt(counts.reelPerformanceHistory));
+
+        if (statusEl) {
+          if (data.supabaseStatus === 'ok') {
+            statusEl.textContent = 'En vivo';
+            statusEl.className = 'rounded-full border border-emerald-500/50 bg-emerald-500/20 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-emerald-300';
+          } else if (data.supabaseStatus === 'migration_005_pending') {
+            statusEl.textContent = 'Migración 005 pendiente';
+            statusEl.className = 'rounded-full border border-amber-400/50 bg-amber-400/20 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-amber-300';
+          } else {
+            statusEl.textContent = 'Sin conexión / ' + String(data.supabaseStatus || 'error');
+            statusEl.className = 'rounded-full border border-slate-600 bg-slate-800 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-slate-300';
+          }
+        }
+        const checked = data && data.checkedAt ? String(data.checkedAt).replace('T', ' ').slice(0, 19) + ' UTC' : '—';
+        setText('cf-live-meta', 'Última lectura en vivo: ' + checked + (data.schema005Ready ? ' · Esquema 005 activo' : ' · Esperando 005_cholofino_intelligence_core.sql'));
+      } catch {
+        if (statusEl) statusEl.textContent = 'Sin respuesta';
+        setText('cf-live-meta', 'No se pudo consultar /api/control-center/. Los datos estáticos de arriba siguen vigentes.');
+      }
+    })();
+  </script>
 </BaseLayout>
