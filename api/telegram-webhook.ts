@@ -1,4 +1,4 @@
-import { timingSafeEqual } from 'node:crypto';
+import { randomBytes, timingSafeEqual } from 'node:crypto';
 
 function safeCompareSecret(actual: string, expected: string): boolean {
   if (!expected || !actual) return false;
@@ -496,6 +496,399 @@ async function listPendingInvestigationDossiersInSupabase(
   }
 }
 
+function sanitizePostgrestTerm(raw: string): string {
+  return String(raw || '')
+    .replace(/[\x00-\x1f\x7f]/g, ' ')
+    .replace(/[,().*%\\"']/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, 60);
+}
+
+function slugifyInvestigationTopic(raw: string): string {
+  return String(raw || '')
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+    .slice(0, 64) || 'tema';
+}
+
+function parseRangeTotal(header: string | null): number | null {
+  if (!header) return null;
+  const idx = header.lastIndexOf('/');
+  if (idx < 0) return null;
+  const val = header.slice(idx + 1).trim();
+  if (!val || val === '*') return null;
+  const n = Number.parseInt(val, 10);
+  return Number.isFinite(n) && n >= 0 ? n : null;
+}
+
+function getSupabaseEnvSafe(): { supabaseUrl: string; serviceKey: string } | null {
+  const supabaseUrl = (process.env.SUPABASE_URL || process.env.PUBLIC_SUPABASE_URL || '')
+    .trim()
+    .replace(/\/$/, '');
+  const serviceKey = (process.env.SUPABASE_SERVICE_ROLE_KEY || '').trim();
+  if (!supabaseUrl || !serviceKey) return null;
+  return { supabaseUrl, serviceKey };
+}
+
+async function queryContractsInSupabase(query: string): Promise<string> {
+  const env = getSupabaseEnvSafe();
+  if (!env) return 'Supabase no está configurado en variables de entorno.';
+  const term = sanitizePostgrestTerm(query);
+  if (term.length < 2) {
+    return 'Indica al menos 2 caracteres para buscar contratos (ejemplo: /contratos etapa).';
+  }
+
+  const encoded = encodeURIComponent(term);
+  const url = `${env.supabaseUrl}/rest/v1/public_contracts_history?select=codigo,entidad,objeto,adjudicado,modalidad,fecha_adjudicacion&or=(objeto.ilike.*${encoded}*,entidad.ilike.*${encoded}*,codigo.ilike.*${encoded}*)&order=adjudicado.desc&limit=5`;
+
+  try {
+    const res = await fetch(url, {
+      headers: {
+        apikey: env.serviceKey,
+        Authorization: `Bearer ${env.serviceKey}`,
+        Accept: 'application/json',
+      },
+      signal: AbortSignal.timeout(5000),
+    });
+    if (!res.ok) {
+      return `No se pudo consultar contratos en Supabase (HTTP ${res.status}).`;
+    }
+    const rows = (await res.json()) as Array<{
+      codigo?: string;
+      entidad?: string;
+      objeto?: string;
+      adjudicado?: number;
+      modalidad?: string;
+      fecha_adjudicacion?: string;
+    }>;
+    if (!Array.isArray(rows) || rows.length === 0) {
+      return `Sin contratos coincidentes para "${term}" en public_contracts_history.`;
+    }
+    const lines = rows.map((r, i) => {
+      const monto =
+        typeof r.adjudicado === 'number'
+          ? `$${r.adjudicado.toLocaleString('en-US', { maximumFractionDigits: 2 })}`
+          : 'monto N/D';
+      const obj = String(r.objeto || '').replace(/\s+/g, ' ').slice(0, 95);
+      return `${i + 1}. ${r.entidad || 'Entidad N/D'} — ${monto}\n   ${r.codigo || 'sin código'} (${r.fecha_adjudicacion || 's/f'}) · ${obj}`;
+    });
+    return `Contratos SERCOP encontrados para "${term}" (${rows.length}):\n\n${lines.join('\n\n')}`;
+  } catch (err) {
+    const kind = err instanceof Error ? err.name : 'network_error';
+    return `Error consultando contratos en Supabase (${kind}).`;
+  }
+}
+
+async function getLiveNewsroomStatusFromSupabase(): Promise<string> {
+  const env = getSupabaseEnvSafe();
+  if (!env) return 'Supabase no está configurado en variables de entorno.';
+
+  const headHeaders = {
+    apikey: env.serviceKey,
+    Authorization: `Bearer ${env.serviceKey}`,
+    Prefer: 'count=exact',
+  };
+  const getHeaders = {
+    apikey: env.serviceKey,
+    Authorization: `Bearer ${env.serviceKey}`,
+    Accept: 'application/json',
+  };
+
+  const headCount = async (pathWithFilter: string): Promise<string> => {
+    try {
+      const res = await fetch(`${env.supabaseUrl}${pathWithFilter}`, {
+        method: 'HEAD',
+        headers: headHeaders,
+        signal: AbortSignal.timeout(4500),
+      });
+      if (!res.ok) return `HTTP ${res.status}`;
+      const n = parseRangeTotal(res.headers?.get('content-range') ?? null);
+      return n === null ? 'N/D' : String(n);
+    } catch {
+      return 'err';
+    }
+  };
+
+  const [entities, contracts, dossiersTotal, dossiersPending, reels, telemetryRes] =
+    await Promise.all([
+      headCount('/rest/v1/civic_entities?select=id'),
+      headCount('/rest/v1/public_contracts_history?select=id'),
+      headCount('/rest/v1/investigation_dossiers?select=id'),
+      headCount('/rest/v1/investigation_dossiers?select=id&status=eq.review_required'),
+      headCount('/rest/v1/reel_performance_history?select=id'),
+      fetch(
+        `${env.supabaseUrl}/rest/v1/pipeline_telemetry?select=service,stage,status,duration_ms,created_at&order=created_at.desc&limit=3`,
+        { headers: getHeaders, signal: AbortSignal.timeout(4500) }
+      ).catch(() => null),
+    ]);
+
+  let telemetryLines = '• Sin telemetría reciente.';
+  if (telemetryRes && telemetryRes.ok) {
+    const rows = (await telemetryRes.json().catch(() => [])) as Array<{
+      service?: string;
+      stage?: string;
+      status?: string;
+      duration_ms?: number | null;
+      created_at?: string;
+    }>;
+    if (Array.isArray(rows) && rows.length > 0) {
+      telemetryLines = rows
+        .map((t) => {
+          const ts = t.created_at ? String(t.created_at).slice(0, 16).replace('T', ' ') : 's/f';
+          const ms = typeof t.duration_ms === 'number' ? ` (${t.duration_ms}ms)` : '';
+          return `• [${t.status || 'ok'}] ${t.service || 'core'}/${t.stage || 'run'}${ms} · ${ts}Z`;
+        })
+        .join('\n');
+    }
+  }
+
+  return [
+    'Estado en vivo — Cholofino 2027:',
+    `• Entidades cívicas: ${entities}`,
+    `• Contratos SERCOP: ${contracts}`,
+    `• Expedientes: ${dossiersTotal} (${dossiersPending} pendientes Nivel C)`,
+    `• Historial Reels: ${reels}`,
+    '',
+    'Redacción 7 roles (6 operativos, 1 parcial):',
+    'Observador · Detector · Investigador · Verificador OSINT · Redactor · Editor · Distribuidor',
+    'Stack IA: Gemini Flash -> Groq -> OpenRouter (qwen/qwen3.5-27b) + reglas deterministas OCRia/LOPDP.',
+    '',
+    'Última telemetría:',
+    telemetryLines,
+  ].join('\n');
+}
+
+async function draftGroundedInvestigativeSummary(
+  topic: string,
+  facts: string[]
+): Promise<string> {
+  const fallback =
+    facts.length > 0
+      ? `Expediente abierto para "${topic}" con ${facts.length} dato(s) recuperado(s) de fuentes internas de Cholofino y SERCOP. Requiere verificación y aprobación humana Nivel C antes de pasar a redacción.`
+      : `Expediente abierto para "${topic}" sin coincidencias previas en contratos ni archivo reciente. Requiere recopilación de fuentes primarias y revisión humana Nivel C.`;
+
+  const apiKey = process.env.GEMINI_API_KEY?.trim();
+  if (!apiKey || facts.length === 0) return fallback;
+
+  const primaryModel = (process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite').trim();
+  const prompt = `Redacta un resumen periodístico de máximo 2 frases (máximo 280 caracteres) sobre el tema "${topic}" usando ÚNICAMENTE los hechos listados. Prohibido inventar fechas, cifras, culpables o conclusiones no comprobadas.\n\nHECHOS:\n${facts.slice(0, 8).map((f) => `- ${f}`).join('\n')}`;
+
+  try {
+    const res = await fetch(
+      `https://generativelanguage.googleapis.com/v1beta/models/${primaryModel}:generateContent?key=${encodeURIComponent(apiKey)}`,
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        signal: AbortSignal.timeout(4500),
+        body: JSON.stringify({
+          contents: [{ role: 'user', parts: [{ text: prompt }] }],
+          generationConfig: { temperature: 0.2, maxOutputTokens: 140 },
+        }),
+      }
+    );
+    if (!res.ok) return fallback;
+    const json = (await res.json()) as {
+      candidates?: Array<{ content?: { parts?: Array<{ text?: string }> } }>;
+    };
+    const out = json.candidates?.[0]?.content?.parts?.map((p) => p.text || '').join(' ').trim();
+    return out ? out.slice(0, 320) : fallback;
+  } catch {
+    return fallback;
+  }
+}
+
+async function investigateTopicAndCreateDossier(
+  rawTopic: string,
+  siteUrl: string
+): Promise<{ ok: boolean; message: string; replyMarkup?: unknown }> {
+  const env = getSupabaseEnvSafe();
+  if (!env) return { ok: false, message: 'Supabase no está configurado en variables de entorno.' };
+
+  const term = sanitizePostgrestTerm(rawTopic);
+  if (term.length < 3) {
+    return {
+      ok: false,
+      message: 'Indica un tema de al menos 3 caracteres (ejemplo: /investigar agua potable sayausi).',
+    };
+  }
+
+  const encoded = encodeURIComponent(term);
+  const headers = {
+    apikey: env.serviceKey,
+    Authorization: `Bearer ${env.serviceKey}`,
+    Accept: 'application/json',
+  };
+
+  try {
+    const [contractsRes, entitiesRes, existingRes, newsItems] = await Promise.all([
+      fetch(
+        `${env.supabaseUrl}/rest/v1/public_contracts_history?select=codigo,entidad,objeto,adjudicado,fecha_adjudicacion&or=(objeto.ilike.*${encoded}*,entidad.ilike.*${encoded}*,codigo.ilike.*${encoded}*)&order=adjudicado.desc&limit=5`,
+        { headers, signal: AbortSignal.timeout(5000) }
+      ).catch(() => null),
+      fetch(
+        `${env.supabaseUrl}/rest/v1/civic_entities?select=name,entity_type&name.ilike.*${encoded}*&limit=5`,
+        { headers, signal: AbortSignal.timeout(4500) }
+      ).catch(() => null),
+      fetch(
+        `${env.supabaseUrl}/rest/v1/investigation_dossiers?select=id,title,status&title.ilike.*${encoded}*&limit=3`,
+        { headers, signal: AbortSignal.timeout(4500) }
+      ).catch(() => null),
+      fetchLatestNewsItems(siteUrl),
+    ]);
+
+    const contracts =
+      contractsRes && contractsRes.ok
+        ? ((await contractsRes.json().catch(() => [])) as Array<{
+            codigo?: string;
+            entidad?: string;
+            objeto?: string;
+            adjudicado?: number;
+            fecha_adjudicacion?: string;
+          }>)
+        : [];
+    const entities =
+      entitiesRes && entitiesRes.ok
+        ? ((await entitiesRes.json().catch(() => [])) as Array<{
+            name?: string;
+            entity_type?: string;
+          }>)
+        : [];
+    const existing =
+      existingRes && existingRes.ok
+        ? ((await existingRes.json().catch(() => [])) as Array<{
+            id?: string;
+            title?: string;
+            status?: string;
+          }>)
+        : [];
+
+    const words = normalizeWords(term);
+    const relatedNews = newsItems
+      .filter((item) => {
+        if (words.length === 0) return false;
+        const hay = `${item.title} ${item.summary} ${item.zone}`
+          .toLowerCase()
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '');
+        return words.some((w) => hay.includes(w));
+      })
+      .slice(0, 5);
+
+    const facts: Array<{ statement: string; source: string }> = [];
+    for (const c of contracts) {
+      const monto =
+        typeof c.adjudicado === 'number'
+          ? `$${c.adjudicado.toLocaleString('en-US', { maximumFractionDigits: 2 })}`
+          : 'monto N/D';
+      facts.push({
+        statement: `Contrato ${c.codigo || 's/c'} (${c.entidad || 'Entidad N/D'}, ${c.fecha_adjudicacion || 's/f'}) por ${monto}: ${String(c.objeto || '').slice(0, 120)}`,
+        source: 'public_contracts_history',
+      });
+    }
+    for (const e of entities) {
+      facts.push({
+        statement: `Entidad registrada: ${e.name || 'N/D'} (${e.entity_type || 'civic'})`,
+        source: 'civic_entities',
+      });
+    }
+    for (const n of relatedNews) {
+      facts.push({
+        statement: `Nota previa [${n.zone}]: ${n.title} (${siteUrl}/noticias/${n.slug}/)`,
+        source: 'cholofino_news',
+      });
+    }
+
+    const hypotheses = [
+      `¿Existe pronunciamiento oficial actualizado de las entidades vinculadas a "${term}"?`,
+      contracts.length > 0
+        ? '¿Los contratos encontrados registran adendas, retrasos o actas de entrega-recepción?'
+        : `¿Existen procesos SERCOP o resoluciones recientes relacionados con "${term}"?`,
+      '¿Qué vacíos de información o contradicciones deben contrastarse antes de publicar?',
+    ];
+
+    const summary = await draftGroundedInvestigativeSummary(
+      term,
+      facts.map((f) => f.statement)
+    );
+    const todayIso = new Date().toISOString();
+    const ymd = todayIso.slice(0, 10).replace(/-/g, '');
+    const slug = `tg-inv-${slugifyInvestigationTopic(term)}-${ymd}-${randomBytes(2).toString('hex')}`;
+    const title = `Investigación: ${term}`.slice(0, 200);
+
+    const insertRes = await fetch(`${env.supabaseUrl}/rest/v1/investigation_dossiers`, {
+      method: 'POST',
+      headers: {
+        ...headers,
+        'Content-Type': 'application/json',
+        Prefer: 'return=representation',
+      },
+      body: JSON.stringify({
+        slug,
+        title,
+        autonomy_level: 'C',
+        status: 'review_required',
+        human_approved: false,
+        summary,
+        facts_json: facts,
+        hypotheses_json: hypotheses,
+        timeline_json: [
+          {
+            date: todayIso.slice(0, 10),
+            event: `Expediente abierto vía Telegram (/investigar) sobre "${term}".`,
+          },
+        ],
+        updated_at: todayIso,
+      }),
+      signal: AbortSignal.timeout(6000),
+    });
+
+    if (!insertRes.ok) {
+      return {
+        ok: false,
+        message: `No se pudo crear el expediente en Supabase (HTTP ${insertRes.status}).`,
+      };
+    }
+
+    const created = (await insertRes.json().catch(() => [])) as Array<{ id?: string }>;
+    const dossierId = created?.[0]?.id || '';
+
+    const briefLines = [
+      `Expediente Nivel C creado (${dossierId ? dossierId.slice(0, 8) : slug}):`,
+      title,
+      '',
+      summary,
+      '',
+      `• Contratos SERCOP: ${contracts.length}`,
+      `• Entidades cívicas: ${entities.length}`,
+      `• Notas previas Cholofino: ${relatedNews.length}`,
+      `• Expedientes similares existentes: ${existing.length}`,
+      '',
+      'Preguntas de verificación:',
+      ...hypotheses.map((h) => `- ${h}`),
+    ];
+
+    const replyMarkup = dossierId
+      ? {
+          inline_keyboard: [
+            [
+              { text: '✅ Aprobar expediente', callback_data: `approve_dossier:${dossierId}` },
+              { text: '🗂️ Archivar', callback_data: `archive_dossier:${dossierId}` },
+            ],
+          ],
+        }
+      : undefined;
+
+    return { ok: true, message: briefLines.join('\n').slice(0, 3800), replyMarkup };
+  } catch (err) {
+    const kind = err instanceof Error ? err.name : 'network_error';
+    return { ok: false, message: `Error ejecutando /investigar (${kind}).` };
+  }
+}
+
 async function sendTelegramMessage(
   botToken: string,
   chatId: number | string,
@@ -718,11 +1111,34 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
   const lower = text.toLowerCase();
   const isAdminPrivate = Boolean(adminChatId && String(chatId) === String(adminChatId));
 
+  const cmdInvestigar = text.match(/^\/investigar\s+([\s\S]+)$/i);
+  const cmdContratos = text.match(/^\/contratos\s+([\s\S]+)$/i);
+  const cmdEstado = /^\/(?:estado|agentes)\b/i.test(text);
+  const cmdComandos = /^\/(?:comandos|ayuda)\b/i.test(text);
   const cmdDossierMod = text.match(/^\/(aprobar_expediente|archivar_expediente)\s+([a-f0-9-]{6,36})/i);
   const cmdDossierList = /^\/(?:expedientes|pendientes)\b/i.test(text);
   const cmdMod = text.match(/^\/(aprobar|rechazar)\s+([a-f0-9-]{6,36})/i);
   const cmdAlert = text.match(/^\/(?:alerta|p0)\s+([\s\S]+)$/i);
-  if (cmdDossierMod && isAdminPrivate) {
+  if (cmdInvestigar && isAdminPrivate) {
+    const invRes = await investigateTopicAndCreateDossier(cmdInvestigar[1], siteUrl);
+    reply = invRes.message;
+    replyMarkup = invRes.replyMarkup;
+  } else if (cmdContratos && isAdminPrivate) {
+    reply = await queryContractsInSupabase(cmdContratos[1]);
+  } else if (cmdEstado && isAdminPrivate) {
+    reply = await getLiveNewsroomStatusFromSupabase();
+  } else if (cmdComandos && isAdminPrivate) {
+    reply = [
+      'Comandos de redacción (solo admin):',
+      '/investigar <tema> — cruza SERCOP, entidades y notas previas y crea expediente Nivel C',
+      '/contratos <consulta> — busca contratos públicos en Supabase',
+      '/estado — conteos en vivo, 7 roles y última telemetría',
+      '/expedientes — lista expedientes pendientes con botones de 1 toque',
+      '/aprobar_expediente <id> | /archivar_expediente <id>',
+      '/alerta <texto> — envía tip editorial urgente al worker',
+      '/aprobar <id> | /rechazar <id> — modera denuncias ciudadanas',
+    ].join('\n');
+  } else if (cmdDossierMod && isAdminPrivate) {
     const decision = cmdDossierMod[1].toLowerCase() === 'aprobar_expediente' ? 'ready' : 'archived';
     const modRes = await moderateInvestigationDossierInSupabase(cmdDossierMod[2], decision);
     reply = modRes.message;
