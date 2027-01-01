@@ -409,6 +409,17 @@ describe('PR #236 — 8 Pruebas E2E del Ecosistema Autónomo Cholofino 2027', ()
       assert.ok(loopSrc.includes('LAST_AUTONOMOUS_PULSE_DATE=""'));
       assert.ok(loopSrc.includes('npm run pipeline:autonomous-pulse'));
       assert.ok(loopSrc.includes('data/autonomous-pulse-state.json'));
+
+      // Verificar auto-recarga por STARTED_LOOP_HASH y bootstrap inmediato antes de pipeline:run
+      const startedHashIdx = loopSrc.indexOf('STARTED_LOOP_HASH=');
+      const whileTrueIdx = loopSrc.indexOf('while true; do');
+      const refHashIdx = loopSrc.indexOf('REF_LOOP_HASH="${STARTED_LOOP_HASH:-$OLD_LOOP_HASH}"');
+      const execReloadIdx = loopSrc.indexOf('exec bash /app/scripts/worker-loop.sh');
+      const bootstrapIdx = loopSrc.indexOf('if [ ! -f data/autonomous-pulse-state.json ]');
+      const pipelineRunIdx = loopSrc.indexOf('npm run pipeline:run');
+      assert.ok(startedHashIdx > 0 && startedHashIdx < whileTrueIdx);
+      assert.ok(refHashIdx > whileTrueIdx && refHashIdx < execReloadIdx);
+      assert.ok(bootstrapIdx > execReloadIdx && bootstrapIdx < pipelineRunIdx);
     } finally {
       rmSync(tmpRoot, { recursive: true, force: true });
     }
