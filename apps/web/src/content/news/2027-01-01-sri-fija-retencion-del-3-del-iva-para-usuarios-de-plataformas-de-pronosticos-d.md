@@ -32,6 +32,8 @@ factBox:
     value: Vigente para plataformas catastradas
 citizenImpact: Los usuarios de plataformas de pronósticos deportivos deben verificar que la operadora conste en el catastro oficial del SRI y tomar en cuenta que se aplicará una retención del 3% del IVA al pagar con tarjetas o courier.
 imageCredit: Ilustración editorial Cholofino · Archivo referencial (cloudflare-flux)
+fbPublished: true
+fbPostId: 1540779625777323_122119021359564475
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2027-01-01-sri-fija-retencion-del-3-del-iva-para-usuarios-de-plataformas-de-pronosticos-d.mp3
 tags:
   - ecuador
