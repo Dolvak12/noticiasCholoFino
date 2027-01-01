@@ -19,6 +19,8 @@ import {
   publishVideoToFacebookPage,
 } from './publish/fbPublisher.js';
 import { publishToTelegramChannel } from './publish/telegramPublisher.js';
+import { adaptContentForPlatforms } from './publish/multichannelDistributor.js';
+import { publishReelToInstagram, publishReelToTikTok } from './publish/igPublisher.js';
 import { pingIndexNow, pingWebSubHub } from './publish/webPublisher.js';
 import { loadOutbox, saveOutbox, waitForLiveUrl200, type OutboxReceipt } from './publish/outbox.js';
 import {
@@ -487,6 +489,58 @@ async function main() {
               facebookVideoUrl: res.videoUrl,
               videoPublished: true,
             });
+            // Distribución opt-in y fail-open a Instagram Reels y TikTok (requiere URL pública HTTPS en R2)
+            if (remoteVideoUrl && remoteVideoUrl.startsWith('https://')) {
+              try {
+                const todayEc = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Guayaquil' }).format(new Date());
+                const maxIg = Math.max(0, Number.parseInt(process.env.IG_MAX_DAILY_REELS || '4', 10) || 4);
+                const maxTt = Math.max(0, Number.parseInt(process.env.TIKTOK_MAX_DAILY_REELS || '4', 10) || 4);
+                const igToday = items.filter((x) => x.igPublishedAt && x.igPublishedAt.slice(0, 10) === todayEc).length;
+                const ttToday = items.filter((x) => x.tiktokPublishedAt && x.tiktokPublishedAt.slice(0, 10) === todayEc).length;
+                const pack = adaptContentForPlatforms({
+                  title: item.title,
+                  caption: item.caption,
+                  articleUrl: item.articleUrl,
+                  zone: item.zone,
+                  categoryLabel: item.categoryLabel,
+                  tags: item.tags,
+                  sourceName: item.sourceName,
+                });
+
+                if (!item.igMediaId && igToday < maxIg) {
+                  const igRes = await publishReelToInstagram({
+                    videoUrl: remoteVideoUrl,
+                    caption: pack.instagram.caption,
+                  });
+                  if (igRes.ok && igRes.mediaId) {
+                    item.igMediaId = igRes.mediaId;
+                    item.igPublishedAt = new Date().toISOString();
+                    console.log(`[Instagram Reels] Publicado ${item.slug} -> ${igRes.mediaId}`);
+                  } else if (!igRes.skipped) {
+                    console.warn(`[Instagram Reels] No publicado (${igRes.reason || 'err'}).`);
+                  }
+                }
+
+                if (!item.tiktokPublishId && ttToday < maxTt) {
+                  const ttRes = await publishReelToTikTok({
+                    videoUrl: remoteVideoUrl,
+                    caption: pack.tiktok.caption,
+                  });
+                  if (ttRes.ok && ttRes.publishId) {
+                    item.tiktokPublishId = ttRes.publishId;
+                    item.tiktokPublishedAt = new Date().toISOString();
+                    console.log(`[TikTok] Iniciado ${item.slug} -> ${ttRes.publishId}`);
+                  } else if (!ttRes.skipped) {
+                    console.warn(`[TikTok] No publicado (${ttRes.reason || 'err'}).`);
+                  }
+                }
+              } catch (mcErr) {
+                console.warn(
+                  '[Multicanal] Error no fatal en distribución IG/TikTok:',
+                  mcErr instanceof Error ? mcErr.name : 'error'
+                );
+              }
+            }
             if (res.commentId) {
               item.status = 'posted_needs_story';
             } else if (!res.videoId) {

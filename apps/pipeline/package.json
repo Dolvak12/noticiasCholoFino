@@ -19,6 +19,8 @@
     "contratos": "tsx src/contratos.ts",
     "sync-intelligence": "tsx src/syncIntelligenceSeed.ts",
     "autonomous-pulse": "tsx src/runAutonomousPulse.ts",
+    "osint:verify": "tsx src/verifyMediaOsint.ts",
+    "board-audit": "tsx src/boardAudit.ts",
     "ping-seo": "tsx src/pingSeo.ts",
     "dedup-covers": "tsx src/dedupCovers.ts",
     "community-pulse": "tsx src/publishCommunityPulse.ts",

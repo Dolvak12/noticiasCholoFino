@@ -40,6 +40,10 @@ export interface OutboxReceipt {
   videoUrl?: string;
   commentId?: string;
   storyId?: string;
+  igMediaId?: string;
+  igPublishedAt?: string;
+  tiktokPublishId?: string;
+  tiktokPublishedAt?: string;
   attempts: number;
   createdAt: string;
   dispatchedAt?: string;
