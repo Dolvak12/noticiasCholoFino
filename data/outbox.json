@@ -1,33 +1,5 @@
 [
   {
-    "slug": "2026-12-28-empresa-electrica-centrosur-desplaza-su-oficina-movil-a-zonas-rurales-de-azuay",
-    "articleUrl": "https://cholofino.com/noticias/2026-12-28-empresa-electrica-centrosur-desplaza-su-oficina-movil-a-zonas-rurales-de-azuay/",
-    "sourceUrl": "https://www.centrosur.gob.ec/centrosur-lleva-sus-servicios-directamente-a-las-comunidades/",
-    "mode": "photo",
-    "title": "Empresa Eléctrica Centrosur desplaza su oficina móvil a zonas rurales de Azuay y Cañar",
-    "caption": "🚐 Centrosur recorre los barrios y comunidades rurales de Azuay y Cañar con su oficina móvil. La unidad itinerante permite realizar trámites comerciales y técnicos sin viajar a las agencias. 📞 Consulta fechas y rutas en la línea 136 o en canales oficiales. ¿Ya sabes cuándo llega la unidad a tu sector?",
-    "tags": [
-      "cuenca",
-      "centrosur",
-      "azuay",
-      "ecuador"
-    ],
-    "categoryLabel": "Actualidad",
-    "zone": "Cuenca",
-    "sourceName": "Empresa Eléctrica Centrosur",
-    "priorityScore": 14,
-    "isBreaking": false,
-    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-28-empresa-electrica-centrosur-desplaza-su-oficina-movil-a-zonas-rurales-de-azuay-fb.jpg",
-    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-28-empresa-electrica-centrosur-desplaza-su-oficina-movil-a-zonas-rurales-de-azuay-story.jpg",
-    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-28-empresa-electrica-centrosur-desplaza-su-oficina-movil-a-zonas-rurales-de-azuay-story.jpg",
-    "id": "2026-12-28-empresa-electrica-centrosur-desplaza-su-oficina-movil-a-zonas-rurales-de-azuay",
-    "status": "failed",
-    "attempts": 0,
-    "createdAt": "2026-12-28T18:49:06.229Z",
-    "updatedAt": "2026-12-29T11:43:08.197Z",
-    "lastError": "expired-stale-prev-day"
-  },
-  {
     "slug": "2026-12-28-cuenca-hoteleros-denuncian-competencia-desleal-de-2-600-alojamientos-informale",
     "articleUrl": "https://cholofino.com/noticias/2026-12-28-cuenca-hoteleros-denuncian-competencia-desleal-de-2-600-alojamientos-informale/",
     "sourceUrl": "https://www.youtube.com/watch?v=bnfY8zzx3HE&t=210s",
@@ -1889,5 +1861,36 @@
     "postId": "1540779625777323_122118858861564475",
     "commentId": "122118858861564475_1952797082370654",
     "storyId": "3786190378196946"
+  },
+  {
+    "slug": "2027-01-01-cuenca-cristian-zamora-enfrenta-prision-preventiva-y-pedido-de-extradicion-des",
+    "articleUrl": "https://cholofino.com/noticias/2027-01-01-cuenca-cristian-zamora-enfrenta-prision-preventiva-y-pedido-de-extradicion-des/",
+    "sourceUrl": "https://elmercurio.com.ec/cuenca/2027/01/01/crisis-municipal-cuenca-cristian-zamora/",
+    "mode": "video",
+    "title": "Cuenca: Cristian Zamora enfrenta prisión preventiva y pedido de extradición desde México",
+    "caption": "🚨 La justicia dictó prisión preventiva y pidió difusión roja a la Interpol contra el alcalde suspendido de Cuenca, Cristian Zamora. 🏛️ El proceso responde a una investigación por presunto enriquecimiento ilícito y contratos hospitalarios observados por la Fiscalía. 📋 ¿Cómo evalúas la estabilidad de la administración municipal en Cuenca?",
+    "tags": [
+      "cuenca",
+      "ecuador",
+      "justicia",
+      "municipio-de-cuenca"
+    ],
+    "categoryLabel": "Actualidad",
+    "zone": "Cuenca",
+    "sourceName": "Diario El Mercurio · Cuenca",
+    "priorityScore": 12,
+    "isBreaking": false,
+    "breakingOverflowEligible": true,
+    "videoOnly": true,
+    "videoPath": "/app/apps/pipeline/out/videos/2027-01-01-cuenca-cristian-zamora-enfrenta-prision-preventiva-y-pedido-de-extradicion-des.mp4",
+    "nativeVideoUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/videos/2027-01-01-cuenca-cristian-zamora-enfrenta-prision-preventiva-y-pedido-de-extradicion-des.mp4",
+    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2027-01-01-cuenca-cristian-zamora-enfrenta-prision-preventiva-y-pedido-de-extradicion-des-fb.jpg",
+    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2027-01-01-cuenca-cristian-zamora-enfrenta-prision-preventiva-y-pedido-de-extradicion-des-story.jpg",
+    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2027-01-01-cuenca-cristian-zamora-enfrenta-prision-preventiva-y-pedido-de-extradicion-des-story.jpg",
+    "id": "2027-01-01-cuenca-cristian-zamora-enfrenta-prision-preventiva-y-pedido-de-extradicion-des",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2027-01-01T13:18:18.502Z",
+    "updatedAt": "2027-01-01T13:18:18.502Z"
   }
 ]

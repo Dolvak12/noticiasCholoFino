@@ -1,242 +1,242 @@
 {
-  "updatedAt": "2027-01-01T09:49:02.712Z",
+  "updatedAt": "2027-01-01T13:32:08.226Z",
   "hechosDuros": [
     {
-      "hora": "2027-01-01T09:29:54.885Z",
+      "hora": "2027-01-01T13:06:32.879Z",
+      "titulo": "Ministro del Interior llega a Cuenca para combatir al crimen organizado y, en Pucará, asesinan a un adulto mayor durante un asalto",
+      "fuente": "Crónica Cuenca",
+      "resultado": "[Filtro Vigencia] Omitida nota antigua (2026-11-13T21:48:32.000Z, stale-age-hours): Ministro del Interior llega a Cuenca para combatir al crimen organizado y, en Pucará, asesinan a"
+    },
+    {
+      "hora": "2027-01-01T13:06:33.676Z",
+      "titulo": "Quinta muerte en la cárcel de Turi en una semana: familiares exigen respuestas al SNAI",
+      "fuente": "Crónica Cuenca",
+      "resultado": "[Filtro Vigencia] Omitida nota antigua (2026-10-25T15:20:11.000Z, stale-age-hours): Quinta muerte en la cárcel de Turi en una semana: familiares exigen respuestas al SNAI"
+    },
+    {
+      "hora": "2027-01-01T13:06:34.472Z",
+      "titulo": "Horas de angustia: pareja fue víctima de secuestro exprés en Cuenca",
+      "fuente": "Crónica Cuenca",
+      "resultado": "[Filtro Vigencia] Omitida nota antigua (2026-08-04T00:27:54.000Z, stale-age-hours): Horas de angustia: pareja fue víctima de secuestro exprés en Cuenca"
+    },
+    {
+      "hora": "2027-01-01T13:06:34.991Z",
       "titulo": "Fiscalía allana el Cuerpo de Bomberos de Cañar por presunto peculado; dos personas fueron detenidas",
       "fuente": "Telerama Noticias · Austro",
       "resultado": "[Filtro Vigencia URL] Omitida nota por fecha en enlace (2026-12-07T12:00:00.000Z, stale-age-hours): Fiscalía allana el Cuerpo de Bomberos de Cañar por presunto peculado; dos person"
     },
     {
-      "hora": "2027-01-01T09:29:57.088Z",
+      "hora": "2027-01-01T13:06:35.473Z",
       "titulo": "La mañana después del accidente aéreo en Cuenca: escombros, silencio y dudas",
       "fuente": "Diario El Mercurio · Cuenca",
-      "resultado": "Ya publicada: 2026-12-30-aeronave-se-accidenta-en-la-cabecera-sur-del-aeropuerto-mariscal-la-mar-de-cue"
+      "resultado": "[Filtro Vigencia] Omitida nota antigua (2026-12-31T15:17:03.000Z, stale-age-hours): La mañana después del accidente aéreo en Cuenca: escombros, silencio y dudas"
     },
     {
-      "hora": "2027-01-01T09:30:03.914Z",
-      "titulo": "Accidente del avión FAE-1141 en Cuenca: qué revela el video de la aeronave que no logró frenar",
-      "fuente": "Vistazo",
-      "resultado": "[Filtro Vigencia] Omitida nota antigua (2026-12-31T02:30:00.000Z, stale-age-hours): Accidente del avión FAE-1141 en Cuenca: qué revela el video de la aeronave que no logró frenar"
-    },
-    {
-      "hora": "2027-01-01T09:30:04.263Z",
-      "titulo": "Aeropuerto de Cuenca retoma operaciones, mientras que zona donde ocurrió el accidente estará cerrada",
-      "fuente": "Diario El Mercurio · Cuenca",
-      "resultado": "[Filtro Vigencia URL] Omitida nota por fecha en enlace (2026-12-30T12:00:00.000Z, stale-age-hours): Aeropuerto de Cuenca retoma operaciones, mientras que zona donde ocurrió el acci"
-    },
-    {
-      "hora": "2027-01-01T09:30:04.476Z",
-      "titulo": "J008-ECUADOR ACCIDENTE DE AVION",
-      "fuente": "Atlas - Agencia de noticias",
-      "resultado": "[Filtro Vigencia] Omitida nota antigua (2026-12-31T01:57:00.000Z, stale-age-hours): J008-ECUADOR ACCIDENTE DE AVION"
-    },
-    {
-      "hora": "2027-01-01T09:30:04.905Z",
+      "hora": "2027-01-01T13:06:36.093Z",
       "titulo": "Dramático accidente aéreo en Ecuador: el video del momento en que una avioneta de la Fuerza Aérea se estrella en el aeropuerto de Cuenca",
       "fuente": "Clarín",
       "resultado": "[Filtro Vigencia] Omitida nota antigua (2026-12-30T06:33:00.000Z, stale-age-hours): Dramático accidente aéreo en Ecuador: el video del momento en que una avioneta de la Fuerza Aére"
     },
     {
-      "hora": "2027-01-01T09:30:05.213Z",
+      "hora": "2027-01-01T13:06:36.882Z",
       "titulo": "Al menos cuatro presos hallados muertos en la cárcel de Turi de Cuenca tras enfrentamientos",
       "fuente": "Teleamazonas · Cárcel de Turi",
       "resultado": "Ya descartada: es vieja o no ocurrió en el Austro"
     },
     {
-      "hora": "2027-01-01T09:30:05.612Z",
+      "hora": "2027-01-01T13:06:37.779Z",
       "titulo": "Nueve personas fueron detenidas en operativos antidrogas en Azuay",
       "fuente": "Diario Extra · Camilo Ponce Enríquez",
       "resultado": "Ya descartada: es vieja o no ocurrió en el Austro"
     },
     {
-      "hora": "2027-01-01T09:30:27.300Z",
+      "hora": "2027-01-01T13:06:39.195Z",
       "titulo": "Tragedia aérea en Cuenca: avioneta de la FAE pierde los controles y deja fallecidos, según Defensa",
       "fuente": "Diario Extra · Cuenca",
       "resultado": "Ya publicada: 2026-12-30-gobernador-confirma-que-avioneta-accidentada-en-cuenca-es-de-la-fae"
     },
     {
-      "hora": "2027-01-01T09:30:28.094Z",
+      "hora": "2027-01-01T13:06:39.984Z",
       "titulo": "Avioneta de las Fuerzas Armadas se accidentó en Cuenca y dejó heridos",
       "fuente": "Diario Extra · Cuenca",
       "resultado": "Ya publicada: 2026-12-30-aeronave-se-accidenta-en-la-cabecera-sur-del-aeropuerto-mariscal-la-mar-de-cue"
     },
     {
-      "hora": "2027-01-01T09:30:29.072Z",
+      "hora": "2027-01-01T13:06:40.583Z",
       "titulo": "Avioneta se accidentó en Cuenca y provocó un voraz incendio cerca del aeropuerto",
       "fuente": "Diario Extra · Cuenca",
       "resultado": "Ya publicada: 2026-12-30-aeronave-se-accidenta-en-la-cabecera-sur-del-aeropuerto-mariscal-la-mar-de-cue"
     },
     {
-      "hora": "2027-01-01T09:30:30.198Z",
+      "hora": "2027-01-01T13:06:41.082Z",
       "titulo": "Robo en condominio de Cuenca salpica a dos policías",
       "fuente": "Diario Extra · Cuenca",
       "resultado": "Ya publicada: 2026-12-23-dos-policias-detenidos-por-presunto-asalto-y-robo-a-mano-armada-en-cuenca"
     },
     {
-      "hora": "2027-01-01T09:30:30.792Z",
+      "hora": "2027-01-01T13:06:42.089Z",
       "titulo": "Esto se sabe de la chiva que se volcó en Azogues y dejó personas heridas",
       "fuente": "Teleamazonas · Azogues",
       "resultado": "Ya descartada: es vieja o no ocurrió en el Austro"
     },
     {
-      "hora": "2027-01-01T09:30:31.878Z",
+      "hora": "2027-01-01T13:06:42.689Z",
       "titulo": "Controlan incendio forestal cerca de viviendas en Cruz Loma, Azuay",
       "fuente": "Teleamazonas · Azogues",
       "resultado": "Ya descartada: es vieja o no ocurrió en el Austro"
     },
     {
-      "hora": "2027-01-01T09:30:33.587Z",
+      "hora": "2027-01-01T13:06:43.274Z",
       "titulo": "Un muerto y un herido por choque de dos vehículos en la vía Cuenca-Azogues",
       "fuente": "Teleamazonas · Azogues",
       "resultado": "Ya descartada: es vieja o no ocurrió en el Austro"
     },
     {
-      "hora": "2027-01-01T09:30:34.878Z",
+      "hora": "2027-01-01T13:06:43.680Z",
       "titulo": "Dos muertos y 13 heridos deja accidente de bus en la autopista Cuenca-Azogues",
       "fuente": "Primicias · Azogues",
       "resultado": "Ya descartada: es vieja o no ocurrió en el Austro"
     },
     {
-      "hora": "2027-01-01T09:30:35.386Z",
+      "hora": "2027-01-01T13:06:44.473Z",
       "titulo": "Condenan a 26 años de prisión a hombre por el femicidio de su pareja embarazada en Azogues",
       "fuente": "Teleamazonas · Azogues",
       "resultado": "Ya descartada: es vieja o no ocurrió en el Austro"
     },
     {
-      "hora": "2027-01-01T09:30:36.196Z",
+      "hora": "2027-01-01T13:06:45.373Z",
       "titulo": "Conmoción en Azogues por la muerte de una mujer de 83 años brutalmente agredida en su casa",
       "fuente": "Teleamazonas · Azogues",
       "resultado": "Ya descartada: es vieja o no ocurrió en el Austro"
     },
     {
-      "hora": "2027-01-01T09:30:36.781Z",
+      "hora": "2027-01-01T13:06:45.799Z",
       "titulo": "Cinco fallecidos y 10 heridos deja accidente de tránsito en Biblián, provincia de Cañar, según el ECU 911",
       "fuente": "Primicias · Cañar",
       "resultado": "Ya descartada: es vieja o no ocurrió en el Austro"
     },
     {
-      "hora": "2027-01-01T09:30:38.184Z",
+      "hora": "2027-01-01T13:06:46.273Z",
       "titulo": "Dos muertos dejan caída de volqueta en La Maná y choque de tráiler en Biblián",
       "fuente": "Primicias · Cañar",
       "resultado": "Ya descartada: es vieja o no ocurrió en el Austro"
     },
     {
-      "hora": "2027-01-01T09:30:39.781Z",
+      "hora": "2027-01-01T13:06:46.676Z",
       "titulo": "Video | Así fue el aparatoso accidente de una 'chiva' repleta de jóvenes en Azogues",
       "fuente": "Primicias · Azogues",
       "resultado": "Ya descartada: es vieja o no ocurrió en el Austro"
     },
     {
-      "hora": "2027-01-01T09:30:41.079Z",
+      "hora": "2027-01-01T13:06:47.076Z",
       "titulo": "Bus con estudiantes se vuelca en Azogues; una niña de 13 años y el chofer fallecieron",
       "fuente": "Primicias · Azogues",
       "resultado": "Ya descartada: es vieja o no ocurrió en el Austro"
     },
     {
-      "hora": "2027-01-01T09:30:41.603Z",
-      "titulo": "Operativo en La Troncal deja ocho allanamientos y siete detenidos: investigan tráfico de drogas",
-      "fuente": "Diario Extra · Cañar",
-      "resultado": "Ya descartada: es vieja o no ocurrió en el Austro"
-    },
-    {
-      "hora": "2027-01-01T09:30:41.717Z",
+      "hora": "2027-01-01T13:06:47.384Z",
       "titulo": "Pedidos de justicia en La Troncal: un joven está desaparecido y su padre fue asesinado",
       "fuente": "Diario Extra · Cañar",
       "resultado": "Ya descartada: es vieja o no ocurrió en el Austro"
     },
     {
-      "hora": "2027-01-01T09:30:42.071Z",
+      "hora": "2027-01-01T13:06:47.747Z",
+      "titulo": "Operativo en La Troncal deja ocho allanamientos y siete detenidos: investigan tráfico de drogas",
+      "fuente": "Diario Extra · Cañar",
+      "resultado": "Ya descartada: es vieja o no ocurrió en el Austro"
+    },
+    {
+      "hora": "2027-01-01T13:06:48.024Z",
       "titulo": "Decisión judicial en Cañar: Proceso por abuso y muerte de adulta mayor en Tribunal",
       "fuente": "Diario Extra · Azogues",
       "resultado": "Ya descartada: es vieja o no ocurrió en el Austro"
     },
     {
-      "hora": "2027-01-01T09:30:42.402Z",
+      "hora": "2027-01-01T13:06:48.994Z",
       "titulo": "Ataque armado en mercado de Azogues deja dos mujeres muertas",
       "fuente": "Diario Extra · Azogues",
       "resultado": "Ya descartada: es vieja o no ocurrió en el Austro"
     },
     {
-      "hora": "2027-01-01T09:30:42.784Z",
+      "hora": "2027-01-01T13:06:49.480Z",
       "titulo": "Crimen en Déleg: Prisión preventiva para sospechoso de asesinar a adulta mayor",
       "fuente": "Diario Extra · Azogues",
       "resultado": "Ya descartada: es vieja o no ocurrió en el Austro"
     },
     {
-      "hora": "2027-01-01T09:30:43.060Z",
+      "hora": "2027-01-01T13:06:50.868Z",
       "titulo": "Aeronave de la FAE se accidenta cerca del aeropuerto de Cuenca, hay tres sobrevivientes",
       "fuente": "Primicias · Cuenca",
       "resultado": "Ya publicada: 2026-12-30-aeronave-se-accidenta-en-la-cabecera-sur-del-aeropuerto-mariscal-la-mar-de-cue"
     },
     {
-      "hora": "2027-01-01T09:30:43.386Z",
+      "hora": "2027-01-01T13:06:50.999Z",
       "titulo": "Masacre en Ponce Enríquez: Uno de los asesinados fue llevado a Esmeraldas",
       "fuente": "Diario Extra · Camilo Ponce Enríquez",
       "resultado": "Ya descartada: es vieja o no ocurrió en el Austro"
     },
     {
-      "hora": "2027-01-01T09:30:43.686Z",
+      "hora": "2027-01-01T13:06:51.687Z",
       "titulo": "Dos militares de la FAE perdieron la vida en el accidente de aeronave en Cuenca",
       "fuente": "Diario Extra · Cuenca",
       "resultado": "Ya publicada: 2026-12-30-aeronave-se-accidenta-en-la-cabecera-sur-del-aeropuerto-mariscal-la-mar-de-cue"
     },
     {
-      "hora": "2027-01-01T09:30:44.688Z",
+      "hora": "2027-01-01T13:06:52.132Z",
       "titulo": "Cuenca mantiene cierre de vías en zona del accidente de avión militar este jueves",
       "fuente": "Primicias · Cuenca",
       "resultado": "Ya publicada: 2026-12-31-cuenca-mantiene-cierres-viales-este-jueves-tras-el-accidente-aereo-militar"
     },
     {
-      "hora": "2027-01-01T09:30:45.684Z",
+      "hora": "2027-01-01T13:06:55.291Z",
       "titulo": "Dos militares de la FAE murieron en accidente aéreo en Cuenca",
       "fuente": "Primicias · Cuenca",
       "resultado": "Ya publicada: 2026-12-30-camara-de-seguridad-capta-llamarada-de-avioneta-de-la-fae-en-cuenca"
     },
     {
-      "hora": "2027-01-01T09:30:47.888Z",
+      "hora": "2027-01-01T13:08:21.322Z",
       "titulo": "Aeropuerto de Cuenca reinicia operaciones tras accidente de aeronave de la FAE",
       "fuente": "Primicias · Cuenca",
       "resultado": "Ya publicada: 2026-12-30-camara-de-seguridad-capta-llamarada-de-avioneta-de-la-fae-en-cuenca"
     },
     {
-      "hora": "2027-01-01T09:30:49.888Z",
+      "hora": "2027-01-01T13:08:22.691Z",
       "titulo": "Esto se sabe del accidente de la aeronave de la FAE en Cuenca este 30 de diciembre",
       "fuente": "Primicias · Cuenca",
       "resultado": "Ya publicada: 2026-12-30-aeronave-se-accidenta-en-la-cabecera-sur-del-aeropuerto-mariscal-la-mar-de-cue"
     },
     {
-      "hora": "2027-01-01T09:30:50.792Z",
+      "hora": "2027-01-01T13:08:24.380Z",
       "titulo": "Tres presos murieron en la cárcel de Turi, Cuenca, desde el lunes 19 de octubre",
       "fuente": "Primicias · Cárcel de Turi",
       "resultado": "Ya descartada: es vieja o no ocurrió en el Austro"
     },
     {
-      "hora": "2027-01-01T09:30:51.788Z",
+      "hora": "2027-01-01T13:08:25.797Z",
       "titulo": "Autoridades investigan atentado contra director de la cárcel de Turi, en Cuenca",
       "fuente": "Primicias · Cárcel de Turi",
       "resultado": "Ya descartada: es vieja o no ocurrió en el Austro"
     },
     {
-      "hora": "2027-01-01T09:30:53.095Z",
+      "hora": "2027-01-01T13:08:26.309Z",
       "titulo": "Familiares de José Luis Barrera exigen investigación tras hallar su cuerpo sin vida en Azogues",
       "fuente": "Teleamazonas · Azogues",
       "resultado": "Ya descartada: es vieja o no ocurrió en el Austro"
     },
     {
-      "hora": "2027-01-01T09:30:54.572Z",
+      "hora": "2027-01-01T13:08:26.777Z",
       "titulo": "Tres personas fueron asesinadas en un ataque armado en la terminal terrestre de Azogues",
       "fuente": "Teleamazonas · Azogues",
       "resultado": "Ya descartada: es vieja o no ocurrió en el Austro"
     },
     {
-      "hora": "2027-01-01T09:30:55.475Z",
+      "hora": "2027-01-01T13:08:27.396Z",
       "titulo": "Ataque armado se registra en la terminal terrestre de Azogues",
       "fuente": "Primicias · Azogues",
       "resultado": "Ya descartada: es vieja o no ocurrió en el Austro"
     },
     {
-      "hora": "2027-01-01T09:30:56.619Z",
+      "hora": "2027-01-01T13:08:27.790Z",
       "titulo": "Madre y sus dos hijas fueron asesinadas mientras esperaban un bus en Azogues",
       "fuente": "Diario Extra · Azogues",
       "resultado": "Ya descartada: es vieja o no ocurrió en el Austro"
@@ -245,19 +245,36 @@
   "items": [
     {
       "item": {
-        "sourceId": "el-comercio",
-        "sourceName": "Diario El Comercio",
+        "sourceId": "el-mercurio-cuenca-local",
+        "sourceName": "Diario El Mercurio · Cuenca",
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
-        "defaultZone": "Quito",
-        "title": "De Maduro a Cuba, el año que vivió Ecuador",
-        "link": "https://www.elcomercio.com/actualidad/ecuador/noticias-de-2026-ecuador-mundo/",
-        "publishedAt": "2027-01-01T01:50:54.000Z",
-        "rawSummary": "La captura de Maduro abrió el año. Entre guerras y sismos, Ecuador celebró a la Tri y enfrentó la emergencia de El Niño.",
-        "publisherLabel": "Diario El Comercio"
+        "defaultZone": "Cuenca",
+        "title": "Accidentes de tránsito en Cuenca: 49 fallecidos en 2026",
+        "link": "https://elmercurio.com.ec/cuenca/2027/01/01/muertos-accidentes-transito-cuenca-2026/",
+        "publishedAt": "2027-01-01T10:00:00.000Z",
+        "rawSummary": "Un total de 49 personas fallecieron en 31 siniestros de tránsito registrados en el cantón Cuenca durante 2026, según los datos recopilados por El Mercurio. Cuenca-Molleturo El accidente más grave ocurrió el 16 de abril en la vía Cuenca-Molleturo-El Empalme, donde un bus volcó en el kilómetro 57 y dejó 15 muertos. Esta carretera concentra... La entrada Accidentes de tránsito en Cuenca: 49 fallecidos en 2026 se publicó primero en Diario El Mercurio .",
+        "publisherLabel": "Diario El Mercurio · Cuenca"
       },
-      "queuedAt": "2027-01-01T09:38:01.594Z",
-      "localScore": 0
+      "queuedAt": "2027-01-01T13:06:20.110Z",
+      "localScore": 10
+    },
+    {
+      "item": {
+        "sourceId": "el-mercurio-cuenca-local",
+        "sourceName": "Diario El Mercurio · Cuenca",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "Cuenca en 2026: accidentes de aeronaves, retos de la construcción y acontecimientos del año",
+        "link": "https://elmercurio.com.ec/cuenca/2027/01/01/cuenca-balance-acontecimientos-2026/",
+        "publishedAt": "2027-01-01T10:00:00.000Z",
+        "rawSummary": "Decisiones municipales, cambios en la planificación urbana, premios para el cine cuencano y acontecimientos culturales marcaron 2026 en Cuenca. El año también estuvo marcado por pedidos de regulación de los sectores de la construcción, medidas sobre el uso de pirotecnia y dificultades en los servicios públicos. Este es un recuento de algunos de los acontecimientos... La entrada Cuenca en 2026: accidentes de aeronaves, retos de la construcción y acontecimientos del año se publicó primero en Diario El Mercurio .",
+        "publisherLabel": "Diario El Mercurio · Cuenca",
+        "imageUrl": "https://s.w.org/images/core/emoji/17.0.2/72x72/1f6a8.png"
+      },
+      "queuedAt": "2027-01-01T13:18:20.075Z",
+      "localScore": 6
     }
   ]
 }
