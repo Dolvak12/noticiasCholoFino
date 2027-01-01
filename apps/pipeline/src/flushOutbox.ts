@@ -21,6 +21,7 @@ import {
 import { publishToTelegramChannel } from './publish/telegramPublisher.js';
 import { adaptContentForPlatforms } from './publish/multichannelDistributor.js';
 import { publishReelToInstagram, publishReelToTikTok } from './publish/igPublisher.js';
+import { publishVideoToYoutubeShorts } from './publish/youtubeShortsPublisher.js';
 import { pingIndexNow, pingWebSubHub } from './publish/webPublisher.js';
 import { loadOutbox, saveOutbox, waitForLiveUrl200, type OutboxReceipt } from './publish/outbox.js';
 import {
@@ -489,23 +490,24 @@ async function main() {
               facebookVideoUrl: res.videoUrl,
               videoPublished: true,
             });
-            // Distribución opt-in y fail-open a Instagram Reels y TikTok (requiere URL pública HTTPS en R2)
-            if (remoteVideoUrl && remoteVideoUrl.startsWith('https://')) {
-              try {
-                const todayEc = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Guayaquil' }).format(new Date());
+            // Distribución opt-in y fail-open a Instagram Reels, TikTok (URL pública HTTPS en R2) y YouTube Shorts (MP4 local)
+            try {
+              const todayEc = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Guayaquil' }).format(new Date());
+              const pack = adaptContentForPlatforms({
+                title: item.title,
+                caption: item.caption,
+                articleUrl: item.articleUrl,
+                zone: item.zone,
+                categoryLabel: item.categoryLabel,
+                tags: item.tags,
+                sourceName: item.sourceName,
+              });
+
+              if (remoteVideoUrl && remoteVideoUrl.startsWith('https://')) {
                 const maxIg = Math.max(0, Number.parseInt(process.env.IG_MAX_DAILY_REELS || '4', 10) || 4);
                 const maxTt = Math.max(0, Number.parseInt(process.env.TIKTOK_MAX_DAILY_REELS || '4', 10) || 4);
                 const igToday = items.filter((x) => x.igPublishedAt && x.igPublishedAt.slice(0, 10) === todayEc).length;
                 const ttToday = items.filter((x) => x.tiktokPublishedAt && x.tiktokPublishedAt.slice(0, 10) === todayEc).length;
-                const pack = adaptContentForPlatforms({
-                  title: item.title,
-                  caption: item.caption,
-                  articleUrl: item.articleUrl,
-                  zone: item.zone,
-                  categoryLabel: item.categoryLabel,
-                  tags: item.tags,
-                  sourceName: item.sourceName,
-                });
 
                 if (!item.igMediaId && igToday < maxIg) {
                   const igRes = await publishReelToInstagram({
@@ -534,12 +536,30 @@ async function main() {
                     console.warn(`[TikTok] No publicado (${ttRes.reason || 'err'}).`);
                   }
                 }
-              } catch (mcErr) {
-                console.warn(
-                  '[Multicanal] Error no fatal en distribución IG/TikTok:',
-                  mcErr instanceof Error ? mcErr.name : 'error'
-                );
               }
+
+              const maxYt = Math.max(0, Number.parseInt(process.env.YT_SHORTS_MAX_DAILY || '4', 10) || 4);
+              const ytToday = items.filter((x) => x.ytShortPublishedAt && x.ytShortPublishedAt.slice(0, 10) === todayEc).length;
+              if (!item.ytShortVideoId && ytToday < maxYt && videoPathForPublish && existsSync(videoPathForPublish)) {
+                const ytRes = await publishVideoToYoutubeShorts({
+                  videoPath: videoPathForPublish,
+                  title: pack.youtubeShorts.title,
+                  description: pack.youtubeShorts.description,
+                  tags: item.tags,
+                });
+                if (ytRes.ok && ytRes.videoId) {
+                  item.ytShortVideoId = ytRes.videoId;
+                  item.ytShortPublishedAt = new Date().toISOString();
+                  console.log(`[YouTube Shorts] Publicado ${item.slug} -> ${ytRes.videoUrl}`);
+                } else if (!ytRes.skipped) {
+                  console.warn(`[YouTube Shorts] No publicado (${ytRes.reason || 'err'}).`);
+                }
+              }
+            } catch (mcErr) {
+              console.warn(
+                '[Multicanal] Error no fatal en distribución IG/TikTok/YouTube Shorts:',
+                mcErr instanceof Error ? mcErr.name : 'error'
+              );
             }
             if (res.commentId) {
               item.status = 'posted_needs_story';
