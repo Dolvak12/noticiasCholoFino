@@ -7,6 +7,7 @@ category: actualidad
 zone: Ecuador
 badge: Tránsito
 publishedAt: 2026-12-30T22:59:11.000Z
+updatedAt: 2027-01-01T21:22:36.787Z
 author: Redacción Cholofino
 sourceName: Diario El Comercio
 sourceUrl: https://www.elcomercio.com/actualidad/seguridad/mas-de-2200-policias-vigilaran-rutas-feriado-fin-de-ano-2026/
@@ -73,3 +74,7 @@ También está prohibido el uso del celular al volante. La entidad recomendó re
 Antes de iniciar el viaje, los conductores deben consultar los reportes del ECU 911 y las alertas del Instituto Nacional de Meteorología e Hidrología (INAMHI).
 
 Estas fuentes proporcionan información actualizada sobre cierres, desvíos y condiciones climáticas que podrían afectar la circulación en los corredores principales del país.
+
+## Actualización · 16:22
+
+La provincia de Manabí fue declarada en estado de emergencia el 31 de diciembre de 2026 debido a las lluvias del fenómeno de El Niño, que dejan 34 fallecidos. Además, 329 profesionales del Derecho postularon para jueces de la Corte Nacional de Justicia. (Fuente: [Ecuador Comunicación](https://ecuadorcomunicacion.com/policia-nacional-intensifica-operativos-de-control-de-transito-en-los-principales-ejes-viales-del-ecuador-por-el-feriado-de-ano-nuevo))
