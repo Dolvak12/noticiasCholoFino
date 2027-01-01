@@ -22,8 +22,8 @@ export MALLOC_ARENA_MAX="${MALLOC_ARENA_MAX:-2}"
 export MALLOC_TRIM_THRESHOLD_="${MALLOC_TRIM_THRESHOLD_:-131072}"
 export MALLOC_MMAP_THRESHOLD_="${MALLOC_MMAP_THRESHOLD_:-131072}"
 
-# Bloquear formato de video legado ('legacy'): forzar 'editorial' salvo 'remotion' explícito
-if [ "${VIDEO_ENGINE:-}" = "legacy" ] || [ -z "${VIDEO_ENGINE:-}" ]; then
+# Bloquear formato de video legado ('legacy') y Remotion retirado: forzar 'editorial'
+if [ "${VIDEO_ENGINE:-}" = "legacy" ] || [ "${VIDEO_ENGINE:-}" = "remotion" ] || [ -z "${VIDEO_ENGINE:-}" ]; then
   export VIDEO_ENGINE="editorial"
 fi
 

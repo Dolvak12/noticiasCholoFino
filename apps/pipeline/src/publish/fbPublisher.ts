@@ -710,8 +710,9 @@ export function isDuplicateAgainstLiveFacebookPosts(
 }
 
 /**
- * Fetches recent posts from the Facebook Page Graph API (`limit` posts with `message`)
- * to catch duplicates published outside local state (e.g., L2 failover or manual posts).
+ * Fetches recent posts AND native Reels from the Facebook Page Graph API
+ * to catch duplicates published outside local state (e.g., L2 failover, manual posts,
+ * or an ambiguous reel_finish that actually landed on /video_reels).
  */
 export async function findDuplicateInRecentFacebookPosts(
   articleUrl: string,
@@ -724,17 +725,56 @@ export async function findDuplicateInRecentFacebookPosts(
   const graphVersion = resolveFbGraphVersion();
   if (!pageId || !pageToken) return { duplicate: false };
 
+  const clampedLimit = Math.max(1, Math.min(25, lookbackLimit));
   try {
-    const res = await metaGraphFetch(
-      'check_recent_posts_dedup',
-      `https://graph.facebook.com/${graphVersion}/${encodeURIComponent(pageId)}/posts?limit=${Math.max(1, Math.min(25, lookbackLimit))}&fields=id,created_time,message`,
-      { headers: metaAuthHeaders(pageToken) },
-      6000,
-      2
-    );
-    if (!res.ok) return { duplicate: false };
-    const json = (await res.json()) as { data?: LiveFacebookPostSummary[] };
-    return isDuplicateAgainstLiveFacebookPosts(articleUrl, title, json.data || [], Date.now(), 36, caption);
+    const [postsRes, reelsRes] = await Promise.all([
+      metaGraphFetch(
+        'check_recent_posts_dedup',
+        `https://graph.facebook.com/${graphVersion}/${encodeURIComponent(pageId)}/posts?limit=${clampedLimit}&fields=id,created_time,message`,
+        { headers: metaAuthHeaders(pageToken) },
+        6000,
+        2
+      ).catch(() => null),
+      metaGraphFetch(
+        'check_recent_reels_dedup',
+        `https://graph.facebook.com/${graphVersion}/${encodeURIComponent(pageId)}/video_reels?limit=${clampedLimit}&fields=id,created_time,description`,
+        { headers: metaAuthHeaders(pageToken) },
+        6000,
+        2
+      ).catch(() => null),
+    ]);
+
+    const combined: LiveFacebookPostSummary[] = [];
+    const seenIds = new Set<string>();
+
+    if (postsRes?.ok) {
+      const json = (await postsRes.json()) as { data?: LiveFacebookPostSummary[] };
+      for (const post of json.data || []) {
+        const id = String(post?.id || '');
+        if (id && seenIds.has(id)) continue;
+        if (id) seenIds.add(id);
+        combined.push(post);
+      }
+    }
+
+    if (reelsRes?.ok) {
+      const json = (await reelsRes.json()) as {
+        data?: Array<{ id?: string; created_time?: string; description?: string }>;
+      };
+      for (const reel of json.data || []) {
+        const id = String(reel?.id || '');
+        if (id && seenIds.has(id)) continue;
+        if (id) seenIds.add(id);
+        combined.push({
+          id: reel.id,
+          created_time: reel.created_time,
+          message: reel.description,
+        });
+      }
+    }
+
+    if (combined.length === 0) return { duplicate: false };
+    return isDuplicateAgainstLiveFacebookPosts(articleUrl, title, combined, Date.now(), 36, caption);
   } catch {
     return { duplicate: false };
   }
@@ -1118,7 +1158,8 @@ export async function publishVideoToFacebookPage(
         commentPermissionDenied: commentRes.permissionDenied,
       };
     } catch (err) {
-      if (!zapierVideoWebhook) {
+      const errMsg = err instanceof Error ? err.message : String(err);
+      if (!zapierVideoWebhook || errMsg.startsWith('reel_finish_ambiguous_no_fallback')) {
         throw err;
       }
       console.warn(
@@ -1173,7 +1214,7 @@ export interface FacebookStoryPublishResult {
 }
 
 /**
- * Publica una tarjeta vertical 9:16 como Historia oficial en la Página de Facebook (Meta Graph API v22.0: 2 pasos).
+ * Publica una tarjeta vertical 9:16 como Historia oficial en la Página de Facebook (Meta Graph API v24.0: 2 pasos).
  */
 export async function publishPhotoStoryToFacebookPage(input: {
   imagePath: string;

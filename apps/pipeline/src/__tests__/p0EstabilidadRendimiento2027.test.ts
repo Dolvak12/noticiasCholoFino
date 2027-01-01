@@ -4,7 +4,10 @@ import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { describe, it } from 'node:test';
 import { buscarAntecedentes, limpiarCacheAntecedentes } from '../editorial/redaccion.js';
-import { publishVideoToFacebookPage } from '../publish/fbPublisher.js';
+import {
+  findDuplicateInRecentFacebookPosts,
+  publishVideoToFacebookPage,
+} from '../publish/fbPublisher.js';
 import { metaAuthHeaders, resolveFbGraphVersion } from '../publish/metaGraph.js';
 import { loadOutbox, OUTBOX_MAX_ITEMS, saveOutbox } from '../publish/outbox.js';
 
@@ -296,5 +299,152 @@ describe('PR 1 · Saneamiento P0 y rendimiento 2027', () => {
       limpiarCacheAntecedentes();
       rmSync(tmp, { recursive: true, force: true });
     }
+  });
+
+  it('bloquea también Zapier Nivel 2 cuando reel_finish falla de forma ambigua (HTTP 500)', async () => {
+    const tmp = mkdtempSync(join(tmpdir(), 'cf-p0-zapier-'));
+    const videoPath = join(tmp, 'clip.mp4');
+    writeFileSync(videoPath, Buffer.from('fake-mp4-bytes'));
+    const origFetch = globalThis.fetch;
+    const prevEnv = {
+      FB_PAGE_ID: process.env.FB_PAGE_ID,
+      FB_PAGE_TOKEN: process.env.FB_PAGE_TOKEN,
+      ZAPIER_VIDEO_WEBHOOK_URL: process.env.ZAPIER_VIDEO_WEBHOOK_URL,
+      FB_GRAPH_VERSION: process.env.FB_GRAPH_VERSION,
+    };
+
+    const calledUrls: string[] = [];
+    try {
+      process.env.FB_PAGE_ID = '123456';
+      process.env.FB_PAGE_TOKEN = 'test_token_zap';
+      process.env.ZAPIER_VIDEO_WEBHOOK_URL = 'https://hooks.zapier.com/hooks/catch/test/no-call';
+      delete process.env.FB_GRAPH_VERSION;
+
+      globalThis.fetch = (async (input: string | URL | Request, init?: RequestInit) => {
+        const url = String(input);
+        calledUrls.push(url);
+        if (url.includes('/video_reels')) {
+          const bodyStr = init?.body ? init.body.toString() : '';
+          if (bodyStr.includes('upload_phase=start')) {
+            return new Response(
+              JSON.stringify({ video_id: 'vid_zap_1', upload_url: 'https://rupload.facebook.com/upload/zap1' }),
+              { status: 200, headers: { 'Content-Type': 'application/json' } }
+            );
+          }
+          if (bodyStr.includes('upload_phase=finish')) {
+            return new Response(JSON.stringify({ error: { message: 'Upstream 500' } }), { status: 500 });
+          }
+        }
+        if (url.includes('rupload.facebook.com')) {
+          return new Response(JSON.stringify({ success: true }), { status: 200 });
+        }
+        throw new Error(`Llamada inesperada a ${url}`);
+      }) as typeof fetch;
+
+      await assert.rejects(
+        () =>
+          publishVideoToFacebookPage({
+            videoPath,
+            title: 'Prueba bloqueo Zapier',
+            description: 'Descripción de prueba',
+            articleUrl: 'https://cholofino.com/noticias/prueba-zapier/',
+            tags: ['cuenca'],
+            category: 'cuenca',
+            zone: 'Cuenca',
+            dryRun: false,
+          }),
+        /reel_finish_ambiguous_no_fallback/
+      );
+      assert.equal(calledUrls.some((u) => u.includes('/videos')), false, 'NO debe llamar a /videos');
+      assert.equal(
+        calledUrls.some((u) => u.includes('hooks.zapier.com')),
+        false,
+        `NO debe escalar a Zapier ante reel_finish ambiguo: ${calledUrls.join(', ')}`
+      );
+    } finally {
+      globalThis.fetch = origFetch;
+      for (const [k, v] of Object.entries(prevEnv)) {
+        if (v === undefined) delete process.env[k];
+        else process.env[k] = v;
+      }
+      rmSync(tmp, { recursive: true, force: true });
+    }
+  });
+
+  it('findDuplicateInRecentFacebookPosts consulta /video_reels además de /posts con Bearer header', async () => {
+    const origFetch = globalThis.fetch;
+    const prevEnv = {
+      FB_PAGE_ID: process.env.FB_PAGE_ID,
+      FB_PAGE_TOKEN: process.env.FB_PAGE_TOKEN,
+      FB_GRAPH_VERSION: process.env.FB_GRAPH_VERSION,
+    };
+
+    const requests: Array<{ url: string; auth: string | null }> = [];
+    const title = 'Deportivo Cuenca confirma refuerzo para la temporada 2027 en el estadio Alejandro Serrano';
+    try {
+      process.env.FB_PAGE_ID = '123456';
+      process.env.FB_PAGE_TOKEN = 'test_token_dedup';
+      delete process.env.FB_GRAPH_VERSION;
+
+      globalThis.fetch = (async (input: string | URL | Request, init?: RequestInit) => {
+        const url = String(input);
+        const headers = new Headers(init?.headers);
+        requests.push({ url, auth: headers.get('authorization') });
+        if (url.includes('/posts?')) {
+          return new Response(JSON.stringify({ data: [] }), { status: 200 });
+        }
+        if (url.includes('/video_reels?')) {
+          return new Response(
+            JSON.stringify({
+              data: [
+                {
+                  id: 'reel_live_777',
+                  created_time: new Date().toISOString(),
+                  description: `${title} — más detalles en cholofino.com/noticias/dc-refuerzo-2027/`,
+                },
+              ],
+            }),
+            { status: 200 }
+          );
+        }
+        throw new Error(`Llamada inesperada a ${url}`);
+      }) as typeof fetch;
+
+      const res = await findDuplicateInRecentFacebookPosts(
+        'https://cholofino.com/noticias/dc-refuerzo-2027/',
+        title,
+        10,
+        title
+      );
+      assert.equal(res.duplicate, true);
+      assert.equal(res.matchedPostId, 'reel_live_777');
+      assert.ok(requests.some((r) => r.url.includes('/posts?')), 'Debe consultar /posts');
+      assert.ok(requests.some((r) => r.url.includes('/video_reels?')), 'Debe consultar /video_reels');
+      for (const r of requests) {
+        assert.equal(r.url.includes('access_token='), false, `Sin access_token en URL: ${r.url}`);
+        assert.equal(r.auth, 'Bearer test_token_dedup', `Debe enviar Authorization Bearer en ${r.url}`);
+      }
+    } finally {
+      globalThis.fetch = origFetch;
+      for (const [k, v] of Object.entries(prevEnv)) {
+        if (v === undefined) delete process.env[k];
+        else process.env[k] = v;
+      }
+    }
+  });
+
+  it('detalles residuales: set-fb-token.ps1 en v24.0+Bearer, worker-loop bloquea remotion y fbPublisher sin v22.0', () => {
+    const ps1 = readFileSync(resolve(REPO_ROOT, 'scripts/set-fb-token.ps1'), 'utf-8');
+    assert.ok(ps1.includes('v24.0'));
+    assert.equal(ps1.includes('v22.0'), false);
+    assert.equal(ps1.includes('access_token='), false);
+    assert.match(ps1, /Authorization\s*=\s*"Bearer \$FbPageToken"/);
+
+    const loop = readFileSync(resolve(REPO_ROOT, 'scripts/worker-loop.sh'), 'utf-8');
+    assert.match(loop, /"\$\{VIDEO_ENGINE:-\}"\s*=\s*"remotion"/);
+    assert.ok(loop.includes('export VIDEO_ENGINE="editorial"'));
+
+    const fbSrc = readFileSync(resolve(REPO_ROOT, 'apps/pipeline/src/publish/fbPublisher.ts'), 'utf-8');
+    assert.equal(fbSrc.includes('v22.0'), false);
   });
 });
