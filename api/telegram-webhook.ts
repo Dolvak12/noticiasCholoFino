@@ -537,6 +537,103 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
     });
   }
 
+  if (req.method === 'PUT') {
+    const cronSecret = process.env.CRON_SECRET?.trim() || '';
+    if (!isAuthorizedBearerSecret(req.headers.authorization, cronSecret)) {
+      return res.status(401).json({ ok: false, error: 'Unauthorized' });
+    }
+    if (!botToken || !webhookSecret) {
+      return res.status(503).json({
+        ok: false,
+        error: 'TELEGRAM_BOT_TOKEN or TELEGRAM_WEBHOOK_SECRET not configured',
+      });
+    }
+
+    const sanitize = (input: unknown): string => {
+      let out = String(input ?? '');
+      for (const secret of [botToken, webhookSecret, cronSecret]) {
+        if (secret && secret.length >= 6) {
+          out = out.split(secret).join('[REDACTED]');
+        }
+      }
+      return out.slice(0, 300);
+    };
+
+    const webhookUrl = `${siteUrl}/api/telegram-webhook/`;
+    const apiBase = `https://api.telegram.org/bot${botToken}`;
+
+    try {
+      const setRes = await fetch(`${apiBase}/setWebhook`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          url: webhookUrl,
+          secret_token: webhookSecret,
+          allowed_updates: ['message', 'callback_query'],
+        }),
+        signal: AbortSignal.timeout(8000),
+      });
+      const setJson = (await setRes.json().catch(() => null)) as {
+        ok?: boolean;
+        description?: string;
+      } | null;
+
+      if (!setRes.ok || !setJson?.ok) {
+        return res.status(502).json({
+          ok: false,
+          error: 'Telegram setWebhook failed',
+          description: setJson?.description ? sanitize(setJson.description) : `HTTP ${setRes.status}`,
+        });
+      }
+
+      const [meRes, infoRes] = await Promise.all([
+        fetch(`${apiBase}/getMe`, { signal: AbortSignal.timeout(6000) }).catch(() => null),
+        fetch(`${apiBase}/getWebhookInfo`, { signal: AbortSignal.timeout(6000) }).catch(() => null),
+      ]);
+
+      const meJson = meRes?.ok
+        ? ((await meRes.json().catch(() => null)) as { result?: { username?: string } } | null)
+        : null;
+      const infoJson = infoRes?.ok
+        ? ((await infoRes.json().catch(() => null)) as {
+            result?: {
+              url?: string;
+              has_custom_certificate?: boolean;
+              pending_update_count?: number;
+              last_error_date?: number;
+              last_error_message?: string;
+              allowed_updates?: string[];
+            };
+          } | null)
+        : null;
+      const infoResult = infoJson?.result;
+
+      return res.status(200).json({
+        ok: true,
+        botUsername: meJson?.result?.username || null,
+        webhookUrl: infoResult?.url || webhookUrl,
+        hasCustomCertificate: Boolean(infoResult?.has_custom_certificate),
+        pendingUpdateCount:
+          typeof infoResult?.pending_update_count === 'number'
+            ? infoResult.pending_update_count
+            : null,
+        lastErrorDate: infoResult?.last_error_date ?? null,
+        lastErrorMessage: infoResult?.last_error_message
+          ? sanitize(infoResult.last_error_message)
+          : null,
+        allowedUpdates: Array.isArray(infoResult?.allowed_updates)
+          ? infoResult.allowed_updates
+          : [],
+      });
+    } catch (err) {
+      return res.status(502).json({
+        ok: false,
+        error: 'Telegram setWebhook request failed',
+        description: sanitize(err instanceof Error ? err.message : 'network error'),
+      });
+    }
+  }
+
   if (req.method !== 'POST') {
     return res.status(405).json({ ok: false, error: 'Method Not Allowed' });
   }

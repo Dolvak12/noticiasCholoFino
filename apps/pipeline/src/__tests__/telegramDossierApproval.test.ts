@@ -49,6 +49,7 @@ function createMockResponse() {
 const tgHandler = resolveHandler(telegramWebhookMod);
 const ORIGINAL_FETCH = globalThis.fetch;
 const ORIGINAL_ENV = {
+  CRON_SECRET: process.env.CRON_SECRET,
   SUPABASE_URL: process.env.SUPABASE_URL,
   PUBLIC_SUPABASE_URL: process.env.PUBLIC_SUPABASE_URL,
   SUPABASE_SERVICE_ROLE_KEY: process.env.SUPABASE_SERVICE_ROLE_KEY,
@@ -469,5 +470,134 @@ describe('PR #237 — Aprobación 1-toque Nivel C en Telegram y puenteo hacia re
     assert.ok(calledUrls[0]!.includes('slug=eq.adenda-etapa-1'));
     assert.ok(calledUrls[0]!.includes('human_approved=eq.true'));
     assert.ok(calledUrls[0]!.includes('status=eq.ready'));
+  });
+
+  it('PUT /api/telegram-webhook rechaza sin CRON_SECRET válido con 401 y 0 llamadas fetch', async () => {
+    setBaseEnv();
+    process.env.CRON_SECRET = 'cron_secret_pr242_never_leak';
+    let fetchCalls = 0;
+    globalThis.fetch = (async () => {
+      fetchCalls += 1;
+      return new Response('{}', { status: 200 });
+    }) as typeof fetch;
+
+    const mockNoAuth = createMockResponse();
+    await tgHandler({ method: 'PUT', headers: {} }, mockNoAuth.res);
+    assert.equal(mockNoAuth.getStatus(), 401);
+
+    const mockBadAuth = createMockResponse();
+    await tgHandler(
+      { method: 'PUT', headers: { authorization: 'Bearer wrong_secret' } },
+      mockBadAuth.res
+    );
+    assert.equal(mockBadAuth.getStatus(), 401);
+    assert.equal(fetchCalls, 0);
+  });
+
+  it('PUT /api/telegram-webhook responde 503 si falta TELEGRAM_WEBHOOK_SECRET', async () => {
+    setBaseEnv();
+    process.env.CRON_SECRET = 'cron_secret_pr242_never_leak';
+    delete process.env.TELEGRAM_WEBHOOK_SECRET;
+    let fetchCalls = 0;
+    globalThis.fetch = (async () => {
+      fetchCalls += 1;
+      return new Response('{}', { status: 200 });
+    }) as typeof fetch;
+
+    const mock = createMockResponse();
+    await tgHandler(
+      { method: 'PUT', headers: { authorization: 'Bearer cron_secret_pr242_never_leak' } },
+      mock.res
+    );
+    assert.equal(mock.getStatus(), 503);
+    assert.equal(fetchCalls, 0);
+  });
+
+  it('PUT /api/telegram-webhook registra webhook con trailing slash, verifica getMe/getWebhookInfo y no filtra secretos', async () => {
+    setBaseEnv();
+    const cronSecret = 'cron_secret_pr242_never_leak';
+    process.env.CRON_SECRET = cronSecret;
+    const setWebhookBodies: Array<Record<string, unknown>> = [];
+    const calledPaths: string[] = [];
+
+    globalThis.fetch = (async (url: string | URL | Request, init?: RequestInit) => {
+      const s = String(url);
+      calledPaths.push(s);
+      if (s.endsWith('/setWebhook')) {
+        setWebhookBodies.push(JSON.parse(String(init?.body ?? '{}')) as Record<string, unknown>);
+        return new Response(JSON.stringify({ ok: true, result: true }), {
+          status: 200,
+          headers: { 'Content-Type': 'application/json' },
+        });
+      }
+      if (s.endsWith('/getMe')) {
+        return new Response(
+          JSON.stringify({ ok: true, result: { username: 'CholofinoTestBot' } }),
+          { status: 200, headers: { 'Content-Type': 'application/json' } }
+        );
+      }
+      if (s.endsWith('/getWebhookInfo')) {
+        return new Response(
+          JSON.stringify({
+            ok: true,
+            result: {
+              url: 'https://cholofino.com/api/telegram-webhook/',
+              has_custom_certificate: false,
+              pending_update_count: 0,
+              allowed_updates: ['message', 'callback_query'],
+            },
+          }),
+          { status: 200, headers: { 'Content-Type': 'application/json' } }
+        );
+      }
+      return new Response('{}', { status: 404 });
+    }) as typeof fetch;
+
+    const mock = createMockResponse();
+    await tgHandler(
+      { method: 'PUT', headers: { authorization: `Bearer ${cronSecret}` } },
+      mock.res
+    );
+
+    assert.equal(mock.getStatus(), 200);
+    assert.equal(setWebhookBodies.length, 1);
+    assert.equal(setWebhookBodies[0]!.url, 'https://cholofino.com/api/telegram-webhook/');
+    assert.equal(setWebhookBodies[0]!.secret_token, HOOK_SECRET);
+    assert.deepEqual(setWebhookBodies[0]!.allowed_updates, ['message', 'callback_query']);
+    assert.equal(calledPaths.some((u) => u.endsWith('/getMe')), true);
+    assert.equal(calledPaths.some((u) => u.endsWith('/getWebhookInfo')), true);
+
+    const body = mock.getBody();
+    assert.equal(body.ok, true);
+    assert.equal(body.botUsername, 'CholofinoTestBot');
+    assert.equal(body.webhookUrl, 'https://cholofino.com/api/telegram-webhook/');
+    assert.equal(body.lastErrorMessage, null);
+
+    const serialized = JSON.stringify(body);
+    assert.equal(serialized.includes('tg_bot_pr237'), false);
+    assert.equal(serialized.includes(HOOK_SECRET), false);
+    assert.equal(serialized.includes(cronSecret), false);
+  });
+
+  it('PUT /api/telegram-webhook devuelve 502 si Telegram setWebhook responde ok=false', async () => {
+    setBaseEnv();
+    const cronSecret = 'cron_secret_pr242_never_leak';
+    process.env.CRON_SECRET = cronSecret;
+
+    globalThis.fetch = (async () =>
+      new Response(
+        JSON.stringify({ ok: false, description: `bad url ${HOOK_SECRET} tg_bot_pr237` }),
+        { status: 400, headers: { 'Content-Type': 'application/json' } }
+      )) as typeof fetch;
+
+    const mock = createMockResponse();
+    await tgHandler(
+      { method: 'PUT', headers: { authorization: `Bearer ${cronSecret}` } },
+      mock.res
+    );
+    assert.equal(mock.getStatus(), 502);
+    const serialized = JSON.stringify(mock.getBody());
+    assert.equal(serialized.includes(HOOK_SECRET), false);
+    assert.equal(serialized.includes('tg_bot_pr237'), false);
   });
 });
