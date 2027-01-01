@@ -38,6 +38,11 @@ import { resolverRepetida } from './editorial/repetidas.js';
 import { loadYoutubeInbox, consumeYoutubeInbox } from './ingest/youtubeInbox.js';
 import { loadEditorialTips, consumeLocalEditorialTips } from './ingest/editorialTipInbox.js';
 import {
+  APPROVED_DOSSIER_SOURCE_ID,
+  loadApprovedInvestigationDossiers,
+  markApprovedDossiersPublished,
+} from './ingest/approvedDossierInbox.js';
+import {
   discoverBreakingAndCompetitorNewsViaTavily,
   discoverCuencaNewsViaTavily,
 } from './ingest/tavilyClient.js';
@@ -351,6 +356,14 @@ async function main() {
     console.log(`[Mesa de Redacción P0] ${editorialTips.length} alerta(s) listas para corroborar y redactar.`);
     rawPool.unshift(...editorialTips);
   }
+  const approvedDossiers = await loadApprovedInvestigationDossiers();
+  if (approvedDossiers.length > 0) {
+    console.log(
+      `[Investigaciones Aprobadas] ${approvedDossiers.length} expediente(s) con visto bueno humano listos para redactar.`
+    );
+    editorialTips.push(...approvedDossiers);
+    rawPool.unshift(...approvedDossiers);
+  }
 
   // Bloques de noticieros de YouTube ya transcritos por el vigía (yt-watch) entran PRIMERO.
   const youtubePool = loadYoutubeInbox(REPO_ROOT);
@@ -368,6 +381,7 @@ async function main() {
     ),
   ];
   const consumedYoutubeLinks = new Set<string>();
+  const publishedDossierLinks = new Set<string>();
   let updatedCount = 0;
   const maxUpdatesPerRun = Math.max(0, Number.parseInt(process.env.MAX_UPDATES_PER_RUN || '3', 10));
   if (queuedPool.length > 0) {
@@ -1563,6 +1577,7 @@ async function main() {
 
       console.log(`[Web] Publicada nota: ${mdPath}`);
       markYoutubeConsumed();
+      if (raw.sourceId === APPROVED_DOSSIER_SOURCE_ID) publishedDossierLinks.add(raw.link);
       publishedCount++;
       if (clusterPase) publicadasConPase++;
       publicadasEstaCorrida.push({
@@ -1594,6 +1609,9 @@ async function main() {
     // Lo diferido por tope ya vive en la cola editorial; lo decidido (publicado, dup, filtrado) sale del inbox.
     consumeYoutubeInbox(REPO_ROOT, consumedYoutubeLinks);
     consumeLocalEditorialTips(REPO_ROOT, consumedYoutubeLinks);
+    if (publishedDossierLinks.size > 0) {
+      await markApprovedDossiersPublished(publishedDossierLinks);
+    }
     if (publishedCount > 0 || updatedCount > 0 || skippedDupCount > 0) {
       store.save();
       if (process.env.DEFER_SEO_PING !== 'true') {

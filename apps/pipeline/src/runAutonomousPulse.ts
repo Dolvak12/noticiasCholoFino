@@ -164,7 +164,7 @@ function buildDossierFromContractChange(alert: ContractChangeAlert, todayEc: str
 }
 
 async function sendTelegramNivelCDigest(
-  nivelCBundles: readonly DossierBundle[],
+  nivelCItems: ReadonlyArray<{ bundle: DossierBundle; dossierId?: string }>,
   todayEc: string
 ): Promise<{ attempted: boolean; sent: boolean; skippedReason?: string }> {
   const token = (process.env.TELEGRAM_BOT_TOKEN || '').trim();
@@ -173,12 +173,24 @@ async function sendTelegramNivelCDigest(
     return { attempted: false, sent: false, skippedReason: 'telegram_env_missing' };
   }
 
-  const top = nivelCBundles.slice(0, 5);
+  const top = nivelCItems.slice(0, 5);
+  const inlineKeyboard: Array<Array<{ text: string; callback_data: string }>> = [];
+  for (let i = 0; i < top.length; i += 1) {
+    const id = top[i]!.dossierId;
+    if (id && /^[a-f0-9-]{36}$/i.test(id)) {
+      inlineKeyboard.push([
+        { text: `✅ Aprobar #${i + 1}`, callback_data: `approve_dossier:${id}` },
+        { text: `🗂️ Archivar #${i + 1}`, callback_data: `archive_dossier:${id}` },
+      ]);
+    }
+  }
+
   const lines = [
     `[Cholofino · Pulso Autónomo ${todayEc}]`,
-    `${nivelCBundles.length} hallazgo(s) Nivel C pendientes de revisión humana (nada se publicó solo):`,
-    ...top.map((b, i) => `${i + 1}. ${b.dossier.title}`),
-    ...(nivelCBundles.length > 5 ? [`... y ${nivelCBundles.length - 5} adicional(es).`] : []),
+    `${nivelCItems.length} hallazgo(s) Nivel C pendientes de revisión humana (nada se publicó solo):`,
+    ...top.map((item, i) => `${i + 1}. ${item.bundle.dossier.title}`),
+    ...(nivelCItems.length > 5 ? [`... y ${nivelCItems.length - 5} adicional(es).`] : []),
+    'Toca un botón o envía /expedientes para revisar pendientes.',
   ];
 
   try {
@@ -190,6 +202,7 @@ async function sendTelegramNivelCDigest(
         chat_id: chatId,
         text: lines.join('\n'),
         disable_web_page_preview: true,
+        ...(inlineKeyboard.length > 0 ? { reply_markup: { inline_keyboard: inlineKeyboard } } : {}),
       }),
     });
     if (!res.ok) {
@@ -278,11 +291,15 @@ export async function runAutonomousPulse(
   }
 
   let dossiersPersisted = 0;
+  const dossierIdBySlug = new Map<string, string>();
   if (!dryRun) {
     for (const bundle of bundles) {
       const res = await upsertInvestigationDossierWithLinks(bundle.dossier, bundle.links);
       if (res.ok) {
         dossiersPersisted += 1;
+        if (res.dossierId) {
+          dossierIdBySlug.set(bundle.dossier.slug, res.dossierId);
+        }
       } else {
         errors.push(`dossier:${res.reason ?? 'err'}`);
       }
@@ -312,7 +329,15 @@ export async function runAutonomousPulse(
     } else if (state.lastAlertDate === todayEc && state.lastAlertHash === digestHash) {
       telegram = { attempted: false, sent: false, skippedReason: 'already_notified_today' };
     } else {
-      telegram = await sendTelegramNivelCDigest(nivelCBundles, todayEc);
+      telegram = await sendTelegramNivelCDigest(
+        nivelCBundles.map((bundle) => ({
+          bundle,
+          ...(dossierIdBySlug.has(bundle.dossier.slug)
+            ? { dossierId: dossierIdBySlug.get(bundle.dossier.slug) }
+            : {}),
+        })),
+        todayEc
+      );
       if (telegram.sent) {
         state.lastAlertDate = todayEc;
         state.lastAlertHash = digestHash;
