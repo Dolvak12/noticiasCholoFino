@@ -7,6 +7,7 @@ category: actualidad
 zone: Cuenca
 badge: Municipio
 publishedAt: 2027-01-01T10:00:00.000Z
+updatedAt: 2027-01-01T13:42:29.657Z
 author: Redacción Cholofino
 sourceName: Diario El Mercurio · Cuenca
 sourceUrl: https://elmercurio.com.ec/cuenca/2027/01/01/crisis-municipal-cuenca-cristian-zamora/
@@ -69,3 +70,7 @@ La gobernabilidad municipal entró en una fase de incertidumbre debido a la falt
 Los operativos de octubre de 2026 incluyeron 14 allanamientos en nueve domicilios y cinco dependencias estratégicas, tales como el despacho de la Alcaldía, la Dirección de Gobernabilidad, ETAPA EP, EMOV EP, EMAC EP y la Corporación Aeroportuaria de Cuenca (Corpac).
 
 La Fiscalía General del Estado informó que durante las diligencias se incautaron dispositivos móviles, computadores y documentación física vinculada a los procesos de adjudicación observados. Las autoridades competentes continúan recabando elementos probatorios para determinar responsabilidades penales en la estructura administrativa del ayuntamiento.
+
+## Actualización · 08:42
+
+La actual alcaldesa, Marisol Peñalosa, solicitó la salida de varios funcionarios designados por la administración anterior y presentó cajas con documentación sobre presuntas irregularidades. Además, la investigación incluye un presunto incremento patrimonial injustificado superior a 82.000 dólares. (Fuente: [Unsión TV Cuenca (YouTube)](https://www.youtube.com/watch?v=tENGnBWi3gM&t=103s))

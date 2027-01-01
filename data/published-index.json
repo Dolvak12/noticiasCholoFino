@@ -7946,5 +7946,32 @@
     "publishedAt": "2027-01-01T10:00:00.000Z",
     "firstPublishedAt": "2027-01-01T13:18:18.274Z",
     "summary": "La justicia ecuatoriana dictó prisión preventiva contra el alcalde suspendido de Cuenca, Cristian Zamora, procesado por presunto enriquecimiento ilícito y peculado, mientras permanece en México."
+  },
+  {
+    "urlHash": "1c825d84b78748e4",
+    "sourceUrl": "https://www.youtube.com/watch?v=tENGnBWi3gM&t=103s",
+    "slug": "2027-01-01-cuenca-cristian-zamora-enfrenta-prision-preventiva-y-pedido-de-extradicion-des",
+    "normalizedTitle": "Cristian Zamora enfrenta suspensión y orden de prisión preventiva",
+    "publishedAt": "2027-01-01T12:04:54+00:00",
+    "firstPublishedAt": "2027-01-01T13:42:29.685Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "5b7a8697fc075fe2",
+    "sourceUrl": "https://www.youtube.com/watch?v=tENGnBWi3gM&t=323s",
+    "slug": "2027-01-01-juan-cristobal-lloret-gana-la-alcaldia-de-cuenca-en-comicios-de-noviembre",
+    "normalizedTitle": "Juan Cristóbal Lloret gana la Alcaldía de Cuenca en comicios de noviembre",
+    "publishedAt": "2027-01-01T12:04:54+00:00",
+    "firstPublishedAt": "2027-01-01T13:46:35.213Z",
+    "summary": "Juan Cristóbal Lloret ganó la Alcaldía de Cuenca en las elecciones locales de noviembre de 2026, representando a la Revolución Ciudadana."
+  },
+  {
+    "urlHash": "0d1ea63914068b1a",
+    "sourceUrl": "https://eluniverso.com/politica/asamblea-nacional/ley-de-seguridad-social-de-la-policia-nacional-entra-en-vigencia-tras-su-publicacion-en-el-registro-oficial-nota/",
+    "slug": "2027-01-01-ley-de-seguridad-social-de-la-policia-nacional-rige-en-ecuador-con-nuevos-requ",
+    "normalizedTitle": "Ley de Seguridad Social de la Policía Nacional rige en Ecuador con nuevos requisitos de retiro y aportes",
+    "publishedAt": "2027-01-01T13:15:37.000Z",
+    "firstPublishedAt": "2027-01-01T13:49:45.924Z",
+    "summary": "La normativa entró en vigencia el 31 de diciembre de 2026 tras su publicación oficial, fijando 25 años de aportes para el retiro y nuevas tasas de contribución."
   }
 ]
