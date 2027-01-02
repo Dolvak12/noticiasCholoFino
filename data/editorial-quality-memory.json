@@ -1,26 +1,30 @@
 {
   "version": 1,
-  "updatedAt": "2027-01-02T08:17:40.624Z",
+  "updatedAt": "2027-01-02T11:06:55.774Z",
   "summary": {
-    "totalEvaluated": 6,
+    "totalEvaluated": 9,
     "approvedFirstPass": 1,
     "rewrittenAndApproved": 0,
-    "quarantined": 5,
+    "quarantined": 8,
     "externalUnavailableCount": 0,
-    "avgInitialScore": 53.3,
-    "avgFinalScore": 60,
+    "avgInitialScore": 52.8,
+    "avgFinalScore": 63.1,
     "topRecurringPatterns": [
       {
         "code": "unsupported_claim",
-        "count": 5
+        "count": 8
       },
       {
         "code": "intra_article_repetition",
-        "count": 5
+        "count": 8
       },
       {
         "code": "sensationalism",
-        "count": 5
+        "count": 7
+      },
+      {
+        "code": "entity_spelling",
+        "count": 2
       }
     ]
   },
@@ -145,6 +149,71 @@
         "Afirmaciones sin respaldo: La mención de una 'consulta popular contra la minería metálica en sus tres cuencas hídricas tras el dictamen de la Corte Constitucional emitido el 22 de diciembre de 2026' no aparece en las fuentes crudas proporcionadas para esta noticia específica.; El enlace interno '[Cholofino lo informó el 22 de diciembre](/noticias/2026-12-22-santa-isabel-tendra-consulta-popular-para-prohibir-la-mineria-metalica-en-2027/)' es una alucinación de contenido no presente en las fuentes de entrada.",
         "Repetición interna: El primer párrafo del cuerpo mezcla la noticia del homicidio con información política no relacionada (minería), diluyendo el foco de la noticia de sucesos.; La sección 'Reacciones de pesar' repite vagamente la información de que la víctima era conocida, sin añadir datos nuevos más allá de lo ya dicho en la introducción.",
         "Sensacionalismo/atribución: El uso de la frase 'territorio austral' es un eufemismo geográfico innecesario y ligeramente sensacionalista para referirse a Azuay/Santa Isabel en un contexto de crónica policial local.; Incluir un párrafo completo sobre minería y la Corte Constitucional en una noticia de un homicidio de madrugada es una distracción editorial inapropiada y descontextualizada."
+      ]
+    },
+    {
+      "recordedAt": "2027-01-02T11:05:47.076Z",
+      "slugHint": "El dilema sobre el nuevo aeropuerto de Cuenca tras dos siniestros en 83 días",
+      "writerSlot": "gemini",
+      "judgeSlot": "groq",
+      "judgeStatus": "verified_cross_model",
+      "initialScore": 45,
+      "finalScore": 65,
+      "rewritten": true,
+      "publishable": false,
+      "finalVerdict": "rewrite_required",
+      "patternCodes": [
+        "unsupported_claim",
+        "intra_article_repetition",
+        "entity_spelling",
+        "sensationalism"
+      ],
+      "quarantineReasons": [
+        "Repetición interna: Opening paragraph repeats the phrase 'En menos de tres meses...' that appears later without adding new information; Summary repeats key points already detailed in the body",
+        "Ortografía de entidades: 'Cuencia' should be spelled 'Cuenca'",
+        "Sensacionalismo/atribución: Phrases like 'encendieron las alarmas' and 'La preocupación ciudadana aumentó' are sensational and lack attribution"
+      ]
+    },
+    {
+      "recordedAt": "2027-01-02T11:06:22.794Z",
+      "slugHint": "Cuenca y Azuay inician la transición para el cambio de autoridades previsto en mayo de 2027",
+      "writerSlot": "gemini",
+      "judgeSlot": "groq",
+      "judgeStatus": "verified_cross_model",
+      "initialScore": 65,
+      "finalScore": 65,
+      "rewritten": true,
+      "publishable": false,
+      "finalVerdict": "rewrite_required",
+      "patternCodes": [
+        "unsupported_claim",
+        "intra_article_repetition",
+        "entity_spelling"
+      ],
+      "quarantineReasons": [
+        "Afirmaciones sin respaldo: En vialidad, prevé ejecutar acciones en las carreteras provinciales, además de buscar mecanismos de financiamiento sostenible para mejorar la red vial rural.",
+        "Repetición interna: El segundo párrafo del cuerpo ('El proceso de transición... se desarrollará de cara al inicio...') repite la información de la apertura y el primer párrafo sin añadir datos nuevos, solo parafrasea la fecha y el hecho ya establecido.",
+        "Ortografía de entidades: La fuente dice 'Empresa de Telecomunicaciones, Agua Potable y Alcantarillado (ETAPA EP)'. El borrador mantiene esta denominación, pero es factible que sea un error de la fuente original o del borrador, ya que ETAPA suele referirse a 'Empresa de Agua Potable y Alcantarillado'. Sin embargo, al no poder verificar fuera de la fuente cruda, se marca como inconsistencia potencial si se asume que la fuente cruda tiene un error tipográfico común, pero estrictamente siguiendo la instrucción de 'FUENTES CRUDAS (ÚNICA VERDAD PERMITIDA)', el borrador es fiel. No se marca como error de ortografía por parte del editor, sino que se ignora si no hay evidencia de error en la fuente. Revisando la fuente: 'Empresa de Telecomunicaciones, Agua Potable y Alcantarillado (ETAPA EP)'. El borrador copia literalmente. Por lo tanto, no hay error de ortografía introducido por el editor. Lista vacía."
+      ]
+    },
+    {
+      "recordedAt": "2027-01-02T11:06:55.774Z",
+      "slugHint": "Cuenca y Azuay prevén la entrega de grandes obras viales y municipales en 2027",
+      "writerSlot": "gemini",
+      "judgeSlot": "groq",
+      "judgeStatus": "verified_cross_model",
+      "initialScore": 45,
+      "finalScore": 78,
+      "rewritten": true,
+      "publishable": false,
+      "finalVerdict": "rewrite_required",
+      "patternCodes": [
+        "unsupported_claim",
+        "intra_article_repetition",
+        "sensationalism"
+      ],
+      "quarantineReasons": [
+        "Afirmaciones sin respaldo: Inversión superior a los 60 millones de dólares para la Planta de Tratamiento de Aguas Residuales de Guangarcucho; Se afirma que la planta requerirá un proceso técnico previo antes de iniciar operaciones sin respaldo en la fuente"
       ]
     }
   ]
