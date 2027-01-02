@@ -474,6 +474,29 @@ while true; do
     done
   fi
 
+  # Refresco semanal fail-open de contratos SERCOP Cuenca (domingo 06:00-08:59 ECT o archivo > 7 días)
+  CONTRATOS_FILE="apps/web/src/content/contratos.json"
+  CONTRATOS_STALE=0
+  if [ -f "$CONTRATOS_FILE" ]; then
+    CONTRATOS_AGE_S=$(( $(date +%s) - $(stat -c %Y "$CONTRATOS_FILE" 2>/dev/null || echo 0) ))
+    if [ "$CONTRATOS_AGE_S" -ge 604800 ]; then
+      CONTRATOS_STALE=1
+    fi
+  fi
+  DOW=$(date +%u)
+  if { [ "$CONTRATOS_STALE" -eq 1 ] || { [ "$DOW" -eq 7 ] && [ "$HOUR" -ge 6 ] && [ "$HOUR" -le 8 ]; }; } && [ "${LAST_CONTRATOS_DATE:-}" != "$TODAY" ]; then
+    echo "Refrescando contratos SERCOP de Cuenca ($TODAY)..."
+    if con_limite 25m npm run pipeline:contratos; then
+      LAST_CONTRATOS_DATE="$TODAY"
+    else
+      echo "WARN: pipeline:contratos fallo; se conserva la version anterior"
+      LAST_CONTRATOS_DATE="$TODAY"
+    fi
+    for p in apps/web/src/content/contratos.json data/sercop-document-candidates.json; do
+      [ -e "$p" ] && git add -- "$p" && DAILY_STATE_CHANGED=1 || true
+    done
+  fi
+
   if [ "$DAILY_STATE_CHANGED" -eq 1 ] && ! git diff --staged --quiet; then
     if git diff --staged --name-only | grep -q '^data/pulse-state\.json$' && ! git diff --staged --name-only | grep -qE '^data/(digest-state|video-insights|video-brand-memory)\.json$'; then
       DAILY_COMMIT_MSG="chore(worker-l1): registrar pulso ciudadano [skip ci]"

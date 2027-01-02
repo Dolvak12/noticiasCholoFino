@@ -117,8 +117,11 @@ export interface AutonomousPulseReport {
   };
   promises: {
     total: number;
+    sinAsumir: number;
     overdue: number;
     upcoming30d: number;
+    asumenDate?: string;
+    actualizado?: string;
   };
   telegram: {
     attempted: boolean;
@@ -314,13 +317,21 @@ export async function runAutonomousPulse(
   );
 
   // 2b. Seguimiento continuo de promesas y plazos vencidos (fail-open)
-  let promisesSummary = { total: 0, overdue: 0, upcoming30d: 0 };
+  let promisesSummary: AutonomousPulseReport['promises'] = {
+    total: 0,
+    sinAsumir: 0,
+    overdue: 0,
+    upcoming30d: 0,
+  };
   try {
     const promisesReport = auditPromisesTracker(repoRoot, todayEc, { upcomingWindowDays: 30 });
     promisesSummary = {
       total: promisesReport.counts.total,
+      sinAsumir: promisesReport.counts.sinAsumir,
       overdue: promisesReport.counts.plazoVencido,
       upcoming30d: promisesReport.upcomingWithinWindow.length,
+      ...(promisesReport.asumenDate ? { asumenDate: promisesReport.asumenDate } : {}),
+      ...(promisesReport.actualizado ? { actualizado: promisesReport.actualizado } : {}),
     };
     bundles.push(...promisesReport.overdueDossiers);
   } catch (err) {
@@ -374,7 +385,25 @@ export async function runAutonomousPulse(
   };
   if (!dryRun && !options.skipDocumentHarvest) {
     try {
-      documentsHarvested = await harvestOfficialDocuments({ maxDocuments: 5 });
+      const sercopCandidatesPath = resolve(repoRoot, 'data/sercop-document-candidates.json');
+      const sercopRecords: unknown[] = [...currentContracts];
+      if (existsSync(sercopCandidatesPath)) {
+        try {
+          const parsed = JSON.parse(readFileSync(sercopCandidatesPath, 'utf-8')) as {
+            records?: unknown[];
+          };
+          if (Array.isArray(parsed.records)) {
+            sercopRecords.push(...parsed.records);
+          }
+        } catch {
+          errors.push('sercop_candidates_parse');
+        }
+      }
+      documentsHarvested = await harvestOfficialDocuments({
+        maxDocuments: 5,
+        sercopRecords,
+        sercopCandidatesPath,
+      });
     } catch (err) {
       errors.push(`pdf_harvest:${err instanceof Error ? err.name : 'error'}`);
     }

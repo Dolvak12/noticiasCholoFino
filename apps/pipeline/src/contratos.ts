@@ -1,4 +1,4 @@
-import { readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
@@ -9,7 +9,16 @@ import {
   slugifyCivicEntity,
   type Contrato,
 } from '@cholofino/shared';
-import { buscar, esDeEntidadDeCuenca, esDelCantonCuenca, fichaDe, registro, type Hallado } from './ingest/sercop.js';
+import {
+  buscar,
+  esDeEntidadDeCuenca,
+  esDelCantonCuenca,
+  extraerDocumentosPdfSercop,
+  fichaDe,
+  registro,
+  type Hallado,
+} from './ingest/sercop.js';
+import { isAllowedOfficialPdfUrl } from './intelligence/officialDocumentHarvester.js';
 import {
   fetchLatestContractsFromDb,
   recordContractSnapshots,
@@ -23,17 +32,71 @@ import {
  * Actualiza la página /contratos/ con los contratos adjudicados más grandes del cantón Cuenca en el año.
  * No publica en redes. El portal responde lento: puede tardar cerca de una hora. Conviene correrlo desde Ecuador.
  */
-const ARCHIVO = resolve(dirname(fileURLToPath(import.meta.url)), '../../web/src/content/contratos.json');
-const PALABRAS = ['cuenca', 'azuay'];
+const REPO_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../../..');
+const ARCHIVO = resolve(REPO_ROOT, 'apps/web/src/content/contratos.json');
+const CANDIDATES_FILE = resolve(REPO_ROOT, 'data/sercop-document-candidates.json');
+const PALABRAS = ['cuenca', 'azuay', 'etapa', 'emov', 'emac', 'centrosur'];
+
+export interface SercopDocumentCandidateRecord {
+  ocid: string;
+  codigo: string;
+  entidad: string;
+  pdfUrls: string[];
+}
+
+export interface SercopDocumentCandidatesFile {
+  updatedAt: string;
+  totalContractsWithDocs: number;
+  totalPdfUrls: number;
+  records: SercopDocumentCandidateRecord[];
+}
+
+/** En Q1 (enero–marzo) consulta también el año anterior para no quedar sin contratos al iniciar el año. */
+export function resolveSercopYearsForSync(todayEc: string): number[] {
+  const m = String(todayEc || '').match(/^(\d{4})-(\d{2})-/);
+  const anio = m ? Number(m[1]) : Number(getEcuadorDateKey().slice(0, 4));
+  const mes = m ? Number(m[2]) : Number(getEcuadorDateKey().slice(5, 7));
+  if (mes >= 1 && mes <= 3) return [anio, anio - 1];
+  return [anio];
+}
+
+/** Filtra estrictamente URLs HTTPS de hosts oficiales permitidos y arma el manifiesto para el harvester PDF. */
+export function buildSercopDocumentCandidates(
+  entries: readonly SercopDocumentCandidateRecord[],
+  updatedAt: string
+): SercopDocumentCandidatesFile {
+  const records: SercopDocumentCandidateRecord[] = [];
+  const seenUrls = new Set<string>();
+  for (const e of entries) {
+    const validUrls = [...new Set(e.pdfUrls.filter((u) => isAllowedOfficialPdfUrl(u)))];
+    if (validUrls.length === 0) continue;
+    for (const u of validUrls) seenUrls.add(u);
+    records.push({
+      ocid: e.ocid,
+      codigo: e.codigo,
+      entidad: e.entidad,
+      pdfUrls: validUrls,
+    });
+  }
+  return {
+    updatedAt,
+    totalContractsWithDocs: records.length,
+    totalPdfUrls: seenUrls.size,
+    records,
+  };
+}
 
 async function main() {
   const max = Number(process.argv.find((a) => a.startsWith('--max='))?.slice(6)) || 40;
   const hoy = getEcuadorDateKey();
-  const anio = Number(hoy.slice(0, 4));
+  const years = resolveSercopYearsForSync(hoy);
+  const anioPrincipal = years[0]!;
   const vistos = new Map<string, Hallado>();
-  for (const palabra of PALABRAS) {
-    for (const h of await buscar(anio, palabra)) if (esDeEntidadDeCuenca(h)) vistos.set(h.ocid, h);
-    console.log(`[Contratos] «${palabra}»: ${vistos.size} procesos de entidades de Cuenca`);
+  for (const y of years) {
+    for (const palabra of PALABRAS) {
+      for (const h of await buscar(y, palabra)) if (esDeEntidadDeCuenca(h)) vistos.set(h.ocid, h);
+      console.log(`[Contratos] ${y} «${palabra}»: ${vistos.size} procesos de entidades de Cuenca`);
+    }
   }
   // No filtrar por `suppliers`: el buscador lo deja vacío en contratos ya adjudicados. El 29 dic 2026 así se perdían los más grandes.
   const mayores = [...vistos.values()]
@@ -42,13 +105,24 @@ async function main() {
     .slice(0, max);
 
   const contratos: Contrato[] = [];
+  const docEntries: SercopDocumentCandidateRecord[] = [];
   for (const h of mayores) {
     const r = await registro(h.ocid);
     const ficha = r && fichaDe(r);
-    if (ficha) contratos.push(ficha);
-    else console.warn(`[Contratos] Sin datos suficientes: ${h.ocid}`);
+    if (ficha) {
+      contratos.push(ficha);
+      const pdfUrls = extraerDocumentosPdfSercop(r);
+      if (pdfUrls.length > 0) {
+        docEntries.push({ ocid: ficha.ocid, codigo: ficha.codigo, entidad: ficha.entidad, pdfUrls });
+      }
+    } else console.warn(`[Contratos] Sin datos suficientes: ${h.ocid}`);
   }
-  const nuevo = { actualizado: hoy, desde: `${anio}-01-01`, revisados: vistos.size, contratos: contratos.sort((a, b) => b.adjudicado - a.adjudicado) };
+  const nuevo = {
+    actualizado: hoy,
+    desde: `${years.at(-1) ?? anioPrincipal}-01-01`,
+    revisados: vistos.size,
+    contratos: contratos.sort((a, b) => b.adjudicado - a.adjudicado),
+  };
   const { errores } = leerContratos(nuevo);
   if (errores.length > 0) throw new Error(errores.join('; '));
 
@@ -65,6 +139,11 @@ async function main() {
 
   writeFileSync(ARCHIVO, `${JSON.stringify(nuevo, null, 2)}\n`, 'utf-8');
   console.log(`[Contratos] Guardados ${contratos.length} contratos en contratos.json (${cambios.length} novedades detectadas).`);
+
+  const docCandidates = buildSercopDocumentCandidates(docEntries, new Date().toISOString());
+  mkdirSync(dirname(CANDIDATES_FILE), { recursive: true });
+  writeFileSync(CANDIDATES_FILE, `${JSON.stringify(docCandidates, null, 2)}\n`, 'utf-8');
+  console.log(`[Contratos] Candidatos PDF SERCOP guardados (${docCandidates.totalPdfUrls} URLs en ${docCandidates.totalContractsWithDocs} contratos).`);
 
   const entRes = await upsertCivicEntities(entidades);
   const dbRes = await recordContractSnapshots(contratos);
@@ -103,7 +182,12 @@ async function main() {
   });
 }
 
-main().catch((err) => {
-  console.error(`[Contratos] No se actualizó: ${(err as Error).message}. La página sigue con los datos anteriores.`);
-  process.exit(1);
-});
+const isDirectEntry =
+  Boolean(process.argv[1]) && resolve(process.argv[1]) === resolve(fileURLToPath(import.meta.url));
+
+if (isDirectEntry) {
+  main().catch((err) => {
+    console.error(`[Contratos] No se actualizó: ${(err as Error).message}. La página sigue con los datos anteriores.`);
+    process.exit(1);
+  });
+}
