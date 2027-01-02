@@ -1,0 +1,85 @@
+{
+  "version": 1,
+  "updatedAt": "2027-01-02T01:54:01.442Z",
+  "summary": {
+    "totalEvaluated": 3,
+    "approvedFirstPass": 1,
+    "rewrittenAndApproved": 0,
+    "quarantined": 2,
+    "externalUnavailableCount": 0,
+    "avgInitialScore": 61.7,
+    "avgFinalScore": 75,
+    "topRecurringPatterns": [
+      {
+        "code": "unsupported_claim",
+        "count": 2
+      },
+      {
+        "code": "intra_article_repetition",
+        "count": 2
+      },
+      {
+        "code": "sensationalism",
+        "count": 2
+      }
+    ]
+  },
+  "records": [
+    {
+      "recordedAt": "2027-01-02T01:43:58.381Z",
+      "slugHint": "Diablada Pillareña 2027: 526 policías y vía unidireccional del 1 al 6 de enero",
+      "writerSlot": "gemini",
+      "judgeSlot": "groq",
+      "judgeStatus": "verified_cross_model",
+      "initialScore": 95,
+      "finalScore": 95,
+      "rewritten": false,
+      "publishable": true,
+      "finalVerdict": "approve",
+      "patternCodes": [],
+      "quarantineReasons": []
+    },
+    {
+      "recordedAt": "2027-01-02T01:48:02.241Z",
+      "slugHint": "Ecuador busca sumar 903 MW para evitar cortes de luz y enfrentar el estiaje en 2027",
+      "writerSlot": "gemini",
+      "judgeSlot": "groq",
+      "judgeStatus": "verified_cross_model",
+      "initialScore": 45,
+      "finalScore": 85,
+      "rewritten": true,
+      "publishable": false,
+      "finalVerdict": "rewrite_required",
+      "patternCodes": [
+        "unsupported_claim",
+        "intra_article_repetition",
+        "sensationalism"
+      ],
+      "quarantineReasons": [
+        "Repetición interna: El tercer párrafo del cuerpo ('Con esta adición de potencia...') repite la idea de mitigar déficits y responder al sistema interconectado sin añadir datos cuantitativos nuevos respecto a los dos párrafos anteriores."
+      ]
+    },
+    {
+      "recordedAt": "2027-01-02T01:54:01.442Z",
+      "slugHint": "Cientos de participantes compitieron en Cuenca y otras ciudades por premios de hasta 500 dólares",
+      "writerSlot": "gemini",
+      "judgeSlot": "groq",
+      "judgeStatus": "verified_cross_model",
+      "initialScore": 45,
+      "finalScore": 45,
+      "rewritten": true,
+      "publishable": false,
+      "finalVerdict": "rewrite_required",
+      "patternCodes": [
+        "unsupported_claim",
+        "intra_article_repetition",
+        "sensationalism"
+      ],
+      "quarantineReasons": [
+        "Afirmaciones sin respaldo: Según el reporte oficial de la organización; Los organizadores confirmaron; rutas habilitadas para el evento",
+        "Repetición interna: El párrafo 5 ('El uso de tacones y atuendos llamativos caracterizó la prueba...') repite la información de apertura sin aportar datos nuevos.; El párrafo 6 ('Los organizadores confirmaron que los incentivos económicos...') repite la cifra de premios ya mencionada en el párrafo 2 y en el resumen, añadiendo atribuciones falsas.",
+        "Sensacionalismo/atribución: Uso de atribuciones inventadas ('reporte oficial', 'organizadores confirmaron') que no existen en la fuente cruda, lo que constituye una alucinación de autoridad."
+      ]
+    }
+  ]
+}
