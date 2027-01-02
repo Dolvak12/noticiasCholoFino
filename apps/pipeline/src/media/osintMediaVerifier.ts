@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import { extname } from 'node:path';
+import sharp from 'sharp';
 
 /**
  * Verificador OSINT forense ligero (0 dependencias externas, bajo consumo de RAM).
@@ -463,4 +464,251 @@ export function verifyMediaFileForensics(
     ...options,
     filename: options.filename ?? filePath,
   });
+}
+
+export interface PerceptualHashEntry {
+  id: string;
+  dhash: string;
+  label?: string;
+}
+
+export interface PerceptualMatch {
+  id: string;
+  label?: string;
+  dhash: string;
+  distance: number;
+}
+
+export interface ZeroCostVerificationLinks {
+  googleLens: string;
+  tineye: string;
+  wayback: string;
+  suncalc: string;
+}
+
+export interface DeepMediaOsintReport extends MediaForensicReport {
+  perceptualDHash: string | null;
+  perceptualMatches: PerceptualMatch[];
+  verificationLinks: ZeroCostVerificationLinks;
+  aiVisualHeuristic: {
+    checked: boolean;
+    model: string | null;
+    observation: string | null;
+    disclaimer: string;
+  };
+}
+
+const HEX64_RE = /^[0-9a-f]{16}$/i;
+const MAX_VISION_HEURISTIC_BYTES = 4 * 1024 * 1024;
+const OSINT_HEURISTIC_DISCLAIMER =
+  'Heurística visual asistida; no constituye prueba concluyente sin verificación humana.';
+
+/**
+ * Calcula un dHash perceptual de 64 bits (16 hex chars) usando sharp (9x8 gris, ~72 bytes).
+ * Estable frente a recompresión de WhatsApp, cambios de tamaño y pérdida de EXIF (< 15 MiB RAM).
+ */
+export async function computePerceptualDHash(buf: Buffer): Promise<string | null> {
+  if (!buf || buf.byteLength < 12 || buf.byteLength > MAX_OSINT_FILE_BYTES) return null;
+  const mime = detectMime(buf);
+  if (mime !== 'image/jpeg' && mime !== 'image/png' && mime !== 'image/webp') {
+    return null;
+  }
+  try {
+    const { data, info } = await sharp(buf, { limitInputPixels: 40_000_000 })
+      .removeAlpha()
+      .greyscale()
+      .resize(9, 8, { fit: 'fill' })
+      .raw()
+      .toBuffer({ resolveWithObject: true });
+
+    const channels = Math.max(1, info.channels || 1);
+    if (data.byteLength < 9 * 8 * channels) return null;
+
+    let bits = 0n;
+    for (let y = 0; y < 8; y++) {
+      for (let x = 0; x < 8; x++) {
+        const left = data[(y * 9 + x) * channels]!;
+        const right = data[(y * 9 + x + 1) * channels]!;
+        bits = (bits << 1n) | (left > right ? 1n : 0n);
+      }
+    }
+    return bits.toString(16).padStart(16, '0');
+  } catch {
+    return null;
+  }
+}
+
+export function hammingDistanceHex64(a: string, b: string): number {
+  if (!HEX64_RE.test(a) || !HEX64_RE.test(b)) return 64;
+  let xor = BigInt(`0x${a}`) ^ BigInt(`0x${b}`);
+  let count = 0;
+  while (xor > 0n) {
+    count += Number(xor & 1n);
+    xor >>= 1n;
+  }
+  return count;
+}
+
+export function findPerceptualDuplicates(
+  dhash: string,
+  knownIndex: readonly PerceptualHashEntry[],
+  maxDistance = 8
+): PerceptualMatch[] {
+  if (!HEX64_RE.test(dhash) || knownIndex.length === 0) return [];
+  const matches: PerceptualMatch[] = [];
+  for (const entry of knownIndex) {
+    if (!entry?.dhash || !HEX64_RE.test(entry.dhash)) continue;
+    const distance = hammingDistanceHex64(dhash, entry.dhash);
+    if (distance <= maxDistance) {
+      matches.push({
+        id: entry.id,
+        ...(entry.label ? { label: entry.label } : {}),
+        dhash: entry.dhash.toLowerCase(),
+        distance,
+      });
+    }
+  }
+  return matches.sort((x, y) => x.distance - y.distance);
+}
+
+export function buildZeroCostVerificationLinks(_sha256: string | null): ZeroCostVerificationLinks {
+  return {
+    googleLens: 'https://lens.google.com/',
+    tineye: 'https://tineye.com/',
+    wayback: 'https://web.archive.org/',
+    suncalc: 'https://www.suncalc.org/#/-2.9001,-79.0059,13/',
+  };
+}
+
+async function runGeminiVisualHeuristic(
+  buf: Buffer,
+  mime: 'image/jpeg' | 'image/png' | 'image/webp',
+  options: { apiKey?: string; fetchImpl?: typeof fetch; model?: string }
+): Promise<DeepMediaOsintReport['aiVisualHeuristic']> {
+  const apiKey = (options.apiKey ?? process.env.GEMINI_API_KEY ?? '').trim();
+  if (!apiKey || buf.byteLength > MAX_VISION_HEURISTIC_BYTES) {
+    return {
+      checked: false,
+      model: null,
+      observation: null,
+      disclaimer: OSINT_HEURISTIC_DISCLAIMER,
+    };
+  }
+  const model = (options.model ?? process.env.GEMINI_VISION_OCR_MODEL ?? 'gemini-2.5-flash').trim();
+  const fetchImpl = options.fetchImpl ?? globalThis.fetch;
+  const prompt =
+    'Analiza visualmente esta imagen como verificador OSINT. Describe en máximo 3 líneas únicamente señales observables: marcas de agua ajenas, sellos de fecha/hora, textos superpuestos, recortes evidentes o anomalías visuales típicas de generación IA (manos, texto deforme, iluminación incoherente). No afirmes que es real ni falsa de forma definitiva.';
+
+  try {
+    const res = await fetchImpl(
+      `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`,
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        signal: AbortSignal.timeout(15_000),
+        body: JSON.stringify({
+          contents: [
+            {
+              role: 'user',
+              parts: [
+                { text: prompt },
+                { inline_data: { mime_type: mime, data: buf.toString('base64') } },
+              ],
+            },
+          ],
+          generationConfig: { temperature: 0.1, maxOutputTokens: 240 },
+        }),
+      }
+    );
+    if (!res.ok) {
+      return {
+        checked: false,
+        model,
+        observation: null,
+        disclaimer: OSINT_HEURISTIC_DISCLAIMER,
+      };
+    }
+    const json = (await res.json()) as {
+      candidates?: Array<{ content?: { parts?: Array<{ text?: string }> } }>;
+    };
+    const observation = (json.candidates?.[0]?.content?.parts || [])
+      .map((p) => p.text || '')
+      .join(' ')
+      .trim()
+      .slice(0, 600);
+    return {
+      checked: Boolean(observation),
+      model,
+      observation: observation || null,
+      disclaimer: OSINT_HEURISTIC_DISCLAIMER,
+    };
+  } catch {
+    return {
+      checked: false,
+      model,
+      observation: null,
+      disclaimer: OSINT_HEURISTIC_DISCLAIMER,
+    };
+  }
+}
+
+export async function verifyMediaDeepOsint(
+  buf: Buffer,
+  options: MediaForensicOptions & {
+    knownHashes?: readonly PerceptualHashEntry[];
+    maxHashDistance?: number;
+    enableGeminiVision?: boolean;
+    apiKey?: string;
+    fetchImpl?: typeof fetch;
+    visionModel?: string;
+  } = {}
+): Promise<DeepMediaOsintReport> {
+  const base = verifyMediaBufferForensics(buf, options);
+  const perceptualDHash = await computePerceptualDHash(buf);
+  const perceptualMatches =
+    perceptualDHash && options.knownHashes
+      ? findPerceptualDuplicates(perceptualDHash, options.knownHashes, options.maxHashDistance ?? 8)
+      : [];
+
+  const flags = [...base.flags];
+  const notes = [...base.notes];
+  let verdict: MediaForensicVerdict = base.verdict;
+
+  if (perceptualMatches.length > 0) {
+    flags.push('recycled_visual_match');
+    notes.push(
+      `Coincidencia perceptual dHash (distancia mínima ${perceptualMatches[0]!.distance}) con archivo previo: ${perceptualMatches[0]!.label || perceptualMatches[0]!.id}.`
+    );
+    if (verdict === 'verificado') verdict = 'revisar';
+  }
+
+  const isImg =
+    base.detectedMime === 'image/jpeg' ||
+    base.detectedMime === 'image/png' ||
+    base.detectedMime === 'image/webp';
+  const aiVisualHeuristic =
+    options.enableGeminiVision && isImg
+      ? await runGeminiVisualHeuristic(buf, base.detectedMime as 'image/jpeg' | 'image/png' | 'image/webp', {
+          ...(options.apiKey !== undefined ? { apiKey: options.apiKey } : {}),
+          ...(options.fetchImpl ? { fetchImpl: options.fetchImpl } : {}),
+          ...(options.visionModel ? { model: options.visionModel } : {}),
+        })
+      : {
+          checked: false,
+          model: null,
+          observation: null,
+          disclaimer: OSINT_HEURISTIC_DISCLAIMER,
+        };
+
+  return {
+    ...base,
+    flags,
+    notes,
+    verdict,
+    requiresHumanReview: verdict !== 'verificado',
+    perceptualDHash,
+    perceptualMatches,
+    verificationLinks: buildZeroCostVerificationLinks(base.sha256),
+    aiVisualHeuristic,
+  };
 }

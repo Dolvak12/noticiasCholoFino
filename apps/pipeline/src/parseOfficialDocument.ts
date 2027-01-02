@@ -17,6 +17,10 @@ import {
   type OcrExtractionResult,
 } from './ingest/ocrDocumentParser.js';
 import { extractDigitalPdfText } from './ingest/lightweightPdfExtractor.js';
+import {
+  detectSupportedOcrMime,
+  extractTextWithGeminiVisionOcr,
+} from './ingest/geminiVisionOcrOffload.js';
 import { buildDossierFromDocumentDiff } from './editorial/patternDetector.js';
 import {
   recordDocumentRegistryEntry,
@@ -37,12 +41,19 @@ function isPlainTextDocument(filePath: string): boolean {
   return ext === '.txt' || ext === '.md';
 }
 
-export async function loadOfficialDocumentForAnalysis(params: {
-  filePath: string;
-  institution?: string;
-  sourceUrl?: string;
-  documentDate?: string;
-}): Promise<OcrExtractionResult> {
+export async function loadOfficialDocumentForAnalysis(
+  params: {
+    filePath: string;
+    institution?: string;
+    sourceUrl?: string;
+    documentDate?: string;
+  },
+  options: {
+    apiKey?: string;
+    visionFetchImpl?: typeof fetch;
+    visionModels?: readonly string[];
+  } = {}
+): Promise<OcrExtractionResult> {
   if (isPlainTextDocument(params.filePath)) {
     const sha256 = computeDocumentSha256(params.filePath);
     if (!sha256) {
@@ -82,32 +93,77 @@ export async function loadOfficialDocumentForAnalysis(params: {
     ...(params.documentDate ? { documentDate: params.documentDate } : {}),
   });
 
-  if (
-    ocrResult.status === 'runtime_unavailable' &&
-    extname(params.filePath).toLowerCase() === '.pdf'
-  ) {
-    const pdf = extractDigitalPdfText(params.filePath);
-    if (pdf.status === 'ok') {
-      return {
-        engine: 'lightweight-pdf-zlib',
-        modelId: 'llamaindex/OCRia-nano',
-        status: 'ok',
-        sha256: ocrResult.sha256,
-        isDuplicate: ocrResult.isDuplicate,
-        markdownText: pdf.text,
-        confidenceEstimate: estimateOcrTextConfidence(pdf.text),
-        requiresHumanReview: true,
-        warnings: [
-          ...ocrResult.warnings,
-          ...pdf.warnings,
-          'Fallback ligero activado: texto extraído de capa digital PDF sin ONNX.',
-        ],
-        metadata: ocrResult.metadata,
-      };
+  if (ocrResult.status === 'runtime_unavailable') {
+    const ext = extname(params.filePath).toLowerCase();
+    const extraWarnings: string[] = [];
+    let allowVisionOffload =
+      ext === '.jpg' || ext === '.jpeg' || ext === '.png' || ext === '.webp';
+
+    if (ext === '.pdf') {
+      const pdf = extractDigitalPdfText(params.filePath);
+      if (pdf.status === 'ok') {
+        return {
+          engine: 'lightweight-pdf-zlib',
+          modelId: 'llamaindex/OCRia-nano',
+          status: 'ok',
+          sha256: ocrResult.sha256,
+          isDuplicate: ocrResult.isDuplicate,
+          markdownText: pdf.text,
+          confidenceEstimate: estimateOcrTextConfidence(pdf.text),
+          requiresHumanReview: true,
+          warnings: [
+            ...ocrResult.warnings,
+            ...pdf.warnings,
+            'Fallback ligero activado: texto extraído de capa digital PDF sin ONNX.',
+          ],
+          metadata: ocrResult.metadata,
+        };
+      }
+      extraWarnings.push(...pdf.warnings);
+      allowVisionOffload = pdf.status !== 'too_large' && pdf.status !== 'encrypted_pdf';
     }
+
+    if (allowVisionOffload) {
+      const ocrMime = detectSupportedOcrMime(params.filePath);
+      if (ocrMime) {
+        const visionRes = await extractTextWithGeminiVisionOcr(
+          {
+            filePath: params.filePath,
+            mimeType: ocrMime,
+            ...(params.institution ? { institution: params.institution } : {}),
+          },
+          {
+            ...(options.apiKey !== undefined ? { apiKey: options.apiKey } : {}),
+            ...(options.visionFetchImpl ? { fetchImpl: options.visionFetchImpl } : {}),
+            ...(options.visionModels ? { models: options.visionModels } : {}),
+          }
+        );
+        if (visionRes.status === 'ok' && visionRes.markdownText.trim().length > 0) {
+          return {
+            engine: 'gemini-vision-ocr-offload',
+            modelId: 'llamaindex/OCRia-nano',
+            status: 'ok',
+            sha256: ocrResult.sha256,
+            isDuplicate: ocrResult.isDuplicate,
+            markdownText: visionRes.markdownText,
+            confidenceEstimate: estimateOcrTextConfidence(visionRes.markdownText),
+            requiresHumanReview: true,
+            warnings: [
+              ...ocrResult.warnings,
+              ...extraWarnings,
+              ...visionRes.warnings,
+              `Offload OCR multimodal completado con ${visionRes.modelUsed || 'gemini-vision'} (< 25 MiB RAM local). Requiere revisión humana.`,
+            ],
+            metadata: ocrResult.metadata,
+          };
+        }
+        extraWarnings.push(...visionRes.warnings);
+      }
+    }
+
     return {
       ...ocrResult,
-      warnings: [...ocrResult.warnings, ...pdf.warnings],
+      warnings: [...ocrResult.warnings, ...extraWarnings],
     };
   }
 

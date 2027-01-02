@@ -821,4 +821,198 @@ describe('PR #237 — Aprobación 1-toque Nivel C en Telegram y puenteo hacia re
     assert.ok(supabaseHits >= 5);
     assert.ok(replies.some((r) => r.includes('Entidades cívicas: 12') && r.includes('Redacción 7 roles')));
   });
+
+  it('/ocr procesa PDF adjunto con redacción LOPDP y guarda en documents_registry solo para admin', async () => {
+    setBaseEnv();
+    const prevGem = process.env.GEMINI_API_KEY;
+    process.env.GEMINI_API_KEY = 'gem_key_tg_ocr_test';
+    try {
+      const pdfBytes = Buffer.from('%PDF-1.4\n%scan\n%%EOF', 'latin1');
+      let getFileHits = 0;
+      const docRegistryBodies: Array<Array<Record<string, unknown>>> = [];
+      const replies: string[] = [];
+
+      globalThis.fetch = (async (url: string | URL | Request, init?: RequestInit) => {
+        const s = String(url);
+        if (s.includes('/getFile')) {
+          getFileHits += 1;
+          return new Response(
+            JSON.stringify({ ok: true, result: { file_path: 'docs/acta.pdf', file_size: pdfBytes.byteLength } }),
+            { status: 200 }
+          );
+        }
+        if (s.includes('/file/bot')) {
+          return new Response(pdfBytes, { status: 200 });
+        }
+        if (s.includes('generativelanguage.googleapis.com')) {
+          return new Response(
+            JSON.stringify({
+              candidates: [
+                {
+                  content: {
+                    parts: [
+                      {
+                        text: 'Acta SIE-ETAPA-2027-010 USD 88,000.00 fecha 2027-01-01 cedula 0102345678 RUC 0160000270001',
+                      },
+                    ],
+                  },
+                },
+              ],
+            }),
+            { status: 200, headers: { 'Content-Type': 'application/json' } }
+          );
+        }
+        if (s.includes('/documents_registry')) {
+          docRegistryBodies.push(JSON.parse(String(init?.body ?? '[]')) as Array<Record<string, unknown>>);
+          return new Response('', { status: 201 });
+        }
+        if (s.includes('/sendMessage')) {
+          const b = JSON.parse(String(init?.body ?? '{}')) as { text?: string };
+          replies.push(String(b.text || ''));
+        }
+        return new Response(JSON.stringify({ ok: true }), { status: 200 });
+      }) as typeof fetch;
+
+      // 1. No-admin -> 0 getFile, 0 documents_registry
+      await tgHandler(
+        {
+          method: 'POST',
+          headers: { 'x-telegram-bot-api-secret-token': HOOK_SECRET },
+          body: {
+            message: {
+              chat: { id: 555666, type: 'private' },
+              from: { id: 555666 },
+              caption: '/ocr ETAPA',
+              document: { file_id: 'doc_123', file_name: 'acta.pdf' },
+            },
+          },
+        },
+        createMockResponse().res
+      );
+      assert.equal(getFileHits, 0);
+      assert.equal(docRegistryBodies.length, 0);
+
+      // 2. Admin -> descarga, redacta cédula 0102345678, conserva RUC público 0160000270001, persiste en Supabase
+      await tgHandler(
+        {
+          method: 'POST',
+          headers: { 'x-telegram-bot-api-secret-token': HOOK_SECRET },
+          body: {
+            message: {
+              chat: { id: Number(ADMIN_CHAT), type: 'private' },
+              from: { id: Number(ADMIN_CHAT) },
+              caption: '/ocr ETAPA EP',
+              document: { file_id: 'doc_123', file_name: 'acta.pdf' },
+            },
+          },
+        },
+        createMockResponse().res
+      );
+      assert.equal(getFileHits, 1);
+      assert.equal(docRegistryBodies.length, 1);
+      const row = docRegistryBodies[0]![0]!;
+      assert.equal(row.engine, 'gemini-vision-ocr-offload');
+      assert.equal(row.institution, 'ETAPA EP');
+      const serialized = JSON.stringify(row);
+      assert.equal(serialized.includes('0102345678'), false);
+      assert.equal(serialized.includes('0160000270001'), true);
+      assert.ok(replies.some((r) => r.includes('SIE-ETAPA-2027-010') && r.includes('documents_registry')));
+    } finally {
+      if (prevGem === undefined) delete process.env.GEMINI_API_KEY;
+      else process.env.GEMINI_API_KEY = prevGem;
+    }
+  });
+
+  it('/osint analiza imagen adjunta con señales de metadatos y heurística visual solo para admin', async () => {
+    setBaseEnv();
+    const prevGem = process.env.GEMINI_API_KEY;
+    process.env.GEMINI_API_KEY = 'gem_key_tg_osint_test';
+    try {
+      const fakeJpeg = Buffer.concat([
+        Buffer.from([0xff, 0xd8, 0xff, 0xe0, 0x00, 0x10]),
+        Buffer.from('Adobe Photoshop 25.0 Midjourney test', 'latin1'),
+      ]);
+      let getFileHits = 0;
+      const replies: string[] = [];
+
+      globalThis.fetch = (async (url: string | URL | Request, init?: RequestInit) => {
+        const s = String(url);
+        if (s.includes('/getFile')) {
+          getFileHits += 1;
+          return new Response(
+            JSON.stringify({ ok: true, result: { file_path: 'photos/f1.jpg', file_size: fakeJpeg.byteLength } }),
+            { status: 200 }
+          );
+        }
+        if (s.includes('/file/bot')) {
+          return new Response(fakeJpeg, { status: 200 });
+        }
+        if (s.includes('generativelanguage.googleapis.com')) {
+          return new Response(
+            JSON.stringify({
+              candidates: [
+                {
+                  content: {
+                    parts: [{ text: 'Se observa marca de agua en esquina inferior derecha.' }],
+                  },
+                },
+              ],
+            }),
+            { status: 200, headers: { 'Content-Type': 'application/json' } }
+          );
+        }
+        if (s.includes('/sendMessage')) {
+          const b = JSON.parse(String(init?.body ?? '{}')) as { text?: string };
+          replies.push(String(b.text || ''));
+        }
+        return new Response(JSON.stringify({ ok: true }), { status: 200 });
+      }) as typeof fetch;
+
+      await tgHandler(
+        {
+          method: 'POST',
+          headers: { 'x-telegram-bot-api-secret-token': HOOK_SECRET },
+          body: {
+            message: {
+              chat: { id: 888999, type: 'private' },
+              from: { id: 888999 },
+              caption: '/osint',
+              photo: [{ file_id: 'ph_1' }],
+            },
+          },
+        },
+        createMockResponse().res
+      );
+      assert.equal(getFileHits, 0);
+
+      await tgHandler(
+        {
+          method: 'POST',
+          headers: { 'x-telegram-bot-api-secret-token': HOOK_SECRET },
+          body: {
+            message: {
+              chat: { id: Number(ADMIN_CHAT), type: 'private' },
+              from: { id: Number(ADMIN_CHAT) },
+              caption: '/osint',
+              photo: [{ file_id: 'ph_1' }],
+            },
+          },
+        },
+        createMockResponse().res
+      );
+      assert.equal(getFileHits, 1);
+      assert.ok(
+        replies.some(
+          (r) =>
+            r.includes('alerta_manipulacion') &&
+            r.includes('Midjourney') &&
+            r.includes('Adobe Photoshop') &&
+            r.includes('no concluyente')
+        )
+      );
+    } finally {
+      if (prevGem === undefined) delete process.env.GEMINI_API_KEY;
+      else process.env.GEMINI_API_KEY = prevGem;
+    }
+  });
 });
