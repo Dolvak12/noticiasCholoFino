@@ -2024,13 +2024,14 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2027-01-02-detienen-a-un-hombre-por-un-presunto-asesinato-en-santa-isabel-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2027-01-02-detienen-a-un-hombre-por-un-presunto-asesinato-en-santa-isabel-story.jpg",
     "id": "2027-01-02-detienen-a-un-hombre-por-un-presunto-asesinato-en-santa-isabel",
-    "status": "posted_needs_story",
-    "attempts": 1,
+    "status": "done",
+    "attempts": 2,
     "createdAt": "2027-01-02T15:24:11.120Z",
-    "updatedAt": "2027-01-02T15:46:17.380Z",
+    "updatedAt": "2027-01-02T16:20:02.674Z",
     "dispatchedAt": "2027-01-02T15:46:43.671Z",
     "postId": "1990568555688960",
     "videoUrl": "https://www.facebook.com/reel/1990568555688960/",
-    "commentId": "1990568555688960_1741243077524502"
+    "commentId": "1990568555688960_1741243077524502",
+    "storyId": "1239133205343194"
   }
 ]
