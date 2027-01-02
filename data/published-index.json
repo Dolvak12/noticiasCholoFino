@@ -8036,5 +8036,23 @@
     "publishedAt": "2027-01-01T10:00:00.000Z",
     "firstPublishedAt": "2027-01-01T23:06:26.924Z",
     "summary": "El año 2026 dejó en Cuenca un balance marcado por la planificación urbana, reconocimientos al cine local y desafíos en servicios públicos."
+  },
+  {
+    "urlHash": "05cb6e0d1a2b1bbb",
+    "sourceUrl": "https://www.eldiario.ec/ecuador/gobierno-de-ecuador-plan-turistico-fenomeno-el-nino-01012027/",
+    "slug": "2027-01-01-gobierno-activa-plan-de-accion-para-proteger-el-turismo-ante-el-nino",
+    "normalizedTitle": "Gobierno activa plan de acción para proteger el turismo ante El Niño",
+    "publishedAt": "2027-01-01T12:33:50.000Z",
+    "firstPublishedAt": "2027-01-02T00:39:51.733Z",
+    "summary": "El Ejecutivo implementa un plan de contingencia para mitigar los daños del fenómeno climático en el sector turístico nacional."
+  },
+  {
+    "urlHash": "3c0c535eafcf390b",
+    "sourceUrl": "https://elmercurio.com.ec/deportes/2027/01/01/nuevos-atacantes-de-deportivo-cuenca-2027/",
+    "slug": "2026-12-31-deportivo-cuenca-oficializa-la-contratacion-de-adolfo-munoz-para-la-temporada",
+    "normalizedTitle": "¿Quiénes son los nuevos atacantes de Deportivo Cuenca para 2027?",
+    "publishedAt": "2027-01-01T10:21:00.000Z",
+    "firstPublishedAt": "2027-01-02T00:46:04.282Z",
+    "isUpdate": true
   }
 ]

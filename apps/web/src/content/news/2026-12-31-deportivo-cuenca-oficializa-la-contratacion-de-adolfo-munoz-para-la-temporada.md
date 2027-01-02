@@ -7,6 +7,7 @@ category: deportes
 zone: Cuenca
 badge: Deportes
 publishedAt: 2027-01-01T00:21:14.000Z
+updatedAt: 2027-01-02T00:46:03.962Z
 author: Redacción Cholofino
 sourceName: StudioFútbol Ecuador
 sourceUrl: https://studiofutbol.com.ec/2026/12/31/de-forma-oficial-deportivo-cuenca-anuncia-el-fichaje-de-adolfo-munoz-para-2027/?utm_source=rss&utm_medium=rss&utm_campaign=de-forma-oficial-deportivo-cuenca-anuncia-el-fichaje-de-adolfo-munoz-para-2027
@@ -63,3 +64,7 @@ El Deportivo Cuenca mantiene su enfoque en la preparación física y táctica, t
 El equipo morlaco ha priorizado la estabilidad de su plantilla en las últimas semanas. Según el reporte oficial del club, la renovación de figuras clave como Mancinelli y la incorporación de nuevos elementos buscan mejorar el desempeño mostrado en el año anterior.
 
 El conjunto cuencano iniciará sus actividades oficiales bajo la planificación técnica para el calendario de la LigaPro 2027, que contará con la participación de 9 de Octubre tras su reciente retorno a la Serie A.
+
+## Actualización · 19:46
+
+El club fichó además al delantero argentino Rafael Monti y confirmó que el equipo será dirigido técnicamente por el argentino Andrés Yllana. (Fuente: [Diario El Mercurio (Cuenca)](https://elmercurio.com.ec/deportes/2027/01/01/nuevos-atacantes-de-deportivo-cuenca-2027/))

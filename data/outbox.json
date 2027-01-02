@@ -1962,5 +1962,35 @@
     "dispatchedAt": "2027-01-01T22:13:53.755Z",
     "postId": "1540779625777323_122119021359564475",
     "commentId": "122119021359564475_1497059519201696"
+  },
+  {
+    "slug": "2027-01-01-gobierno-activa-plan-de-accion-para-proteger-el-turismo-ante-el-nino",
+    "articleUrl": "https://cholofino.com/noticias/2027-01-01-gobierno-activa-plan-de-accion-para-proteger-el-turismo-ante-el-nino/",
+    "sourceUrl": "https://www.eldiario.ec/ecuador/gobierno-de-ecuador-plan-turistico-fenomeno-el-nino-01012027/",
+    "mode": "video",
+    "title": "Gobierno activa plan de acción para proteger el turismo ante El Niño",
+    "caption": "🚨 El Gobierno activó un plan de acción para proteger el sector turístico frente al fenómeno de El Niño 2026-2027. 📉 La estrategia incluye prevención, talleres para 605 establecimientos en 18 provincias y alternativas de alivio financiero. 📊 ¿Piensa viajar en los próximos días por el país?",
+    "tags": [
+      "ecuador",
+      "fenomeno del nino",
+      "turismo",
+      "ministerio-de-gobierno"
+    ],
+    "categoryLabel": "Actualidad",
+    "zone": "Ecuador",
+    "sourceName": "El Diario Ecuador / El Universo",
+    "priorityScore": 7,
+    "isBreaking": false,
+    "videoPath": "/app/apps/pipeline/out/videos/2027-01-01-gobierno-activa-plan-de-accion-para-proteger-el-turismo-ante-el-nino.mp4",
+    "brollRealRatio": 0,
+    "nativeVideoUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/videos/2027-01-01-gobierno-activa-plan-de-accion-para-proteger-el-turismo-ante-el-nino.mp4",
+    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2027-01-01-gobierno-activa-plan-de-accion-para-proteger-el-turismo-ante-el-nino-fb.jpg",
+    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2027-01-01-gobierno-activa-plan-de-accion-para-proteger-el-turismo-ante-el-nino-story.jpg",
+    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2027-01-01-gobierno-activa-plan-de-accion-para-proteger-el-turismo-ante-el-nino-story.jpg",
+    "id": "2027-01-01-gobierno-activa-plan-de-accion-para-proteger-el-turismo-ante-el-nino",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2027-01-02T00:39:52.075Z",
+    "updatedAt": "2027-01-02T00:39:52.075Z"
   }
 ]
