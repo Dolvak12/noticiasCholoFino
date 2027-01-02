@@ -1,26 +1,26 @@
 {
   "version": 1,
-  "updatedAt": "2027-01-02T04:16:10.399Z",
+  "updatedAt": "2027-01-02T06:43:17.284Z",
   "summary": {
-    "totalEvaluated": 4,
+    "totalEvaluated": 5,
     "approvedFirstPass": 1,
     "rewrittenAndApproved": 0,
-    "quarantined": 3,
+    "quarantined": 4,
     "externalUnavailableCount": 0,
-    "avgInitialScore": 57.5,
-    "avgFinalScore": 67.5,
+    "avgInitialScore": 55,
+    "avgFinalScore": 63,
     "topRecurringPatterns": [
       {
         "code": "unsupported_claim",
-        "count": 3
+        "count": 4
       },
       {
         "code": "intra_article_repetition",
-        "count": 3
+        "count": 4
       },
       {
         "code": "sensationalism",
-        "count": 3
+        "count": 4
       }
     ]
   },
@@ -101,6 +101,28 @@
         "Afirmaciones sin respaldo: La mención de la 'consulta popular aprobada por la Corte Constitucional para prohibir la minería metálica' y el 'dictamen favorable del 22 de diciembre de 2026' no aparece en las fuentes crudas proporcionadas.; La afirmación de que la consulta está 'prevista para 2027' no está respaldada por el texto fuente.",
         "Repetición interna: El último párrafo del cuerpo del texto introduce información política (minería) que no tiene relación directa con el suceso de seguridad, rompiendo la coherencia temática del reporte de sucesos.",
         "Sensacionalismo/atribución: La inclusión de un contexto político no relacionado con el homicidio puede interpretarse como un intento de generar narrativa o sesgo editorial no respaldado por la noticia central."
+      ]
+    },
+    {
+      "recordedAt": "2027-01-02T06:43:17.284Z",
+      "slugHint": "Azuay registra su primera muerte violenta de 2027 tras un ataque en Santa Isabel",
+      "writerSlot": "gemini",
+      "judgeSlot": "groq",
+      "judgeStatus": "verified_cross_model",
+      "initialScore": 45,
+      "finalScore": 45,
+      "rewritten": false,
+      "publishable": false,
+      "finalVerdict": "human_review_required",
+      "patternCodes": [
+        "unsupported_claim",
+        "intra_article_repetition",
+        "sensationalism"
+      ],
+      "quarantineReasons": [
+        "Afirmaciones sin respaldo: La anunciada consulta popular contra la minería metálica; El cantón también avanza hacia la consulta popular para prohibir la minería metálica en sus tres cuencas hídricas, proceso impulsado por el Municipio local; Desde el 22 de diciembre de 2026 conoció la luz verde de la Corte Constitucional a la consulta popular",
+        "Repetición interna: La sección 'Contexto cantonal y proceso sobre minería metálica' introduce información completamente ajena a las fuentes crudas y al titular, rompiendo la coherencia del artículo de sucesos.; El párrafo final de la sección 'Reacciones de pesar' repite vagamente el sentimiento de la comunidad sin añadir datos nuevos, similar a la apertura.",
+        "Sensacionalismo/atribución: Incorporar la consulta popular sobre minería en un artículo sobre una muerte violenta sin conexión causal directa es un error editorial grave que puede interpretarse como manipulación del contexto o alucinación temática."
       ]
     }
   ]
