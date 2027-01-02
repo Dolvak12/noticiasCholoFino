@@ -313,6 +313,46 @@ const statusBadge = (status: string): string => {
       <p id="cf-live-meta" class="mt-3 text-[11px] text-slate-500">Esperando respuesta de /api/control-center/…</p>
     </div>
 
+    <div class="mt-6 rounded-2xl border border-stone-800 bg-[#181715] p-6 text-white">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+        <div>
+          <h2 class="text-lg font-extrabold">Juez Externo y 8 Recorridos de Aceptación (A–H)</h2>
+          <p class="text-xs text-slate-400">Auditoría adversarial cross-model (Opción A) y estado real de cada recorrido del ecosistema.</p>
+        </div>
+        <span class="rounded-full border border-slate-700 bg-slate-800/80 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-slate-300">
+          Últimas 25 evaluaciones
+        </span>
+      </div>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-3 text-center mb-5">
+        <div class="rounded-xl border border-slate-800 bg-[#11100e] p-3">
+          <p class="text-[10px] font-bold uppercase tracking-wider text-sky-300">Evaluadas</p>
+          <p id="cf-judge-eval" class="mt-1 text-xl font-extrabold text-white">—</p>
+        </div>
+        <div class="rounded-xl border border-slate-800 bg-[#11100e] p-3">
+          <p class="text-[10px] font-bold uppercase tracking-wider text-amber-300">Reescritas</p>
+          <p id="cf-judge-rewritten" class="mt-1 text-xl font-extrabold text-white">—</p>
+        </div>
+        <div class="rounded-xl border border-slate-800 bg-[#11100e] p-3">
+          <p class="text-[10px] font-bold uppercase tracking-wider text-rose-300">Retenidas</p>
+          <p id="cf-judge-quarantined" class="mt-1 text-xl font-extrabold text-white">—</p>
+        </div>
+        <div class="rounded-xl border border-slate-800 bg-[#11100e] p-3">
+          <p class="text-[10px] font-bold uppercase tracking-wider text-slate-300">Sin IA ajena</p>
+          <p id="cf-judge-unavail" class="mt-1 text-xl font-extrabold text-white">—</p>
+        </div>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-xs">
+        <div class="rounded-lg border border-slate-800 bg-[#11100e] p-3"><strong class="text-emerald-300">A. Observatorio</strong><p class="mt-1 text-slate-400">Parcial-alto · Mapa 21 parroquias + SERCOP en vivo</p></div>
+        <div class="rounded-lg border border-slate-800 bg-[#11100e] p-3"><strong class="text-amber-300">B. Investigaciones</strong><p class="mt-1 text-slate-400">En curso · OCR offload + 14 expedientes Nivel C</p></div>
+        <div class="rounded-lg border border-slate-800 bg-[#11100e] p-3"><strong class="text-emerald-300">C. Medio Digital</strong><p class="mt-1 text-slate-400">Operativo 24/7 · Web + Facebook activos</p></div>
+        <div class="rounded-lg border border-slate-800 bg-[#11100e] p-3"><strong class="text-sky-300">D. Autoevolución</strong><p class="mt-1 text-slate-400">Activa (Opción A) · Juez externo cross-model</p></div>
+        <div class="rounded-lg border border-slate-800 bg-[#11100e] p-3"><strong class="text-emerald-300">E. Inteligencia</strong><p class="mt-1 text-slate-400">Parcial-alto · Esquema 005 + puenteo cívico</p></div>
+        <div class="rounded-lg border border-slate-800 bg-[#11100e] p-3"><strong class="text-amber-300">F. Audiovisual</strong><p class="mt-1 text-slate-400">Operativo · Retención 10s actual: 29.1%</p></div>
+        <div class="rounded-lg border border-slate-800 bg-[#11100e] p-3"><strong class="text-amber-300">G. Comunidad</strong><p class="mt-1 text-slate-400">Parcial · /denuncias/ activo, 0 aprobadas aún</p></div>
+        <div class="rounded-lg border border-slate-800 bg-[#11100e] p-3"><strong class="text-emerald-300">H. Operación</strong><p class="mt-1 text-slate-400">En vivo · /api/control-center/ + alertas Telegram</p></div>
+      </div>
+    </div>
+
     <div class="mt-6 rounded-2xl border border-stone-800 bg-[#181715] p-6 text-white overflow-x-auto">
       <h2 class="text-lg font-extrabold mb-4">Últimos 15 movimientos en Outbox</h2>
       <table class="w-full min-w-[680px] text-left text-xs sm:text-sm">
@@ -375,6 +415,12 @@ const statusBadge = (status: string): string => {
         setText('cf-cnt-dossiers', fmt(counts.investigationDossiers));
         setText('cf-cnt-reports', fmt(counts.approvedCitizenReports));
         setText('cf-cnt-reels', fmt(counts.reelPerformanceHistory));
+
+        const judge = data && typeof data.externalJudgeSummary === 'object' ? data.externalJudgeSummary : {};
+        setText('cf-judge-eval', fmt(judge.evaluatedRecent));
+        setText('cf-judge-rewritten', fmt(judge.rewrittenRecent));
+        setText('cf-judge-quarantined', fmt(judge.quarantinedRecent));
+        setText('cf-judge-unavail', fmt(judge.externalUnavailableRecent));
 
         if (statusEl) {
           if (data.supabaseStatus === 'ok') {

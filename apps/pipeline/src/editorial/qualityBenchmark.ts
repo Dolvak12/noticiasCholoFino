@@ -9,6 +9,12 @@
  * nunca sustituye la verificación fáctica ni el juicio editorial humano.
  */
 
+import {
+  detectIntraArticleRepetition,
+  detectKnownEntitySpellingErrors,
+  detectStaleRecapAsBreaking,
+} from './externalEditorialJudge.js';
+
 export type EditorialIndicatorKey =
   | 'headlinePrecision'
   | 'leadClarity'
@@ -40,6 +46,7 @@ export interface EditorialBenchmarkInput {
   category?: string;
   zone?: string;
   sources?: Array<{ name?: string; url?: string }>;
+  publishedDateEc?: string;
 }
 
 export interface EditorialQualityBenchmarkReport {
@@ -188,6 +195,34 @@ export function evaluateEditorialQuality(
     headlineNotes.push('patrón clickbait detectado');
     recommendations.push('Eliminar expresiones sensacionalistas o de cebo del titular.');
   }
+  const refDateEc =
+    input.publishedDateEc && /^\d{4}-\d{2}-\d{2}$/.test(input.publishedDateEc)
+      ? input.publishedDateEc
+      : '';
+  const sectionParagraphSet = new Set(
+    (input.sections || []).flatMap((s) => s.paragraphs.map((p) => p.trim()))
+  );
+  const judgeBodyParagraphs =
+    sectionParagraphSet.size > 0
+      ? body.filter((p) => !sectionParagraphSet.has(p.trim()))
+      : body;
+  const judgeInput = {
+    title,
+    summary,
+    keyPoints: input.keyPoints,
+    bodyParagraphs: judgeBodyParagraphs.length > 0 ? judgeBodyParagraphs : body,
+    sections: input.sections,
+    factBox: input.factBox,
+    citizenImpact: input.citizenImpact,
+  };
+  const staleRecap = refDateEc ? detectStaleRecapAsBreaking(judgeInput, title, refDateEc) : { isStale: false };
+  if (staleRecap.isStale) {
+    headlineScore = Math.min(headlineScore, 4);
+    headlineNotes.push(`hecho antiguo en presente (${staleRecap.newestEventDate || 'previo'})`);
+    recommendations.push(
+      staleRecap.reason || 'Reencuadrar titular en pasado o como balance/contexto.'
+    );
+  }
   headlineScore = Math.max(0, Math.min(10, headlineScore));
 
   // 2. Lead clarity
@@ -268,6 +303,13 @@ export function evaluateEditorialQuality(
   if ((input.sections || []).length >= 2) structureScore += 3;
   if ((input.keyPoints || []).length >= 2) structureScore += 2;
   if (totalWords >= 220) structureScore += 1;
+  const repetitionFindings = detectIntraArticleRepetition(judgeInput);
+  const repBlocks = repetitionFindings.filter((f) => f.code === 'intra_article_repetition');
+  const genericImpactFinding = repetitionFindings.find((f) => f.code === 'generic_citizen_impact');
+  if (repBlocks.length > 0) {
+    structureScore = Math.max(0, structureScore - Math.min(6, repBlocks.length * 3));
+    for (const r of repBlocks) recommendations.push(r.message);
+  }
   structureScore = Math.min(10, structureScore);
   if (structureScore < 7) {
     recommendations.push('Organizar la nota con puntos clave, al menos 2 secciones temáticas y 4+ párrafos claros.');
@@ -291,6 +333,12 @@ export function evaluateEditorialQuality(
     separationScore -= 3;
     sepNotes.push('falta calificar datos preliminares o presunción');
     recommendations.push('En sucesos o operativos, aclarar qué es preliminar y usar presunción de inocencia.');
+  }
+  const spellingErrors = detectKnownEntitySpellingErrors(judgeInput);
+  if (spellingErrors.length > 0) {
+    separationScore -= Math.min(6, spellingErrors.length * 3);
+    sepNotes.push(`ortografía de entidad (${spellingErrors.map((e) => `${e.wrong}->${e.expected}`).join(', ')})`);
+    for (const e of spellingErrors) recommendations.push(e.message);
   }
   separationScore = Math.max(0, Math.min(10, separationScore));
 
@@ -341,6 +389,10 @@ export function evaluateEditorialQuality(
   let utilityScore = 4;
   if (input.citizenImpact && input.citizenImpact.trim().length >= 30) utilityScore += 3;
   if (ACTIONABLE_UTILITY_RE.test(fullText)) utilityScore += 3;
+  if (genericImpactFinding) {
+    utilityScore = Math.min(utilityScore, 5);
+    recommendations.push(genericImpactFinding.message);
+  }
   utilityScore = Math.min(10, utilityScore);
   if (utilityScore < 7) {
     recommendations.push('Añadir qué hacer o saber (horarios, plazos, trámites) solo si el dossier lo trae; si no, omitir citizenImpact.');
@@ -409,9 +461,19 @@ export function evaluateEditorialQuality(
     },
   };
 
-  const score = Object.values(indicators).reduce((sum, item) => sum + item.score, 0);
+  const rawScore = Object.values(indicators).reduce((sum, item) => sum + item.score, 0);
+  let score = rawScore;
+  if (safetyFlags.length > 0) score = Math.min(score, 69);
+  if (staleRecap.isStale) score = Math.min(score, 74);
+  if (spellingErrors.length > 0) score = Math.min(score, 78);
+  if (repBlocks.length > 0) score = Math.min(score, 82);
   const grade = gradeFromScore(score);
-  const requiresHumanReview = safetyFlags.length > 0 || safetyScore <= 7 || score < 70;
+  const requiresHumanReview =
+    safetyFlags.length > 0 ||
+    safetyScore <= 7 ||
+    score < 70 ||
+    staleRecap.isStale ||
+    spellingErrors.length > 0;
 
   return {
     score,

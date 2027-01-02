@@ -205,6 +205,39 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
     },
   };
 
+  if (schema005Ready) {
+    const judgeRows = await fetchRecentRows<{
+      status?: string;
+      metrics?: Record<string, unknown>;
+    }>(
+      supabaseUrl,
+      serviceKey,
+      '/rest/v1/pipeline_telemetry?select=status,metrics,created_at&service=eq.editorial&stage=eq.external_judge&order=created_at.desc&limit=25'
+    );
+    let rewrittenRecent = 0;
+    let quarantinedRecent = 0;
+    let externalUnavailableRecent = 0;
+    for (const row of judgeRows) {
+      const m = row && typeof row.metrics === 'object' && row.metrics ? row.metrics : {};
+      if (m.rewritten === true) rewrittenRecent += 1;
+      if (m.publishable === false) quarantinedRecent += 1;
+      if (m.judgeStatus === 'external_unavailable') externalUnavailableRecent += 1;
+    }
+    body.externalJudgeSummary = {
+      evaluatedRecent: judgeRows.length,
+      rewrittenRecent,
+      quarantinedRecent,
+      externalUnavailableRecent,
+    };
+  } else {
+    body.externalJudgeSummary = {
+      evaluatedRecent: 0,
+      rewrittenRecent: 0,
+      quarantinedRecent: 0,
+      externalUnavailableRecent: 0,
+    };
+  }
+
   if (wantPublicDossiers) {
     body.publishedDossiers = schema005Ready
       ? await fetchRecentRows<Record<string, unknown>>(
