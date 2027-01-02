@@ -47,6 +47,8 @@ const PATTERN_HINTS_ES: Record<string, string> = {
     'En citizenImpact pon solo acciones, plazos, rutas o trámites concretos de la fuente; si no hay dato práctico, déjalo vacío.',
   entity_spelling:
     'Verifica la ortografía exacta de autoridades y sectores de Cuenca/Azuay (por ejemplo: Marisol Peñaloza, Cristian Zamora, Sayausí, Gualaceo).',
+  geography_error:
+    'Verifica la provincia exacta de cada cantón antes de nombrarla (Azogues, Biblián, La Troncal, Déleg, El Tambo y Suscal pertenecen a Cañar; Santa Isabel, Gualaceo, Paute, Sígsig y Girón pertenecen a Azuay).',
   unsupported_claim:
     'No agregues cifras, fechas, cargos ni causas que no estén explícitamente en las fuentes crudas.',
   sensationalism:
@@ -128,9 +130,13 @@ export function recordEditorialQualityEvaluation(
   outcome: ExternalJudgeGateOutcome
 ): EditorialQualityMemoryFile {
   const current = loadEditorialQualityMemory(repoRoot);
-  const passFinal = outcome.pass2 ?? outcome.pass1;
+  const passFinal = outcome.pass3 ?? outcome.pass2 ?? outcome.pass1;
   const allPatterns = Array.from(
-    new Set([...outcome.pass1.patternCodes, ...(outcome.pass2?.patternCodes ?? [])])
+    new Set([
+      ...outcome.pass1.patternCodes,
+      ...(outcome.pass2?.patternCodes ?? []),
+      ...(outcome.pass3?.patternCodes ?? []),
+    ])
   );
 
   const entry: EditorialQualityRecord = {

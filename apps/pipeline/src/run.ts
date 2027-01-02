@@ -91,7 +91,7 @@ import {
   logRejectedAdvertorial,
 } from './editorial/advertorialFilter.js';
 import { evaluateEditorialQuality } from './editorial/qualityBenchmark.js';
-import { buscarAntecedentes, hallazgosDeRedaccion } from './editorial/redaccion.js';
+import { bloqueAntecedentes, buscarAntecedentes, hallazgosDeRedaccion } from './editorial/redaccion.js';
 import { enriquecerAntecedentesConObservatorio } from './editorial/civicContextBridge.js';
 import { asegurarCoherencia } from './editorial/coherencia.js';
 import { enforceExternalEditorialJudgeGate } from './editorial/externalEditorialJudge.js';
@@ -852,10 +852,18 @@ async function main() {
         const isSensitiveNivelC = Boolean(
           clusterPase || qualityReport.requiresHumanReview || qualityReport.safetyFlags.length > 0
         );
+        const judgeSourceFacts = [
+          raw.title,
+          raw.rawSummary,
+          enrichment.combinedSummary,
+          antecedentes.length > 0 ? bloqueAntecedentes(antecedentes) : '',
+        ]
+          .filter(Boolean)
+          .join('\n');
         const judgeOutcome = await enforceExternalEditorialJudgeGate({
           article: rewritten,
           rawTitle: raw.title,
-          sourceFacts: `${raw.title}\n${raw.rawSummary}\n${enrichment.combinedSummary}`,
+          sourceFacts: judgeSourceFacts,
           todayEc,
           writerSlot,
           provider: llm,
@@ -871,7 +879,7 @@ async function main() {
               [...instructions, ...learningHints].slice(0, 10)
             ),
         });
-        const finalJudge = judgeOutcome.pass2 ?? judgeOutcome.pass1;
+        const finalJudge = judgeOutcome.pass3 ?? judgeOutcome.pass2 ?? judgeOutcome.pass1;
         console.log(
           `[JuezExterno] ${rewritten.title.slice(0, 55)} | writer=${writerSlot ?? 'unknown'} judge=${finalJudge.judgeSlot ?? 'none'} (${finalJudge.judgeStatus}) score=${judgeOutcome.pass1.externalScore}->${finalJudge.externalScore} verdict=${judgeOutcome.finalVerdict} publishable=${judgeOutcome.publishable}`
         );
