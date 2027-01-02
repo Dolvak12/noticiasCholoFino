@@ -36,7 +36,11 @@ export interface VideoBrandMemory {
   feedbackLog: Array<{ date: string; note: string }>;
 }
 
-export type MontageStyle = 'kinetic-viral' | 'documentary-punch' | 'editorial-flash';
+export type MontageStyle =
+  | 'kinetic-viral'
+  | 'documentary-punch'
+  | 'editorial-flash'
+  | 'investigacion-vox';
 
 export type BeatKind =
   | 'photo-hook'
@@ -223,8 +227,72 @@ export function buildDynamicBeatPlan(input: {
   categoryLabel: string;
   hasFeaturedPerson?: boolean;
   hasStatCard?: boolean;
+  editorialMode?: 'standard' | 'investigacion';
 }): DynamicVideoBeatPlan {
   const mem = loadVideoBrandMemory(input.repoRoot);
+  if (input.editorialMode === 'investigacion') {
+    const bodyDur = Math.max(18.0, input.outroStart);
+    const outroDur = Number(Math.max(3.5, input.outroDuration + 0.6).toFixed(2));
+    const docTr = 0.30;
+    const protoDoc: Array<{
+      kind: BeatKind;
+      minSec: number;
+      maxSec: number;
+      motion: BeatMotion;
+      slot: 1 | 2 | 3 | 4;
+    }> = [
+      { kind: 'photo-hook', minSec: 3.8, maxSec: 5.8, motion: 'zoom-in', slot: 1 },
+      { kind: 'kinetic-context', minSec: 4.0, maxSec: 5.8, motion: 'pan-left', slot: 2 },
+      { kind: 'kinetic-stat', minSec: 4.2, maxSec: 5.8, motion: 'zoom-out', slot: 3 },
+      { kind: 'photo-clean', minSec: 3.8, maxSec: 5.6, motion: 'pan-right', slot: 1 },
+      { kind: 'kinetic-title', minSec: 3.8, maxSec: 5.6, motion: 'zoom-in', slot: 2 },
+    ];
+    const totalOverlap = (protoDoc.length - 1) * docTr + docTr;
+    const perBeat = Number(
+      Math.min(5.8, Math.max(3.8, (bodyDur + totalOverlap) / protoDoc.length)).toFixed(2)
+    );
+    const beats: DynamicBeatSpec[] = [];
+    let cursor = 0;
+    for (let i = 0; i < protoDoc.length; i++) {
+      const p = protoDoc[i]!;
+      const offsetSec = Number(Math.max(0.6, cursor + perBeat - docTr).toFixed(2));
+      beats.push({
+        id: `doc_b${i + 1}`,
+        kind: p.kind,
+        durationSec: perBeat,
+        motion: p.motion,
+        transitionAfter: 'fade',
+        transitionDurSec: docTr,
+        offsetSec,
+        noirOpening: false,
+        sourcePhotoSlot: p.slot,
+      });
+      cursor = offsetSec;
+    }
+    beats.push({
+      id: `doc_b${protoDoc.length + 1}`,
+      kind: 'photo-outro',
+      durationSec: outroDur,
+      motion: 'pan-right',
+      transitionAfter: 'fade',
+      transitionDurSec: docTr,
+      offsetSec: Number((cursor + outroDur).toFixed(2)),
+      sourcePhotoSlot: 1,
+    });
+    const totalDuration = Number((cursor + outroDur).toFixed(2));
+    return {
+      style: 'investigacion-vox',
+      beats,
+      totalDuration,
+      wordsPerChunk: 2,
+      scene1FocusY: input.hasFeaturedPerson ? 'ih*0.28-(ih/zoom/2)' : 'ih/2-(ih/zoom/2)',
+      audio: mem.audio,
+      sfxOffsetsSec: beats
+        .filter((b) => b.kind === 'kinetic-stat' || b.kind === 'kinetic-context')
+        .map((b) => Number(Math.max(0.2, b.offsetSec - b.durationSec + b.transitionDurSec).toFixed(2))),
+    };
+  }
+
   const h = hashSlug(input.slug);
   const styles: MontageStyle[] = ['kinetic-viral', 'documentary-punch', 'editorial-flash'];
   const style = styles[h % styles.length] || 'kinetic-viral';

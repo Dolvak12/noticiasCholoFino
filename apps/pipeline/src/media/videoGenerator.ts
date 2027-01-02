@@ -54,6 +54,8 @@ import {
   prepareSceneImageForRemotion,
   renderNewsReelViaRemotion,
   resolveVideoEngine,
+  type InvestigationVideoData,
+  type VideoEditorialMode,
 } from './remotionBridge.js';
 import {
   buildAudioMixFilterGraph,
@@ -436,6 +438,10 @@ export interface VideoGenerateInput {
   fotoReal?: FotoEnPapel;
   /** Imágenes que la institución publicó con su boletín. */
   fotosOficiales?: readonly string[];
+  /** Modo editorial: estándar diario o mini-documental estilo Vox para investigaciones. */
+  editorialMode?: VideoEditorialMode;
+  /** Placas documentales opcionales para editorialMode === 'investigacion'. */
+  investigationCards?: InvestigationVideoData;
 }
 
 export interface VideoGenerateResult {
@@ -4198,6 +4204,13 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
       }
     }
 
+    const detectedEditorialMode: VideoEditorialMode =
+      input.editorialMode === 'investigacion' ||
+      /\b(?:investigaci[oó]n|expediente)\b/i.test(input.badge || '') ||
+      /\b(?:dossier-aprobado-cholofino|unidad de investigaci[oó]n)\b/i.test(input.sourceName || '')
+        ? 'investigacion'
+        : 'standard';
+
     const reelProps = buildNewsReelProps({
       title: input.title,
       coverTitle: input.coverTitle,
@@ -4222,6 +4235,8 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
       closingQuestion: closingQuestionText,
       ...(existsSync(logoPath) ? { logoPath } : {}),
       ...(placeMapPath ? { placeMapPath } : {}),
+      ...(detectedEditorialMode === 'investigacion' ? { editorialMode: 'investigacion' } : {}),
+      ...(input.investigationCards ? { investigationCards: input.investigationCards } : {}),
     });
 
     // Los dibujos se animan cuando ya se sabe cuánto dura cada escena; si algo falla queda la versión fija.

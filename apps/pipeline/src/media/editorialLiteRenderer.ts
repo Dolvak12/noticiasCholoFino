@@ -5,6 +5,10 @@ import satori from 'satori';
 import sharp from 'sharp';
 import {
   buildKineticOpeningHook,
+  type InvestigationVideoBenchmarkChart,
+  type InvestigationVideoDocumentQuote,
+  type InvestigationVideoInstitutionalResponse,
+  type InvestigationVideoMilestone,
   type KineticOpeningHook,
   type RemotionCaptionWord,
   type RemotionNewsReelProps,
@@ -891,6 +895,525 @@ async function renderRetentionCalloutCardPng(input: {
   );
 }
 
+/**
+ * 5 placas ligeras Satori -> PNG (< 15 MB RAM) para el modo mini-documental estilo Vox (`investigacion`).
+ */
+export async function renderInvestigationTopRibbonPng(input: {
+  outPath: string;
+  fonts: LoadedFonts;
+  kickerLabel?: string;
+}): Promise<void> {
+  const kicker = cleanEditorialText(
+    input.kickerLabel || 'EXPEDIENTE CHOLOFINO · INVESTIGACIÓN'
+  )
+    .toUpperCase()
+    .slice(0, 48);
+  await renderOutfitSvgToPng(
+    {
+      type: 'div',
+      props: {
+        style: {
+          width: '960px',
+          height: '62px',
+          display: 'flex',
+          flexDirection: 'row',
+          alignItems: 'center',
+          backgroundColor: '#0E1116',
+          borderLeft: '8px solid #F59E0B',
+          borderBottom: '2px solid rgba(245, 158, 11, 0.45)',
+          paddingLeft: '20px',
+          paddingRight: '24px',
+          fontFamily: 'Outfit',
+          gap: '14px',
+        },
+        children: [
+          {
+            type: 'div',
+            props: {
+              style: {
+                width: '12px',
+                height: '12px',
+                borderRadius: '999px',
+                backgroundColor: '#B91C1C',
+              },
+            },
+          },
+          {
+            type: 'span',
+            props: {
+              style: {
+                fontSize: '23px',
+                fontWeight: 900,
+                letterSpacing: '0.12em',
+                color: '#FDE047',
+              },
+              children: kicker,
+            },
+          },
+        ],
+      },
+    },
+    input.outPath,
+    input.fonts,
+    960,
+    62
+  );
+}
+
+export async function renderInvestigationDocumentPlatePng(
+  input: InvestigationVideoDocumentQuote & { outPath: string; fonts: LoadedFonts }
+): Promise<void> {
+  const excerpt = cleanEditorialText(input.excerpt).slice(0, 260);
+  const phrase = cleanEditorialText(input.highlightPhrase).slice(0, 120);
+  const idx = phrase ? excerpt.toLowerCase().indexOf(phrase.toLowerCase()) : -1;
+  const before = idx >= 0 ? excerpt.slice(0, idx) : excerpt;
+  const match = idx >= 0 ? excerpt.slice(idx, idx + phrase.length) : '';
+  const after = idx >= 0 ? excerpt.slice(idx + phrase.length) : '';
+  const source = cleanEditorialText(input.sourceLabel).toUpperCase().slice(0, 48);
+  const sha = input.sha256Short ? `SHA-256 ${cleanEditorialText(input.sha256Short).slice(0, 14)}` : '';
+  const dateTxt = input.dateLabel ? cleanEditorialText(input.dateLabel).slice(0, 20) : '';
+
+  await renderOutfitSvgToPng(
+    {
+      type: 'div',
+      props: {
+        style: {
+          width: '920px',
+          height: '560px',
+          display: 'flex',
+          flexDirection: 'column',
+          justifyContent: 'space-between',
+          backgroundColor: '#0E1116',
+          border: '2px solid rgba(253, 224, 71, 0.35)',
+          borderTop: '10px solid #FDE047',
+          padding: '34px 38px',
+          fontFamily: 'Outfit',
+          borderRadius: '10px',
+        },
+        children: [
+          {
+            type: 'div',
+            props: {
+              style: { display: 'flex', justifyContent: 'space-between', alignItems: 'center' },
+              children: [
+                {
+                  type: 'span',
+                  props: {
+                    style: { fontSize: '20px', fontWeight: 900, letterSpacing: '0.14em', color: '#FDE047' },
+                    children: 'DOCUMENTO OFICIAL EN FOCO',
+                  },
+                },
+                {
+                  type: 'span',
+                  props: {
+                    style: { fontSize: '18px', fontWeight: 700, color: '#9CA3AF' },
+                    children: dateTxt,
+                  },
+                },
+              ],
+            },
+          },
+          {
+            type: 'div',
+            props: {
+              style: {
+                display: 'flex',
+                backgroundColor: '#F8F6F1',
+                color: '#141413',
+                padding: '30px 32px',
+                borderRadius: '6px',
+                fontSize: '34px',
+                fontWeight: 700,
+                lineHeight: 1.32,
+                flexWrap: 'wrap',
+              },
+              children: match
+                ? [
+                    { type: 'span', props: { children: `“${before}` } },
+                    {
+                      type: 'span',
+                      props: {
+                        style: {
+                          backgroundColor: '#FDE047',
+                          color: '#0E1116',
+                          padding: '0 8px',
+                          borderRadius: '4px',
+                        },
+                        children: match,
+                      },
+                    },
+                    { type: 'span', props: { children: `${after}”` } },
+                  ]
+                : [{ type: 'span', props: { children: `“${excerpt}”` } }],
+            },
+          },
+          {
+            type: 'div',
+            props: {
+              style: { display: 'flex', justifyContent: 'space-between', alignItems: 'center' },
+              children: [
+                {
+                  type: 'span',
+                  props: {
+                    style: { fontSize: '20px', fontWeight: 700, color: '#E5E7EB' },
+                    children: `FUENTE: ${source}`,
+                  },
+                },
+                {
+                  type: 'span',
+                  props: {
+                    style: { fontSize: '17px', fontWeight: 700, color: '#F59E0B' },
+                    children: sha,
+                  },
+                },
+              ],
+            },
+          },
+        ],
+      },
+    },
+    input.outPath,
+    input.fonts,
+    920,
+    560
+  );
+}
+
+export async function renderInvestigationBenchmarkChartPlatePng(
+  input: InvestigationVideoBenchmarkChart & { outPath: string; fonts: LoadedFonts }
+): Promise<boolean> {
+  const validBars = input.bars
+    .filter((b) => Number.isFinite(b.value) && b.value > 0)
+    .slice(0, 4);
+  if (validBars.length === 0) return false;
+  const maxVal = Math.max(...validBars.map((b) => b.value));
+  const title = cleanEditorialText(input.title).slice(0, 56);
+  const unit = cleanEditorialText(input.unitLabel).toUpperCase().slice(0, 22);
+  const note = input.note ? cleanEditorialText(input.note).slice(0, 88) : '';
+
+  await renderOutfitSvgToPng(
+    {
+      type: 'div',
+      props: {
+        style: {
+          width: '920px',
+          height: '580px',
+          display: 'flex',
+          flexDirection: 'column',
+          justifyContent: 'space-between',
+          backgroundColor: '#0E1116',
+          border: '2px solid rgba(255, 255, 255, 0.16)',
+          borderTop: '10px solid #B91C1C',
+          padding: '34px 38px',
+          fontFamily: 'Outfit',
+          borderRadius: '10px',
+        },
+        children: [
+          {
+            type: 'div',
+            props: {
+              style: { display: 'flex', flexDirection: 'column', gap: '6px' },
+              children: [
+                {
+                  type: 'span',
+                  props: {
+                    style: { fontSize: '18px', fontWeight: 900, letterSpacing: '0.14em', color: '#F59E0B' },
+                    children: `DATOS COMPARATIVOS · ${unit}`,
+                  },
+                },
+                {
+                  type: 'span',
+                  props: {
+                    style: { fontSize: '36px', fontWeight: 900, color: '#FFFFFF', lineHeight: 1.12 },
+                    children: title,
+                  },
+                },
+              ],
+            },
+          },
+          {
+            type: 'div',
+            props: {
+              style: { display: 'flex', flexDirection: 'column', gap: '24px' },
+              children: validBars.map((bar) => {
+                const pct = Math.max(8, Math.round((bar.value / maxVal) * 100));
+                const disp = bar.displayValue
+                  ? cleanEditorialText(bar.displayValue).slice(0, 20)
+                  : String(bar.value);
+                return {
+                  type: 'div',
+                  props: {
+                    style: { display: 'flex', flexDirection: 'column', gap: '8px' },
+                    children: [
+                      {
+                        type: 'div',
+                        props: {
+                          style: { display: 'flex', justifyContent: 'space-between', alignItems: 'center' },
+                          children: [
+                            {
+                              type: 'span',
+                              props: {
+                                style: { fontSize: '24px', fontWeight: 700, color: '#E5E7EB' },
+                                children: cleanEditorialText(bar.label).slice(0, 32),
+                              },
+                            },
+                            {
+                              type: 'span',
+                              props: {
+                                style: {
+                                  fontSize: '26px',
+                                  fontWeight: 900,
+                                  color: bar.highlight ? '#FDE047' : '#FFFFFF',
+                                },
+                                children: disp,
+                              },
+                            },
+                          ],
+                        },
+                      },
+                      {
+                        type: 'div',
+                        props: {
+                          style: {
+                            width: '100%',
+                            height: '28px',
+                            display: 'flex',
+                            backgroundColor: 'rgba(255, 255, 255, 0.10)',
+                            borderRadius: '4px',
+                            overflow: 'hidden',
+                          },
+                          children: [
+                            {
+                              type: 'div',
+                              props: {
+                                style: {
+                                  width: `${pct}%`,
+                                  height: '28px',
+                                  backgroundColor: bar.highlight ? '#F59E0B' : '#B91C1C',
+                                },
+                              },
+                            },
+                          ],
+                        },
+                      },
+                    ],
+                  },
+                };
+              }),
+            },
+          },
+          {
+            type: 'span',
+            props: {
+              style: { fontSize: '18px', fontWeight: 400, color: '#9CA3AF' },
+              children: note || 'Fuente: registro público SERCOP / Cholofino Investigaciones.',
+            },
+          },
+        ],
+      },
+    },
+    input.outPath,
+    input.fonts,
+    920,
+    580
+  );
+  return true;
+}
+
+export async function renderInvestigationTimelinePlatePng(input: {
+  milestones: InvestigationVideoMilestone[];
+  outPath: string;
+  fonts: LoadedFonts;
+}): Promise<boolean> {
+  const items = input.milestones.filter((m) => m?.date && m?.label).slice(0, 3);
+  if (items.length === 0) return false;
+
+  await renderOutfitSvgToPng(
+    {
+      type: 'div',
+      props: {
+        style: {
+          width: '920px',
+          height: '520px',
+          display: 'flex',
+          flexDirection: 'column',
+          justifyContent: 'space-between',
+          backgroundColor: '#0E1116',
+          border: '2px solid rgba(255, 255, 255, 0.16)',
+          borderLeft: '10px solid #F59E0B',
+          padding: '34px 40px',
+          fontFamily: 'Outfit',
+          borderRadius: '10px',
+        },
+        children: [
+          {
+            type: 'span',
+            props: {
+              style: { fontSize: '20px', fontWeight: 900, letterSpacing: '0.16em', color: '#FDE047' },
+              children: 'CRONOLOGÍA DEL EXPEDIENTE',
+            },
+          },
+          {
+            type: 'div',
+            props: {
+              style: { display: 'flex', flexDirection: 'column', gap: '26px' },
+              children: items.map((m) => ({
+                type: 'div',
+                props: {
+                  style: {
+                    display: 'flex',
+                    flexDirection: 'row',
+                    alignItems: 'flex-start',
+                    gap: '22px',
+                    borderLeft: '4px solid #F59E0B',
+                    paddingLeft: '20px',
+                  },
+                  children: [
+                    {
+                      type: 'div',
+                      props: {
+                        style: { display: 'flex', flexDirection: 'column', gap: '4px' },
+                        children: [
+                          {
+                            type: 'span',
+                            props: {
+                              style: { fontSize: '21px', fontWeight: 900, color: '#F59E0B' },
+                              children: cleanEditorialText(m.date).slice(0, 20),
+                            },
+                          },
+                          {
+                            type: 'span',
+                            props: {
+                              style: { fontSize: '29px', fontWeight: 700, color: '#FFFFFF', lineHeight: 1.2 },
+                              children: cleanEditorialText(m.label).slice(0, 88),
+                            },
+                          },
+                        ],
+                      },
+                    },
+                  ],
+                },
+              })),
+            },
+          },
+          {
+            type: 'span',
+            props: {
+              style: { fontSize: '18px', fontWeight: 700, color: '#9CA3AF' },
+              children: 'CHOLOFINO INVESTIGACIONES · CUENCA',
+            },
+          },
+        ],
+      },
+    },
+    input.outPath,
+    input.fonts,
+    920,
+    520
+  );
+  return true;
+}
+
+export async function renderInvestigationResponsePlatePng(
+  input: InvestigationVideoInstitutionalResponse & { outPath: string; fonts: LoadedFonts }
+): Promise<void> {
+  const statusMap: Record<InvestigationVideoInstitutionalResponse['status'], string> = {
+    pending: 'PENDIENTE DE RESPUESTA',
+    requested: 'SOLICITUD LOTAIP ENVIADA',
+    received: 'RESPUESTA RECIBIDA',
+    declined: 'DECLINÓ RESPONDER',
+  };
+  const statusColor = input.status === 'received' ? '#22C55E' : '#F59E0B';
+  const entity = cleanEditorialText(input.entity).slice(0, 56);
+  const summary = cleanEditorialText(input.summary).slice(0, 160);
+  const cta = cleanEditorialText(input.dossierUrl || 'cholofino.com/investigaciones/').slice(0, 52);
+
+  await renderOutfitSvgToPng(
+    {
+      type: 'div',
+      props: {
+        style: {
+          width: '920px',
+          height: '440px',
+          display: 'flex',
+          flexDirection: 'column',
+          justifyContent: 'space-between',
+          backgroundColor: '#0E1116',
+          border: '2px solid rgba(255, 255, 255, 0.18)',
+          borderTop: `10px solid ${statusColor}`,
+          padding: '32px 38px',
+          fontFamily: 'Outfit',
+          borderRadius: '10px',
+        },
+        children: [
+          {
+            type: 'div',
+            props: {
+              style: { display: 'flex', justifyContent: 'space-between', alignItems: 'center' },
+              children: [
+                {
+                  type: 'span',
+                  props: {
+                    style: { fontSize: '20px', fontWeight: 900, letterSpacing: '0.14em', color: '#FFFFFF' },
+                    children: 'DERECHO DE RÉPLICA · LOTAIP',
+                  },
+                },
+                {
+                  type: 'span',
+                  props: {
+                    style: {
+                      fontSize: '18px',
+                      fontWeight: 900,
+                      color: '#0E1116',
+                      backgroundColor: statusColor,
+                      padding: '6px 14px',
+                      borderRadius: '999px',
+                    },
+                    children: statusMap[input.status],
+                  },
+                },
+              ],
+            },
+          },
+          {
+            type: 'div',
+            props: {
+              style: { display: 'flex', flexDirection: 'column', gap: '10px' },
+              children: [
+                {
+                  type: 'span',
+                  props: {
+                    style: { fontSize: '30px', fontWeight: 900, color: '#FDE047' },
+                    children: entity,
+                  },
+                },
+                {
+                  type: 'span',
+                  props: {
+                    style: { fontSize: '27px', fontWeight: 400, color: '#E5E7EB', lineHeight: 1.3 },
+                    children: summary,
+                  },
+                },
+              ],
+            },
+          },
+          {
+            type: 'span',
+            props: {
+              style: { fontSize: '21px', fontWeight: 900, color: '#F59E0B', letterSpacing: '0.04em' },
+              children: `EXPEDIENTE COMPLETO: ${cta}`,
+            },
+          },
+        ],
+      },
+    },
+    input.outPath,
+    input.fonts,
+    920,
+    440
+  );
+}
+
 export async function renderNewsReelEditorialLite(input: {
   props: RemotionNewsReelProps;
   workDir: string;
@@ -1070,17 +1593,97 @@ export async function renderNewsReelEditorialLite(input: {
     1920
   );
 
+  const isInvestigacionMode = props.editorialMode === 'investigacion';
   const progressBarPath = resolve(workDir, 'ed_progress.png');
   await sharp({
     create: {
       width: 1080,
       height: 6,
       channels: 4,
-      background: props.isUrgent ? { r: 220, g: 38, b: 38, alpha: 1 } : { r: 245, g: 158, b: 11, alpha: 1 },
+      background: isInvestigacionMode
+        ? { r: 245, g: 158, b: 11, alpha: 1 }
+        : props.isUrgent
+          ? { r: 220, g: 38, b: 38, alpha: 1 }
+          : { r: 245, g: 158, b: 11, alpha: 1 },
     },
   })
     .png()
     .toFile(progressBarPath);
+
+  let invRibbonFile: string | null = null;
+  const invPlates: Array<{ file: string; startSec: number; endSec: number; y: number }> = [];
+  if (isInvestigacionMode) {
+    invRibbonFile = 'ed_inv_ribbon.png';
+    await renderInvestigationTopRibbonPng({
+      outPath: resolve(workDir, invRibbonFile),
+      fonts,
+      kickerLabel: props.badgeLabel?.trim()
+        ? `EXPEDIENTE CHOLOFINO · ${cleanEditorialText(props.badgeLabel).toUpperCase().slice(0, 22)}`
+        : 'EXPEDIENTE CHOLOFINO · INVESTIGACIÓN',
+    });
+
+    const cards = props.investigationCards;
+    const plateJobs: Array<{ file: string; y: number; build: (p: string) => Promise<boolean> }> = [];
+    if (cards?.documentQuote) {
+      plateJobs.push({
+        file: 'ed_inv_doc.png',
+        y: 340,
+        build: async (p) => {
+          await renderInvestigationDocumentPlatePng({ ...cards.documentQuote!, outPath: p, fonts });
+          return true;
+        },
+      });
+    }
+    if (cards?.benchmarkChart && cards.benchmarkChart.bars.length > 0) {
+      plateJobs.push({
+        file: 'ed_inv_chart.png',
+        y: 330,
+        build: (p) => renderInvestigationBenchmarkChartPlatePng({ ...cards.benchmarkChart!, outPath: p, fonts }),
+      });
+    }
+    if (cards?.timelineMilestones && cards.timelineMilestones.length > 0) {
+      plateJobs.push({
+        file: 'ed_inv_timeline.png',
+        y: 350,
+        build: (p) =>
+          renderInvestigationTimelinePlatePng({
+            milestones: cards.timelineMilestones!,
+            outPath: p,
+            fonts,
+          }),
+      });
+    }
+    if (cards?.institutionalResponse) {
+      plateJobs.push({
+        file: 'ed_inv_response.png',
+        y: 390,
+        build: async (p) => {
+          await renderInvestigationResponsePlatePng({ ...cards.institutionalResponse!, outPath: p, fonts });
+          return true;
+        },
+      });
+    }
+
+    const windowStart = Math.min(2.4, Math.max(1.2, totalDurationSec * 0.14));
+    const windowEnd = Math.max(
+      windowStart + 1.5,
+      typeof props.outroStartSec === 'number' && props.outroStartSec > windowStart + 1
+        ? props.outroStartSec - 0.2
+        : totalDurationSec - 0.4
+    );
+    const slotCount = plateJobs.length;
+    if (slotCount > 0 && windowEnd > windowStart) {
+      const slotLen = (windowEnd - windowStart) / slotCount;
+      for (let i = 0; i < slotCount; i += 1) {
+        const job = plateJobs[i]!;
+        const ok = await job.build(resolve(workDir, job.file));
+        if (!ok) continue;
+        const pStart = Number((windowStart + i * slotLen + 0.08).toFixed(3));
+        const pEnd = Number(Math.max(pStart + 0.8, windowStart + (i + 1) * slotLen - 0.08).toFixed(3));
+        invPlates.push({ file: job.file, startSec: pStart, endSec: pEnd, y: job.y });
+      }
+    }
+  }
 
   // 2. Hook cinético de alto impacto en los primeros 1,5s (dato primero + bajada escalonada)
   const hookHeroFile = 'ed_hook_hero.png';
@@ -2042,6 +2645,14 @@ export async function renderNewsReelEditorialLite(input: {
     poner(outroBrandInfo.veilFile, `x='if(lt(t-${stStr}\\,0.36)\\,1080*(1-(t-${stStr})/0.36)*(1-(t-${stStr})/0.36)\\,0)':y=0:eof_action=repeat:enable='between(t\\,${stStr}\\,${endStr})'`);
   }
   poner(chromePath, `0:0:eof_action=repeat`);
+  if (invRibbonFile) {
+    poner(invRibbonFile, `60:142:eof_action=repeat`);
+  }
+  for (const plate of invPlates) {
+    const pSt = plate.startSec.toFixed(3);
+    const pEnd = plate.endSec.toFixed(3);
+    poner(plate.file, `80:${plate.y}:eof_action=repeat:enable='between(t\\,${pSt}\\,${pEnd})'`);
+  }
 
   if (!props.sinGancho) {
     poner(hookHeroFile, `x=58:y=256:eof_action=repeat:enable='between(t\\,0\\,${hookEndSec.toFixed(3)})'`);
