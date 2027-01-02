@@ -35,7 +35,12 @@ const contarPalabras = (t: string): number => t.trim().split(/\s+/).filter(Boole
 export function extensionSegunDossier(dossier: string): { min: number; max: number; secciones: string } {
   const n = contarPalabras(dossier);
   // El filtro de notas cortas exige 160 palabras y el redactor suele quedarse por debajo de lo pedido.
-  if (n < 150) return { min: 200, max: 260, secciones: '2 secciones de un párrafo' };
+  if (n < 150)
+    return {
+      min: 200,
+      max: 260,
+      secciones: '0 secciones (nota breve directa en 2 a 3 párrafos, sin subtítulos ## de relleno)',
+    };
   if (n < 350) return { min: 230, max: 340, secciones: '2 secciones' };
   if (n < 700) return { min: 320, max: 480, secciones: '2 o 3 secciones' };
   return { min: 420, max: 680, secciones: '3 o 4 secciones' };
@@ -157,19 +162,62 @@ function cargarAntecedentesDesdeDisco(dir: string): AntecedenteCacheEntry[] {
   return items;
 }
 
+const RAICES_SOLO_GEO = new Set([
+  'santa',
+  'isabel',
+  'gualac',
+  'paute',
+  'sigsig',
+  'giron',
+  'azogue',
+  'biblia',
+  'tronca',
+  'deleg',
+  'nabon',
+  'chorde',
+  'pucara',
+  'fernan',
+  'sayaus',
+  'ricaur',
+  'sininc',
+  'mollet',
+  'tarqui',
+  'banos',
+  'valle',
+  'sidcay',
+  'turi',
+  'canar',
+  'tambo',
+  'suscal',
+  'paccha',
+  'llacao',
+  'cumbe',
+  'nulti',
+  'chiqui',
+  'checa',
+]);
+
+const CRIMEN_VIOLENTO_O_POLICIAL_RE =
+  /\b(asesinat|homicidi|muerte\s+violenta|sicariat|fallecid|cadaver|robo|asalto|secuestro|detenid|capturad|balead|dispar|ataque\s+armad|sospechos|delincuent)\b/i;
+
 /** Notas propias de los últimos días sobre lo mismo, para no contradecirlas ni olvidar lo que ya se contó. */
 export function buscarAntecedentes(
   repoRoot: string,
   nota: { title: string; summary?: string },
   opciones: { ahora?: Date; dias?: number; maximo?: number; minimo?: number } = {}
 ): Antecedente[] {
+  const incomingNorm = sinTildes(`${nota.title ?? ''} ${nota.summary ?? ''}`);
+  // No inyectar antecedentes políticos, mineros o institucionales dentro de sucesos violentos o robos.
+  if (CRIMEN_VIOLENTO_O_POLICIAL_RE.test(incomingNorm)) return [];
+
   const dir = resolve(repoRoot, 'apps/web/src/content/news');
   if (!existsSync(dir)) return [];
   const ahora = (opciones.ahora ?? new Date()).getTime();
   const limite = (opciones.dias ?? 45) * 86_400_000;
   const titulo = raices(nota.title);
   const todo = raices(`${nota.title} ${nota.summary ?? ''}`);
-  if (todo.size === 0) return [];
+  const tituloTematico = [...titulo].filter((w) => !RAICES_SOLO_GEO.has(w));
+  if (todo.size === 0 || tituloTematico.length === 0) return [];
 
   const todos = cargarAntecedentesDesdeDisco(dir);
   const recientes = todos.filter((r) => {
@@ -183,9 +231,10 @@ export function buscarAntecedentes(
   return recientes
     .map(({ suTitulo, suTexto, publishedAtMs: _omit, ...resto }) => {
       const comunes = [...todo].filter((w) => suTexto.has(w));
-      const temaComun = [...titulo].some((w) => suTitulo.has(w));
+      const comunesTematicos = comunes.filter((w) => !RAICES_SOLO_GEO.has(w));
+      const temaComun = tituloTematico.some((w) => suTitulo.has(w));
       const puntos = comunes.reduce((n, w) => n + peso(w) * (suTitulo.has(w) && titulo.has(w) ? 1.5 : 1), 0);
-      return { resto, puntos: temaComun && comunes.length >= 3 ? puntos : 0 };
+      return { resto, puntos: temaComun && comunes.length >= 3 && comunesTematicos.length >= 2 ? puntos : 0 };
     })
     .filter((c) => c.puntos >= (opciones.minimo ?? 15))
     .sort((a, b) => b.puntos - a.puntos || b.resto.fecha.localeCompare(a.resto.fecha))

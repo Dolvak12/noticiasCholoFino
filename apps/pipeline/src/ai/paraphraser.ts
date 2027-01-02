@@ -83,7 +83,7 @@ REGLAS ESTRICTAS DE ESTILO (ANTI-IA, ANTI-COPIA Y CERO CLICKBAIT):
 3. Cero frases hechas de IA: PROHIBIDO usar "en un mundo cada vez más", "no es solo X, es Y", "cabe destacar que", "sin lugar a dudas", "en este contexto", "en este sentido", "un hito histórico", "revoluciona" o "descubre cómo".
 4. PROHIBIDO inventar cifras, nombres, horarios, fechas o declaraciones que no consten en el dossier. Si un detalle falta, omítelo o indica explícitamente que está pendiente de confirmación oficial. Si las fuentes del dossier se contradicen en una cifra u horario, reporta la discrepancia con precisión en lugar de elegir una en silencio.
 5. ESTÁNDARES DE PRECISIÓN, SEPARACIÓN FÁCTICA Y BLINDAJE LEGAL (BBC / Reuters / AP / periodismo local riguroso):
-   - Separa SIEMPRE hechos verificados de versiones oficiales o alegaciones: incluye OBLIGATORIAMENTE al menos 2 construcciones explícitas de atribución neutral dentro de bodyParagraphs o sections referidas a la entidad pública, organismo, vocero, operadora o reporte oficial (ej. "La Policía Nacional informó...", "EMOV EP precisó...", "Fiscalía señaló...", "Según el reporte oficial..."). Prohibir nombres de medios externos NO significa omitir verbos de atribución hacia entidades o reportes oficiales.
+   - Separa SIEMPRE hechos verificados de versiones oficiales o alegaciones: atribuye solo a las entidades públicas, organismos, voceros o fuentes concretas que SÍ consten en el dossier (ej. "La Policía Nacional informó...", "EMOV EP precisó...", "Fiscalía señaló..."). PROHIBIDO inventar "Según el reporte oficial", "las autoridades iniciaron diligencias", "cadena de custodia", "peritajes correspondientes" o "revisión de cámaras" si no constan explícitamente en el dossier. Prohibir nombres de medios externos NO significa omitir verbos de atribución hacia las fuentes concretas del hecho.
    - En toda nota que involucre delitos, detenciones, menores, accidentes de tránsito, operativos, allanamientos o personas fallecidas, incluye al menos una calificación explícita de estado procesal o preliminar ("según reporte preliminar", "presunto/a", "en investigación" o "por confirmar"). PROHIBIDO usar adjetivos editorializantes ("indignante", "escandaloso", "inaceptable", "vergonzoso").
    - PROTECCIÓN DE MENORES Y VÍCTIMAS: PROHIBIDO incluir nombres propios, iniciales identificables, planteles exactos o señas particulares de menores de edad, sospechosos, personas detenidas o víctimas sin sentencia ejecutoriada (reemplaza por "un adolescente de 17 años", "un ciudadano", "dos personas presuntamente implicadas", "la persona afectada").
    - PROHIBIDO incluir placas de vehículos particulares, direcciones domiciliarias exactas o detalles sangrientos/morbosos.
@@ -93,7 +93,7 @@ REGLAS ESTRICTAS DE ESTILO (ANTI-IA, ANTI-COPIA Y CERO CLICKBAIT):
    - La versión web ("bodyParagraphs" + "sections") profundiza contexto, cronología, cifras verificadas y servicio ciudadano (420-680 palabras cuando el dossier lo permita). En cambio, "fbCaption" entrega una síntesis escaneable y directa para móvil (260-500 caracteres) sin copiar literalmente el primer párrafo web.
    - "keyPoints": entre 3 y 4 viñetas ancladas en datos duros (cada viñeta debe abrir o apoyarse en una cifra, fecha, entidad, sector o medida concreta).
    - "bodyParagraphs": párrafo inicial de apertura fuerte con los 5W (qué, quién, dónde, cuándo, cuánto) + 3 a 5 párrafos claros con los datos principales (2 a 4 oraciones por párrafo).
-   - "sections": 2 a 4 secciones con subtítulos H2 propios de esta noticia y 1 a 2 párrafos cada una. No repitas en ellas lo que ya dice "bodyParagraphs": la web publica las dos partes seguidas.
+   - "sections": opcional (2 a 4 secciones con subtítulos H2 propios de esta noticia y 1 a 2 párrafos cada una solo cuando el dossier sea extenso). En notas breves, omite "sections". No repitas en ellas lo que ya dice "bodyParagraphs": la web publica las dos partes seguidas.
    - "factBox": entre 4 y 6 pares clave-valor concretos sacados del dossier (menos si no hay más datos) (ej. Zona exacta, Entidad / Vocero, Cifra clave, Fecha / Vigencia, Sanción / Impacto o Requisitos, Estado actual).
    - "citizenImpact": (opcional) 1 o 2 oraciones con lo que una persona debe hacer o saber por esta noticia (horario de cierre o corte, plazo, trámite), solo con datos del dossier. Si no hay nada concreto, omite el campo.
    - "locationQuery": (opcional) si la noticia menciona una calle, avenida, barrio, parroquia o cantón específico de Cuenca o Azuay (ej. "Avenida Ordóñez Lasso, Cuenca" o "Vía Cuenca-Girón"), escríbelo limpio aquí para generar el mapa real. Si es noticia nacional sin lugar puntual, omite este campo.
@@ -480,6 +480,7 @@ export async function paraphraseArticle(
 
   const suggestedZone = inferZoneFallback(raw, enrichment?.combinedSummary || '');
 
+  const esNotaBreve = extension.secciones.startsWith('0');
   const userPrompt = `FUENTES CONSULTADAS: ${sourcesLabel}
 ZONA SUGERIDA: ${suggestedZone}
 CATEGORÍA SUGERIDA: ${inferCategoryFallback(raw)}
@@ -489,8 +490,12 @@ ${dossier}
 ${bloqueAntecedentes(antecedentes)}
 ${hablaDeDineroPublico(`${raw.title} ${dossier}`) ? `\n${REGLAS_DINERO_PUBLICO}\n` : ''}
 RECORDATORIO DE CALIDAD:
-- Extensión para este dossier: entre ${extension.min} y ${extension.max} palabras sumando "bodyParagraphs" y "sections", con ${extension.secciones}.
-- Incluye al menos 2 verbos de atribución neutral hacia la entidad/organismo/reporte oficial (sin nombrar medios externos en el cuerpo).
+- Extensión para este dossier: entre ${extension.min} y ${extension.max} palabras sumando "bodyParagraphs" y "sections", con ${extension.secciones}.${
+    esNotaBreve
+      ? '\n- NOTA BREVE (Smart Brevity): omite "sections" y entrega 2 a 3 párrafos directos con hechos concretos, sin repetir el primer párrafo ni agregar subtítulos ## de relleno.'
+      : ''
+  }
+- Atribuye únicamente a las entidades, voceros o fuentes concretas que aparezcan en el dossier (sin nombrar medios externos en el cuerpo). PROHIBIDO inventar "según el reporte oficial", "las autoridades iniciaron diligencias", "cadena de custodia", "peritajes correspondientes" o "revisión de cámaras" si no constan en el dossier.
 - Si hay delitos, detenidos o menores, usa presunción de inocencia. Si la causa o las cifras aún no son definitivas, dilo una vez ("según el reporte preliminar").
 - Hoy es ${new Intl.DateTimeFormat('es-EC', { dateStyle: 'full', timeZone: 'America/Guayaquil' }).format(new Date())}.
 
@@ -706,16 +711,16 @@ export async function reviseArticleForEditorialQuality(
 
 REGLAS CRÍTICAS:
 - NO inventes cifras, fechas, nombres, sectores ni declaraciones que no existan en el borrador o en el dossier.
-- PROHIBIDO nombrar medios externos en el texto (atribuye solo a entidades públicas, voceros, organismos o "según el reporte oficial").
-- Asegura al menos 2 construcciones de atribución neutral ("informó", "indicó", "señaló", "precisó", "confirmó", "sostuvo", "según").
-- Si la nota menciona delitos, detenciones, menores, accidentes, operativos o fallecidos, di una vez qué causa, cifra o responsabilidad sigue "preliminar", "en investigación" o "por confirmar", usa "presunto/a" solo con personas o delitos, y protege la identidad de menores/víctimas.
+- PROHIBIDO nombrar medios externos o inventar 'según el reporte oficial', 'cadena de custodia', 'peritajes' o 'diligencias en curso' si no constan en el dossier.
+- Si los hallazgos señalan repetición o subtítulos redundantes, ELIMINA las secciones "sections" redundantes (omite "sections" por completo en notas breves) y borra cualquier oración sin respaldo en lugar de parafrasearla.
+- Atribuye solo a entidades públicas, voceros u organismos concretos que aparezcan en el dossier.
+- Si la nota menciona delitos, detenciones, menores, accidentes, operativos o fallecidos, di una vez qué causa, cifra o responsabilidad sigue "preliminar", "en investigación" o "por confirmar" cuando conste en la fuente, usa "presunto/a" solo con personas o delitos, y protege la identidad de menores/víctimas.
 - Mantén el mismo esquema JSON exacto y diferencia claramente la versión web (más profunda) de fbCaption (síntesis móvil).
 
-HALLAZGOS A CORREGIR (score actual: ${report.score}/100):
+${problemas.length > 0 ? `CORRECCIONES PRIORITARIAS DEL EDITOR/JUEZ (APLICAR PRIMERO):\n${problemas.map((p) => `- ${p}`).join('\n')}\n` : ''}HALLAZGOS A CORREGIR (score actual: ${report.score}/100):
 ${weakNotes.length > 0 ? weakNotes.join('\n') : '- Mejorar rigor y claridad editorial general.'}
 ${report.safetyFlags.length > 0 ? `ALERTAS DE SEGURIDAD:\n${report.safetyFlags.map((f) => `- ${f}`).join('\n')}` : ''}
 ${report.recommendations.length > 0 ? `RECOMENDACIONES:\n${report.recommendations.map((r) => `- ${r}`).join('\n')}` : ''}
-${problemas.length > 0 ? `PROBLEMAS DE COHERENCIA (corrígelos primero):\n${problemas.map((p) => `- ${p}`).join('\n')}` : ''}
 ${redaccion.length > 0 ? `REDACCIÓN:\n${redaccion.map((h) => `- ${h}`).join('\n')}` : ''}
 
 DOSSIER ORIGINAL:
