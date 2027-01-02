@@ -1,6 +1,6 @@
 # Arquitectura del Ecosistema Cholofino 2027
 
-Documento técnico vivo. No duplica `CLAUDE.md` ni la auditoría externa: describe cómo se conectan los tres pilares sobre la infraestructura actual (**\$0/mes**).
+Documento técnico vivo. No duplica `CLAUDE.md` ni la auditoría externa: describe cómo se conectan los tres pilares sobre la infraestructura actual (**$0/mes**).
 
 ## 1. Tres pilares sobre un núcleo compartido
 
@@ -19,7 +19,7 @@ Cholofino Medio Digital ─┘         │
   cuencaBrollBank.ts
 ```
 
-## 2. Matriz de persistencia (sin duplicaciones, \$0/mes)
+## 2. Matriz de persistencia (sin duplicaciones, $0/mes)
 
 | Almacén | Qué vive ahí | Por qué |
 |---|---|---|
@@ -58,4 +58,16 @@ Cholofino Medio Digital ─┘         │
 | **Vivo en prod (`99ab7124`)** | **PR #238** `fix/seguridad-linkedom-y-pdf-ligero` | **Mitigación `linkedom` + PDF digital ligero:** wrapper `safeHtmlParser.ts` (límites de tamaño, strip de bloques ruidosos y profundidad máx. `96` antes de `parseHTML()`) aplicado en `enricher.ts` y `peopleBank.ts`; extractor PDF digital sin ONNX (`lightweightPdfExtractor.ts`, solo `node:zlib` con límite anti-zip-bomb) integrado como fallback en `parseOfficialDocument.ts`. |
 | **Vivo en prod (`1dfda575`)** | **PR #239** `feat/osint-verificador-y-distribucion-multicanal-ig-tiktok` | **OSINT forense + Distribución multicanal IG/TikTok + Tablero 7 Agentes:** `osintMediaVerifier.ts` (magic bytes, EXIF GPS Cuenca, fecha, software, IA y C2PA), CLI `pipeline:osint-verify`, adaptador `multichannelDistributor.ts`, publicadores opt-in `igPublisher.ts` (`v24.0` Bearer + TikTok `PULL_FROM_URL`) conectados en `flushOutbox.ts`, y auditor `editorialAgentBoard.ts` (`pipeline:board-audit`). |
 | **Vivo en prod (`0db225aa`)** | **PR #240** `feat/youtube-shorts-y-fix-tests-100pct` | **YouTube Shorts opt-in + 0 fallos en `npm test`:** `youtubeShortsPublisher.ts` (OAuth2 + resumable upload en `flushOutbox.ts`), fix real en `osmMapGenerator.ts` para corredores con guiones (`Vía Cuenca - Molleturo`), y compatibilidad Windows en `armadoPorPartes.test.ts` y `choqueEntreServidores.test.ts` (**`896/898 pass, 0 fail`**). |
-| **En revisión** | **Este PR** `feat/seguimiento-promesas-y-sostenibilidad` | **Seguimiento de promesas/plazos + Sostenibilidad comercial:** `promisesTracker.ts` (cruza `promesas.json` × `contratos.json` y genera borradores Nivel C al vencer un plazo, conectado a `runAutonomousPulse.ts`) y `monetizationAudit.ts` (`pipeline:monetization-audit`, inventario real sin inventar `webPageviews`). |
+| **Vivo en prod (`937cb2b8`)** | **PR #241** `feat/seguimiento-promesas-y-sostenibilidad` | **Seguimiento de promesas/plazos + Sostenibilidad comercial:** `promisesTracker.ts` (cruza `promesas.json` × `contratos.json` y genera borradores Nivel C al vencer un plazo, conectado a `runAutonomousPulse.ts`) y `monetizationAudit.ts` (`pipeline:monetization-audit`, inventario real sin inventar `webPageviews`). |
+| **Vivo en prod (`907062dd`)** | **PR #242** `feat/telegram-autoregister-y-pulse-bootstrap` | `PUT /api/telegram-webhook/` protegido con `CRON_SECRET` para autoregistro seguro del webhook (`@Cholofinomolb_bot`) con `/` final y bootstrap en `worker-loop.sh`. |
+| **Vivo en prod (`a3fe93dd`)** | **PR #243** `fix/worker-self-reload-y-bootstrap-inmediato` | Auto-recarga real mediante `STARTED_LOOP_HASH` antes de `while true` + ejecución inmediata del bootstrap (`1e4eab8d` sembró Supabase `005`: `48` entidades, `40` contratos, `14` expedientes, `50` Reels). |
+| **Vivo en prod (`07c5274d`)** | **PR #244** `feat/subagente-investigador-telegram-y-hub-investigaciones` | Comandos admin en `@Cholofinomolb_bot` (`/investigar`, `/contratos`, `/estado`, `/comandos`), `?view=public-dossiers` en `api/control-center.ts` y hub público `/investigaciones/` (DOM seguro `textContent`). |
+| **Vivo en prod (`f83f63f0`)** | **PR #245** `feat/destilacion-ocr-multimodal-y-osint-perceptual` | **Destilación + offload multimodal (`< 25 MiB` RAM local):** `geminiVisionOcrOffload.ts` (`<= 4 MB`, `temperature: 0`), `dHash` 64-bit con `sharp` en `osintMediaVerifier.ts` (`--deep --with-vision`) y comandos admin `/ocr` y `/osint` en Telegram (LOPDP + `documents_registry`). |
+| **Vivo en prod (`a4871613`)** | **PR #246** `feat/juez-editorial-externo-y-memoria-calidad` | **Juez Editorial Externo Cross-Model (Opción A fail-strict):** `generateJsonExcludingSlot()` en `provider.ts`, detectores deterministas (repetición, recaps viejos en presente, ortografía de autoridades/lugares de Cuenca), 1 reescritura dirigida + cuarentena, y memoria persistente `data/editorial-quality-memory.json`. |
+| **En revisión** | **PR #247 / #248 / #249** | Recalibración real `qualityBenchmark.ts` + panel Juez Externo en `/estado/`; expediente de 10 secciones + `/investigaciones/detalle/`; consolidación documental viva + estrategia Cuenca 2027 + auditoría `npm audit`. |
+
+## 6. Arquitectura de control editorial y destilación (`$0/mes`)
+
+- **Motor principal 24/7 (`Oracle`):** `worker-loop.sh` → `run.ts` → redacción → `qualityBenchmark.ts` → `asegurarCoherencia()` → **`externalEditorialJudge.ts` (familia IA distinta al redactor, Opción A)** → `editorial-quality-memory.json` → publicación web/FB + `runAutonomousPulse.ts`.
+- **Consola del dueño (`@Cholofinomolb_bot`):** no sustituye al pipeline autónomo; ejecuta compuerta Nivel C (`/expedientes`, `/aprobar_expediente`, `/archivar_expediente`), consultas (`/estado`, `/contratos`) y herramientas bajo demanda (`/investigar`, `/ocr`, `/osint`, `/alerta`).
+- **Destilación sin OOM en `952 MiB` RAM:** ningún modelo neuronal pesado ni OCR ONNX corre en paralelo a `ffmpeg`. El cómputo determinista (`zlib`, `EXIF/C2PA`, `dHash` 72 bytes, `LOPDP`, `SERCOP`) corre local y el OCR de escaneados / heurística visual sale vía Gemini Flash (`<= 4 MB`).

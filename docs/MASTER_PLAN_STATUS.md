@@ -1,32 +1,68 @@
-# Estado Consolidado del Plan Maestro — Cholofino.com (Bloque 12)
+# Estado Consolidado del Plan Maestro — Cholofino 2027
 
-**Actualizado:** 2026-12-20  
-**Rama principal:** `main` (PRs #131 → #155)
+**Actualizado:** `2027-01-01` (corte sobre `origin/main` `a4871613`, post-merge **PR #246**)  
+**Rama principal:** `main` (PRs #131 → #249)  
+**Presupuesto de infraestructura:** `$0/mes` (Oracle Always Free `952 MiB` RAM, Supabase Free `500 MB`, Vercel Hobby `9` funciones en `api/`, Cloudflare R2 Free `10 GB`).  
+**Regla de honestidad:** este documento reemplaza la instantánea desactualizada del `2026-12-20`. **No declara 100% del prompt maestro cumplido.**
 
-## 1. Resumen de ejecución por Fase y Bloque
+## 1. Estado real por pilar
 
-| Fase | Bloques | PR(s) | Estado | Evidencia principal |
-|---|---|---|---|---|
-| **Fase 0** | Contención y publicación real | **#131** (`3e48511e`), **#160** | ✅ Cerrada y blindada | Deadlock de `outbox.json` corregido (`dispatchedAt` + recuperación zombi). Reel P0 `1152646117660367` verificado en Facebook. Worker Oracle (`cholofino-video-worker`) activo y auto-sincronizando. **Cuota Vercel Hobby (#160):** `scripts/worker-loop.sh` subido a revisión intermedia `30 min`, filtro `outbox_has_meaningful_change()`, `[skip ci]` obligatorio en `outbox-mid`/`outbox`/commits sin `apps/web/`, y consolidación de estado diario (`pulso`/`digest`/`insights`) en un único push (baja de `~76` a `~10–14` pushes/día sin tocar DNS ni las 8 rutas `/api/*`). |
-| **Fase 1** | Bloques 1 y 5 (formato editorial, anti-navy/red y calidad escrita) | **#132**, **#151**, **#154** | ✅ Fusionada (en cierre #154) | Identidad editorial cálida (`#141413` / `#181715` carbón + papel marfil `#f7f6f2`), sin superficies azulado-negro + rojo en web ni tarjetas FB/video. `qualityBenchmark.ts` intacto (10 indicadores 0–100). En **#154** se corrigió la causa raíz de `factualSeparation` (`7.45/10` en baseline histórico) añadiendo atribución obligatoria, diferenciación web vs social y 1 pasada de auto-revisión quirúrgica (`reviseArticleForEditorialQuality()`) en `run.ts` / `paraphraser.ts`. |
-| **Fase 2** | Bloques 2.1, 2.2 y 3 (IA imágenes aislada, autoaprendizaje visual/video y B-roll) | **#133**, **#143**, **#151**, **#152**, **#154**, **#158** | ✅ Operativo (B-roll en expansión diaria) | `CUSTOM_LORA_API_URL` aislado tras `ENABLE_CUSTOM_LORA_PROD=true` (desconectado de producción). `data/video-brand-memory.json` + `data/social-visual-memory.json` activos. Banco B-roll ampliado a **53 clips totales / 38 aprobados / 33 diurnos totales (32 diurnos aprobados) / 100% SHA-256** tras sumar 5 clips diurnos de parroquias/cantones en R2 (`Ricaurte`, `Sayausí / Río Tomebamba`, `Gualaceo`, `Paute`, `Aeropuerto Mariscal La Mar`). |
-| **Fase 3** | Bloques 9, 10, 7 y 4.3 (`OCRia-nano`, Crónica Roja, Denuncias, Reels) | **#134**, **#141**, **#153**, **#154**, **#157** | ✅ Live en producción | `OCRia-nano@1.5.2` + `lit 2.26.0` **en vivo** en Oracle (`IP_DEL_SERVIDOR`). Sidecars destilados **desplegados y activos en Oracle** (`cholofino-rsshub: 98 MiB`, `cholofino-changedetection: 59 MiB`, 0 puertos públicos): TikTok `@cronica_cuenca_` (`200`), `@cuenca360ec` (`200`), Telegram `@PrimiciasEC` (`200`), `@AlertaEcuador` (`200`) y `7` portales Cuenca sembrados en `changedetection` (`200`). Facebook en `RSSHub` devuelve `503` (GraphQL rate limit desde IP de Oracle sin cookies -> respaldo pasivo Tavily activo). |
-| **Fase 4** | Bloque 6 (Visibilidad SEO/GEO, Google News y E-E-A-T) | **#135**, **#146**, **#151**, **#159** | ✅ Indexación y filtros News activos (autoridad externa en curso) | `NewsMediaOrganization` con `GeoCoordinates` y `knowsAbout`; `GPTBot`, `Google-Extended` y `Applebot-Extended` habilitados en `robots.txt`; `/denuncias/` incluido en `llms.txt`. En **Bing Webmaster Tools** se corrigió el bloqueo histórico (`Page Fetch: Failed` del 10 dic 2026): **IndexNow** (`24` URLs en 6h, `104` total), `4` sitemaps (`0` errores), `Live URL` OK y `Request Indexing` exitoso en `/` y `/denuncias/`. **Higiene Google News (#159):** `news-sitemap.xml` filtrado (`26` → `4` URLs elegibles en ventana 48h: `original`, `official`, `bulletin` o multifuente; **0 artículos borrados**, todo el archivo sigue en `sitemap.xml` y `rss.xml`), perfiles `/autor/antonio-alvarez/` (`Person`) y `/autor/redaccion-cholofino/` (`Organization`) con `ProfilePage` JSON-LD, y enlace `Verificación y rectificaciones` visible en cada nota. |
-| **Fase 5** | Bloque 8 (Cuenca Hoy móvil y mapa de calor) | **#136** (`851d0a31`), **#151** | ✅ Verificada en producción | Metodología transparente del semáforo en `CuencaHeatmapRadar.astro`, controles locales (`localStorage`) y paleta editorial cálida verificada en vivo en `https://cholofino.com/`. |
-| **Fase 6** | Bloques 11 y 12 (Seguridad OWASP + Astro 7.5.2 + tablero consolidado) | **#137**, **#144**, **#150**, **#154** | ✅ Críticas y altas cerradas | Migración a `astro@7.5.2` (Node `v22.24.0`), HSTS + CSP ajustado para Facebook Pixel. `npm audit` local: **`0` críticas, `0` altas, `0` bajas** (`9` moderadas); Dependabot en `main`: **`4` moderadas** únicamente de cadena CLI/build-time (`semver@7.5.3` en `@remotion/*`, `css-what@7.0.0` en `astro -> svgo`). RLS verificado en Supabase. |
+| Pilar | Estado real | Evidencia en producción | Qué falta |
+|---|---|---|---|
+| **A. Observatorio Cuenca** | **Parcial-alto** | `/contratos/` con mapa Leaflet (21 parroquias), `48` entidades y `40` contratos en Supabase `005`, detector de adendas SERCOP y seguimiento de promesas vencidas. | Contratos históricos multi-año, avance físico/liquidación y alertas por proveedor recurrente. |
+| **B. Cholofino Investigaciones** | **Parcial-medio** | `14` expedientes Nivel C sembrados, OCR digital + offload multimodal `<= 4 MB`, LOPDP, `/investigar` y `/ocr` en `@Cholofinomolb_bot`, hub `/investigaciones/` (y plantilla 10 secciones + `/investigaciones/detalle/` en PR #248). | `documentsRegistry: 0` y `publishedDossiers: 0` (pendientes de uso y aprobación humana Nivel C real); seguimiento de solicitudes LOTAIP respondidas. |
+| **C. Medio Digital** | **Operativo con deuda de calidad** | Oracle publica 24/7 (`477+` notas, `1173` páginas), 7 roles en `editorialAgentBoard.ts` (`6 operativo, 1 parcial`), Juez Externo Cross-Model (PR #246 fusionado). | Reducir dependencia de reescritura de terceros/TV; activar Instagram/TikTok/YT cuando existan cuentas; subir retención Reels a 10s (`29.1%`). |
 
-## 2. Línea base real de métricas (KPIs verificados al 2026-12-20)
-- **Vídeo Reels (`data/video-insights.json`, 34 Reels, `2026-12-20T03:52Z`):** `8.641` reproducciones · retención 3s `99.4%` · retención 10s `28.3%` (**meta operativa `>=42%`**; el Reel más reciente del 20 dic `170.000 luces LED` alcanzó `50%` en 10s y `50%` al 50%, pero con muestra inicial de `158` plays) · duración media `31.72s` · completación `13.9%`.
-- **Calidad Editorial (`data/editorial-quality-baseline.json`, 40 notas previas a PR #154):** promedio `92.3/100` · mediana `93` · grados `A:39 / B:1 / C:0 / D:0` · `0` alertas de seguridad · indicador más débil: **`factualSeparation` (`7.45/10`)** (`25/40` sin verbos de atribución neutral y `9/40` sucesos sin calificadores preliminares/presunción). **Atacado en PR #154** mediante prompt estricto + auto-revisión quirúrgica en producción.
-- **Banco B-roll (`data/cuenca-broll-manifest.json`):** **53 clips totales** · **38 aprobados / 15 rechazados / 0 pendientes** · **33 diurnos / 20 nocturnos** (32 diurnos aprobados) · **30 sintéticos ilustrativos reales (Gemini Video Generation)** · **`0` sin SHA-256** (`100%` verificados en Cloudflare R2 con `HTTP 200`).
-- **IA propia de imágenes (`data/image-ai-registry.json`):** **desconectada de producción**. Mejor candidato experimental: `flux2-klein-4b-v2` (46.2 MB en R2; río `9/10`, bus `7.5/10`, pendiente de aprobación humana y fotos nítidas de perfil derecho/trasero para v3).
-- **Sitio estático Astro (`apps/web`):** `778` páginas generadas bajo `astro@7.5.2`, `validate:seo` con `0` errores (`3.099` bloques JSON-LD y `37.829` enlaces internos verificados).
-- **Seguridad de dependencias:** Dependabot = **`4` alertas abiertas (todas `medium` CLI/build-only)**, `0` críticas y `0` altas.
+## 2. Los 8 recorridos de aceptación (Sección 13)
 
-## 3. Pendientes reales que siguen abiertos (sin maquillar)
-1. **Validar impacto real de `factualSeparation` (PR #154) tras nuevas publicaciones:** volver a correr `corpusBenchmark.ts` después de que el worker de Oracle publique ~20–40 notas nuevas con la auto-revisión editorial activa.
-2. **Retención 10s en Reels (`28.3%` vs meta `>=42%`):** acumular muestra de Reels posteriores a PR #151 (nuevo estilo cálido sin azulado-negro) y al ajuste de duración/hook.
-3. **Seguimiento de indexación en Bing / DeepSeek (48–72h):** confirmar que `/` y `/denuncias/` pasen de `Discovered but not crawled` a `Indexed` tras el `Request Indexing` exitoso del 20 dic 2026 y volver a probar consultas en DeepSeek.
-4. **Expansión gradual del banco B-roll (meta 60–80 clips):** ambas cuentas (`cuenta-1` y `cuenta-2`) completaron su lote diario del `2026-12-20` (`+11` clips nuevos aprobados hoy). Al reiniciar cuotas mañana se pueden añadir Chordeleg, Sígsig, Girón, Santa Isabel, Totoracocha y Parque de San Blas.
-5. **Monitoreo de sidecars destilados en Oracle (#157):** ambos contenedores ya corren en vivo (`cholofino-rsshub` + `cholofino-changedetection`, `7` watches activos, `472 MiB` RAM libre). Revisar en 24–48 h los logs `[Ingesta] distilled-sidecars` y `[Sidecar RSSHub]`; Facebook sin cookie en Oracle seguirá en respaldo pasivo Tavily salvo que se evalúe un proveedor con proxies gestionados.
-6. **Decisiones opcionales humanas:** (a) aportar 6–10 fotos `>=1024px` de perfil derecho/trasero de buses SITP si se desea entrenar LoRA v3; (b) desbloquear facturación de GitHub Actions en `Dolvak12` para reactivar CI remoto; (c) decidir si mantener o limpiar `CLAUDE.md` y los 6 archivos locales sin seguimiento preexistentes; (d) revisar firewall/CGNAT del Wi-Fi local (actualmente SSH a Oracle funciona vía datos móviles).
+| Recorrido | Estado | Evidencia / Prueba | Hueco exacto |
+|---|---|---|---|
+| **A. Observatorio** | **Parcial-alto** | `cuencaGeo.ts`, `sercop.ts`, `/contratos/`, `syncIntelligenceSeed.ts`, E2E 3 en `cholofinoE2EScenarios2027.test.ts`. | Avance físico y liquidaciones de obra. |
+| **B. Investigación** | **En curso** | `geminiVisionOcrOffload.ts`, `documentIntelligence.ts`, `telegram-webhook.ts`, `/investigaciones/`, PR #248 (10 secciones). | `0` PDFs reales ingeridos en `documents_registry` y `0` aprobados en `published`. |
+| **C. Medio Digital** | **Operativo** | `worker-loop.sh` + `run.ts` publicando hoy (`040bc4a0`, `4d64d9db`). | Reportería propia de calle / entrevistas. |
+| **D. Autoevolución editorial** | **Activa (PR #246)** | `externalEditorialJudge.ts` (cross-model Opción A), `editorialQualityMemory.ts`, probado sobre notas reales Lloret y Zamora (`2027-01-01`). | Acumular historial real en `data/editorial-quality-memory.json` y calibrar reescrituras. |
+| **E. Inteligencia compartida** | **Parcial-alto** | Migración `005` (`schema005Ready: true`), `dossier_links`, `civicContextBridge.ts`. | Grafo visual navegable en web por obra/proveedor/entidad. |
+| **F. Audiovisual** | **Operativo** | `50` Reels medidos (`avgWatchSec: 3.65s`, `retention10s: 29.1%`, `completion: 19.6%`), `broll_real_ratio`, QA visual Gemini. | Validar mejora real post-ajuste `<5s` segundo dato duro; etiquetado visual explícito. |
+| **G. Comunidad** | **Parcial** | `/denuncias/` con Supabase, moderación `/aprobar`/`/rechazar` en Telegram. | `approvedCitizenReports: 0`; falta caso real cerrado de punta a punta. |
+| **H. Operación real (`/estado/`)** | **En vivo** | `/api/control-center/`, `/api/health-monitor/` (`supabase: ok`), `@Cholofinomolb_bot` webhook fail-closed (`401`). | Integrar métricas del Juez Externo (PR #247) y cuotas/costos reales. |
+
+## 3. Registro consolidado de cambios (`2027-01-01`, PRs #225–#249)
+
+| PR | Estado | Commit / Rama | Resumen |
+|---|---|---|---|
+| **#232** | Merged | `6ac91a4f` | Meta Graph `v24.0`, dedup `/video_reels`, bloqueo Zapier en `reel_finish` ambiguo, retiro Remotion (`14 → 7` CVEs). |
+| **#227 / #225** | Merged | `9c935392` / `376848c6` | Repo privado + base de dinero público (`/contratos/`). |
+| **#233** | Merged | `cab964ec` | Migración Supabase `005`, compuerta Nivel C, `api/control-center.ts`, `/estado/` en vivo. |
+| **#234** | Merged | `f9033f45` | Observatorio Cuenca v2 (21 parroquias, adendas SERCOP, mapa Leaflet). |
+| **#235** | Merged | `41a115a3` | Extracción documental LOPDP, comparador de versiones y patrones 90 días. |
+| **#236** | Merged | `834dd526` | Puenteo cívico en redactor, `broll_real_ratio`, `runAutonomousPulse.ts` y 8 E2E. |
+| **#237** | Merged | `4b46f3e0` | Aprobación 1-toque Nivel C en Telegram y doble compuerta hacia redacción. |
+| **#238** | Merged | `99ab7124` | `safeHtmlParser.ts` (mitigación `linkedom`) y extractor PDF digital ligero (`node:zlib`). |
+| **#239** | Merged | `1dfda575` | Verificador OSINT local, publicadores IG/TikTok opt-in y tablero 7 roles. |
+| **#240** | Merged | `0db225aa` | YouTube Shorts opt-in y suite en `0` fallos. |
+| **#241** | Merged | `937cb2b8` | Seguimiento de promesas vencidas y auditoría comercial sin cifras inventadas. |
+| **#242** | Merged | `907062dd` | `PUT /api/telegram-webhook/` seguro + bootstrap de pulso autónomo. |
+| **#243** | Merged | `a3fe93dd` | Auto-recarga por `STARTED_LOOP_HASH` + bootstrap inmediato (`1e4eab8d` sembró `005`). |
+| **#244** | Merged | `07c5274d` | `/investigar`, `/contratos`, `/estado`, `/comandos` en Telegram + `/investigaciones/`. |
+| **#245** | Merged | `f83f63f0` | Destilación/offload OCR multimodal (`<= 4 MB`), `dHash` 64-bit OSINT, `/ocr` y `/osint`. |
+| **#246** | Merged | `a4871613` | Juez Editorial Externo Cross-Model (Opción A fail-strict) + `editorial-quality-memory.json`. |
+| **#247** | En revisión | `feat/recalibracion-calidad-y-estado-editorial` | Recalibración real de `qualityBenchmark.ts` (sin inflación Grado A) + panel Juez Externo y 8 recorridos A–H en `/estado/`. |
+| **#248** | En revisión | `feat/expediente-10-secciones-y-detalle-investigaciones` | Expediente investigativo de 10 secciones, borrador LOTAIP/réplica y `/investigaciones/detalle/`. |
+| **#249** | En revisión | `docs/consolidacion-viva-estrategia-cuenca-y-audit` | Consolidación documental viva (sin duplicados), matriz Cuenca 2027 y desglose exacto `npm audit`. |
+
+## 4. Deuda técnica y bloqueos abiertos
+
+1. **GitHub Actions CI bloqueado por facturación (`Dolvak12`)** — la validación depende de corridas locales + Vercel Preview/Production.
+2. **Instagram, TikTok y YouTube Shorts inactivos** — FB Page `Cholofino Noticias` verificada con `hasIgBusinessAccount: false`; TikTok y YouTube sin credenciales (pausados por decisión del dueño).
+3. **Dependencias (`npm audit`):** `7` vulnerabilidades (`0 critical, 4 high, 3 moderate`); requieren downgrades semver-major inválidos (`astro@5.15.9`, `linkedom@0.0.2`). Ver [SECURITY_AUDIT_OWASP.md](./SECURITY_AUDIT_OWASP.md).
+4. **SSH a Oracle (`IP_DEL_SERVIDOR:22`)** — bloqueado desde Wi-Fi local (solo accesible vía datos móviles).
+5. **Presentador virtual con *lip-sync*** — fuera de alcance en CPU `952 MiB` / `$0/mes` sin degradar calidad.
+6. **Copia local `cholofino/`** — permanece sucia en `fix/supabase-monitor` (no modificar; usar worktrees temporales).
+7. **IA propia de imágenes (`data/image-ai-registry.json`)** — **desconectada de producción** (`ENABLE_CUSTOM_LORA_PROD`); candidato experimental `flux2-klein-4b-v2` (`46.2 MB` en R2; río `9/10`, bus `7.5/10`, pendiente de aprobación humana y fotos nítidas de perfil derecho/trasero para v3).
+
+## 5. Próximos pasos priorizados (post-merge #247–#249)
+
+1. **P0 (humano, 5 min):** enviar 1 PDF oficial con `/ocr` y aprobar/archivar 1 expediente con `/expedientes` en `@Cholofinomolb_bot` para validar el recorrido B completo en vivo.
+2. **P0 (7 días):** revisar `data/editorial-quality-memory.json` y `/estado/` tras ~30 notas evaluadas por el Juez Externo; ajustar prompts solo sobre patrones con `>= 3` ocurrencias.
+3. **P1 (30 días):** medir retención a 10s en Reels nuevos (meta `>= 42%` vs línea base `29.1%`) y registrar 1 denuncia real verificada de punta a punta en `/denuncias/`.
+4. **P1 (mensual):** ejecutar evaluación competitiva según [ESTRATEGIA_COMPETITIVA_CUENCA_2027.md](./ESTRATEGIA_COMPETITIVA_CUENCA_2027.md).
