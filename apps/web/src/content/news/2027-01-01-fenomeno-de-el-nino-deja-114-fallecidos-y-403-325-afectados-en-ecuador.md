@@ -7,6 +7,7 @@ category: actualidad
 zone: Ecuador
 badge: Emergencia
 publishedAt: 2027-01-01T17:14:32.000Z
+updatedAt: 2027-01-02T04:25:22.188Z
 author: Redacción Cholofino
 sourceName: Diario El Comercio / Noticias SIN / Extra
 sourceUrl: https://www.elcomercio.com/actualidad/ecuador/el-nino-deja-114-fallecidos-y-403-325-afectados-en-ecuador/
@@ -69,3 +70,7 @@ El panorama cambia al contabilizar los fallecimientos preliminares provocados po
 Para atender a la población damnificada, un total de 45 alojamientos temporales operan actualmente en al menos cinco provincias del país. Estos espacios albergan a 2.922 personas, registrando un promedio de 65 ciudadanos por cada albergue operativo.
 
 La mayor parte de los albergados permanece en la provincia de Esmeraldas, donde la Secretaría Nacional de Gestión de Riesgos coordina la entrega de asistencia humanitaria junto a los Gobiernos Autónomos Descentralizados cantonales.
+
+## Actualización · 23:25
+
+El Ministerio de Salud Pública registró más de 56.000 casos de dengue y 63 muertes por esta enfermedad durante 2026, de las cuales 44 corresponden a menores de 19 años. Además, el COE Provincial aprobó nuevas medidas el pasado 31 de diciembre tras evaluar los daños en varios cantones. (Fuente: [El Diario Ecuador](https://www.eldiario.ec/ecuador/el-nino-en-ecuador-6-de-cada-10-muertes-por-dengue-corresponden-a-menores-de-19-anos-y-el-30-de-afectados-son-ninos-01012027/))

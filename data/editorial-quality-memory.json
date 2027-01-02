@@ -1,26 +1,26 @@
 {
   "version": 1,
-  "updatedAt": "2027-01-02T01:54:01.442Z",
+  "updatedAt": "2027-01-02T04:16:10.399Z",
   "summary": {
-    "totalEvaluated": 3,
+    "totalEvaluated": 4,
     "approvedFirstPass": 1,
     "rewrittenAndApproved": 0,
-    "quarantined": 2,
+    "quarantined": 3,
     "externalUnavailableCount": 0,
-    "avgInitialScore": 61.7,
-    "avgFinalScore": 75,
+    "avgInitialScore": 57.5,
+    "avgFinalScore": 67.5,
     "topRecurringPatterns": [
       {
         "code": "unsupported_claim",
-        "count": 2
+        "count": 3
       },
       {
         "code": "intra_article_repetition",
-        "count": 2
+        "count": 3
       },
       {
         "code": "sensationalism",
-        "count": 2
+        "count": 3
       }
     ]
   },
@@ -79,6 +79,28 @@
         "Afirmaciones sin respaldo: Según el reporte oficial de la organización; Los organizadores confirmaron; rutas habilitadas para el evento",
         "Repetición interna: El párrafo 5 ('El uso de tacones y atuendos llamativos caracterizó la prueba...') repite la información de apertura sin aportar datos nuevos.; El párrafo 6 ('Los organizadores confirmaron que los incentivos económicos...') repite la cifra de premios ya mencionada en el párrafo 2 y en el resumen, añadiendo atribuciones falsas.",
         "Sensacionalismo/atribución: Uso de atribuciones inventadas ('reporte oficial', 'organizadores confirmaron') que no existen en la fuente cruda, lo que constituye una alucinación de autoridad."
+      ]
+    },
+    {
+      "recordedAt": "2027-01-02T04:16:10.399Z",
+      "slugHint": "Azuay registra su primera muerte violenta de 2027 en Santa Isabel",
+      "writerSlot": "gemini",
+      "judgeSlot": "groq",
+      "judgeStatus": "verified_cross_model",
+      "initialScore": 45,
+      "finalScore": 45,
+      "rewritten": false,
+      "publishable": false,
+      "finalVerdict": "human_review_required",
+      "patternCodes": [
+        "unsupported_claim",
+        "intra_article_repetition",
+        "sensationalism"
+      ],
+      "quarantineReasons": [
+        "Afirmaciones sin respaldo: La mención de la 'consulta popular aprobada por la Corte Constitucional para prohibir la minería metálica' y el 'dictamen favorable del 22 de diciembre de 2026' no aparece en las fuentes crudas proporcionadas.; La afirmación de que la consulta está 'prevista para 2027' no está respaldada por el texto fuente.",
+        "Repetición interna: El último párrafo del cuerpo del texto introduce información política (minería) que no tiene relación directa con el suceso de seguridad, rompiendo la coherencia temática del reporte de sucesos.",
+        "Sensacionalismo/atribución: La inclusión de un contexto político no relacionado con el homicidio puede interpretarse como un intento de generar narrativa o sesgo editorial no respaldado por la noticia central."
       ]
     }
   ]
