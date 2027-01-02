@@ -34,6 +34,10 @@ import {
   harvestCuencaOpenPhotos,
   harvestMapillaryCuencaPhotos,
 } from './intelligence/cuencaOpenPhotosHarvester.js';
+import {
+  formatRadarTelegramDigestLines,
+  runRadarCuencaMonitor,
+} from './intelligence/radarCuencaMonitor.js';
 import { auditDossierWithCrossModelSupervisor } from './editorial/nivelCSupervisorAgent.js';
 import { createLLMProvider, type LLMProvider } from './ai/provider.js';
 import {
@@ -68,6 +72,7 @@ export interface AutonomousPulseOptions {
   skipDocumentHarvest?: boolean;
   skipSupervisor?: boolean;
   skipCuencaGeo?: boolean;
+  skipRadar?: boolean;
   supervisorProviderOverride?: LLMProvider;
   windowDays?: number;
   minOccurrences?: number;
@@ -108,6 +113,13 @@ export interface AutonomousPulseReport {
     openPhotosTotal: number;
     mapillaryAdded: number;
     mapillarySkippedReason?: string;
+  };
+  radar: {
+    activeAlertTracks: number;
+    recentNoticeTracks: number;
+    spikesDetected: number;
+    activeTerritories72h: number;
+    snapshotWritten: boolean;
   };
   supervisorAudit: {
     evaluated: number;
@@ -210,7 +222,8 @@ function buildDossierFromContractChange(alert: ContractChangeAlert, todayEc: str
 
 async function sendTelegramNivelCDigest(
   nivelCItems: ReadonlyArray<{ bundle: DossierBundle; dossierId?: string }>,
-  todayEc: string
+  todayEc: string,
+  extraLines: readonly string[] = []
 ): Promise<{ attempted: boolean; sent: boolean; skippedReason?: string }> {
   const token = (process.env.TELEGRAM_BOT_TOKEN || '').trim();
   const chatId = (process.env.TELEGRAM_ADMIN_CHAT_ID || '').trim();
@@ -235,6 +248,7 @@ async function sendTelegramNivelCDigest(
     `${nivelCItems.length} hallazgo(s) Nivel C pendientes de revisión humana (nada se publicó solo):`,
     ...top.map((item, i) => `${i + 1}. ${item.bundle.dossier.title}`),
     ...(nivelCItems.length > 5 ? [`... y ${nivelCItems.length - 5} adicional(es).`] : []),
+    ...(extraLines.length > 0 ? ['', ...extraLines] : []),
     'Toca un botón o envía /expedientes para revisar pendientes.',
   ];
 
@@ -438,6 +452,34 @@ export async function runAutonomousPulse(
     }
   }
 
+  // 2c-ter. Radar Cuenca: corredores viales, servicios esenciales y anomalías por parroquia (fail-open)
+  const radar: AutonomousPulseReport['radar'] = {
+    activeAlertTracks: 0,
+    recentNoticeTracks: 0,
+    spikesDetected: 0,
+    activeTerritories72h: 0,
+    snapshotWritten: false,
+  };
+  let radarTelegramLines: string[] = [];
+  if (!options.skipRadar) {
+    try {
+      const radarRes = await runRadarCuencaMonitor({
+        repoRoot,
+        dryRun,
+        skipTelemetry: dryRun,
+        ...(options.articlesOverride ? { articlesOverride: options.articlesOverride } : {}),
+      });
+      radar.activeAlertTracks = radarRes.snapshot.totals.activeAlertTracks;
+      radar.recentNoticeTracks = radarRes.snapshot.totals.recentNoticeTracks;
+      radar.spikesDetected = radarRes.snapshot.totals.spikesDetected;
+      radar.activeTerritories72h = radarRes.snapshot.totals.activeTerritories72h;
+      radar.snapshotWritten = radarRes.snapshotWritten;
+      radarTelegramLines = formatRadarTelegramDigestLines(radarRes.snapshot);
+    } catch (err) {
+      errors.push(`radar_cuenca:${err instanceof Error ? err.name : 'error'}`);
+    }
+  }
+
   // 2d. Subagente Supervisor Cross-Model para expedientes review_required (Opción 2 blindada)
   const supervisorAudit = {
     evaluated: 0,
@@ -561,7 +603,8 @@ export async function runAutonomousPulse(
             ? { dossierId: dossierIdBySlug.get(bundle.dossier.slug) }
             : {}),
         })),
-        todayEc
+        todayEc,
+        radarTelegramLines
       );
       if (telegram.sent) {
         state.lastAlertDate = todayEc;
@@ -632,6 +675,7 @@ export async function runAutonomousPulse(
     },
     documentsHarvested,
     cuencaGeo,
+    radar,
     supervisorAudit,
     promises: promisesSummary,
     telegram,

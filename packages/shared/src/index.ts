@@ -14,3 +14,4 @@ export * from './contratos.js';
 export * from './intelligence.js';
 export * from './cuencaGeo.js';
 export * from './documentIntelligence.js';
+export * from './radarCuenca.js';

@@ -34,6 +34,7 @@ export const GET: APIRoute = async ({ site }) => {
 ## Guías ciudadanas, territorio y transparencia editorial
 
 - [Cuenca Hoy: vías, agua ETAPA, energía y movilidad](${baseUrl}/cuenca-hoy/)
+- [Radar Cuenca JSON: estado de corredores viales, ETAPA, Centrosur, EMOV y parroquias](${baseUrl}/cuenca-hoy/radar.json)
 - [Crónica Cuenca: contexto, barrios, memoria y reportajes locales](${baseUrl}/cronica-cuenca/)
 - [Red de Denuncias Ciudadanas en Cuenca (con moderación y límites de privacidad)](${baseUrl}/denuncias/)
 - [Sobre Cholofino: redacción, principios editoriales y rectificaciones](${baseUrl}/sobre/)

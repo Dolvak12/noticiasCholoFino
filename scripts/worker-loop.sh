@@ -320,7 +320,7 @@ while true; do
       echo "WARN: bootstrap sync-cuenca-geo fallo"
       LAST_CUENCA_GEO_DATE="$TODAY"
     fi
-    for p in data/cuenca-streets-osm.json data/cuenca-open-photos-manifest.json; do
+    for p in data/cuenca-streets-osm.json data/cuenca-open-photos-manifest.json data/radar-cuenca-snapshot.json; do
       [ -e "$p" ] && git add -- "$p" || true
     done
     if ! git diff --staged --quiet; then
@@ -469,7 +469,7 @@ while true; do
       LAST_AUTONOMOUS_PULSE_DATE="$TODAY"
     fi
     [ -e data/autonomous-pulse-state.json ] && git add data/autonomous-pulse-state.json && DAILY_STATE_CHANGED=1 || true
-    for p in data/cuenca-streets-osm.json data/cuenca-open-photos-manifest.json; do
+    for p in data/cuenca-streets-osm.json data/cuenca-open-photos-manifest.json data/radar-cuenca-snapshot.json; do
       [ -e "$p" ] && git add -- "$p" && DAILY_STATE_CHANGED=1 || true
     done
   fi
