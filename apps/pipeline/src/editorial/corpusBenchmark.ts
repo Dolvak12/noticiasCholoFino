@@ -16,6 +16,9 @@ export interface EditorialQualityBaseline {
   gradeCounts: { A: number; B: number; C: number; D: number };
   humanReviewRatePct: number;
   safetyFlagCount: number;
+  repetitionFlagCount: number;
+  staleRecapCount: number;
+  entitySpellingFlagCount: number;
   weakestIndicator: { key: EditorialIndicatorKey; avgScore: number };
   indicatorAverages: Record<EditorialIndicatorKey, number>;
   disclaimer: string;
@@ -113,6 +116,9 @@ export function computeEditorialQualityBaseline(
   const scores: number[] = [];
   let humanReviewCount = 0;
   let safetyFlagCount = 0;
+  let repetitionFlagCount = 0;
+  let staleRecapCount = 0;
+  let entitySpellingFlagCount = 0;
 
   for (const file of files) {
     const raw = readFileSync(resolve(newsDir, file), 'utf-8');
@@ -134,6 +140,11 @@ export function computeEditorialQualityBaseline(
       }
     }
 
+    const rawPublishedAt = String(data.publishedAt || '');
+    const publishedDateEc = /^\d{4}-\d{2}-\d{2}/.test(rawPublishedAt)
+      ? rawPublishedAt.slice(0, 10)
+      : undefined;
+
     const report = evaluateEditorialQuality({
       title: String(data.title || ''),
       summary: String(data.summary || ''),
@@ -153,12 +164,22 @@ export function computeEditorialQualityBaseline(
       category: typeof data.category === 'string' ? data.category : undefined,
       zone: typeof data.zone === 'string' ? data.zone : undefined,
       sources,
+      publishedDateEc,
     });
 
     scores.push(report.score);
     gradeCounts[report.grade] += 1;
     if (report.requiresHumanReview) humanReviewCount += 1;
     safetyFlagCount += report.safetyFlags.length;
+    if (report.recommendations.some((r) => /repite|genérico de relleno/i.test(r))) {
+      repetitionFlagCount += 1;
+    }
+    if (report.indicators.headlinePrecision.note.includes('hecho antiguo')) {
+      staleRecapCount += 1;
+    }
+    if (report.indicators.factualSeparation.note.includes('ortografía de entidad')) {
+      entitySpellingFlagCount += 1;
+    }
     for (const key of Object.keys(indicatorTotals) as EditorialIndicatorKey[]) {
       indicatorTotals[key] += report.indicators[key].score;
     }
@@ -191,6 +212,9 @@ export function computeEditorialQualityBaseline(
     gradeCounts,
     humanReviewRatePct: n > 0 ? Number(((humanReviewCount / n) * 100).toFixed(1)) : 0,
     safetyFlagCount,
+    repetitionFlagCount,
+    staleRecapCount,
+    entitySpellingFlagCount,
     weakestIndicator: weakest,
     indicatorAverages,
     disclaimer: EDITORIAL_BENCHMARK_DISCLAIMER,

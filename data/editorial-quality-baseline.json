@@ -1,32 +1,35 @@
 {
-  "generatedAt": "2026-12-20T13:43:42.928Z",
+  "generatedAt": "2027-01-02T01:36:02.280Z",
   "sampleSize": 40,
   "articlesAnalyzed": 40,
-  "avgScore": 92.3,
-  "medianScore": 93,
+  "avgScore": 94.2,
+  "medianScore": 96,
   "gradeCounts": {
-    "A": 39,
-    "B": 1,
-    "C": 0,
+    "A": 35,
+    "B": 4,
+    "C": 1,
     "D": 0
   },
-  "humanReviewRatePct": 0,
-  "safetyFlagCount": 0,
+  "humanReviewRatePct": 7.5,
+  "safetyFlagCount": 1,
+  "repetitionFlagCount": 4,
+  "staleRecapCount": 1,
+  "entitySpellingFlagCount": 1,
   "weakestIndicator": {
-    "key": "factualSeparation",
-    "avgScore": 7.45
+    "key": "localContext",
+    "avgScore": 8.47
   },
   "indicatorAverages": {
-    "headlinePrecision": 9.93,
-    "leadClarity": 10,
-    "localContext": 8.13,
-    "sourceAttribution": 8.13,
-    "verifiableData": 9.3,
-    "structureAndScannability": 10,
-    "factualSeparation": 7.45,
-    "minorAndSensitiveSafety": 10,
+    "headlinePrecision": 9.85,
+    "leadClarity": 9.9,
+    "localContext": 8.47,
+    "sourceAttribution": 10,
+    "verifiableData": 9.6,
+    "structureAndScannability": 9.55,
+    "factualSeparation": 9.85,
+    "minorAndSensitiveSafety": 9.9,
     "readability": 10,
-    "readerUtility": 9.4
+    "readerUtility": 8.9
   },
   "disclaimer": "La evaluación automática detecta patrones y vacíos estructurales; no sustituye la verificación fáctica ni el criterio editorial humano."
 }
