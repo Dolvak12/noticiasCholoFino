@@ -41,7 +41,7 @@ export const GET: APIRoute = async ({ site }) => {
     '/resumen-diario/',
     ...(historiasPublicadas(sorted).length > 0 ? ['/seguimiento/'] : []),
     '/promesas/',
-    ...(CONTRATOS?.contratos.length ? ['/contratos/'] : []),
+    ...(CONTRATOS?.contratos.length ? ['/contratos/', '/obras/'] : []),
     '/denuncias/',
     '/marca/',
     '/envivo/',
@@ -68,6 +68,7 @@ export const GET: APIRoute = async ({ site }) => {
   const lastmodDe = new Map<string, string | undefined>([
     ['/', masNueva(delEnfoque)],
     ['/cuenca-hoy/', masNueva(delEnfoque)],
+    ...(CONTRATOS?.actualizado ? [['/obras/', `${CONTRATOS.actualizado}T12:00:00.000Z`] as [string, string]] : []),
     ...LOCAL_GUIDES.map((g) => [g.href, fechaDeLaGuia(delEnfoque, g.id)] as [string, string]),
     ...CategorySchema.options.map(
       (c) => [`/${c}/`, masNueva(delEnfoque.filter((n) => n.category === c))] as [string, string | undefined]

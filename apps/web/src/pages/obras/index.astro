@@ -1,0 +1,417 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ObrasCuencaMap from '../../components/ObrasCuencaMap.astro';
+import {
+  buildCivicProjectsCatalog,
+  CATEGORY_META,
+  leerPromesas,
+  STAGE_META,
+  type CivicProjectStage,
+} from '@cholofino/shared';
+import { CONTRATOS, dolares } from '../../lib/contratos';
+import { noticiasDelEnfoque } from '../../lib/noticias';
+import { fechaLarga, HOY } from '../../lib/promesas';
+import promesasRaw from '../../content/promesas.json';
+
+const articles = (await noticiasDelEnfoque()).map((e) => e.data);
+const promesas = leerPromesas(promesasRaw).datos;
+const catalog = buildCivicProjectsCatalog({
+  contratos: CONTRATOS,
+  promesas,
+  articles,
+  todayEc: HOY,
+});
+
+const stagesOrder: CivicProjectStage[] = [
+  'anunciado',
+  'en_permisos',
+  'contratado',
+  'en_ejecucion',
+  'plazo_vencido_sin_acta',
+  'terminado',
+];
+
+const entities = [...new Set(catalog.projects.map((p) => p.promoter))].sort((a, b) =>
+  a.localeCompare(b, 'es')
+);
+const territories = [
+  ...new Map(catalog.projects.map((p) => [p.territoryId, p.territoryName] as const)).entries(),
+].sort((a, b) => a[1].localeCompare(b[1], 'es'));
+
+const base = (Astro.site?.toString() || 'https://cholofino.com').replace(/\/$/, '');
+const descripcion =
+  'Seguimiento territorial de obras e infraestructura en Cuenca: separa anuncios sin contrato, adjudicaciones SERCOP, obras en ejecución y plazos vencidos sin acta pública.';
+
+const stageBadgeClasses = (stage: CivicProjectStage): string => {
+  switch (stage) {
+    case 'anunciado':
+      return 'bg-slate-500/15 text-slate-700 dark:text-slate-300 border-slate-500/35';
+    case 'en_permisos':
+      return 'bg-violet-500/15 text-violet-800 dark:text-violet-300 border-violet-500/35';
+    case 'contratado':
+      return 'bg-sky-500/15 text-sky-800 dark:text-sky-300 border-sky-500/35';
+    case 'en_ejecucion':
+      return 'bg-amber-500/15 text-amber-800 dark:text-amber-300 border-amber-500/40';
+    case 'plazo_vencido_sin_acta':
+      return 'bg-red-500/15 text-red-700 dark:text-red-300 border-red-500/40';
+    case 'terminado':
+      return 'bg-emerald-500/15 text-emerald-800 dark:text-emerald-300 border-emerald-500/35';
+  }
+};
+
+const anclaContrato = (codigo: string) => codigo.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+const compartir = (title: string, slug: string) =>
+  `https://wa.me/?text=${encodeURIComponent(`${title} — revisa su etapa y fuente oficial en Cuenca: ${base}/obras/#${slug}`)}`;
+
+const datasetSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Dataset',
+  name: '¿Qué está construyendo Cuenca? Obras y proyectos por etapa',
+  description: descripcion,
+  url: `${base}/obras/`,
+  inLanguage: 'es-EC',
+  license: 'https://creativecommons.org/licenses/by/3.0/ec/',
+  isBasedOn: 'https://datosabiertos.compraspublicas.gob.ec/PLATAFORMA',
+  creator: { '@type': 'Organization', name: 'Cholofino', url: base },
+  ...(catalog.sercopActualizado ? { dateModified: catalog.sercopActualizado } : {}),
+};
+---
+
+<BaseLayout
+  title="¿Qué está construyendo Cuenca? Mapa y seguimiento de obras — Cholofino"
+  description={descripcion}
+  canonicalPath="/obras/"
+  noindex={catalog.totalProjects === 0}
+  breadcrumbs={[
+    { name: 'Portada', path: '/' },
+    { name: '¿Qué está construyendo Cuenca?', path: '/obras/' },
+  ]}
+  extraSchemas={[datasetSchema]}
+>
+  <div class="mx-auto max-w-5xl px-4 pt-8 pb-28 md:pb-14">
+    <header class="border-y-2 border-[var(--ink)] py-6">
+      <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-[var(--accent)]">
+        Observatorio Cuenca · Infraestructura y obra pública
+      </p>
+      <h1 class="font-editorial mt-2 text-[34px] sm:text-[50px] font-bold leading-[1.04] tracking-[-0.015em] text-[var(--ink)]">
+        ¿Qué está construyendo Cuenca?
+      </h1>
+      <p class="mt-3 max-w-3xl text-base sm:text-lg leading-relaxed text-[var(--ink-soft)]">
+        Separamos anuncios sin contrato, adjudicaciones en el SERCOP, obras con plazo vigente y contratos cuyo plazo ya venció sin acta de entrega pública. Excluimos compras de TI, seguros, pasajes y suministros administrativos.
+      </p>
+      <div class="mt-4 flex flex-wrap items-center gap-3 text-xs text-[var(--muted)]">
+        {catalog.sercopActualizado && <span>SERCOP leído el {fechaLarga(catalog.sercopActualizado)}</span>}
+        {catalog.promesasActualizado && <span>· Promesas revisadas el {fechaLarga(catalog.promesasActualizado)}</span>}
+        <a href="/obras/datos.json" class="font-semibold text-[var(--accent)] hover:underline">Descargar JSON</a>
+      </div>
+    </header>
+
+    <!-- 4 KPIs reales -->
+    <div class="mt-6 grid grid-cols-2 gap-3 lg:grid-cols-4">
+      <div class="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4">
+        <p class="font-editorial text-2xl sm:text-3xl font-bold text-[var(--ink)]">{catalog.contractedCount}</p>
+        <p class="mt-1 text-[11px] font-semibold uppercase tracking-wider text-[var(--muted)]">Obras contratadas (SERCOP)</p>
+      </div>
+      <div class="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4">
+        <p class="font-editorial text-2xl sm:text-3xl font-bold text-[var(--ink)]">{dolares(catalog.totalDocumentedUsd)}</p>
+        <p class="mt-1 text-[11px] font-semibold uppercase tracking-wider text-[var(--muted)]">Inversión documentada</p>
+      </div>
+      <div class="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4">
+        <p class="font-editorial text-2xl sm:text-3xl font-bold text-[var(--ink)]">{catalog.announcedCount}</p>
+        <p class="mt-1 text-[11px] font-semibold uppercase tracking-wider text-[var(--muted)]">Anuncios sin contrato aún</p>
+      </div>
+      <div class="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4">
+        <p class="font-editorial text-2xl sm:text-3xl font-bold text-[var(--ink)]">{catalog.overdueWithoutActCount}</p>
+        <p class="mt-1 text-[11px] font-semibold uppercase tracking-wider text-[var(--muted)]">Plazo vencido sin acta</p>
+      </div>
+    </div>
+
+    <!-- Barra de etapas con filtro rápido -->
+    <div class="mt-5 flex flex-wrap gap-2" role="group" aria-label="Filtrar obras por etapa">
+      <button
+        type="button"
+        data-stage-pill=""
+        aria-pressed="true"
+        class="min-h-[38px] rounded-full border border-[var(--ink)] bg-[var(--ink)] px-3.5 text-xs font-bold text-[var(--surface)] cursor-pointer"
+      >
+        Todas ({catalog.totalProjects})
+      </button>
+      {stagesOrder.map((st) => (
+        <button
+          type="button"
+          data-stage-pill={st}
+          aria-pressed="false"
+          class="min-h-[38px] inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--surface)] px-3 text-xs font-semibold text-[var(--ink-soft)] hover:border-[var(--ink)] cursor-pointer"
+        >
+          <span class="h-2 w-2 rounded-full" style={`background:${STAGE_META[st].color};`} aria-hidden="true"></span>
+          <span>{STAGE_META[st].shortLabel} ({catalog.countsByStage[st]})</span>
+        </button>
+      ))}
+    </div>
+
+    <ObrasCuencaMap projects={catalog.projects} />
+
+    <!-- Filtros combinables -->
+    <section class="mt-6 rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4" aria-label="Filtros de obras">
+      <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <label class="text-[12px] font-semibold text-[var(--ink-soft)]">
+          Etapa
+          <select id="ob-filter-stage" class="mt-1 w-full rounded-lg border border-[var(--border)] bg-[var(--surface)] px-2.5 py-2 text-[13px] text-[var(--ink)]">
+            <option value="">Todas</option>
+            {stagesOrder.map((st) => (
+              <option value={st}>{STAGE_META[st].label}</option>
+            ))}
+          </select>
+        </label>
+        <label class="text-[12px] font-semibold text-[var(--ink-soft)]">
+          Categoría
+          <select id="ob-filter-category" class="mt-1 w-full rounded-lg border border-[var(--border)] bg-[var(--surface)] px-2.5 py-2 text-[13px] text-[var(--ink)]">
+            <option value="">Todas</option>
+            {Object.entries(CATEGORY_META).map(([key, meta]) => (
+              <option value={key}>{meta.label}</option>
+            ))}
+          </select>
+        </label>
+        <label class="text-[12px] font-semibold text-[var(--ink-soft)]">
+          Impulsor / Entidad
+          <select id="ob-filter-promoter" class="mt-1 w-full rounded-lg border border-[var(--border)] bg-[var(--surface)] px-2.5 py-2 text-[13px] text-[var(--ink)]">
+            <option value="">Todas</option>
+            {entities.map((ent) => (
+              <option value={ent}>{ent}</option>
+            ))}
+          </select>
+        </label>
+        <label class="text-[12px] font-semibold text-[var(--ink-soft)]">
+          Parroquia / Territorio
+          <select id="ob-filter-territory" class="mt-1 w-full rounded-lg border border-[var(--border)] bg-[var(--surface)] px-2.5 py-2 text-[13px] text-[var(--ink)]">
+            <option value="">Todo el cantón</option>
+            {territories.map(([id, name]) => (
+              <option value={id}>{name}</option>
+            ))}
+          </select>
+        </label>
+      </div>
+      <div class="mt-3 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+        <input
+          id="ob-filter-search"
+          type="search"
+          placeholder="Buscar por obra, barrio, código SERCOP o contratista…"
+          class="w-full sm:max-w-sm rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 py-1.5 text-[13px] text-[var(--ink)] placeholder:text-[var(--muted)]"
+        />
+        <div class="flex flex-wrap items-center gap-3 text-[13px] text-[var(--muted)]">
+          <span id="ob-filter-summary">Mostrando {catalog.totalProjects} de {catalog.totalProjects} proyectos</span>
+          <button id="ob-filter-reset" type="button" class="font-semibold text-[var(--accent)] hover:underline cursor-pointer">
+            Restablecer
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Fichas de proyectos -->
+    <div id="ob-projects-list" class="mt-6 space-y-4">
+      {catalog.projects.map((p) => (
+        <article
+          id={p.slug}
+          data-slug={p.slug}
+          data-stage={p.stage}
+          data-category={p.category}
+          data-promoter={p.promoter}
+          data-territory={p.territoryId}
+          data-search={`${p.title} ${p.summary} ${p.promoter} ${p.contractor || ''} ${p.codigo || ''} ${p.territoryName}`.toLowerCase()}
+          class="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-sm"
+        >
+          <div class="flex flex-wrap items-center gap-2">
+            <span class={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[11px] font-bold ${stageBadgeClasses(p.stage)}`}>
+              {p.stageLabel}
+            </span>
+            <span class="rounded-full border border-[var(--border)] bg-[var(--surface-alt)] px-2.5 py-0.5 text-[11px] font-semibold text-[var(--ink-soft)]">
+              {p.origin === 'contrato_sercop' ? 'Contrato SERCOP' : 'Promesa / anuncio sin contrato'}
+            </span>
+            <span class="rounded-full border border-[var(--border)] px-2.5 py-0.5 text-[11px] font-medium text-[var(--muted)]">
+              {p.categoryLabel}
+            </span>
+          </div>
+
+          <h2 class="font-editorial mt-2.5 text-xl sm:text-2xl font-bold leading-snug text-[var(--ink)]">
+            {p.title}
+          </h2>
+
+          <dl class="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-4 text-[13px] border-y border-[var(--border)] py-3">
+            <div>
+              <dt class="text-[11px] font-semibold uppercase tracking-wide text-[var(--muted)]">Impulsor</dt>
+              <dd class="font-medium text-[var(--ink)]">{p.promoter}</dd>
+            </div>
+            <div>
+              <dt class="text-[11px] font-semibold uppercase tracking-wide text-[var(--muted)]">Territorio</dt>
+              <dd class="font-medium text-[var(--ink)]">{p.cantonal ? 'Cantonal (Cuenca)' : p.territoryName}</dd>
+            </div>
+            <div>
+              <dt class="text-[11px] font-semibold uppercase tracking-wide text-[var(--muted)]">Monto documentado</dt>
+              <dd class="font-semibold text-[var(--ink)]">{p.budgetUsd ? dolares(p.budgetUsd) : 'Sin monto adjudicado'}</dd>
+            </div>
+            <div>
+              <dt class="text-[11px] font-semibold uppercase tracking-wide text-[var(--muted)]">Contratista</dt>
+              <dd class="font-medium text-[var(--ink)]">{p.contractor || (p.origin === 'contrato_sercop' ? 'No publicado / reservado' : 'Aún no contratado')}</dd>
+            </div>
+          </dl>
+
+          <p class="mt-3 text-xs sm:text-[13px] leading-relaxed text-[var(--ink-soft)]">
+            <strong>Alcance de verificación:</strong> {p.verificationNote}
+          </p>
+
+          {p.milestones.length > 0 && (
+            <div class="mt-3">
+              <p class="text-[11px] font-bold uppercase tracking-wider text-[var(--muted)]">Cronología registrada</p>
+              <ol class="mt-1.5 space-y-1 text-xs sm:text-[13px] text-[var(--ink-soft)]">
+                {p.milestones.map((m) => (
+                  <li>
+                    <strong class="text-[var(--ink)]">{fechaLarga(m.date)}:</strong> {m.label}
+                  </li>
+                ))}
+              </ol>
+            </div>
+          )}
+
+          {p.citizenQuestions.length > 0 && (
+            <div class="mt-3 rounded-xl border border-[var(--border)] bg-[var(--surface-alt)] p-3 text-xs sm:text-[13px]">
+              <p class="text-[11px] font-bold uppercase tracking-wider text-[var(--ink-soft)]">Preguntas ciudadanas (no son acusaciones)</p>
+              <ul class="mt-1 list-disc space-y-1 pl-4 text-[var(--ink-soft)]">
+                {p.citizenQuestions.map((q) => (
+                  <li>{q.dato} <strong class="text-[var(--ink)]">{q.pregunta}</strong></li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          {p.relatedArticles.length > 0 && (
+            <div class="mt-3">
+              <p class="text-[11px] font-bold uppercase tracking-wider text-[var(--muted)]">Cobertura relacionada en Cholofino</p>
+              <ul class="mt-1 space-y-1 text-xs sm:text-[13px]">
+                {p.relatedArticles.map((art) => (
+                  <li>
+                    <a href={`/noticias/${art.slug}/`} class="font-medium text-[var(--accent)] hover:underline">
+                      {art.title}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          <div class="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-[var(--border)] pt-3 text-[12px] font-semibold">
+            <a href={p.officialSourceUrl} target="_blank" rel="noopener noreferrer" class="text-[var(--ink)] underline underline-offset-2 hover:text-[var(--accent)]">
+              {p.codigo ? `Registro oficial ${p.codigo}` : 'Fuente oficial del anuncio'}
+            </a>
+            {p.codigo && (
+              <a href={`/contratos/#${anclaContrato(p.codigo)}`} class="text-[var(--ink-soft)] hover:text-[var(--accent)] hover:underline">
+                Ver en ¿En qué se gasta?
+              </a>
+            )}
+            <a href="/denuncias/" class="text-[var(--accent)] hover:underline">Reportar avance o retraso</a>
+            <a href={compartir(p.title, p.slug)} target="_blank" rel="noopener noreferrer" class="text-[var(--muted)] hover:text-[var(--ink)] hover:underline">
+              Compartir por WhatsApp
+            </a>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <p id="ob-empty" class="hidden mt-6 rounded-xl border border-[var(--border)] bg-[var(--surface-alt)] p-6 text-center text-sm text-[var(--muted)]">
+      Ningún proyecto coincide con los filtros actuales.
+    </p>
+
+    <section class="mt-10 rounded-2xl border border-[var(--border)] bg-[var(--surface-alt)] p-5 sm:p-6" aria-labelledby="ob-metodo">
+      <h2 id="ob-metodo" class="font-editorial text-2xl font-semibold text-[var(--ink)]">
+        Qué significa cada etapa y qué no afirmamos
+      </h2>
+      <ul class="mt-3 grid gap-2.5 sm:grid-cols-2 text-sm leading-relaxed text-[var(--ink-soft)]">
+        {stagesOrder.map((st) => (
+          <li>
+            <strong class="text-[var(--ink)]">{STAGE_META[st].shortLabel}:</strong> {STAGE_META[st].description}
+          </li>
+        ))}
+      </ul>
+      <p class="mt-4 text-sm text-[var(--ink-soft)]">
+        No incluimos nombres de personas naturales adjudicadas. Si representas a una entidad pública o contratista y ves un dato desactualizado o un acta de entrega verificable,{' '}
+        <a href="/contacto/" class="font-semibold text-[var(--accent)] underline">escríbenos para actualizar el registro</a>.
+      </p>
+      <div class="mt-4 flex flex-wrap gap-3 text-sm font-semibold">
+        <a href="/contratos/" class="text-[var(--ink)] hover:text-[var(--accent)] hover:underline">← Ver todos los contratos SERCOP</a>
+        <a href="/promesas/" class="text-[var(--ink)] hover:text-[var(--accent)] hover:underline">Ver ¿Cumplieron? →</a>
+        <a href="/investigaciones/" class="text-[var(--ink)] hover:text-[var(--accent)] hover:underline">Ver Investigaciones →</a>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const stageSel = document.getElementById('ob-filter-stage') as HTMLSelectElement | null;
+    const catSel = document.getElementById('ob-filter-category') as HTMLSelectElement | null;
+    const promSel = document.getElementById('ob-filter-promoter') as HTMLSelectElement | null;
+    const terSel = document.getElementById('ob-filter-territory') as HTMLSelectElement | null;
+    const searchInput = document.getElementById('ob-filter-search') as HTMLInputElement | null;
+    const resetBtn = document.getElementById('ob-filter-reset');
+    const summaryEl = document.getElementById('ob-filter-summary');
+    const emptyEl = document.getElementById('ob-empty');
+    const listEl = document.getElementById('ob-projects-list');
+    const pills = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-stage-pill]'));
+
+    if (listEl && summaryEl) {
+      const cards = Array.from(listEl.querySelectorAll<HTMLElement>('article[data-slug]'));
+      const activeCls = ['border-[var(--ink)]', 'bg-[var(--ink)]', 'text-[var(--surface)]', 'font-bold'];
+      const idleCls = ['border-[var(--border)]', 'bg-[var(--surface)]', 'text-[var(--ink-soft)]', 'font-semibold'];
+
+      const syncPills = (stage: string) => {
+        for (const pill of pills) {
+          const on = (pill.getAttribute('data-stage-pill') || '') === stage;
+          pill.setAttribute('aria-pressed', on ? 'true' : 'false');
+          pill.classList.remove(...activeCls, ...idleCls);
+          pill.classList.add(...(on ? activeCls : idleCls));
+        }
+      };
+
+      const applyFilters = () => {
+        const st = stageSel?.value || '';
+        const cat = catSel?.value || '';
+        const prom = promSel?.value || '';
+        const ter = terSel?.value || '';
+        const q = (searchInput?.value || '').trim().toLowerCase();
+
+        const visibleSlugs: string[] = [];
+        for (const card of cards) {
+          const matchSt = !st || card.getAttribute('data-stage') === st;
+          const matchCat = !cat || card.getAttribute('data-category') === cat;
+          const matchProm = !prom || card.getAttribute('data-promoter') === prom;
+          const matchTer = !ter || card.getAttribute('data-territory') === ter;
+          const matchQ = !q || (card.getAttribute('data-search') || '').includes(q);
+          const show = matchSt && matchCat && matchProm && matchTer && matchQ;
+          card.hidden = !show;
+          if (show) visibleSlugs.push(card.getAttribute('data-slug') || '');
+        }
+
+        summaryEl.textContent = `Mostrando ${visibleSlugs.length} de ${cards.length} proyectos`;
+        if (emptyEl) emptyEl.classList.toggle('hidden', visibleSlugs.length > 0);
+        syncPills(st);
+        window.dispatchEvent(
+          new CustomEvent('cholofino:obras-filter', { detail: { visibleSlugs } })
+        );
+      };
+
+      [stageSel, catSel, promSel, terSel].forEach((el) => el?.addEventListener('change', applyFilters));
+      searchInput?.addEventListener('input', applyFilters);
+      pills.forEach((pill) => {
+        pill.addEventListener('click', () => {
+          if (stageSel) stageSel.value = pill.getAttribute('data-stage-pill') || '';
+          applyFilters();
+        });
+      });
+      resetBtn?.addEventListener('click', () => {
+        if (stageSel) stageSel.value = '';
+        if (catSel) catSel.value = '';
+        if (promSel) promSel.value = '';
+        if (terSel) terSel.value = '';
+        if (searchInput) searchInput.value = '';
+        applyFilters();
+      });
+    }
+  </script>
+</BaseLayout>

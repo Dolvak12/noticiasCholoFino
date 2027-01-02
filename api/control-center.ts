@@ -202,6 +202,11 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
     (Array.isArray(req.query?.view) && req.query.view.includes('public-dossiers')) ||
     String(req.url || '').includes('view=public-dossiers');
 
+  const wantPublicObras =
+    req.query?.view === 'public-obras' ||
+    (Array.isArray(req.query?.view) && req.query.view.includes('public-obras')) ||
+    String(req.url || '').includes('view=public-obras');
+
   if (!hasSupabase) {
     return res.status(200).json({
       ok: true,
@@ -222,6 +227,12 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
             publicContracts: [],
             publicDocuments: [],
             cantonBenchmarks: computeServerCantonBenchmarks([]),
+          }
+        : {}),
+      ...(wantPublicObras
+        ? {
+            schema007Ready: false,
+            publicObras: [],
           }
         : {}),
       ...(isAuthorized
@@ -367,6 +378,24 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
       body.publicContracts = publicContracts;
       body.publicDocuments = publicDocuments;
       body.cantonBenchmarks = computeServerCantonBenchmarks(publicContracts);
+    }
+  }
+
+  if (wantPublicObras) {
+    const obrasRes = await fetchRecentRowsWithStatus<Record<string, unknown>>(
+      supabaseUrl,
+      serviceKey,
+      '/rest/v1/civic_projects?select=slug,title,stage,category,origin,promoter,contractor,budget_usd,territory_id,territory_name,lat,lng,cantonal,codigo,fecha_adjudicacion,firmado,termina_plazo,official_source_url,verification_note,updated_at&order=updated_at.desc&limit=100'
+    );
+    if (obrasRes.status === 404) {
+      body.schema007Ready = false;
+      body.publicObras = [];
+    } else if (obrasRes.ok) {
+      body.schema007Ready = true;
+      body.publicObras = obrasRes.rows;
+    } else {
+      body.schema007Ready = false;
+      body.publicObras = [];
     }
   }
 

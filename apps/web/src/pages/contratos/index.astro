@@ -58,6 +58,13 @@ const esquema = [
       </p>
     )}
 
+    <a
+      href="/obras/"
+      class="mt-4 block rounded-xl border border-[var(--border)] bg-[var(--surface-alt)] px-4 py-3 text-sm text-[var(--ink-soft)] hover:border-[var(--accent)] transition-colors"
+    >
+      ¿Buscas solo obras físicas y su estado de ejecución? Abre <strong class="text-[var(--accent)]">¿Qué está construyendo Cuenca? →</strong>
+    </a>
+
     {contratos.length > 0 && <ContratosMapObservatorio contratos={contratos} />}
 
     {contratos.length > 0 && (

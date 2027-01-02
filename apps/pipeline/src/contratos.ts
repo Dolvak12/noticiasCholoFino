@@ -2,10 +2,12 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
+  buildCivicProjectsCatalog,
   detectContractChanges,
   extractCivicEntitiesFromContract,
   getEcuadorDateKey,
   leerContratos,
+  leerPromesas,
   slugifyCivicEntity,
   type Contrato,
 } from '@cholofino/shared';
@@ -24,6 +26,7 @@ import {
   recordContractSnapshots,
   recordPipelineTelemetry,
   upsertCivicEntities,
+  upsertCivicProjects,
   upsertInvestigationDossier,
 } from './store/intelligenceDb.js';
 
@@ -151,6 +154,24 @@ async function main() {
     console.log(`[Contratos] Histórico Supabase sincronizado (${dbRes.count ?? 0} snapshots, ${entRes.count ?? 0} entidades).`);
   }
 
+  let obrasSynced = false;
+  try {
+    const promesasPath = resolve(REPO_ROOT, 'apps/web/src/content/promesas.json');
+    const promesas = leerPromesas(JSON.parse(readFileSync(promesasPath, 'utf-8'))).datos;
+    const obrasCatalog = buildCivicProjectsCatalog({
+      contratos: nuevo,
+      promesas,
+      todayEc: hoy,
+    });
+    const obrasRes = await upsertCivicProjects(obrasCatalog.projects);
+    obrasSynced = obrasRes.ok;
+    if (obrasRes.ok) {
+      console.log(`[Contratos] Obras cívicas sincronizadas (${obrasRes.count ?? 0} proyectos).`);
+    }
+  } catch (err) {
+    console.warn(`[Contratos] No se pudo sincronizar civic_projects (fail-open): ${(err as Error).message}`);
+  }
+
   let reviewDrafts = 0;
   for (const cambio of cambios.filter((c) => c.suggestedAutonomyLevel === 'C')) {
     const draftRes = await upsertInvestigationDossier({
@@ -178,6 +199,7 @@ async function main() {
       changesDetected: cambios.length,
       reviewDraftsCreated: reviewDrafts,
       dbSynced: dbRes.ok,
+      obrasSynced,
     },
   });
 }
