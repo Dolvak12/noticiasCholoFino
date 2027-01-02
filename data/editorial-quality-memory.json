@@ -1,22 +1,22 @@
 {
   "version": 1,
-  "updatedAt": "2027-01-02T13:37:03.842Z",
+  "updatedAt": "2027-01-02T15:27:05.291Z",
   "summary": {
-    "totalEvaluated": 14,
-    "approvedFirstPass": 1,
-    "rewrittenAndApproved": 0,
+    "totalEvaluated": 17,
+    "approvedFirstPass": 2,
+    "rewrittenAndApproved": 2,
     "quarantined": 13,
     "externalUnavailableCount": 0,
-    "avgInitialScore": 50.7,
-    "avgFinalScore": 60.4,
+    "avgInitialScore": 56.6,
+    "avgFinalScore": 66.2,
     "topRecurringPatterns": [
       {
         "code": "unsupported_claim",
-        "count": 13
+        "count": 15
       },
       {
         "code": "intra_article_repetition",
-        "count": 13
+        "count": 14
       },
       {
         "code": "sensationalism",
@@ -328,6 +328,53 @@
         "Repetición interna: La sección 'Detalles de la investigación policial en Santa Isabel' repite la información de la detención y el lugar sin aportar datos nuevos no presentes en la apertura.; La sección 'Indicios retenidos tras el operativo de captura' repite la lista de evidencias (vehículo, celular, DVR) ya mencionada en el cuerpo principal y los puntos clave.",
         "Sensacionalismo/atribución: El uso de términos como 'cadena de custodia' y 'peritajes correspondientes' añade un nivel de formalidad legal y procedimental que no está respaldado por las fuentes crudas, pudiendo interpretarse como una afirmación de hechos procesales que aún no se han detallado."
       ]
+    },
+    {
+      "recordedAt": "2027-01-02T15:16:53.182Z",
+      "slugHint": "Detienen a un hombre por un presunto asesinato en Santa Isabel",
+      "writerSlot": "gemini",
+      "judgeSlot": "groq",
+      "judgeStatus": "verified_cross_model",
+      "initialScore": 95,
+      "finalScore": 95,
+      "rewritten": false,
+      "publishable": true,
+      "finalVerdict": "approve",
+      "patternCodes": [],
+      "quarantineReasons": []
+    },
+    {
+      "recordedAt": "2027-01-02T15:24:52.987Z",
+      "slugHint": "Delincuentes roban camioneta Great Wall en Azogues",
+      "writerSlot": "gemini",
+      "judgeSlot": "groq",
+      "judgeStatus": "verified_cross_model",
+      "initialScore": 92,
+      "finalScore": 92,
+      "rewritten": true,
+      "publishable": true,
+      "finalVerdict": "approve",
+      "patternCodes": [
+        "unsupported_claim"
+      ],
+      "quarantineReasons": []
+    },
+    {
+      "recordedAt": "2027-01-02T15:27:05.291Z",
+      "slugHint": "Camioneta robada en Pinchizana Bajo fue hallada desmantelada en Ucubamba",
+      "writerSlot": "gemini",
+      "judgeSlot": "groq",
+      "judgeStatus": "verified_cross_model",
+      "initialScore": 65,
+      "finalScore": 92,
+      "rewritten": true,
+      "publishable": true,
+      "finalVerdict": "approve",
+      "patternCodes": [
+        "unsupported_claim",
+        "intra_article_repetition"
+      ],
+      "quarantineReasons": []
     }
   ]
 }

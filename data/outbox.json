@@ -1996,5 +1996,37 @@
     "postId": "1826482901781758",
     "videoUrl": "https://www.facebook.com/reel/1826482901781758/",
     "commentId": "1826482901781758_1722349376122024"
+  },
+  {
+    "slug": "2027-01-02-detienen-a-un-hombre-por-un-presunto-asesinato-en-santa-isabel",
+    "articleUrl": "https://cholofino.com/noticias/2027-01-02-detienen-a-un-hombre-por-un-presunto-asesinato-en-santa-isabel/",
+    "sourceUrl": "https://elmercurio.com.ec/sucesos/2027/01/02/asesinato-santa-isabel-detenido-2027/",
+    "mode": "video",
+    "title": "Detienen a un hombre por un presunto asesinato en Santa Isabel",
+    "caption": "🚔 Un hombre de 31 años fue detenido en Santa Isabel tras el asesinato de un ciudadano, quien recibió un disparo al defender a una mujer la madrugada del 1 de enero de 2027. 🚨 La Policía Nacional interceptó un vehículo e incautó un celular y un DVR como indicios. ¿Conoces este sector de Azuay?",
+    "tags": [
+      "santa isabel",
+      "azuay",
+      "policia nacional",
+      "seguridad"
+    ],
+    "categoryLabel": "Actualidad",
+    "zone": "Azuay",
+    "sourceName": "Diario El Mercurio · Sucesos",
+    "priorityScore": 17,
+    "isBreaking": true,
+    "breakingOverflowEligible": true,
+    "videoOnly": true,
+    "videoPath": "/app/apps/pipeline/out/videos/2027-01-02-detienen-a-un-hombre-por-un-presunto-asesinato-en-santa-isabel.mp4",
+    "brollRealRatio": 0,
+    "nativeVideoUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/videos/2027-01-02-detienen-a-un-hombre-por-un-presunto-asesinato-en-santa-isabel.mp4",
+    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2027-01-02-detienen-a-un-hombre-por-un-presunto-asesinato-en-santa-isabel-fb.jpg",
+    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2027-01-02-detienen-a-un-hombre-por-un-presunto-asesinato-en-santa-isabel-story.jpg",
+    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2027-01-02-detienen-a-un-hombre-por-un-presunto-asesinato-en-santa-isabel-story.jpg",
+    "id": "2027-01-02-detienen-a-un-hombre-por-un-presunto-asesinato-en-santa-isabel",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2027-01-02T15:24:11.120Z",
+    "updatedAt": "2027-01-02T15:24:11.120Z"
   }
 ]
