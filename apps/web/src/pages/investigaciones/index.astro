@@ -163,7 +163,15 @@ const descripcion =
 
           const h3 = document.createElement('h3');
           h3.className = 'font-editorial text-xl font-semibold text-[var(--ink)]';
-          h3.textContent = d && d.title ? String(d.title) : 'Expediente verificado';
+          if (d && d.slug) {
+            const link = document.createElement('a');
+            link.href = '/investigaciones/detalle/?slug=' + encodeURIComponent(String(d.slug));
+            link.className = 'hover:text-[var(--accent)] hover:underline';
+            link.textContent = d.title ? String(d.title) : 'Expediente verificado';
+            h3.appendChild(link);
+          } else {
+            h3.textContent = d && d.title ? String(d.title) : 'Expediente verificado';
+          }
 
           const summary = document.createElement('p');
           summary.className = 'mt-2 text-sm leading-relaxed text-[var(--ink-soft)]';
