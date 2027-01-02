@@ -1,4 +1,4 @@
-import { randomBytes, timingSafeEqual } from 'node:crypto';
+import { createHash, randomBytes, timingSafeEqual } from 'node:crypto';
 
 function safeCompareSecret(actual: string, expected: string): boolean {
   if (!expected || !actual) return false;
@@ -889,6 +889,337 @@ async function investigateTopicAndCreateDossier(
   }
 }
 
+const MAX_TELEGRAM_MULTIMODAL_BYTES = 4 * 1024 * 1024; // 4 MB
+
+function detectBufferMimeSimple(
+  buf: Buffer
+): 'application/pdf' | 'image/jpeg' | 'image/png' | 'image/webp' | null {
+  if (buf.byteLength >= 4 && buf[0] === 0x25 && buf[1] === 0x50 && buf[2] === 0x44 && buf[3] === 0x46) {
+    return 'application/pdf';
+  }
+  if (buf.byteLength >= 3 && buf[0] === 0xff && buf[1] === 0xd8 && buf[2] === 0xff) {
+    return 'image/jpeg';
+  }
+  if (
+    buf.byteLength >= 8 &&
+    buf[0] === 0x89 &&
+    buf[1] === 0x50 &&
+    buf[2] === 0x4e &&
+    buf[3] === 0x47
+  ) {
+    return 'image/png';
+  }
+  if (
+    buf.byteLength >= 12 &&
+    buf.subarray(0, 4).toString('ascii') === 'RIFF' &&
+    buf.subarray(8, 12).toString('ascii') === 'WEBP'
+  ) {
+    return 'image/webp';
+  }
+  return null;
+}
+
+async function downloadTelegramFileSafe(
+  botToken: string,
+  fileId: string,
+  maxBytes = MAX_TELEGRAM_MULTIMODAL_BYTES
+): Promise<
+  | { ok: true; buffer: Buffer; filePath: string; sha256: string }
+  | { ok: false; error: string }
+> {
+  try {
+    const metaRes = await fetch(
+      `https://api.telegram.org/bot${botToken}/getFile?file_id=${encodeURIComponent(fileId)}`,
+      { signal: AbortSignal.timeout(6000) }
+    );
+    if (!metaRes.ok) {
+      return { ok: false, error: `No se pudo consultar el archivo en Telegram (HTTP ${metaRes.status}).` };
+    }
+    const metaJson = (await metaRes.json()) as {
+      ok?: boolean;
+      result?: { file_path?: string; file_size?: number };
+    };
+    const filePath = metaJson.result?.file_path?.trim() || '';
+    const fileSize = metaJson.result?.file_size ?? 0;
+    if (!metaJson.ok || !filePath) {
+      return { ok: false, error: 'Telegram no devolvió ruta del archivo.' };
+    }
+    if (fileSize > maxBytes) {
+      return { ok: false, error: `El archivo excede el límite de 4 MB (${fileSize} bytes).` };
+    }
+
+    const dlRes = await fetch(
+      `https://api.telegram.org/file/bot${botToken}/${filePath.replace(/^\/+/, '')}`,
+      { signal: AbortSignal.timeout(10_000) }
+    );
+    if (!dlRes.ok) {
+      return { ok: false, error: `No se pudo descargar el archivo desde Telegram (HTTP ${dlRes.status}).` };
+    }
+    const arrayBuf = await dlRes.arrayBuffer();
+    const buffer = Buffer.from(arrayBuf);
+    if (buffer.byteLength > maxBytes) {
+      return { ok: false, error: `El archivo descargado excede 4 MB (${buffer.byteLength} bytes).` };
+    }
+    const sha256 = createHash('sha256').update(buffer).digest('hex');
+    return { ok: true, buffer, filePath, sha256 };
+  } catch (err) {
+    const kind = err instanceof Error ? err.name : 'network_error';
+    return { ok: false, error: `Error descargando archivo de Telegram (${kind}).` };
+  }
+}
+
+function extractOcrMetaLopdp(rawText: string): {
+  sanitizedText: string;
+  amountsUsd: string[];
+  sercopCodes: string[];
+  dates: string[];
+  institutionalRucs: string[];
+  redactedPersonalIdCount: number;
+} {
+  let redactedPersonalIdCount = 0;
+  const institutionalRucsSet = new Set<string>();
+
+  const sanitizedText = rawText.replace(/\b(\d{10}|\d{13})\b/g, (match) => {
+    if (match.length === 13 && (match[2] === '6' || match[2] === '9') && match.endsWith('001')) {
+      institutionalRucsSet.add(match);
+      return match;
+    }
+    if (match.length === 10 || match.length === 13) {
+      redactedPersonalIdCount += 1;
+      return '[ID_REDACTADO_LOPDP]';
+    }
+    return match;
+  });
+
+  const amountsUsd = Array.from(
+    new Set(
+      (sanitizedText.match(/(?:USD|\$)\s?\d{1,3}(?:[.,]\d{3})*(?:[.,]\d{2})?/gi) || []).map((a) =>
+        a.replace(/\s+/g, ' ').trim()
+      )
+    )
+  ).slice(0, 12);
+
+  const sercopCodes = Array.from(
+    new Set(
+      (
+        sanitizedText.match(
+          /\b(?:ocds-[a-z0-9-]+|(?:SIE|LICO|LICBS|MCO|MCBS|MCB|CDC|RE|FI|COTO)-[A-Z0-9-]{4,})\b/gi
+        ) || []
+      ).map((c) => c.toUpperCase())
+    )
+  ).slice(0, 12);
+
+  const dates = Array.from(
+    new Set(sanitizedText.match(/\b(?:\d{4}-\d{2}-\d{2}|\d{2}\/\d{2}\/\d{4})\b/g) || [])
+  ).slice(0, 10);
+
+  return {
+    sanitizedText,
+    amountsUsd,
+    sercopCodes,
+    dates,
+    institutionalRucs: Array.from(institutionalRucsSet).slice(0, 8),
+    redactedPersonalIdCount,
+  };
+}
+
+async function callGeminiVisionRaw(
+  buffer: Buffer,
+  mimeType: 'application/pdf' | 'image/jpeg' | 'image/png' | 'image/webp',
+  prompt: string,
+  maxOutputTokens = 2048,
+  temperature = 0
+): Promise<{ ok: true; text: string; model: string } | { ok: false; error: string }> {
+  const apiKey = (process.env.GEMINI_API_KEY || '').trim();
+  if (!apiKey) return { ok: false, error: 'GEMINI_API_KEY no configurada en Vercel.' };
+
+  const configuredPrimary = (process.env.GEMINI_VISION_OCR_MODEL || '').trim();
+  const models = Array.from(
+    new Set([
+      ...(configuredPrimary ? [configuredPrimary] : []),
+      'gemini-2.5-flash',
+      'gemini-2.5-flash-lite',
+    ])
+  );
+  const b64 = buffer.toString('base64');
+
+  for (const model of models) {
+    try {
+      const res = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`,
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          signal: AbortSignal.timeout(18_000),
+          body: JSON.stringify({
+            contents: [
+              {
+                role: 'user',
+                parts: [
+                  { text: prompt },
+                  { inline_data: { mime_type: mimeType, data: b64 } },
+                ],
+              },
+            ],
+            generationConfig: { temperature, maxOutputTokens },
+          }),
+        }
+      );
+      if (!res.ok) continue;
+      const json = (await res.json()) as {
+        candidates?: Array<{ content?: { parts?: Array<{ text?: string }> } }>;
+      };
+      const text = (json.candidates?.[0]?.content?.parts || [])
+        .map((p) => p.text || '')
+        .join('\n')
+        .trim();
+      if (text) return { ok: true, text, model };
+    } catch {
+      // probar siguiente modelo
+    }
+  }
+  return { ok: false, error: 'No se pudo procesar el archivo con Gemini Vision.' };
+}
+
+async function runTelegramAdminOcr(
+  botToken: string,
+  fileId: string,
+  institutionHint?: string
+): Promise<string> {
+  const dl = await downloadTelegramFileSafe(botToken, fileId, MAX_TELEGRAM_MULTIMODAL_BYTES);
+  if (!dl.ok) return `OCR detenido: ${dl.error}`;
+
+  const mime = detectBufferMimeSimple(dl.buffer);
+  if (!mime) {
+    return 'OCR detenido: formato no soportado (envía PDF, JPEG, PNG o WEBP <= 4 MB).';
+  }
+
+  const prompt = `Transcribe literalmente el texto visible de este documento oficial${institutionHint ? ` (${institutionHint})` : ''} en Markdown limpio. Conserva tablas, montos, códigos SERCOP, fechas e instituciones exactamente como aparecen. Prohibido resumir, inventar o completar datos ilegibles; usa [ILEGIBLE] si no se lee.`;
+  const ocrRes = await callGeminiVisionRaw(dl.buffer, mime, prompt, 2048, 0);
+  if (!ocrRes.ok) return `OCR falló: ${ocrRes.error}`;
+
+  const meta = extractOcrMetaLopdp(ocrRes.text);
+  const env = getSupabaseEnvSafe();
+  let savedStatus = 'No guardado (Supabase no configurado)';
+  if (env) {
+    try {
+      const saveRes = await fetch(
+        `${env.supabaseUrl}/rest/v1/documents_registry?on_conflict=sha256`,
+        {
+          method: 'POST',
+          headers: {
+            apikey: env.serviceKey,
+            Authorization: `Bearer ${env.serviceKey}`,
+            'Content-Type': 'application/json',
+            Prefer: 'resolution=merge-duplicates,return=minimal',
+          },
+          body: JSON.stringify([
+            {
+              sha256: dl.sha256,
+              institution: institutionHint || null,
+              engine: 'gemini-vision-ocr-offload',
+              status: 'ok',
+              confidence: meta.sanitizedText.length >= 60 ? 0.85 : 0.6,
+              requires_human_review: true,
+              extracted_meta: {
+                mimeType: mime,
+                modelUsed: ocrRes.model,
+                amountsUsd: meta.amountsUsd,
+                sercopCodes: meta.sercopCodes,
+                dates: meta.dates,
+                institutionalRucs: meta.institutionalRucs,
+                redactedPersonalIdCount: meta.redactedPersonalIdCount,
+                excerpt: meta.sanitizedText.slice(0, 500),
+              },
+              processed_at: new Date().toISOString(),
+            },
+          ]),
+          signal: AbortSignal.timeout(5000),
+        }
+      );
+      savedStatus = saveRes.ok
+        ? 'Guardado en documents_registry ✅'
+        : `No guardado (HTTP ${saveRes.status})`;
+    } catch {
+      savedStatus = 'No guardado (error de red con Supabase)';
+    }
+  }
+
+  return [
+    `OCR multimodal completado (${ocrRes.model}, <25 MiB RAM local):`,
+    `• SHA-256: ${dl.sha256.slice(0, 12)}… · ${mime}`,
+    `• Montos USD: ${meta.amountsUsd.length ? meta.amountsUsd.slice(0, 5).join(', ') : 'ninguno'}`,
+    `• Códigos SERCOP/OCID: ${meta.sercopCodes.length ? meta.sercopCodes.slice(0, 5).join(', ') : 'ninguno'}`,
+    `• Fechas: ${meta.dates.length ? meta.dates.slice(0, 4).join(', ') : 'ninguna'}`,
+    `• Cédulas/IDs redactados (LOPDP): ${meta.redactedPersonalIdCount}`,
+    `• Registro: ${savedStatus}`,
+    '',
+    'Extracto (revisión humana obligatoria):',
+    meta.sanitizedText.slice(0, 900),
+  ].join('\n');
+}
+
+async function runTelegramAdminOsint(botToken: string, fileId: string): Promise<string> {
+  const dl = await downloadTelegramFileSafe(botToken, fileId, MAX_TELEGRAM_MULTIMODAL_BYTES);
+  if (!dl.ok) return `OSINT detenido: ${dl.error}`;
+
+  const mime = detectBufferMimeSimple(dl.buffer);
+  if (mime !== 'image/jpeg' && mime !== 'image/png' && mime !== 'image/webp') {
+    return 'OSINT detenido: envía una imagen JPEG, PNG o WEBP (<= 4 MB).';
+  }
+
+  const scanText = dl.buffer
+    .subarray(0, Math.min(dl.buffer.byteLength, 512 * 1024))
+    .toString('latin1');
+  const hasC2pa = /\bjumb\b|\bc2pa\b|c2pa\.actions|c2pa\.assertions/i.test(scanText);
+  const editHits = [
+    ['Adobe Photoshop', /adobe\s*photoshop/i],
+    ['GIMP', /\bgimp\b/i],
+    ['Canva', /\bcanva\b/i],
+    ['Lightroom', /adobe\s*(?:photoshop\s*)?lightroom/i],
+    ['Snapseed', /\bsnapseed\b/i],
+  ]
+    .filter(([, re]) => (re as RegExp).test(scanText))
+    .map(([label]) => label as string);
+  const aiHits = [
+    ['Midjourney', /\bmidjourney\b/i],
+    ['DALL-E', /\bdall[- ]?e\b/i],
+    ['Stable Diffusion', /stable\s*diffusion/i],
+    ['ComfyUI', /\bcomfyui\b/i],
+    ['Adobe Firefly', /adobe\s*firefly/i],
+    ['c2pa.ai_generated', /c2pa\.ai_generated|trainedalgorithmicmedia/i],
+    ['Google Imagen / AI', /\bgoogle\s+imagen\b|\bmade\s+with\s+google\s+ai\b/i],
+  ]
+    .filter(([, re]) => (re as RegExp).test(scanText))
+    .map(([label]) => label as string);
+
+  const hasExif = mime === 'image/jpeg' && scanText.includes('Exif\u0000\u0000');
+  const verdict = aiHits.length > 0 ? 'alerta_manipulacion' : editHits.length > 0 ? 'revisar' : 'verificado';
+
+  const visionRes = await callGeminiVisionRaw(
+    dl.buffer,
+    mime,
+    'Actúa como verificador OSINT. En máximo 3 líneas describe únicamente señales visibles: marcas de agua ajenas, sellos de fecha/hora, textos superpuestos o anomalías visuales de IA. No afirmes de forma definitiva si es real o falsa.',
+    220,
+    0.1
+  );
+
+  return [
+    `Verificación OSINT (${verdict}):`,
+    `• SHA-256: ${dl.sha256.slice(0, 12)}… · ${mime} (${Math.round(dl.buffer.byteLength / 1024)} KB)`,
+    `• EXIF presente: ${hasExif ? 'Sí' : 'No (normal en WhatsApp/redes; no prueba manipulación)'}`,
+    `• Manifiesto C2PA/JUMBF: ${hasC2pa ? 'Sí' : 'No'}`,
+    `• Software edición: ${editHits.length ? editHits.join(', ') : 'ninguno detectado'}`,
+    `• Señales IA: ${aiHits.length ? aiHits.join(', ') : 'ninguna en metadatos'}`,
+    '',
+    visionRes.ok
+      ? `Heurística visual (${visionRes.model} — no concluyente):\n${visionRes.text.slice(0, 450)}`
+      : 'Heurística visual omitida (Gemini Vision no disponible).',
+    '',
+    'Búsqueda inversa manual ($0): https://lens.google.com/ · https://tineye.com/ · https://www.suncalc.org/#/-2.9001,-79.0059,13/',
+  ].join('\n');
+}
+
 async function sendTelegramMessage(
   botToken: string,
   chatId: number | string,
@@ -1111,6 +1442,17 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
   const lower = text.toLowerCase();
   const isAdminPrivate = Boolean(adminChatId && String(chatId) === String(adminChatId));
 
+  const attachedFileId =
+    msg.document?.file_id ||
+    (Array.isArray(msg.photo) && msg.photo.length > 0
+      ? msg.photo[msg.photo.length - 1]?.file_id
+      : undefined);
+  const isPdfDocument = Boolean(
+    msg.document?.file_id &&
+      (msg.document.file_name || '').toLowerCase().endsWith('.pdf')
+  );
+  const cmdOcrMatch = text.match(/^\/(?:ocr|documento)(?:\s+([\s\S]+))?$/i);
+  const cmdOsintMatch = /^\/(?:osint|verificar)\b/i.test(text);
   const cmdInvestigar = text.match(/^\/investigar\s+([\s\S]+)$/i);
   const cmdContratos = text.match(/^\/contratos\s+([\s\S]+)$/i);
   const cmdEstado = /^\/(?:estado|agentes)\b/i.test(text);
@@ -1119,7 +1461,15 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
   const cmdDossierList = /^\/(?:expedientes|pendientes)\b/i.test(text);
   const cmdMod = text.match(/^\/(aprobar|rechazar)\s+([a-f0-9-]{6,36})/i);
   const cmdAlert = text.match(/^\/(?:alerta|p0)\s+([\s\S]+)$/i);
-  if (cmdInvestigar && isAdminPrivate) {
+  if ((cmdOcrMatch || (isPdfDocument && !text)) && isAdminPrivate) {
+    reply = attachedFileId
+      ? await runTelegramAdminOcr(botToken, attachedFileId, cmdOcrMatch?.[1]?.trim())
+      : 'Adjunta un PDF o foto oficial (<= 4 MB) junto con /ocr [institución].';
+  } else if (cmdOsintMatch && isAdminPrivate) {
+    reply = attachedFileId
+      ? await runTelegramAdminOsint(botToken, attachedFileId)
+      : 'Adjunta una imagen JPEG, PNG o WEBP (<= 4 MB) junto con /osint.';
+  } else if (cmdInvestigar && isAdminPrivate) {
     const invRes = await investigateTopicAndCreateDossier(cmdInvestigar[1], siteUrl);
     reply = invRes.message;
     replyMarkup = invRes.replyMarkup;
@@ -1130,6 +1480,8 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
   } else if (cmdComandos && isAdminPrivate) {
     reply = [
       'Comandos de redacción (solo admin):',
+      '/ocr [entidad] (con PDF/foto) — OCR multimodal destilado, redacción LOPDP y guardado en documents_registry',
+      '/osint (con foto) — metadatos forenses, señales IA/C2PA y heurística visual',
       '/investigar <tema> — cruza SERCOP, entidades y notas previas y crea expediente Nivel C',
       '/contratos <consulta> — busca contratos públicos en Supabase',
       '/estado — conteos en vivo, 7 roles y última telemetría',

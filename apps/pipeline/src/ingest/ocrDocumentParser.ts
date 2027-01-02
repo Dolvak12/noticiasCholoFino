@@ -14,7 +14,11 @@ export interface OcrDocumentMetadata {
 }
 
 export interface OcrExtractionResult {
-  engine: 'liteparse-ocria-nano' | 'lightweight-pdf-zlib' | 'unavailable_fallback';
+  engine:
+    | 'liteparse-ocria-nano'
+    | 'lightweight-pdf-zlib'
+    | 'gemini-vision-ocr-offload'
+    | 'unavailable_fallback';
   modelId: 'llamaindex/OCRia-nano';
   status: 'ok' | 'runtime_unavailable' | 'parse_error' | 'file_missing';
   sha256: string | null;
