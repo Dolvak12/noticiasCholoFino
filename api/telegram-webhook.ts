@@ -341,7 +341,8 @@ async function enqueueEditorialTipInSupabase(
 
 async function moderateInvestigationDossierInSupabase(
   dossierIdOrPrefix: string,
-  decision: 'ready' | 'archived'
+  decision: 'ready' | 'archived' | 'retracted',
+  retractedReason?: string
 ): Promise<{ ok: boolean; message: string }> {
   const supabaseUrl = (process.env.SUPABASE_URL || process.env.PUBLIC_SUPABASE_URL || '')
     .trim()
@@ -352,7 +353,7 @@ async function moderateInvestigationDossierInSupabase(
   }
 
   const cleanTarget = dossierIdOrPrefix.trim().toLowerCase();
-  if (!/^[a-f0-9-]{6,36}$/.test(cleanTarget)) {
+  if (!/^[a-z0-9-]{4,120}$/.test(cleanTarget)) {
     return { ok: false, message: 'ID o prefijo de expediente inválido.' };
   }
 
@@ -364,7 +365,8 @@ async function moderateInvestigationDossierInSupabase(
 
   let targetId = cleanTarget;
   try {
-    if (cleanTarget.length < 36) {
+    const isFullUuid = /^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/.test(cleanTarget);
+    if (!isFullUuid) {
       const listRes = await fetch(
         `${supabaseUrl}/rest/v1/investigation_dossiers?select=id,slug,title,status,autonomy_level&order=updated_at.desc&limit=50`,
         { headers, signal: AbortSignal.timeout(5000) }
@@ -378,7 +380,11 @@ async function moderateInvestigationDossierInSupabase(
         title: string;
         status: string;
       }>;
-      const matched = rows.find((r) => r.id.toLowerCase().startsWith(cleanTarget));
+      const matched = rows.find(
+        (r) =>
+          r.id.toLowerCase().startsWith(cleanTarget) ||
+          r.slug.toLowerCase() === cleanTarget
+      );
       if (!matched) {
         return { ok: false, message: `No se encontró ningún expediente con prefijo ${cleanTarget}.` };
       }
@@ -386,6 +392,7 @@ async function moderateInvestigationDossierInSupabase(
     }
 
     const nowIso = new Date().toISOString();
+    const safeReason = (retractedReason || 'Retirado por administrador vía Telegram').trim().slice(0, 380);
     const payload =
       decision === 'ready'
         ? {
@@ -394,13 +401,22 @@ async function moderateInvestigationDossierInSupabase(
             human_approved_at: nowIso,
             updated_at: nowIso,
           }
-        : {
-            status: 'archived',
-            human_approved: false,
-            updated_at: nowIso,
-          };
+        : decision === 'retracted'
+          ? {
+              status: 'archived',
+              human_approved: false,
+              ai_supervisor_approved: false,
+              retracted_at: nowIso,
+              retracted_reason: safeReason,
+              updated_at: nowIso,
+            }
+          : {
+              status: 'archived',
+              human_approved: false,
+              updated_at: nowIso,
+            };
 
-    const patchRes = await fetch(
+    let patchRes = await fetch(
       `${supabaseUrl}/rest/v1/investigation_dossiers?id=eq.${encodeURIComponent(targetId)}`,
       {
         method: 'PATCH',
@@ -409,6 +425,21 @@ async function moderateInvestigationDossierInSupabase(
         signal: AbortSignal.timeout(5000),
       }
     );
+    if (decision === 'retracted' && (patchRes.status === 400 || patchRes.status === 422)) {
+      patchRes = await fetch(
+        `${supabaseUrl}/rest/v1/investigation_dossiers?id=eq.${encodeURIComponent(targetId)}`,
+        {
+          method: 'PATCH',
+          headers: { ...headers, Prefer: 'return=representation' },
+          body: JSON.stringify({
+            status: 'archived',
+            human_approved: false,
+            updated_at: nowIso,
+          }),
+          signal: AbortSignal.timeout(5000),
+        }
+      );
+    }
     if (!patchRes.ok) {
       return { ok: false, message: `No se pudo actualizar el expediente (HTTP ${patchRes.status}).` };
     }
@@ -424,7 +455,9 @@ async function moderateInvestigationDossierInSupabase(
     const verb =
       decision === 'ready'
         ? 'APROBADO (listo para redacción automática)'
-        : 'ARCHIVADO (fuera de publicación)';
+        : decision === 'retracted'
+          ? 'RETIRADO Y ARCHIVADO de publicación'
+          : 'ARCHIVADO (fuera de publicación)';
     return {
       ok: true,
       message: `Expediente "${updated[0].title}" (${updated[0].id.slice(0, 8)}) marcado como ${verb}.`,
@@ -1389,16 +1422,20 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
     const isAdmin = Boolean(adminChatId && senderId === String(adminChatId));
     const data = String(cb.data || '');
     const reportMatch = data.match(/^(approve_report|reject_report):([a-f0-9-]+)$/i);
-    const dossierMatch = data.match(/^(approve_dossier|archive_dossier):([a-f0-9-]{6,36})$/i);
+    const dossierMatch = data.match(/^(approve_dossier|archive_dossier|retract_dossier):([a-f0-9-]{6,36})$/i);
     const match = data.match(/^(approve|reject):([a-z0-9-]+)$/i);
     let ackText = 'Acción registrada.';
     if (!isAdmin) {
       ackText = 'Solo el administrador autorizado puede revisar notas, expedientes o denuncias.';
     } else if (dossierMatch) {
-      const modRes = await moderateInvestigationDossierInSupabase(
-        dossierMatch[2],
-        dossierMatch[1].toLowerCase() === 'approve_dossier' ? 'ready' : 'archived'
-      );
+      const action = dossierMatch[1].toLowerCase();
+      const decision =
+        action === 'approve_dossier'
+          ? 'ready'
+          : action === 'retract_dossier'
+            ? 'retracted'
+            : 'archived';
+      const modRes = await moderateInvestigationDossierInSupabase(dossierMatch[2], decision);
       ackText = modRes.message;
     } else if (reportMatch) {
       const modRes = await moderateCitizenReportInSupabase(
@@ -1457,6 +1494,7 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
   const cmdContratos = text.match(/^\/contratos\s+([\s\S]+)$/i);
   const cmdEstado = /^\/(?:estado|agentes)\b/i.test(text);
   const cmdComandos = /^\/(?:comandos|ayuda)\b/i.test(text);
+  const cmdDossierRetract = text.match(/^\/retirar_expediente\s+([a-z0-9-]{4,120})(?:\s+([\s\S]+))?$/i);
   const cmdDossierMod = text.match(/^\/(aprobar_expediente|archivar_expediente)\s+([a-f0-9-]{6,36})/i);
   const cmdDossierList = /^\/(?:expedientes|pendientes)\b/i.test(text);
   const cmdMod = text.match(/^\/(aprobar|rechazar)\s+([a-f0-9-]{6,36})/i);
@@ -1487,9 +1525,17 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
       '/estado — conteos en vivo, 7 roles y última telemetría',
       '/expedientes — lista expedientes pendientes con botones de 1 toque',
       '/aprobar_expediente <id> | /archivar_expediente <id>',
+      '/retirar_expediente <id|slug> [motivo] — retira de inmediato un expediente aprobado por IA supervisora',
       '/alerta <texto> — envía tip editorial urgente al worker',
       '/aprobar <id> | /rechazar <id> — modera denuncias ciudadanas',
     ].join('\n');
+  } else if (cmdDossierRetract && isAdminPrivate) {
+    const modRes = await moderateInvestigationDossierInSupabase(
+      cmdDossierRetract[1],
+      'retracted',
+      cmdDossierRetract[2]?.trim()
+    );
+    reply = modRes.message;
   } else if (cmdDossierMod && isAdminPrivate) {
     const decision = cmdDossierMod[1].toLowerCase() === 'aprobar_expediente' ? 'ready' : 'archived';
     const modRes = await moderateInvestigationDossierInSupabase(cmdDossierMod[2], decision);

@@ -22,6 +22,10 @@ interface ApprovedDossierRow {
   status?: string;
   human_approved?: boolean;
   human_approved_at?: string | null;
+  ai_supervisor_approved?: boolean;
+  ai_supervisor_approved_at?: string | null;
+  ai_supervisor_provider?: string | null;
+  retracted_at?: string | null;
   updated_at?: string | null;
   facts_json?: Array<{ statement?: unknown }>;
   hypotheses_json?: unknown[];
@@ -80,7 +84,9 @@ function mapDossierRowToRaw(row: ApprovedDossierRow): RawNewsItem {
     parts.push(`Preguntas abiertas de contraste (verificar sin acusar): ${hypotheses.join(' | ')}`);
   }
   const rawSummary = sanitizeText(parts.join(' ').trim() || title).slice(0, 1400);
-  const publishedIso = new Date(row.human_approved_at || row.updated_at || Date.now()).toISOString();
+  const publishedIso = new Date(
+    row.human_approved_at || row.ai_supervisor_approved_at || row.updated_at || Date.now()
+  ).toISOString();
 
   return {
     sourceId: APPROVED_DOSSIER_SOURCE_ID,
@@ -112,18 +118,30 @@ export async function loadApprovedInvestigationDossiers(
   const maxAgeMs = Math.max(1, options.maxAgeDays ?? DEFAULT_MAX_AGE_DAYS) * 86_400_000;
 
   try {
-    const query =
+    const headers = {
+      apikey: creds.serviceKey,
+      Authorization: `Bearer ${creds.serviceKey}`,
+      Accept: 'application/json',
+    };
+    const queryV2 =
+      `${creds.url}/rest/v1/investigation_dossiers` +
+      `?status=eq.ready&or=(human_approved.eq.true,ai_supervisor_approved.eq.true)&order=updated_at.desc&limit=${limit}` +
+      `&select=id,slug,title,summary,autonomy_level,status,human_approved,human_approved_at,ai_supervisor_approved,ai_supervisor_approved_at,ai_supervisor_provider,retracted_at,updated_at,facts_json,hypotheses_json`;
+    const queryV1 =
       `${creds.url}/rest/v1/investigation_dossiers` +
       `?status=eq.ready&human_approved=eq.true&order=human_approved_at.desc&limit=${limit}` +
       `&select=id,slug,title,summary,autonomy_level,status,human_approved,human_approved_at,updated_at,facts_json,hypotheses_json`;
-    const res = await fetch(query, {
-      headers: {
-        apikey: creds.serviceKey,
-        Authorization: `Bearer ${creds.serviceKey}`,
-        Accept: 'application/json',
-      },
+
+    let res = await fetch(queryV2, {
+      headers,
       signal: AbortSignal.timeout(SUPABASE_TIMEOUT_MS),
     });
+    if (res.status === 400) {
+      res = await fetch(queryV1, {
+        headers,
+        signal: AbortSignal.timeout(SUPABASE_TIMEOUT_MS),
+      });
+    }
 
     if (!res.ok) {
       console.warn(
@@ -137,9 +155,13 @@ export async function loadApprovedInvestigationDossiers(
 
     const out: RawNewsItem[] = [];
     for (const row of rows) {
-      if (row?.status !== 'ready' || row?.human_approved !== true) continue;
+      const hasValidApproval =
+        row?.human_approved === true || row?.ai_supervisor_approved === true;
+      if (row?.status !== 'ready' || !hasValidApproval || Boolean(row?.retracted_at)) continue;
       if (!row?.slug || !row?.title) continue;
-      const approvedMs = Date.parse(String(row.human_approved_at || row.updated_at || ''));
+      const approvedMs = Date.parse(
+        String(row.human_approved_at || row.ai_supervisor_approved_at || row.updated_at || '')
+      );
       if (!Number.isFinite(approvedMs) || nowMs - approvedMs > maxAgeMs) continue;
       out.push(mapDossierRowToRaw(row));
     }
@@ -174,20 +196,22 @@ export async function markApprovedDossiersPublished(
 
   for (const slug of slugs) {
     try {
-      const res = await fetch(
-        `${creds.url}/rest/v1/investigation_dossiers?slug=eq.${encodeURIComponent(slug)}&human_approved=eq.true&status=eq.ready`,
-        {
-          method: 'PATCH',
-          headers: {
-            apikey: creds.serviceKey,
-            Authorization: `Bearer ${creds.serviceKey}`,
-            'Content-Type': 'application/json',
-            Prefer: 'return=representation',
-          },
-          signal: AbortSignal.timeout(SUPABASE_TIMEOUT_MS),
-          body: JSON.stringify({ status: 'published', updated_at: nowIso }),
-        }
-      );
+      const headers = {
+        apikey: creds.serviceKey,
+        Authorization: `Bearer ${creds.serviceKey}`,
+        'Content-Type': 'application/json',
+        Prefer: 'return=representation',
+      };
+      const bodyStr = JSON.stringify({ status: 'published', updated_at: nowIso });
+      const urlV1 = `${creds.url}/rest/v1/investigation_dossiers?slug=eq.${encodeURIComponent(slug)}&human_approved=eq.true&status=eq.ready`;
+      const urlAi = `${creds.url}/rest/v1/investigation_dossiers?slug=eq.${encodeURIComponent(slug)}&ai_supervisor_approved=eq.true&status=eq.ready`;
+
+      const res = await fetch(urlV1, {
+        method: 'PATCH',
+        headers,
+        signal: AbortSignal.timeout(SUPABASE_TIMEOUT_MS),
+        body: bodyStr,
+      });
       if (!res.ok) {
         allOk = false;
         console.warn(
@@ -196,7 +220,30 @@ export async function markApprovedDossiersPublished(
         continue;
       }
       const rows = (await res.json()) as Array<{ slug?: string }>;
-      if (Array.isArray(rows) && rows.length > 0) updated += 1;
+      if (Array.isArray(rows) && rows.length > 0) {
+        updated += 1;
+        continue;
+      }
+
+      // Si no tenía aprobación humana, intentar marcar únicamente si fue aprobado por IA supervisora (migración 006).
+      const aiRes = await fetch(urlAi, {
+        method: 'PATCH',
+        headers,
+        signal: AbortSignal.timeout(SUPABASE_TIMEOUT_MS),
+        body: bodyStr,
+      });
+      if (aiRes.status === 400 || aiRes.status === 422) {
+        continue;
+      }
+      if (!aiRes.ok) {
+        allOk = false;
+        console.warn(
+          `[ApprovedDossiers] Error marcando expediente IA publicado (HTTP ${aiRes.status}).`
+        );
+        continue;
+      }
+      const aiRows = (await aiRes.json()) as Array<{ slug?: string }>;
+      if (Array.isArray(aiRows) && aiRows.length > 0) updated += 1;
     } catch (err) {
       allOk = false;
       const kind = err instanceof Error ? err.name : 'network_error';
