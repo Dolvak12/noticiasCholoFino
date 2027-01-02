@@ -1,0 +1,205 @@
+---
+import { STAGE_META, type CivicProject, type CivicProjectStage } from '@cholofino/shared';
+import { dolares } from '../lib/contratos';
+
+interface Props {
+  projects: CivicProject[];
+}
+
+const { projects = [] } = Astro.props;
+
+const mapItems = projects.map((p) => ({
+  slug: p.slug,
+  title: p.title,
+  stage: p.stage,
+  stageShort: STAGE_META[p.stage].shortLabel,
+  color: STAGE_META[p.stage].color,
+  territoryName: p.territoryName,
+  promoter: p.promoter,
+  budgetLabel: p.budgetUsd ? dolares(p.budgetUsd) : 'Sin contrato adjudicado',
+  lat: p.lat,
+  lng: p.lng,
+  cantonal: p.cantonal,
+}));
+
+const stages = Object.entries(STAGE_META) as Array<
+  [CivicProjectStage, (typeof STAGE_META)[CivicProjectStage]]
+>;
+---
+
+{mapItems.length > 0 && (
+  <section
+    id="obrasMapRoot"
+    data-payload={JSON.stringify(mapItems)}
+    class="mt-6 rounded-2xl border border-[var(--border)] bg-[var(--surface-alt)] p-4 sm:p-5"
+    aria-labelledby="mapa-obras-titulo"
+  >
+    <div class="flex flex-wrap items-baseline justify-between gap-2 mb-3">
+      <div>
+        <h2 id="mapa-obras-titulo" class="font-editorial text-[22px] font-semibold text-[var(--ink)]">
+          Mapa territorial de obras por etapa
+        </h2>
+        <p class="text-[13px] text-[var(--muted)]">
+          Ubicación estimada por parroquia o sector nombrado en el contrato o anuncio. Los proyectos cantonales se agrupan en el centro urbano.
+        </p>
+      </div>
+      <span class="text-[12px] font-semibold text-[var(--ink-soft)]">
+        {mapItems.length} {mapItems.length === 1 ? 'proyecto' : 'proyectos'}
+      </span>
+    </div>
+
+    <div
+      id="obrasLeafletCanvas"
+      class="h-[340px] sm:h-[400px] w-full rounded-xl border border-[var(--border)] overflow-hidden bg-[var(--surface)]"
+      role="region"
+      aria-label="Mapa interactivo de obras y proyectos en el cantón Cuenca"
+    ></div>
+
+    <div class="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-[12px] text-[var(--ink-soft)]" aria-label="Leyenda de etapas">
+      {stages.map(([, meta]) => (
+        <span class="inline-flex items-center gap-1.5">
+          <span
+            class="h-2.5 w-2.5 rounded-full shrink-0"
+            style={`background:${meta.color};`}
+            aria-hidden="true"
+          ></span>
+          <span>{meta.shortLabel}</span>
+        </span>
+      ))}
+    </div>
+  </section>
+)}
+
+<style>
+  #obrasLeafletCanvas :global(.leaflet-container),
+  #obrasLeafletCanvas.leaflet-container {
+    font-family: inherit;
+    background: var(--surface);
+  }
+  :global(html.dark) #obrasLeafletCanvas :global(.leaflet-tile-pane) {
+    filter: brightness(0.84) contrast(1.08) saturate(0.9);
+  }
+</style>
+
+<script>
+  import L from 'leaflet';
+  import 'leaflet/dist/leaflet.css';
+
+  interface ObraPin {
+    slug: string;
+    title: string;
+    stage: string;
+    stageShort: string;
+    color: string;
+    territoryName: string;
+    promoter: string;
+    budgetLabel: string;
+    lat: number;
+    lng: number;
+    cantonal: boolean;
+  }
+
+  const root = document.getElementById('obrasMapRoot');
+  const canvas = document.getElementById('obrasLeafletCanvas');
+
+  if (root && canvas) {
+    let items: ObraPin[] = [];
+    try {
+      const parsed = JSON.parse(root.getAttribute('data-payload') || '[]');
+      items = Array.isArray(parsed) ? parsed : [];
+    } catch {
+      items = [];
+    }
+
+    if (items.length > 0) {
+      const map = L.map(canvas, { scrollWheelZoom: false }).setView([-2.9001, -79.0059], 11);
+      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; OpenStreetMap',
+        maxZoom: 18,
+      }).addTo(map);
+
+      const group = L.layerGroup().addTo(map);
+      const markers: Array<{ pin: ObraPin; marker: L.CircleMarker }> = [];
+
+      // Desplazamiento determinista pequeño para que obras de la misma parroquia no se tapen entre sí
+      const seenKeyCount = new Map<string, number>();
+
+      for (const pin of items) {
+        const key = `${pin.lat.toFixed(4)}:${pin.lng.toFixed(4)}`;
+        const idx = seenKeyCount.get(key) ?? 0;
+        seenKeyCount.set(key, idx + 1);
+        const angle = idx * 2.1;
+        const offset = idx === 0 ? 0 : 0.0028 * Math.ceil(idx / 3);
+        const lat = pin.lat + Math.cos(angle) * offset;
+        const lng = pin.lng + Math.sin(angle) * offset;
+
+        const marker = L.circleMarker([lat, lng], {
+          radius: pin.cantonal ? 10 : 8,
+          color: pin.color,
+          weight: 2,
+          fillColor: pin.color,
+          fillOpacity: 0.65,
+        });
+
+        const popup = document.createElement('div');
+        popup.style.maxWidth = '240px';
+
+        const stageBadge = document.createElement('div');
+        stageBadge.textContent = pin.stageShort;
+        stageBadge.style.fontSize = '11px';
+        stageBadge.style.fontWeight = '700';
+        stageBadge.style.color = pin.color;
+        stageBadge.style.marginBottom = '2px';
+        popup.appendChild(stageBadge);
+
+        const titleEl = document.createElement('strong');
+        titleEl.textContent = pin.title;
+        titleEl.style.display = 'block';
+        titleEl.style.fontSize = '12.5px';
+        titleEl.style.marginBottom = '4px';
+        popup.appendChild(titleEl);
+
+        const metaEl = document.createElement('div');
+        metaEl.textContent = `${pin.territoryName} · ${pin.budgetLabel}`;
+        metaEl.style.fontSize = '11.5px';
+        metaEl.style.marginBottom = '6px';
+        popup.appendChild(metaEl);
+
+        const link = document.createElement('a');
+        link.href = `#${pin.slug}`;
+        link.textContent = 'Ver ficha completa →';
+        link.style.fontSize = '12px';
+        link.style.fontWeight = '600';
+        link.style.textDecoration = 'underline';
+        popup.appendChild(link);
+
+        marker.bindPopup(popup);
+        marker.addTo(group);
+        markers.push({ pin, marker });
+      }
+
+      const fitVisible = (visible: Array<{ pin: ObraPin; marker: L.CircleMarker }>) => {
+        if (visible.length === 0) return;
+        if (visible.length === 1) {
+          map.setView(visible[0]!.marker.getLatLng(), 13);
+          return;
+        }
+        const bounds = L.latLngBounds(visible.map((v) => v.marker.getLatLng()));
+        map.fitBounds(bounds, { padding: [28, 28], maxZoom: 13 });
+      };
+
+      fitVisible(markers);
+
+      window.addEventListener('cholofino:obras-filter', (ev) => {
+        const detail = (ev as CustomEvent<{ visibleSlugs?: string[] }>).detail;
+        const allowed = new Set(detail?.visibleSlugs ?? []);
+        group.clearLayers();
+        const visible = markers.filter((m) => allowed.has(m.pin.slug));
+        for (const v of visible) {
+          v.marker.addTo(group);
+        }
+        fitVisible(visible);
+      });
+    }
+  }
+</script>

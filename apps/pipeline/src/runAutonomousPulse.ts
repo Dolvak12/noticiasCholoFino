@@ -4,8 +4,10 @@ import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from '
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
+  buildCivicProjectsCatalog,
   detectContractChanges,
   InvestigationDossierSchema,
+  leerPromesas,
   slugifyCivicEntity,
   type ContractChangeAlert,
   type Contrato,
@@ -44,6 +46,7 @@ import {
   recordPipelineTelemetry,
   recordReelPerformanceBatch,
   upsertCivicEntities,
+  upsertCivicProjects,
   upsertInvestigationDossierWithLinks,
 } from './store/intelligenceDb.js';
 
@@ -122,6 +125,13 @@ export interface AutonomousPulseReport {
     upcoming30d: number;
     asumenDate?: string;
     actualizado?: string;
+  };
+  civicProjects: {
+    total: number;
+    contracted: number;
+    announced: number;
+    overdueWithoutAct: number;
+    synced: boolean;
   };
   telegram: {
     attempted: boolean;
@@ -338,8 +348,10 @@ export async function runAutonomousPulse(
     errors.push(`promises:${err instanceof Error ? err.name : 'error'}`);
   }
 
+  let notasParaObras: NotaHistoria[] = [];
   if (!options.skipInvestigar) {
     const notas = options.articlesOverride ?? leerNotas(resolve(repoRoot, 'apps/web/src/content/news'));
+    notasParaObras = notas;
     articlesScanned = notas.length;
     const patterns = detectRecurringPatterns(notas, {
       windowDays: options.windowDays ?? 90,
@@ -371,6 +383,45 @@ export async function runAutonomousPulse(
         errors.push(`dossier:${res.reason ?? 'err'}`);
       }
     }
+  }
+
+  // 2b-bis. ¿Qué está construyendo Cuenca? (catálogo territorial fail-open; migración 007)
+  const civicProjectsSummary: AutonomousPulseReport['civicProjects'] = {
+    total: 0,
+    contracted: 0,
+    announced: 0,
+    overdueWithoutAct: 0,
+    synced: false,
+  };
+  try {
+    const promesasPath = resolve(repoRoot, 'apps/web/src/content/promesas.json');
+    const promesasData = existsSync(promesasPath)
+      ? leerPromesas(JSON.parse(readFileSync(promesasPath, 'utf-8'))).datos
+      : null;
+    const obrasCatalog = buildCivicProjectsCatalog({
+      contratos: {
+        actualizado: todayEc,
+        desde: `${todayEc.slice(0, 4)}-01-01`,
+        revisados: currentContracts.length,
+        contratos: currentContracts,
+      },
+      promesas: promesasData,
+      articles: notasParaObras.length > 0 ? notasParaObras : (options.articlesOverride ?? []),
+      todayEc,
+    });
+    civicProjectsSummary.total = obrasCatalog.totalProjects;
+    civicProjectsSummary.contracted = obrasCatalog.contractedCount;
+    civicProjectsSummary.announced = obrasCatalog.announcedCount;
+    civicProjectsSummary.overdueWithoutAct = obrasCatalog.overdueWithoutActCount;
+    if (!dryRun && !options.skipSeed && obrasCatalog.projects.length > 0) {
+      const obrasRes = await upsertCivicProjects(obrasCatalog.projects);
+      civicProjectsSummary.synced = obrasRes.ok;
+      if (!obrasRes.ok && obrasRes.reason && obrasRes.reason !== 'schema_007_not_applied' && obrasRes.reason !== 'supabase_env_missing') {
+        errors.push(`civic_projects:${obrasRes.reason}`);
+      }
+    }
+  } catch (err) {
+    errors.push(`civic_projects:${err instanceof Error ? err.name : 'error'}`);
   }
 
   // 3. Alerta diaria idempotente por Telegram para hallazgos Nivel C
@@ -634,6 +685,7 @@ export async function runAutonomousPulse(
     cuencaGeo,
     supervisorAudit,
     promises: promisesSummary,
+    civicProjects: civicProjectsSummary,
     telegram,
     errors,
   };

@@ -5,6 +5,7 @@ import {
   DossierLinkSchema,
   InvestigationDossierSchema,
   type CivicEntity,
+  type CivicProject,
   type Contrato,
   type DossierLink,
   type InvestigationDossier,
@@ -15,6 +16,7 @@ import type { ReelInsightRecord } from '../publish/videoInsights.js';
 
 const SUPABASE_TIMEOUT_MS = 6000;
 let warnedMissingEnv = false;
+let warnedSchema007Missing = false;
 
 export interface IntelligenceDbWriteResult {
   ok: boolean;
@@ -25,6 +27,7 @@ export interface IntelligenceDbWriteResult {
 
 export function resetIntelligenceDbWarningsForTest(): void {
   warnedMissingEnv = false;
+  warnedSchema007Missing = false;
 }
 
 function getSupabaseCredentials(): { url: string; serviceKey: string } | null {
@@ -347,6 +350,87 @@ export async function upsertCivicEntities(
     rows,
     'resolution=merge-duplicates,return=minimal'
   );
+}
+
+/**
+ * Sincroniza el catálogo territorial de «¿Qué está construyendo Cuenca?» en Supabase.
+ * Fail-open: si la migración 007 aún no está aplicada (HTTP 404), avisa una sola vez sin romper el flujo.
+ */
+export async function upsertCivicProjects(
+  projects: readonly CivicProject[]
+): Promise<IntelligenceDbWriteResult> {
+  if (projects.length === 0) {
+    return { ok: true, count: 0, skipped: true, reason: 'empty_batch' };
+  }
+  const creds = getSupabaseCredentials();
+  if (!creds) {
+    return { ok: false, skipped: true, reason: 'supabase_env_missing' };
+  }
+
+  const rows = projects.map((p) => ({
+    slug: p.slug,
+    title: p.title,
+    summary: p.summary,
+    stage: p.stage,
+    category: p.category,
+    origin: p.origin,
+    promoter: p.promoter,
+    contractor: p.contractor ?? null,
+    budget_usd: p.budgetUsd ?? null,
+    referencial_usd: p.referencialUsd ?? null,
+    territory_id: p.territoryId,
+    territory_name: p.territoryName,
+    parroquia: p.parroquia ?? null,
+    lat: p.lat,
+    lng: p.lng,
+    cantonal: p.cantonal,
+    ocid: p.ocid ?? null,
+    codigo: p.codigo ?? null,
+    modalidad: p.modalidad ?? null,
+    participantes: p.participantes ?? null,
+    fecha_adjudicacion: p.fechaAdjudicacion ?? null,
+    firmado: p.firmado ?? null,
+    termina_plazo: p.terminaPlazo ?? null,
+    official_source_url: p.officialSourceUrl,
+    verification_note: p.verificationNote,
+    milestones_json: p.milestones,
+    questions_json: p.citizenQuestions,
+    snapshot_hash: p.snapshotHash,
+    updated_at: new Date().toISOString(),
+  }));
+
+  try {
+    const res = await fetch(`${creds.url}/rest/v1/civic_projects?on_conflict=slug`, {
+      method: 'POST',
+      signal: AbortSignal.timeout(SUPABASE_TIMEOUT_MS),
+      headers: {
+        apikey: creds.serviceKey,
+        Authorization: `Bearer ${creds.serviceKey}`,
+        'Content-Type': 'application/json',
+        Prefer: 'resolution=merge-duplicates,return=minimal',
+      },
+      body: JSON.stringify(rows),
+    });
+
+    if (res.status === 404) {
+      if (!warnedSchema007Missing) {
+        warnedSchema007Missing = true;
+        console.warn(
+          '[intelligenceDb] Tabla civic_projects aún no existe (migración 007 pendiente); sincronización omitida (fail-open).'
+        );
+      }
+      return { ok: false, skipped: true, reason: 'schema_007_not_applied' };
+    }
+    if (!res.ok) {
+      console.warn(`[intelligenceDb] Supabase respondió HTTP ${res.status} en /rest/v1/civic_projects.`);
+      return { ok: false, reason: `http_${res.status}` };
+    }
+    return { ok: true, count: rows.length };
+  } catch (err) {
+    const kind = err instanceof Error ? err.name : 'network_error';
+    console.warn(`[intelligenceDb] Error de red (${kind}) en /rest/v1/civic_projects.`);
+    return { ok: false, reason: kind };
+  }
 }
 
 /**
