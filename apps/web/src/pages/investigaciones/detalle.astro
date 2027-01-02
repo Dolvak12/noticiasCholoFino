@@ -1,0 +1,169 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const articulos = (await getCollection('news'))
+  .map((e) => e.data)
+  .sort((a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime());
+
+const descripcion =
+  'Ficha documental de 10 secciones de Cholofino Investigaciones (Cuenca y Azuay) con evidencia verificable, cronología y revisión Nivel C.';
+---
+
+<BaseLayout
+  title="Expediente de investigación — Cholofino Investigaciones"
+  description={descripcion}
+  canonicalPath="/investigaciones/detalle/"
+  noindex={true}
+  tickerItems={articulos.slice(0, 4).map((a) => ({ title: a.title, slug: a.slug }))}
+  breadcrumbs={[
+    { name: 'Portada', path: '/' },
+    { name: 'Investigaciones', path: '/investigaciones/' },
+    { name: 'Expediente', path: '/investigaciones/detalle/' },
+  ]}
+>
+  <section class="mx-auto max-w-4xl px-4 pt-8 pb-14">
+    <a href="/investigaciones/" class="text-xs font-bold uppercase tracking-wider text-[var(--accent)] hover:underline">
+      ← Volver a Investigaciones
+    </a>
+
+    <h1 id="cf-det-title" class="font-editorial mt-3 text-[30px] sm:text-[42px] font-semibold leading-[1.08] text-[var(--ink)]">
+      Cargando expediente…
+    </h1>
+    <p id="cf-det-meta" class="mt-2 text-xs font-medium text-[var(--muted)]">
+      Verificando aprobación humana Nivel C…
+    </p>
+
+    <div id="cf-det-body" class="mt-8 space-y-6">
+      <p class="text-sm text-[var(--ink-soft)]">
+        Consultando /api/control-center/?view=public-dossiers…
+      </p>
+    </div>
+  </section>
+
+  <script>
+    (async function () {
+      const titleEl = document.getElementById('cf-det-title');
+      const metaEl = document.getElementById('cf-det-meta');
+      const bodyEl = document.getElementById('cf-det-body');
+      if (!titleEl || !metaEl || !bodyEl) return;
+
+      function clearEl(el) {
+        while (el.firstChild) el.removeChild(el.firstChild);
+      }
+
+      function addSection(num, heading, itemsOrText, emptyMsg) {
+        const sec = document.createElement('section');
+        sec.className = 'border border-[var(--border)] bg-[var(--surface)] p-5';
+        const h2 = document.createElement('h2');
+        h2.className = 'font-editorial text-xl font-semibold text-[var(--ink)]';
+        h2.textContent = num + '. ' + heading;
+        sec.appendChild(h2);
+
+        if (Array.isArray(itemsOrText)) {
+          if (itemsOrText.length === 0) {
+            const p = document.createElement('p');
+            p.className = 'mt-2 text-sm text-[var(--ink-soft)]';
+            p.textContent = emptyMsg;
+            sec.appendChild(p);
+          } else {
+            const ul = document.createElement('ul');
+            ul.className = 'mt-2 list-disc pl-5 space-y-1.5 text-sm text-[var(--ink-soft)]';
+            for (const line of itemsOrText) {
+              const li = document.createElement('li');
+              li.textContent = String(line);
+              ul.appendChild(li);
+            }
+            sec.appendChild(ul);
+          }
+        } else {
+          const p = document.createElement('p');
+          p.className = 'mt-2 text-sm leading-relaxed text-[var(--ink-soft)]';
+          p.textContent = itemsOrText && String(itemsOrText).trim()
+            ? String(itemsOrText)
+            : emptyMsg;
+          sec.appendChild(p);
+        }
+        bodyEl.appendChild(sec);
+      }
+
+      const params = new URLSearchParams(window.location.search);
+      const slug = (params.get('slug') || '').trim();
+      if (!slug) {
+        titleEl.textContent = 'Expediente no especificado';
+        metaEl.textContent = 'Selecciona un expediente publicado desde /investigaciones/.';
+        clearEl(bodyEl);
+        return;
+      }
+
+      try {
+        const res = await fetch('/api/control-center/?view=public-dossiers', {
+          headers: { Accept: 'application/json' },
+        });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        const items = Array.isArray(data && data.publishedDossiers)
+          ? data.publishedDossiers
+          : [];
+        const d = items.find((x) => x && String(x.slug) === slug);
+
+        if (!d) {
+          titleEl.textContent = 'Expediente no disponible públicamente';
+          metaEl.textContent = 'Este expediente aún no ha sido aprobado y publicado bajo Nivel C.';
+          clearEl(bodyEl);
+          return;
+        }
+
+        const title = d.title ? String(d.title) : 'Expediente verificado';
+        const approvedDate = d.human_approved_at
+          ? String(d.human_approved_at).slice(0, 10)
+          : d.updated_at
+            ? String(d.updated_at).slice(0, 10)
+            : 's/f';
+
+        titleEl.textContent = title;
+        metaEl.textContent = 'Aprobado Nivel C: ' + approvedDate + ' · Slug: ' + slug;
+
+        const facts = Array.isArray(d.facts_json) ? d.facts_json : [];
+        const timeline = Array.isArray(d.timeline_json) ? d.timeline_json : [];
+        const hypotheses = Array.isArray(d.hypotheses_json) ? d.hypotheses_json : [];
+
+        const evidenceLines = facts.map((f) => {
+          const st = f && f.statement ? String(f.statement) : '';
+          const src = f && (f.sourceRef || f.source) ? ' (' + String(f.sourceRef || f.source) + ')' : '';
+          return st + src;
+        }).filter(Boolean);
+
+        const sourceLabels = Array.from(
+          new Set(
+            facts
+              .map((f) => (f && (f.sourceRef || f.source) ? String(f.sourceRef || f.source) : ''))
+              .filter(Boolean)
+          )
+        );
+
+        const timelineLines = timeline.map((t) => {
+          const dt = t && t.date ? String(t.date) : 's/f';
+          const ev = t && t.event ? String(t.event) : '';
+          return dt + ' — ' + ev;
+        }).filter(Boolean);
+
+        clearEl(bodyEl);
+        addSection('1', 'Pregunta central', '¿Qué respaldan los documentos oficiales y registros públicos sobre: ' + title + '?', '');
+        addSection('2', 'Contexto', d.summary || '', 'Sin resumen adicional registrado.');
+        addSection('3', 'Hipótesis', hypotheses, 'Sin hipótesis abiertas publicadas.');
+        addSection('4', 'Fuentes', sourceLabels, 'Fuentes en archivo documental interno.');
+        addSection('5', 'Evidencias documentales', evidenceLines, 'Sin evidencias adjuntas aún.');
+        addSection('6', 'Cronología', timelineLines, 'Sin hitos cronológicos registrados.');
+        addSection('7', 'Contradicciones', [], 'No se han registrado contradicciones documentadas en esta versión.');
+        addSection('8', 'Respuestas de las partes', [], 'Sin respuesta institucional registrada todavía.');
+        addSection('9', 'Información pendiente', ['Actualizaciones o documentos adicionales sujetos a verificación y derecho de réplica.'], '');
+        addSection('10', 'Conclusiones sustentadas', 'Expediente publicado tras revisión humana Nivel C con ' + evidenceLines.length + ' evidencia(s) documental(es).', '');
+      } catch {
+        titleEl.textContent = 'No se pudo cargar el expediente';
+        metaEl.textContent = 'Intenta nuevamente en unos minutos.';
+        clearEl(bodyEl);
+      }
+    })();
+  </script>
+</BaseLayout>

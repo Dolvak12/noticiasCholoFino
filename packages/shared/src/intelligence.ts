@@ -149,3 +149,113 @@ export function canPublishDossierAutonomously(
   }
   return { allowed: true, reason: 'ok' };
 }
+
+export const DossierSourceItemSchema = z.object({
+  label: z.string().min(2).max(240),
+  url: z.string().max(400).optional(),
+  kind: z.enum(['official', 'sercop', 'ocr_document', 'media', 'citizen_report']).default('official'),
+});
+export type DossierSourceItem = z.infer<typeof DossierSourceItemSchema>;
+
+export const DossierContradictionSchema = z.object({
+  topic: z.string().min(3).max(200),
+  claimA: z.string().min(3).max(500),
+  claimB: z.string().min(3).max(500),
+  status: z.enum(['open', 'clarified']).default('open'),
+});
+export type DossierContradiction = z.infer<typeof DossierContradictionSchema>;
+
+export const DossierPartyResponseSchema = z.object({
+  party: z.string().min(2).max(200),
+  status: z.enum(['pending', 'requested', 'received', 'declined']).default('pending'),
+  requestedAt: z.string().max(40).optional(),
+  respondedAt: z.string().max(40).optional(),
+  summary: z.string().max(1200).default('Sin respuesta institucional registrada todavía.'),
+});
+export type DossierPartyResponse = z.infer<typeof DossierPartyResponseSchema>;
+
+/**
+ * Plantilla periodística de 10 secciones obligatorias (Pilar B — Cholofino Investigaciones).
+ */
+export const StructuredInvestigationReportSchema = z.object({
+  slug: z.string().min(3).max(160),
+  title: z.string().min(8).max(220),
+  autonomyLevel: AutonomyLevelSchema.default('C'),
+  humanApproved: z.boolean().default(false),
+  centralQuestion: z.string().min(8).max(400),
+  context: z.string().min(8).max(2000),
+  hypotheses: z.array(z.string().min(4).max(600)).default([]),
+  sources: z.array(DossierSourceItemSchema).default([]),
+  documentaryEvidence: z.array(DossierFactSchema).default([]),
+  timeline: z.array(DossierTimelineItemSchema).default([]),
+  contradictions: z.array(DossierContradictionSchema).default([]),
+  partyResponses: z.array(DossierPartyResponseSchema).default([]),
+  pendingInfo: z.array(z.string().min(3).max(400)).default([]),
+  conclusions: z.string().max(1500),
+});
+export type StructuredInvestigationReport = z.infer<typeof StructuredInvestigationReportSchema>;
+
+export function buildStructuredInvestigationReport(
+  dossier: InvestigationDossier,
+  extra: Partial<StructuredInvestigationReport> = {}
+): StructuredInvestigationReport {
+  const uniqueSources = new Map<string, DossierSourceItem>();
+  for (const s of extra.sources ?? []) {
+    uniqueSources.set(s.label, s);
+  }
+  for (const f of dossier.facts) {
+    if (f.sourceRef && !uniqueSources.has(f.sourceRef)) {
+      const isHttp = /^https?:\/\//i.test(f.sourceRef);
+      uniqueSources.set(f.sourceRef, {
+        label: f.sourceRef.slice(0, 240),
+        ...(isHttp ? { url: f.sourceRef } : {}),
+        kind: /sercop|ocds|contract/i.test(f.sourceRef) ? 'sercop' : 'official',
+      });
+    }
+  }
+
+  const partyResponses: DossierPartyResponse[] =
+    extra.partyResponses && extra.partyResponses.length > 0
+      ? extra.partyResponses
+      : [
+          {
+            party: 'Entidad o parte consultada',
+            status: 'pending',
+            summary: 'Sin respuesta institucional registrada todavía.',
+          },
+        ];
+
+  const pendingInfo: string[] =
+    extra.pendingInfo && extra.pendingInfo.length > 0
+      ? extra.pendingInfo
+      : [
+          'Confirmar versión oficial actualizada de las entidades vinculadas antes de publicar conclusiones definitivas.',
+        ];
+
+  const conclusions =
+    extra.conclusions ??
+    (dossier.humanApproved
+      ? `Expediente revisado y aprobado bajo compuerta Nivel C con ${dossier.facts.length} evidencia(s) documental(es).`
+      : 'Borrador en verificación Nivel C: no se publican acusaciones ni conclusiones sin revisión humana y derecho de réplica.');
+
+  return StructuredInvestigationReportSchema.parse({
+    slug: dossier.slug,
+    title: dossier.title,
+    autonomyLevel: dossier.autonomyLevel,
+    humanApproved: dossier.humanApproved,
+    centralQuestion:
+      extra.centralQuestion ?? `¿Qué respaldan los documentos oficiales y registros públicos sobre: ${dossier.title}?`,
+    context:
+      extra.context ??
+      dossier.summary ??
+      `Expediente documental abierto en Cuenca y Azuay con ${dossier.facts.length} hecho(s) registrado(s).`,
+    hypotheses: extra.hypotheses ?? dossier.hypotheses,
+    sources: [...uniqueSources.values()],
+    documentaryEvidence: extra.documentaryEvidence ?? dossier.facts,
+    timeline: extra.timeline ?? dossier.timeline,
+    contradictions: extra.contradictions ?? [],
+    partyResponses,
+    pendingInfo,
+    conclusions,
+  });
+}
