@@ -1,0 +1,51 @@
+{
+  "schemaVersion": "1.0.0",
+  "source": "Wikimedia Commons API",
+  "updatedAt": "2027-01-02T04:12:11.977Z",
+  "lastQueryIndex": 4,
+  "totalPhotos": 3,
+  "photos": [
+    {
+      "id": "calle-larga-at-night-during-power-cut-7ffee6a9",
+      "title": "File:Calle Larga at night during power cut.jpg",
+      "query": "Calle Larga Cuenca Ecuador",
+      "license": "CC BY-SA 3.0",
+      "author": "Jen",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Calle_Larga_at_night_during_power_cut.jpg",
+      "sha256": "7ffee6a9756aef5cad537915c26cb0843fca3830cb15fb325114f2efa5c92da0",
+      "width": 1280,
+      "height": 960,
+      "localFile": "apps/pipeline/out/cuenca-open-bank/calle-larga-at-night-during-power-cut-7ffee6a9.webp",
+      "r2Url": "https://cholofino-media-cdn.antonioalvar500.workers.dev/cuenca-open-bank/calle-larga-at-night-during-power-cut-7ffee6a9.webp",
+      "capturedAt": "2027-01-02T04:12:08.288Z"
+    },
+    {
+      "id": "estudiantes-se-movilizan-en-la-calle-larga-en-el-706c82a2",
+      "title": "File:Estudiantes se movilizan en la Calle Larga en el primer día del Paro Nacional del 2022.jpg",
+      "query": "Calle Larga Cuenca Ecuador",
+      "license": "CC BY-SA 4.0",
+      "author": "Martin.vascovinueza",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Estudiantes_se_movilizan_en_la_Calle_Larga_en_el_primer_d%C3%ADa_del_Paro_Nacional_del_2022.jpg",
+      "sha256": "706c82a249538f7dc4e652d1f76e7a6c29e4b92e6d65ea384e56f25c8c6d6d81",
+      "width": 1280,
+      "height": 853,
+      "localFile": "apps/pipeline/out/cuenca-open-bank/estudiantes-se-movilizan-en-la-calle-larga-en-el-706c82a2.webp",
+      "r2Url": "https://cholofino-media-cdn.antonioalvar500.workers.dev/cuenca-open-bank/estudiantes-se-movilizan-en-la-calle-larga-en-el-706c82a2.webp",
+      "capturedAt": "2027-01-02T04:12:09.544Z"
+    },
+    {
+      "id": "persona-sentada-en-la-vereda-de-la-calle-larga-e-8046328d",
+      "title": "File:Persona sentada en la vereda de la Calle Larga en Cuenca, Ecuador.jpg",
+      "query": "Calle Larga Cuenca Ecuador",
+      "license": "CC BY-SA 4.0",
+      "author": "Martin.vascovinueza",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Persona_sentada_en_la_vereda_de_la_Calle_Larga_en_Cuenca,_Ecuador.jpg",
+      "sha256": "8046328db8495539934e85c3609348863c57ae6f3ea1097a79b9db44b8bcde89",
+      "width": 1280,
+      "height": 853,
+      "localFile": "apps/pipeline/out/cuenca-open-bank/persona-sentada-en-la-vereda-de-la-calle-larga-e-8046328d.webp",
+      "r2Url": "https://cholofino-media-cdn.antonioalvar500.workers.dev/cuenca-open-bank/persona-sentada-en-la-vereda-de-la-calle-larga-e-8046328d.webp",
+      "capturedAt": "2027-01-02T04:12:10.801Z"
+    }
+  ]
+}
