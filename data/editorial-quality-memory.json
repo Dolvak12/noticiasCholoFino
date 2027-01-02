@@ -1,30 +1,30 @@
 {
   "version": 1,
-  "updatedAt": "2027-01-02T13:13:15.992Z",
+  "updatedAt": "2027-01-02T13:37:03.842Z",
   "summary": {
-    "totalEvaluated": 12,
+    "totalEvaluated": 14,
     "approvedFirstPass": 1,
     "rewrittenAndApproved": 0,
-    "quarantined": 11,
+    "quarantined": 13,
     "externalUnavailableCount": 0,
-    "avgInitialScore": 50,
-    "avgFinalScore": 61.3,
+    "avgInitialScore": 50.7,
+    "avgFinalScore": 60.4,
     "topRecurringPatterns": [
       {
         "code": "unsupported_claim",
-        "count": 11
+        "count": 13
       },
       {
         "code": "intra_article_repetition",
-        "count": 11
+        "count": 13
       },
       {
         "code": "sensationalism",
-        "count": 10
+        "count": 12
       },
       {
         "code": "entity_spelling",
-        "count": 3
+        "count": 4
       }
     ]
   },
@@ -281,6 +281,52 @@
         "Afirmaciones sin respaldo: El alcalde Aquiles Álvarez ofreció construir un nuevo aeropuerto en Daular (la fuente está truncada y no confirma este dato); El anuncio de Noboa alteró los planes de Guayaquil (no hay evidencia directa en la fuente)",
         "Repetición interna: El primer párrafo del cuerpo repite la información de la introducción sin aportar datos nuevos; La frase \"En menos de tres meses, dos siniestros aéreos\" aparece en el cuerpo y en la sección \"Siniestros recientes\"",
         "Sensacionalismo/atribución: Uso de expresiones como \"alerta\", \"generó preocupación\" y \"grave siniestro\" sin atribución explícita a una autoridad o estudio; Enunciados que sugieren urgencia sin citar fuentes concretas (p.ej., \"cambio el escenario para los habitantes locales\")"
+      ]
+    },
+    {
+      "recordedAt": "2027-01-02T13:36:49.811Z",
+      "slugHint": "Robo de una camioneta en el cantón Azogues moviliza a los propietarios",
+      "writerSlot": "gemini",
+      "judgeSlot": "groq",
+      "judgeStatus": "verified_cross_model",
+      "initialScore": 45,
+      "finalScore": 45,
+      "rewritten": false,
+      "publishable": false,
+      "finalVerdict": "human_review_required",
+      "patternCodes": [
+        "unsupported_claim",
+        "intra_article_repetition",
+        "entity_spelling",
+        "sensationalism"
+      ],
+      "quarantineReasons": [
+        "Afirmaciones sin respaldo: provincia de Cañar; zona urbana del cantón azuayo; Las autoridades policiales iniciaron las diligencias investigativas",
+        "Repetición interna: La sección 'Búsqueda activa del vehículo afectado' repite el llamado a la ciudadanía ya mencionado en el cuerpo principal sin añadir datos nuevos.; La sección 'Indagaciones policiales en curso' especula sobre la revisión de cámaras de seguridad, información que no consta en las fuentes crudas.",
+        "Ortografía de entidades: cantón azuayo (Azogues está en la provincia de Cañar, no en Azuay)",
+        "Sensacionalismo/atribución: Uso de términos como 'ilícito' y 'presunto delito' sin respaldo de una fuente oficial o policial en el texto base.; Afirmación de que la policía inició diligencias sin confirmación externa."
+      ]
+    },
+    {
+      "recordedAt": "2027-01-02T13:37:03.842Z",
+      "slugHint": "Detienen a un sospechoso de asesinato tras defender a una mujer en Santa Isabel",
+      "writerSlot": "gemini",
+      "judgeSlot": "groq",
+      "judgeStatus": "verified_cross_model",
+      "initialScore": 65,
+      "finalScore": 65,
+      "rewritten": false,
+      "publishable": false,
+      "finalVerdict": "human_review_required",
+      "patternCodes": [
+        "unsupported_claim",
+        "intra_article_repetition",
+        "sensationalism"
+      ],
+      "quarantineReasons": [
+        "Afirmaciones sin respaldo: provincia de Azuay; cadena de custodia; peritajes correspondientes",
+        "Repetición interna: La sección 'Detalles de la investigación policial en Santa Isabel' repite la información de la detención y el lugar sin aportar datos nuevos no presentes en la apertura.; La sección 'Indicios retenidos tras el operativo de captura' repite la lista de evidencias (vehículo, celular, DVR) ya mencionada en el cuerpo principal y los puntos clave.",
+        "Sensacionalismo/atribución: El uso de términos como 'cadena de custodia' y 'peritajes correspondientes' añade un nivel de formalidad legal y procedimental que no está respaldado por las fuentes crudas, pudiendo interpretarse como una afirmación de hechos procesales que aún no se han detallado."
       ]
     }
   ]
