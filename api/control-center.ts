@@ -103,6 +103,80 @@ async function fetchRecentRows<T>(
   }
 }
 
+function parseNumberOrNull(v: unknown): number | null {
+  if (v === null || v === undefined || v === '') return null;
+  const n = Number(v);
+  return Number.isFinite(n) ? n : null;
+}
+
+function computeServerCantonBenchmarks(contracts: ReadonlyArray<Record<string, unknown>>) {
+  const valid = contracts.filter((c) => {
+    const n = parseNumberOrNull(c.adjudicado);
+    return n !== null && n > 0;
+  });
+  if (valid.length === 0) {
+    return {
+      totalContracts: 0,
+      totalAdjudicado: null,
+      avgAdjudicado: null,
+      medianAdjudicado: null,
+      avgParticipantes: null,
+      directaPct: null,
+      avgDeltaVsReferencialPct: null,
+    };
+  }
+  const amounts = valid.map((c) => Number(c.adjudicado)).sort((a, b) => a - b);
+  const totalAdjudicado = amounts.reduce((a, b) => a + b, 0);
+  const mid = Math.floor(amounts.length / 2);
+  const medianAdjudicado =
+    amounts.length % 2 === 0 ? (amounts[mid - 1]! + amounts[mid]!) / 2 : amounts[mid]!;
+  const parts = valid
+    .map((c) => parseNumberOrNull(c.participantes))
+    .filter((n): n is number => n !== null && n >= 1);
+  const directa = valid.filter((c) => String(c.modalidad || '').toLowerCase() === 'directa').length;
+  const deltas: number[] = [];
+  for (const c of valid) {
+    const ref = parseNumberOrNull(c.referencial);
+    const adj = Number(c.adjudicado);
+    if (ref !== null && ref > 0) deltas.push(((adj - ref) / ref) * 100);
+  }
+  const r1 = (n: number) => Math.round(n * 10) / 10;
+  const r2 = (n: number) => Math.round(n * 100) / 100;
+  return {
+    totalContracts: valid.length,
+    totalAdjudicado: r2(totalAdjudicado),
+    avgAdjudicado: r2(totalAdjudicado / valid.length),
+    medianAdjudicado: r2(medianAdjudicado),
+    avgParticipantes: parts.length > 0 ? r2(parts.reduce((a, b) => a + b, 0) / parts.length) : null,
+    directaPct: r1((directa / valid.length) * 100),
+    avgDeltaVsReferencialPct:
+      deltas.length > 0 ? r1(deltas.reduce((a, b) => a + b, 0) / deltas.length) : null,
+  };
+}
+
+async function fetchRecentRowsWithStatus<T>(
+  supabaseUrl: string,
+  serviceKey: string,
+  pathWithQuery: string
+): Promise<{ ok: boolean; status: number | null; rows: T[] }> {
+  try {
+    const res = await fetch(`${supabaseUrl}${pathWithQuery}`, {
+      method: 'GET',
+      signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
+      headers: {
+        apikey: serviceKey,
+        Authorization: `Bearer ${serviceKey}`,
+        Accept: 'application/json',
+      },
+    });
+    if (!res.ok) return { ok: false, status: res.status, rows: [] };
+    const data = await res.json();
+    return { ok: true, status: res.status, rows: Array.isArray(data) ? (data as T[]) : [] };
+  } catch {
+    return { ok: false, status: null, rows: [] };
+  }
+}
+
 export default async function handler(req: ApiRequest, res: ApiResponse) {
   if (req.method !== 'GET') {
     res.setHeader('Allow', 'GET');
@@ -142,7 +216,14 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
         investigationDossiers: null,
         reelPerformanceHistory: null,
       },
-      ...(wantPublicDossiers ? { publishedDossiers: [] } : {}),
+      ...(wantPublicDossiers
+        ? {
+            publishedDossiers: [],
+            publicContracts: [],
+            publicDocuments: [],
+            cantonBenchmarks: computeServerCantonBenchmarks([]),
+          }
+        : {}),
       ...(isAuthorized
         ? {
             envReady: {
@@ -239,13 +320,54 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
   }
 
   if (wantPublicDossiers) {
-    body.publishedDossiers = schema005Ready
-      ? await fetchRecentRows<Record<string, unknown>>(
+    const includeAiDossiers =
+      req.query?.includeAi === '1' ||
+      (Array.isArray(req.query?.includeAi) && req.query.includeAi.includes('1')) ||
+      String(req.url || '').includes('includeAi=1');
+
+    if (!schema005Ready) {
+      body.publishedDossiers = [];
+      body.publicContracts = [];
+      body.publicDocuments = [];
+      body.cantonBenchmarks = computeServerCantonBenchmarks([]);
+    } else {
+      const [dossiersHumanRes, dossiersAiRes, publicContracts, publicDocuments] = await Promise.all([
+        fetchRecentRowsWithStatus<Record<string, unknown>>(
           supabaseUrl,
           serviceKey,
-          '/rest/v1/investigation_dossiers?select=id,slug,title,summary,facts_json,timeline_json,human_approved_at,updated_at&status=eq.published&human_approved=eq.true&order=updated_at.desc&limit=20'
-        )
-      : [];
+          '/rest/v1/investigation_dossiers?select=id,slug,title,summary,autonomy_level,facts_json,hypotheses_json,timeline_json,human_approved,human_approved_at,updated_at&status=eq.published&human_approved=eq.true&order=updated_at.desc&limit=20'
+        ),
+        includeAiDossiers
+          ? fetchRecentRowsWithStatus<Record<string, unknown>>(
+              supabaseUrl,
+              serviceKey,
+              '/rest/v1/investigation_dossiers?select=id,slug,title,summary,autonomy_level,facts_json,hypotheses_json,timeline_json,human_approved,human_approved_at,ai_supervisor_approved,ai_supervisor_approved_at,ai_supervisor_provider,retracted_at,updated_at&status=eq.published&human_approved=eq.false&ai_supervisor_approved=eq.true&order=updated_at.desc&limit=20'
+            )
+          : Promise.resolve({ ok: true, status: 200, rows: [] as Array<Record<string, unknown>> }),
+        fetchRecentRows<Record<string, unknown>>(
+          supabaseUrl,
+          serviceKey,
+          '/rest/v1/public_contracts_history?select=ocid,codigo,entidad,objeto,tipo,modalidad,referencial,adjudicado,fecha_adjudicacion,proveedor,participantes,firmado,termina_plazo&order=fecha_adjudicacion.desc&limit=100'
+        ),
+        fetchRecentRows<Record<string, unknown>>(
+          supabaseUrl,
+          serviceKey,
+          '/rest/v1/documents_registry?select=sha256,source_url,institution,document_date,engine,status,confidence,extracted_meta&status=eq.ok&order=document_date.desc&limit=30'
+        ),
+      ]);
+
+      const mergedBySlug = new Map<string, Record<string, unknown>>();
+      for (const row of [...dossiersHumanRes.rows, ...(dossiersAiRes.ok ? dossiersAiRes.rows : [])]) {
+        if (!row || row.retracted_at) continue;
+        const key = String(row.slug || row.id || '');
+        if (key && !mergedBySlug.has(key)) mergedBySlug.set(key, row);
+      }
+
+      body.publishedDossiers = [...mergedBySlug.values()];
+      body.publicContracts = publicContracts;
+      body.publicDocuments = publicDocuments;
+      body.cantonBenchmarks = computeServerCantonBenchmarks(publicContracts);
+    }
   }
 
   if (isAuthorized) {

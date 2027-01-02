@@ -7,7 +7,7 @@ const articulos = (await getCollection('news'))
   .sort((a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime());
 
 const descripcion =
-  'Ficha documental de 10 secciones de Cholofino Investigaciones (Cuenca y Azuay) con evidencia verificable, cronología y revisión Nivel C.';
+  'Especiales documentales y periodismo de datos sobre Cuenca y el Azuay: contratos públicos SERCOP, fuentes verificables, gráficas comparativas y trazabilidad de revisión.';
 ---
 
 <BaseLayout
@@ -22,53 +22,154 @@ const descripcion =
     { name: 'Expediente', path: '/investigaciones/detalle/' },
   ]}
 >
-  <section class="mx-auto max-w-4xl px-4 pt-8 pb-14">
-    <a href="/investigaciones/" class="text-xs font-bold uppercase tracking-wider text-[var(--accent)] hover:underline">
-      ← Volver a Investigaciones
-    </a>
+  <article class="cf-nyt-report mx-auto max-w-4xl px-4 pt-8 pb-16 print:pt-2">
+    <header class="border-b-2 border-[var(--ink)] pb-6">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <a href="/investigaciones/" class="text-[11px] font-bold uppercase tracking-[0.16em] text-[var(--accent)] hover:underline print:hidden">
+          ← Cholofino Investigaciones
+        </a>
+        <button
+          id="cf-det-print"
+          type="button"
+          class="hidden sm:inline-block border border-[var(--border)] px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-[var(--ink-soft)] hover:border-[var(--ink)] hover:text-[var(--ink)] print:hidden"
+        >
+          Imprimir / PDF
+        </button>
+      </div>
 
-    <h1 id="cf-det-title" class="font-editorial mt-3 text-[30px] sm:text-[42px] font-semibold leading-[1.08] text-[var(--ink)]">
-      Cargando expediente…
-    </h1>
-    <p id="cf-det-meta" class="mt-2 text-xs font-medium text-[var(--muted)]">
-      Verificando aprobación humana Nivel C…
-    </p>
+      <p class="mt-5 text-[11px] font-bold uppercase tracking-[0.2em] text-[var(--ink-soft)]">
+        CHOLOFINO INVESTIGACIONES · EXPEDIENTE DOCUMENTAL
+      </p>
+      <h1 id="cf-det-title" class="font-editorial mt-2 max-w-[24ch] text-[34px] sm:text-[48px] font-bold leading-[1.06] tracking-[-0.01em] text-[var(--ink)]">
+        Cargando expediente…
+      </h1>
+      <p id="cf-det-deck" class="font-editorial mt-3 max-w-[62ch] text-lg sm:text-[21px] leading-[1.4] text-[var(--ink-soft)]">
+      </p>
 
-    <div id="cf-det-body" class="mt-8 space-y-6">
+      <div id="cf-det-byline" class="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-[var(--border)] pt-3 text-xs font-medium text-[var(--muted)]">
+        Verificando trazabilidad editorial…
+      </div>
+    </header>
+
+    <div id="cf-det-summary-box" class="mt-8 hidden"></div>
+    <div id="cf-det-charts" class="mt-10 hidden space-y-8"></div>
+    <div id="cf-det-parishes" class="mt-8 hidden"></div>
+    <div id="cf-det-docfocus" class="mt-10 hidden"></div>
+    <div id="cf-det-compare" class="mt-10 hidden"></div>
+    <div id="cf-det-timeline-visual" class="mt-10 hidden"></div>
+
+    <div id="cf-det-body" class="mt-10 max-w-[68ch] space-y-8">
       <p class="text-sm text-[var(--ink-soft)]">
-        Consultando /api/control-center/?view=public-dossiers…
+        Consultando archivo en vivo en /api/control-center/?view=public-dossiers…
       </p>
     </div>
-  </section>
+
+    <footer class="mt-12 border-t border-[var(--border)] pt-6 text-xs leading-relaxed text-[var(--muted)]">
+      <p>
+        <strong>Nota metodológica:</strong> este informe se alimenta exclusivamente de registros públicos
+        verificables (SERCOP OCDS, documentos oficiales procesados con redacción LOPDP y archivo de Cholofino).
+        Una variación contractual o una pregunta abierta no constituye acusación ni prueba de delito.
+        Para derecho de réplica o aporte documental: <a href="/contacto/" class="text-[var(--accent)] hover:underline">contacto editorial</a>.
+      </p>
+    </footer>
+  </article>
+
+  <style>
+    @media print {
+      .cf-nyt-report {
+        max-width: 100% !important;
+      }
+      .cf-nyt-report section,
+      .cf-nyt-report figure {
+        break-inside: avoid;
+      }
+    }
+  </style>
 
   <script>
+    import {
+      buildContractComparisonBars,
+      computeCantonContractBenchmarks,
+      detectMentionedCuencaParishes,
+      estimateEditorialReadMinutes,
+      extractDeclaracionVsDocumentoPairs,
+      matchDossierContracts,
+    } from '../../lib/investigationReportVisuals';
+
     (async function () {
       const titleEl = document.getElementById('cf-det-title');
-      const metaEl = document.getElementById('cf-det-meta');
+      const deckEl = document.getElementById('cf-det-deck');
+      const bylineEl = document.getElementById('cf-det-byline');
+      const summaryBoxEl = document.getElementById('cf-det-summary-box');
+      const chartsEl = document.getElementById('cf-det-charts');
+      const parishesEl = document.getElementById('cf-det-parishes');
+      const docFocusEl = document.getElementById('cf-det-docfocus');
+      const compareEl = document.getElementById('cf-det-compare');
+      const timelineVisualEl = document.getElementById('cf-det-timeline-visual');
       const bodyEl = document.getElementById('cf-det-body');
-      if (!titleEl || !metaEl || !bodyEl) return;
+      const printBtn = document.getElementById('cf-det-print');
 
-      function clearEl(el) {
+      if (!titleEl || !bylineEl || !bodyEl) return;
+
+      if (printBtn) {
+        printBtn.addEventListener('click', () => window.print());
+      }
+
+      const SVG_NS = 'http://www.w3.org/2000/svg';
+
+      function clearEl(el: Element) {
         while (el.firstChild) el.removeChild(el.firstChild);
       }
 
-      function addSection(num, heading, itemsOrText, emptyMsg) {
+      function formatUsd(val: number | null | undefined): string {
+        if (val === null || val === undefined || !Number.isFinite(val)) return 's/d';
+        try {
+          return new Intl.NumberFormat('es-EC', {
+            style: 'currency',
+            currency: 'USD',
+            maximumFractionDigits: 0,
+          }).format(val);
+        } catch {
+          return 'USD ' + Math.round(val);
+        }
+      }
+
+      function safeHttpUrl(raw: unknown): string | null {
+        const s = String(raw || '').trim();
+        if (!/^https?:\/\//i.test(s)) return null;
+        return s;
+      }
+
+      function svgEl(tag: string, attrs: Record<string, string | number>, text?: string) {
+        const el = document.createElementNS(SVG_NS, tag);
+        for (const [k, v] of Object.entries(attrs)) {
+          el.setAttribute(k, String(v));
+        }
+        if (text !== undefined) el.textContent = text;
+        return el;
+      }
+
+      function addSection(num: string, heading: string, itemsOrText: string[] | string, emptyMsg: string) {
         const sec = document.createElement('section');
-        sec.className = 'border border-[var(--border)] bg-[var(--surface)] p-5';
+        sec.className = 'border-t border-[var(--border)] pt-5';
+        const kicker = document.createElement('p');
+        kicker.className = 'text-[10px] font-bold uppercase tracking-[0.16em] text-[var(--accent)]';
+        kicker.textContent = 'Sección ' + num + ' de 10';
         const h2 = document.createElement('h2');
-        h2.className = 'font-editorial text-xl font-semibold text-[var(--ink)]';
-        h2.textContent = num + '. ' + heading;
+        h2.className = 'font-editorial mt-1 text-2xl font-semibold text-[var(--ink)]';
+        h2.textContent = heading;
+        sec.appendChild(kicker);
         sec.appendChild(h2);
 
         if (Array.isArray(itemsOrText)) {
           if (itemsOrText.length === 0) {
             const p = document.createElement('p');
-            p.className = 'mt-2 text-sm text-[var(--ink-soft)]';
+            p.className = 'mt-2.5 text-[15px] leading-relaxed text-[var(--ink-soft)]';
             p.textContent = emptyMsg;
             sec.appendChild(p);
           } else {
             const ul = document.createElement('ul');
-            ul.className = 'mt-2 list-disc pl-5 space-y-1.5 text-sm text-[var(--ink-soft)]';
+            ul.className = 'mt-3 list-disc pl-5 space-y-2 text-[16px] leading-[1.65] text-[var(--ink-soft)]';
             for (const line of itemsOrText) {
               const li = document.createElement('li');
               li.textContent = String(line);
@@ -78,26 +179,26 @@ const descripcion =
           }
         } else {
           const p = document.createElement('p');
-          p.className = 'mt-2 text-sm leading-relaxed text-[var(--ink-soft)]';
+          p.className = 'mt-2.5 text-[16px] leading-[1.7] text-[var(--ink-soft)]';
           p.textContent = itemsOrText && String(itemsOrText).trim()
             ? String(itemsOrText)
             : emptyMsg;
           sec.appendChild(p);
         }
-        bodyEl.appendChild(sec);
+        bodyEl!.appendChild(sec);
       }
 
       const params = new URLSearchParams(window.location.search);
       const slug = (params.get('slug') || '').trim();
       if (!slug) {
         titleEl.textContent = 'Expediente no especificado';
-        metaEl.textContent = 'Selecciona un expediente publicado desde /investigaciones/.';
+        bylineEl.textContent = 'Selecciona un expediente publicado desde /investigaciones/.';
         clearEl(bodyEl);
         return;
       }
 
       try {
-        const res = await fetch('/api/control-center/?view=public-dossiers', {
+        const res = await fetch('/api/control-center/?view=public-dossiers&includeAi=1', {
           headers: { Accept: 'application/json' },
         });
         if (!res.ok) throw new Error('HTTP ' + res.status);
@@ -105,49 +206,370 @@ const descripcion =
         const items = Array.isArray(data && data.publishedDossiers)
           ? data.publishedDossiers
           : [];
-        const d = items.find((x) => x && String(x.slug) === slug);
+        const d = items.find((x: Record<string, unknown>) => x && String(x.slug) === slug);
 
         if (!d) {
           titleEl.textContent = 'Expediente no disponible públicamente';
-          metaEl.textContent = 'Este expediente aún no ha sido aprobado y publicado bajo Nivel C.';
+          bylineEl.textContent = 'Este expediente aún no ha sido aprobado y publicado.';
           clearEl(bodyEl);
           return;
         }
 
+        const publicContracts = Array.isArray(data && data.publicContracts) ? data.publicContracts : [];
+        const publicDocuments = Array.isArray(data && data.publicDocuments) ? data.publicDocuments : [];
+        const serverBenchmarks =
+          data && data.cantonBenchmarks && typeof data.cantonBenchmarks === 'object'
+            ? data.cantonBenchmarks
+            : computeCantonContractBenchmarks(publicContracts);
+
         const title = d.title ? String(d.title) : 'Expediente verificado';
+        const isHuman = d.human_approved === true;
+        const approvalLabel = isHuman
+          ? 'Revisión humana Nivel C'
+          : 'Supervisión IA Cross-Model (' + String(d.ai_supervisor_provider || 'externo') + ') · Retirable';
         const approvedDate = d.human_approved_at
           ? String(d.human_approved_at).slice(0, 10)
-          : d.updated_at
-            ? String(d.updated_at).slice(0, 10)
-            : 's/f';
+          : d.ai_supervisor_approved_at
+            ? String(d.ai_supervisor_approved_at).slice(0, 10)
+            : d.updated_at
+              ? String(d.updated_at).slice(0, 10)
+              : 's/f';
+        const readMins = estimateEditorialReadMinutes(d);
 
         titleEl.textContent = title;
-        metaEl.textContent = 'Aprobado Nivel C: ' + approvedDate + ' · Slug: ' + slug;
+        if (deckEl) {
+          deckEl.textContent = d.summary
+            ? String(d.summary)
+            : 'Revisión documental sobre registros públicos y fuentes verificables del cantón Cuenca.';
+        }
+
+        clearEl(bylineEl);
+        const badge = document.createElement('span');
+        badge.className = isHuman
+          ? 'inline-block border border-[var(--ink)] bg-[var(--ink)] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[var(--bg)]'
+          : 'inline-block border border-[var(--accent)] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[var(--accent)]';
+        badge.textContent = approvalLabel;
+        const dateSpan = document.createElement('span');
+        dateSpan.textContent = 'Actualizado: ' + approvedDate;
+        const readSpan = document.createElement('span');
+        readSpan.textContent = readMins + ' min de lectura';
+        const bySpan = document.createElement('span');
+        bySpan.textContent = 'Por Unidad de Investigación Cholofino';
+        bylineEl.appendChild(badge);
+        bylineEl.appendChild(bySpan);
+        bylineEl.appendChild(dateSpan);
+        bylineEl.appendChild(readSpan);
 
         const facts = Array.isArray(d.facts_json) ? d.facts_json : [];
         const timeline = Array.isArray(d.timeline_json) ? d.timeline_json : [];
         const hypotheses = Array.isArray(d.hypotheses_json) ? d.hypotheses_json : [];
 
-        const evidenceLines = facts.map((f) => {
+        const matchedContracts = matchDossierContracts(d, publicContracts, 5);
+        const comparisonBars = buildContractComparisonBars(matchedContracts, serverBenchmarks);
+
+        const evidenceLines = facts.map((f: Record<string, unknown>) => {
           const st = f && f.statement ? String(f.statement) : '';
           const src = f && (f.sourceRef || f.source) ? ' (' + String(f.sourceRef || f.source) + ')' : '';
           return st + src;
         }).filter(Boolean);
 
         const sourceLabels = Array.from(
-          new Set(
+          new Set<string>(
             facts
-              .map((f) => (f && (f.sourceRef || f.source) ? String(f.sourceRef || f.source) : ''))
+              .map((f: Record<string, unknown>) => (f && (f.sourceRef || f.source) ? String(f.sourceRef || f.source) : ''))
               .filter(Boolean)
           )
         );
 
-        const timelineLines = timeline.map((t) => {
+        const timelineLines = timeline.map((t: Record<string, unknown>) => {
           const dt = t && t.date ? String(t.date) : 's/f';
           const ev = t && t.event ? String(t.event) : '';
           return dt + ' — ' + ev;
         }).filter(Boolean);
 
+        // Caja "En 60 segundos"
+        if (summaryBoxEl) {
+          clearEl(summaryBoxEl);
+          summaryBoxEl.className = 'mt-8 border-y-2 border-[var(--border)] bg-[var(--surface)] p-5 sm:p-6';
+          const k = document.createElement('p');
+          k.className = 'text-[10px] font-bold uppercase tracking-[0.18em] text-[var(--accent)]';
+          k.textContent = 'En 60 segundos';
+          const grid = document.createElement('div');
+          grid.className = 'mt-3 grid grid-cols-2 gap-4 sm:grid-cols-4';
+          const firstDelta = comparisonBars.find((b) => b.deltaPct !== null)?.deltaPct;
+          const kpis: Array<{ label: string; value: string }> = [
+            { label: 'Evidencias documentales', value: String(evidenceLines.length) },
+            { label: 'Fuentes trazables', value: String(sourceLabels.length) },
+            { label: 'Contratos vinculados', value: String(matchedContracts.length) },
+            {
+              label: firstDelta !== undefined && firstDelta !== null ? 'Variación vs. referencial' : 'Hitos en cronología',
+              value:
+                firstDelta !== undefined && firstDelta !== null
+                  ? (firstDelta > 0 ? '+' : '') + firstDelta + '%'
+                  : String(timelineLines.length),
+            },
+          ];
+          for (const kpi of kpis) {
+            const cell = document.createElement('div');
+            const val = document.createElement('p');
+            val.className = 'font-editorial text-3xl font-bold leading-none text-[var(--ink)]';
+            val.textContent = kpi.value;
+            const lbl = document.createElement('p');
+            lbl.className = 'mt-1.5 text-[11px] font-medium text-[var(--muted)]';
+            lbl.textContent = kpi.label;
+            cell.appendChild(val);
+            cell.appendChild(lbl);
+            grid.appendChild(cell);
+          }
+          summaryBoxEl.appendChild(k);
+          summaryBoxEl.appendChild(grid);
+        }
+
+        // Gráficas SVG reales y Benchmark Cantonal Cuenca (solo si existen datos reales)
+        if (chartsEl && (comparisonBars.length > 0 || serverBenchmarks.totalContracts > 0)) {
+          clearEl(chartsEl);
+          chartsEl.className = 'mt-10 space-y-6';
+
+          if (comparisonBars.length > 0) {
+            const fig = document.createElement('figure');
+            fig.className = 'border border-[var(--border)] bg-[var(--surface)] p-5 sm:p-6';
+            const fk = document.createElement('p');
+            fk.className = 'text-[10px] font-bold uppercase tracking-[0.16em] text-[var(--accent)]';
+            fk.textContent = 'Gráfica comparativa · SERCOP Cuenca';
+            const ft = document.createElement('h2');
+            ft.className = 'font-editorial mt-1 text-2xl font-semibold text-[var(--ink)]';
+            ft.textContent = 'Presupuesto referencial vs. monto adjudicado';
+            const fs = document.createElement('p');
+            fs.className = 'mt-1 text-xs text-[var(--muted)]';
+            fs.textContent =
+              serverBenchmarks.avgAdjudicado !== null
+                ? 'Línea punteada: promedio cantonal observado (' + formatUsd(serverBenchmarks.avgAdjudicado) + ' sobre ' + serverBenchmarks.totalContracts + ' contratos).'
+                : 'Montos tomados directamente de public_contracts_history.';
+
+            const svgHeight = comparisonBars.length * 76 + 38;
+            const svg = svgEl('svg', {
+              viewBox: '0 0 680 ' + svgHeight,
+              class: 'mt-4 w-full h-auto',
+              role: 'img',
+              'aria-label': 'Comparación entre presupuesto referencial y monto adjudicado',
+            });
+
+            const chartLeft = 190;
+            const chartWidth = 370;
+            if (comparisonBars[0] && comparisonBars[0].cantonAvgBarPct !== null) {
+              const avgX = chartLeft + (comparisonBars[0].cantonAvgBarPct / 100) * chartWidth;
+              svg.appendChild(
+                svgEl('line', {
+                  x1: avgX,
+                  y1: 10,
+                  x2: avgX,
+                  y2: svgHeight - 24,
+                  stroke: '#b45309',
+                  'stroke-width': 1.5,
+                  'stroke-dasharray': '4 4',
+                })
+              );
+              svg.appendChild(
+                svgEl('text', { x: Math.min(avgX + 4, 575), y: 18, fill: '#b45309', 'font-size': 10, 'font-weight': 700 }, 'Prom. Cuenca')
+              );
+            }
+
+            comparisonBars.forEach((bar, i) => {
+              const y = 30 + i * 76;
+              svg.appendChild(
+                svgEl('text', { x: 0, y: y + 18, fill: 'currentColor', 'font-size': 11, 'font-weight': 700 }, bar.codigo.slice(0, 26))
+              );
+              svg.appendChild(
+                svgEl('text', { x: 0, y: y + 34, fill: '#6b7280', 'font-size': 10 }, bar.entidad.slice(0, 30))
+              );
+              if (bar.referencialBarPct !== null) {
+                const rw = Math.max(4, (bar.referencialBarPct / 100) * chartWidth);
+                svg.appendChild(
+                  svgEl('rect', { x: chartLeft, y: y + 4, width: rw, height: 14, fill: '#9ca3af', rx: 1 })
+                );
+                svg.appendChild(
+                  svgEl('text', { x: chartLeft + rw + 6, y: y + 15, fill: '#6b7280', 'font-size': 10 }, 'Ref: ' + formatUsd(bar.referencial))
+                );
+              }
+              const aw = Math.max(4, (bar.adjudicadoBarPct / 100) * chartWidth);
+              svg.appendChild(
+                svgEl('rect', { x: chartLeft, y: y + 23, width: aw, height: 16, fill: '#b91c1c', rx: 1 })
+              );
+              const deltaTxt = bar.deltaPct !== null ? ' (' + (bar.deltaPct > 0 ? '+' : '') + bar.deltaPct + '%)' : '';
+              svg.appendChild(
+                svgEl('text', { x: chartLeft + aw + 6, y: y + 35, fill: 'currentColor', 'font-size': 10, 'font-weight': 700 }, 'Adj: ' + formatUsd(bar.adjudicado) + deltaTxt)
+              );
+            });
+
+            fig.appendChild(fk);
+            fig.appendChild(ft);
+            fig.appendChild(fs);
+            fig.appendChild(svg);
+            chartsEl.appendChild(fig);
+          }
+
+          if (serverBenchmarks.totalContracts > 0) {
+            const benchBox = document.createElement('div');
+            benchBox.className = 'border border-[var(--border)] bg-[var(--surface)] p-5';
+            const bk = document.createElement('p');
+            bk.className = 'text-[10px] font-bold uppercase tracking-[0.16em] text-[var(--muted)]';
+            bk.textContent = 'Benchmark cantonal real · Cuenca (' + serverBenchmarks.totalContracts + ' contratos en historial)';
+            const bg = document.createElement('div');
+            bg.className = 'mt-3 grid grid-cols-2 gap-4 sm:grid-cols-4';
+            const benchItems = [
+              { label: 'Mediana adjudicada', value: formatUsd(serverBenchmarks.medianAdjudicado) },
+              { label: 'Promedio adjudicado', value: formatUsd(serverBenchmarks.avgAdjudicado) },
+              { label: 'Oferentes promedio', value: serverBenchmarks.avgParticipantes !== null ? String(serverBenchmarks.avgParticipantes) : 's/d' },
+              { label: 'Contratación directa', value: serverBenchmarks.directaPct !== null ? serverBenchmarks.directaPct + '%' : 's/d' },
+            ];
+            for (const b of benchItems) {
+              const card = document.createElement('div');
+              const bv = document.createElement('p');
+              bv.className = 'font-editorial text-2xl font-bold text-[var(--ink)]';
+              bv.textContent = b.value;
+              const bl = document.createElement('p');
+              bl.className = 'text-[11px] text-[var(--muted)]';
+              bl.textContent = b.label;
+              card.appendChild(bv);
+              card.appendChild(bl);
+              bg.appendChild(card);
+            }
+            benchBox.appendChild(bk);
+            benchBox.appendChild(bg);
+            chartsEl.appendChild(benchBox);
+          }
+        }
+
+        // Territorios mencionados en Cuenca
+        const parishes = detectMentionedCuencaParishes(d);
+        if (parishesEl && parishes.length > 0) {
+          clearEl(parishesEl);
+          parishesEl.className = 'mt-8 border-l-4 border-[var(--accent)] bg-[var(--surface)] px-4 py-3 flex flex-wrap items-center gap-2';
+          const lbl = document.createElement('span');
+          lbl.className = 'text-[11px] font-bold uppercase tracking-wider text-[var(--ink)] mr-1';
+          lbl.textContent = 'Territorio en Cuenca:';
+          parishesEl.appendChild(lbl);
+          for (const p of parishes) {
+            const pill = document.createElement('span');
+            pill.className = 'border border-[var(--border)] px-2 py-0.5 text-xs font-medium text-[var(--ink-soft)]';
+            pill.textContent = p;
+            parishesEl.appendChild(pill);
+          }
+          const mapLink = document.createElement('a');
+          mapLink.href = '/contratos/';
+          mapLink.className = 'ml-auto text-xs font-bold text-[var(--accent)] hover:underline';
+          mapLink.textContent = 'Ver mapa cantonal →';
+          parishesEl.appendChild(mapLink);
+        }
+
+        // Bloque "Documento en foco" (estilo NYT DocumentCloud)
+        const docFact = facts[0] as Record<string, unknown> | undefined;
+        const regDoc = publicDocuments[0] as Record<string, unknown> | undefined;
+        if (docFocusEl && docFact && docFact.statement) {
+          clearEl(docFocusEl);
+          docFocusEl.className = 'mt-10 border border-[var(--border)] border-l-4 border-l-[var(--ink)] bg-[var(--surface)] p-5 sm:p-6';
+          const dk = document.createElement('p');
+          dk.className = 'text-[10px] font-bold uppercase tracking-[0.18em] text-[var(--muted)]';
+          dk.textContent = 'Documento en foco · Trazabilidad primaria';
+          const bq = document.createElement('blockquote');
+          bq.className = 'font-editorial mt-3 text-xl leading-snug text-[var(--ink)]';
+          bq.textContent = '“' + String(docFact.statement) + '”';
+          const metaLine = document.createElement('p');
+          metaLine.className = 'mt-3 text-xs text-[var(--muted)]';
+          const refRaw = String(docFact.sourceRef || docFact.source || 'Registro oficial');
+          const shaShort = regDoc && regDoc.sha256 ? ' · SHA-256: ' + String(regDoc.sha256).slice(0, 16) : '';
+          metaLine.textContent = 'Fuente: ' + refRaw + shaShort;
+          docFocusEl.appendChild(dk);
+          docFocusEl.appendChild(bq);
+          docFocusEl.appendChild(metaLine);
+          const safeUrl = safeHttpUrl(docFact.sourceRef) || (regDoc ? safeHttpUrl(regDoc.source_url) : null);
+          if (safeUrl) {
+            const a = document.createElement('a');
+            a.href = safeUrl;
+            a.target = '_blank';
+            a.rel = 'noopener noreferrer';
+            a.className = 'mt-2 inline-block text-xs font-bold text-[var(--accent)] hover:underline';
+            a.textContent = 'Abrir fuente oficial externa ↗';
+            docFocusEl.appendChild(a);
+          }
+        }
+
+        // Comparador lado a lado: Declaración / Hipótesis vs Evidencia documental
+        const pairs = extractDeclaracionVsDocumentoPairs(d);
+        if (compareEl && pairs.length > 0) {
+          clearEl(compareEl);
+          compareEl.className = 'mt-10';
+          const ch = document.createElement('h2');
+          ch.className = 'font-editorial text-2xl font-semibold text-[var(--ink)]';
+          ch.textContent = 'Declaración o hipótesis vs. documento oficial';
+          compareEl.appendChild(ch);
+          const wrap = document.createElement('div');
+          wrap.className = 'mt-3 space-y-3';
+          for (const pair of pairs) {
+            const row = document.createElement('div');
+            row.className = 'grid gap-3 sm:grid-cols-2 border border-[var(--border)] bg-[var(--surface)] p-4';
+            const left = document.createElement('div');
+            const lk = document.createElement('p');
+            lk.className = 'text-[10px] font-bold uppercase tracking-wider text-[var(--muted)]';
+            lk.textContent = 'Pregunta / hipótesis abierta';
+            const lt = document.createElement('p');
+            lt.className = 'mt-1 text-sm leading-relaxed text-[var(--ink-soft)]';
+            lt.textContent = pair.declaracionOHipotesis;
+            left.appendChild(lk);
+            left.appendChild(lt);
+
+            const right = document.createElement('div');
+            right.className = 'sm:border-l sm:border-[var(--border)] sm:pl-4';
+            const rk = document.createElement('p');
+            rk.className = 'text-[10px] font-bold uppercase tracking-wider text-[var(--accent)]';
+            rk.textContent = 'Evidencia documental';
+            const rt = document.createElement('p');
+            rt.className = 'mt-1 text-sm leading-relaxed text-[var(--ink)]';
+            rt.textContent = pair.evidenciaDocumental;
+            const rs = document.createElement('p');
+            rs.className = 'mt-1 text-[11px] text-[var(--muted)]';
+            rs.textContent = 'Ref: ' + pair.sourceRef;
+            right.appendChild(rk);
+            right.appendChild(rt);
+            right.appendChild(rs);
+
+            row.appendChild(left);
+            row.appendChild(right);
+            wrap.appendChild(row);
+          }
+          compareEl.appendChild(wrap);
+        }
+
+        // Cronología visual vertical
+        if (timelineVisualEl && timeline.length > 0) {
+          clearEl(timelineVisualEl);
+          timelineVisualEl.className = 'mt-10';
+          const th = document.createElement('h2');
+          th.className = 'font-editorial text-2xl font-semibold text-[var(--ink)]';
+          th.textContent = 'Línea de tiempo del caso';
+          timelineVisualEl.appendChild(th);
+          const ol = document.createElement('ol');
+          ol.className = 'mt-4 border-l-2 border-[var(--border)] pl-5 space-y-4';
+          for (const t of timeline) {
+            const li = document.createElement('li');
+            li.className = 'relative';
+            const dot = document.createElement('span');
+            dot.className = 'absolute -left-[27px] top-1.5 h-2.5 w-2.5 rounded-full bg-[var(--accent)]';
+            const dt = document.createElement('p');
+            dt.className = 'text-[11px] font-bold uppercase tracking-wider text-[var(--accent)]';
+            dt.textContent = t && t.date ? String(t.date) : 's/f';
+            const ev = document.createElement('p');
+            ev.className = 'mt-0.5 text-sm leading-relaxed text-[var(--ink-soft)]';
+            ev.textContent = t && t.event ? String(t.event) : '';
+            li.appendChild(dot);
+            li.appendChild(dt);
+            li.appendChild(ev);
+            ol.appendChild(li);
+          }
+          timelineVisualEl.appendChild(ol);
+        }
+
+        // 10 secciones obligatorias
         clearEl(bodyEl);
         addSection('1', 'Pregunta central', '¿Qué respaldan los documentos oficiales y registros públicos sobre: ' + title + '?', '');
         addSection('2', 'Contexto', d.summary || '', 'Sin resumen adicional registrado.');
@@ -156,12 +578,19 @@ const descripcion =
         addSection('5', 'Evidencias documentales', evidenceLines, 'Sin evidencias adjuntas aún.');
         addSection('6', 'Cronología', timelineLines, 'Sin hitos cronológicos registrados.');
         addSection('7', 'Contradicciones', [], 'No se han registrado contradicciones documentadas en esta versión.');
-        addSection('8', 'Respuestas de las partes', [], 'Sin respuesta institucional registrada todavía.');
+        addSection('8', 'Respuestas de las partes', [], 'Sin respuesta institucional registrada todavía. Derecho de réplica abierto.');
         addSection('9', 'Información pendiente', ['Actualizaciones o documentos adicionales sujetos a verificación y derecho de réplica.'], '');
-        addSection('10', 'Conclusiones sustentadas', 'Expediente publicado tras revisión humana Nivel C con ' + evidenceLines.length + ' evidencia(s) documental(es).', '');
+        addSection(
+          '10',
+          'Conclusiones sustentadas',
+          isHuman
+            ? 'Expediente publicado tras revisión humana Nivel C con ' + evidenceLines.length + ' evidencia(s) documental(es).'
+            : 'Expediente publicado bajo supervisión IA cross-model (cero acusaciones / cero personas naturales) con ' + evidenceLines.length + ' evidencia(s) documental(es). Retirable por el equipo editorial.',
+          ''
+        );
       } catch {
         titleEl.textContent = 'No se pudo cargar el expediente';
-        metaEl.textContent = 'Intenta nuevamente en unos minutos.';
+        bylineEl.textContent = 'Intenta nuevamente en unos minutos.';
         clearEl(bodyEl);
       }
     })();
