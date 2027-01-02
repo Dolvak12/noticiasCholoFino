@@ -23,10 +23,13 @@ function parseArgs(argv: string[]) {
   const slugArg = argv.find((a) => a.startsWith('--slug='));
   const voiceArg = argv.find((a) => a.startsWith('--voice='));
   const engineArg = argv.find((a) => a.startsWith('--video-engine='));
+  const modeArg = argv.find((a) => a.startsWith('--mode='));
+  const rawMode = (modeArg ? modeArg.split('=')[1] : process.env.npm_config_mode || '').trim().toLowerCase();
   return {
     slug: slugArg ? slugArg.split('=')[1] : process.env.npm_config_slug,
     voice: voiceArg ? voiceArg.split('=')[1] : process.env.npm_config_voice,
     videoEngine: engineArg ? engineArg.split('=')[1] : process.env.npm_config_video_engine,
+    mode: rawMode === 'investigacion' ? ('investigacion' as const) : ('standard' as const),
   };
 }
 
@@ -174,10 +177,11 @@ async function main() {
     (p) => p !== primary && p !== secondary && p !== tertiary
   ).slice(0, 3);
 
-  const learnedMaxChars = readLearnedMaxNarrationChars(REPO_ROOT, 560);
+  const learnedMaxChars =
+    args.mode === 'investigacion' ? 620 : readLearnedMaxNarrationChars(REPO_ROOT, 560);
   const learnedNarration = clipNarrationAtBoundary(narration, learnedMaxChars);
   console.log(
-    `Generando video broadcast 9:16 para: ${fm.slug} (locución máx=${learnedMaxChars} chars, real=${learnedNarration.length})`
+    `Generando video broadcast 9:16 para: ${fm.slug} (modo=${args.mode}, locución máx=${learnedMaxChars} chars, real=${learnedNarration.length})`
   );
   const result = await generateNewsVideo({
     repoRoot: REPO_ROOT,
@@ -205,6 +209,7 @@ async function main() {
     safeIncidentMode: isSafeIncidentMapOnlyStory(fm.title, fm.category, fm.summary),
     primaryIsTextPlate: visuals.primaryIsTextPlate,
     voice: args.voice,
+    editorialMode: args.mode,
   });
 
   console.log(

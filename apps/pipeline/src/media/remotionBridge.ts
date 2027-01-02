@@ -6,6 +6,49 @@ import sharp from 'sharp';
 import { buildDynamicAudioMixFilterGraph, type VideoBrandMemory } from './videoDirector.js';
 
 export type VideoEngineMode = 'legacy' | 'editorial' | 'remotion';
+export type VideoEditorialMode = 'standard' | 'investigacion';
+
+export interface InvestigationVideoDocumentQuote {
+  sourceLabel: string;
+  dateLabel?: string;
+  excerpt: string;
+  highlightPhrase: string;
+  sha256Short?: string;
+}
+
+export interface InvestigationVideoBenchmarkBar {
+  label: string;
+  value: number;
+  displayValue?: string;
+  highlight?: boolean;
+}
+
+export interface InvestigationVideoBenchmarkChart {
+  title: string;
+  unitLabel: string;
+  bars: InvestigationVideoBenchmarkBar[];
+  note?: string;
+}
+
+export interface InvestigationVideoMilestone {
+  date: string;
+  label: string;
+}
+
+export interface InvestigationVideoInstitutionalResponse {
+  entity: string;
+  status: 'pending' | 'requested' | 'received' | 'declined';
+  summary: string;
+  dossierUrl?: string;
+}
+
+export interface InvestigationVideoData {
+  dossierSlug?: string;
+  documentQuote?: InvestigationVideoDocumentQuote;
+  benchmarkChart?: InvestigationVideoBenchmarkChart;
+  timelineMilestones?: InvestigationVideoMilestone[];
+  institutionalResponse?: InvestigationVideoInstitutionalResponse;
+}
 
 export interface RemotionLowerThird {
   name: string;
@@ -62,6 +105,10 @@ export interface RemotionNewsReelProps {
   notaCierre?: string;
   /** El audio ya trae voz, música y ruidos mezclados. */
   sonidoListo?: boolean;
+  /** Modo editorial: estándar diario o mini-documental estilo Vox para investigaciones. */
+  editorialMode?: VideoEditorialMode;
+  /** Placas documentales opcionales para editorialMode === 'investigacion'. */
+  investigationCards?: InvestigationVideoData;
 }
 
 export function resolveVideoEngine(raw?: string): VideoEngineMode {
@@ -442,6 +489,8 @@ export function buildNewsReelProps(input: {
   closingQuestion?: string;
   /** Mapa del lugar exacto: en sucesos con dibujos ocupa la escena 4 y ningún clip lo tapa. */
   placeMapPath?: string;
+  editorialMode?: VideoEditorialMode;
+  investigationCards?: InvestigationVideoData;
 }): RemotionNewsReelProps {
   const uniquePhotos = Array.from(
     new Set(input.photoPaths.filter((p) => Boolean(p)))
@@ -726,6 +775,8 @@ export function buildNewsReelProps(input: {
     isUrgent,
     outroStartSec: Number(Math.max(0, input.outroStartSec).toFixed(2)),
     ...(input.logoPath ? { logoPath: input.logoPath } : {}),
+    ...(input.editorialMode ? { editorialMode: input.editorialMode } : {}),
+    ...(input.investigationCards ? { investigationCards: input.investigationCards } : {}),
   };
 }
 
