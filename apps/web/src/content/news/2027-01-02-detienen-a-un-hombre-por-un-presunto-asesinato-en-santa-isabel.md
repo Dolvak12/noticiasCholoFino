@@ -37,7 +37,10 @@ mapLat: -3.1839392
 mapLon: -79.3594118
 mapImage: https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2027-01-02-detienen-a-un-hombre-por-un-presunto-asesinato-en-santa-isabel-map.webp
 imageCredit: "Mapa sectorial: Santa Isabel, Azuay (Esri · World Imagery · Hybrid) · Cobertura preventiva sin imágenes sensibles · Fuente: Diario El Mercurio · Sucesos"
+facebookVideoUrl: https://www.facebook.com/reel/1990568555688960/
 nativeVideoUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/videos/2027-01-02-detienen-a-un-hombre-por-un-presunto-asesinato-en-santa-isabel.mp4
+videoPublished: true
+fbPostId: "1990568555688960"
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2027-01-02-detienen-a-un-hombre-por-un-presunto-asesinato-en-santa-isabel.mp3
 tags:
   - santa isabel
