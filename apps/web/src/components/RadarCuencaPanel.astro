@@ -1,0 +1,333 @@
+---
+import type { RadarCuencaSnapshot, RadarStatus, RadarTrackSummary } from '@cholofino/shared';
+
+interface Props {
+  snapshot: RadarCuencaSnapshot;
+}
+
+const { snapshot } = Astro.props;
+const roadTracks = snapshot.tracks.filter((t) => t.group === 'corredor_vial');
+const serviceTracks = snapshot.tracks.filter((t) => t.group === 'servicio_esencial');
+
+function statusStyle(status: RadarStatus): { pill: string; dot: string; card: string } {
+  if (status === 'alerta_activa') {
+    return {
+      pill: 'bg-red-500/15 text-red-700 dark:text-red-300 border-red-500/40',
+      dot: 'bg-red-500',
+      card: 'border-red-500/40',
+    };
+  }
+  if (status === 'aviso_reciente') {
+    return {
+      pill: 'bg-amber-500/15 text-amber-800 dark:text-amber-300 border-amber-500/40',
+      dot: 'bg-amber-500',
+      card: 'border-amber-500/35',
+    };
+  }
+  return {
+    pill: 'bg-[var(--surface-alt)] text-[var(--muted)] border-[var(--border)]',
+    dot: 'bg-stone-400',
+    card: 'border-[var(--border)]',
+  };
+}
+
+function formatAge(ageHours: number): string {
+  if (ageHours < 1) return 'hace menos de 1 h';
+  if (ageHours < 24) return `hace ${Math.round(ageHours)} h`;
+  const days = Math.round(ageHours / 24);
+  return `hace ${days} ${days === 1 ? 'día' : 'días'}`;
+}
+
+function trackCardData(t: RadarTrackSummary) {
+  return {
+    ...t,
+    st: statusStyle(t.status),
+  };
+}
+---
+
+<section
+  id="radarCuencaPanel"
+  aria-labelledby="radarCuencaTitle"
+  class="mt-6 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 sm:p-6 shadow-sm"
+>
+  <div class="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between border-b border-[var(--border)] pb-4">
+    <div class="min-w-0">
+      <p class="text-[11px] font-extrabold uppercase tracking-[0.16em] text-[var(--accent)]">
+        Detección temprana · Corredores y parroquias
+      </p>
+      <h2 id="radarCuencaTitle" class="font-editorial mt-1 text-2xl sm:text-[28px] font-bold leading-tight text-[var(--ink)]">
+        Radar Cuenca · Semáforo operativo de vías y servicios
+      </h2>
+      <p class="mt-1 text-xs sm:text-sm text-[var(--ink-soft)] leading-relaxed">
+        Seguimiento estructurado de 4 corredores viales del Austro, ETAPA EP, Centrosur, EMOV/Tranvía y ríos de Cuenca con base en boletines verificados.
+      </p>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-2 shrink-0">
+      <span
+        id="radarWeatherBadge"
+        class="inline-flex min-h-[34px] items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--surface-alt)] px-3 text-xs font-semibold text-[var(--ink-soft)]"
+        title="Clima actual en Cuenca vía Open-Meteo"
+      >
+        <svg class="h-3.5 w-3.5 shrink-0 text-sky-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z" />
+        </svg>
+        <span id="radarWeatherText">Clima Cuenca…</span>
+      </span>
+      <a
+        href="/cuenca-hoy/radar.json"
+        class="inline-flex min-h-[34px] items-center rounded-full border border-[var(--border)] bg-[var(--surface)] px-3 text-xs font-semibold text-[var(--ink-soft)] hover:border-[var(--ink)] hover:text-[var(--ink)] transition-colors"
+      >
+        Datos JSON
+      </a>
+    </div>
+  </div>
+
+  <!-- 4 indicadores reales del snapshot -->
+  <div class="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
+    <div class="rounded-xl border border-[var(--border)] bg-[var(--surface-alt)] p-3.5">
+      <p class="font-editorial text-2xl font-bold text-[var(--ink)]">{snapshot.totals.activeAlertTracks}</p>
+      <p class="mt-0.5 text-[11px] font-semibold uppercase tracking-wide text-[var(--muted)]">Alertas activas (&lt;24 h)</p>
+    </div>
+    <div class="rounded-xl border border-[var(--border)] bg-[var(--surface-alt)] p-3.5">
+      <p class="font-editorial text-2xl font-bold text-[var(--ink)]">{snapshot.totals.recentNoticeTracks}</p>
+      <p class="mt-0.5 text-[11px] font-semibold uppercase tracking-wide text-[var(--muted)]">Avisos recientes (&lt;72 h)</p>
+    </div>
+    <div class="rounded-xl border border-[var(--border)] bg-[var(--surface-alt)] p-3.5">
+      <p class="font-editorial text-2xl font-bold text-[var(--ink)]">{snapshot.totals.territories7d}</p>
+      <p class="mt-0.5 text-[11px] font-semibold uppercase tracking-wide text-[var(--muted)]">Parroquias/sectores (7 días)</p>
+    </div>
+    <div class="rounded-xl border border-[var(--border)] bg-[var(--surface-alt)] p-3.5">
+      <p class="font-editorial text-2xl font-bold text-[var(--ink)]">{snapshot.totals.spikesDetected}</p>
+      <p class="mt-0.5 text-[11px] font-semibold uppercase tracking-wide text-[var(--muted)]">Picos detectados (48 h)</p>
+    </div>
+  </div>
+
+  {snapshot.spikes.length > 0 && (
+    <div class="mt-4 rounded-xl border border-amber-500/40 bg-amber-500/10 p-4" role="region" aria-label="Señales prioritarias detectadas">
+      <p class="text-[11px] font-extrabold uppercase tracking-wider text-amber-800 dark:text-amber-300">
+        Señales de atención detectadas ({snapshot.spikes.length})
+      </p>
+      <ul class="mt-2 space-y-1.5 text-sm text-[var(--ink)]">
+        {snapshot.spikes.slice(0, 4).map((sp) => (
+          <li class="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+            <span class={`inline-flex rounded-full px-2 py-0.5 text-[10px] font-bold uppercase ${sp.severity === 'alta' ? 'bg-red-600 text-white' : 'bg-amber-600 text-white'}`}>
+              {sp.severity}
+            </span>
+            <span>{sp.reason}</span>
+            <a href={`/noticias/${sp.latestSlug}/`} class="text-xs font-semibold text-[var(--accent)] hover:underline">
+              Ver último boletín →
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )}
+
+  <!-- Bloque 1: Corredores viales del Austro -->
+  <div class="mt-6">
+    <h3 class="font-editorial text-lg font-bold text-[var(--ink)]">Corredores viales del Austro</h3>
+    <div class="mt-3 grid gap-3 sm:grid-cols-2">
+      {roadTracks.map(trackCardData).map((t) => (
+        <article class={`rounded-xl border ${t.st.card} bg-[var(--surface)] p-4 flex flex-col justify-between gap-3`}>
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[11px] font-bold ${t.st.pill}`}>
+                <span class={`h-2 w-2 rounded-full ${t.st.dot}`} aria-hidden="true"></span>
+                {t.statusLabel}
+              </span>
+              <span class="text-[11px] font-medium text-[var(--muted)]">{t.entity}</span>
+            </div>
+            <h4 class="font-editorial mt-2 text-base font-bold text-[var(--ink)]">{t.label}</h4>
+            {t.latestBulletin ? (
+              <p class="mt-1.5 text-xs sm:text-[13px] leading-snug text-[var(--ink-soft)]">
+                <a href={`/noticias/${t.latestBulletin.slug}/`} class="font-medium hover:text-[var(--accent)] hover:underline">
+                  {t.latestBulletin.title}
+                </a>
+                <span class="ml-1.5 text-[11px] text-[var(--muted)]">({formatAge(t.latestBulletin.ageHours)})</span>
+              </p>
+            ) : (
+              <p class="mt-1.5 text-xs text-[var(--muted)]">
+                Sin boletines registrados en los últimos 30 días. Verifica en el canal oficial antes de viajar.
+              </p>
+            )}
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border)] pt-2.5 text-[12px]">
+            <span class="font-semibold text-[var(--ink-soft)]">{t.officialChannel}</span>
+            <a href={t.guideHref} class="font-semibold text-[var(--accent)] hover:underline">Guía de rutas →</a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+
+  <!-- Bloque 2: Servicios esenciales y ríos -->
+  <div class="mt-6">
+    <h3 class="font-editorial text-lg font-bold text-[var(--ink)]">Servicios esenciales y ríos</h3>
+    <div class="mt-3 grid gap-3 sm:grid-cols-2">
+      {serviceTracks.map(trackCardData).map((t) => (
+        <article class={`rounded-xl border ${t.st.card} bg-[var(--surface)] p-4 flex flex-col justify-between gap-3`}>
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[11px] font-bold ${t.st.pill}`}>
+                <span class={`h-2 w-2 rounded-full ${t.st.dot}`} aria-hidden="true"></span>
+                {t.statusLabel}
+              </span>
+              <span class="text-[11px] font-medium text-[var(--muted)]">{t.entity}</span>
+            </div>
+            <h4 class="font-editorial mt-2 text-base font-bold text-[var(--ink)]">{t.label}</h4>
+            {t.latestBulletin ? (
+              <p class="mt-1.5 text-xs sm:text-[13px] leading-snug text-[var(--ink-soft)]">
+                <a href={`/noticias/${t.latestBulletin.slug}/`} class="font-medium hover:text-[var(--accent)] hover:underline">
+                  {t.latestBulletin.title}
+                </a>
+                <span class="ml-1.5 text-[11px] text-[var(--muted)]">({formatAge(t.latestBulletin.ageHours)})</span>
+              </p>
+            ) : (
+              <p class="mt-1.5 text-xs text-[var(--muted)]">
+                Sin boletines registrados en los últimos 30 días. Consulta siempre el canal directo de la empresa.
+              </p>
+            )}
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border)] pt-2.5 text-[12px]">
+            <span class="font-semibold text-[var(--ink-soft)]">{t.officialChannel}</span>
+            <a href={t.guideHref} class="font-semibold text-[var(--accent)] hover:underline">Ver guía →</a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+
+  <!-- Bloque 3: Parroquias y sectores activos (7 días) -->
+  <div class="mt-6 border-t border-[var(--border)] pt-5">
+    <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+      <div>
+        <h3 class="font-editorial text-lg font-bold text-[var(--ink)]">Parroquias y sectores activos (7 días)</h3>
+        <p class="text-xs text-[var(--muted)]">
+          Solo incluye notas que nombran una parroquia rural o sector urbano específico (no infla el Centro Histórico).
+        </p>
+      </div>
+      <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Filtrar sectores por severidad">
+        <button type="button" data-radar-sev="all" aria-pressed="true" class="min-h-[34px] rounded-full border border-[var(--ink)] bg-[var(--ink)] px-3 text-xs font-bold text-[var(--surface)] cursor-pointer">
+          Todas ({snapshot.territories.length})
+        </button>
+        <button type="button" data-radar-sev="alta" aria-pressed="false" class="min-h-[34px] rounded-full border border-[var(--border)] bg-[var(--surface)] px-3 text-xs font-semibold text-[var(--ink-soft)] cursor-pointer">
+          Alta
+        </button>
+        <button type="button" data-radar-sev="media" aria-pressed="false" class="min-h-[34px] rounded-full border border-[var(--border)] bg-[var(--surface)] px-3 text-xs font-semibold text-[var(--ink-soft)] cursor-pointer">
+          Media
+        </button>
+      </div>
+    </div>
+
+    {snapshot.territories.length > 0 ? (
+      <ul id="radarTerritoryList" class="mt-3 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
+        {snapshot.territories.map((ter) => (
+          <li
+            data-radar-territory-sev={ter.severity}
+            class="rounded-xl border border-[var(--border)] bg-[var(--surface-alt)] p-3.5 flex flex-col justify-between gap-2"
+          >
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <p class="font-editorial text-sm font-bold text-[var(--ink)]">{ter.territoryName}</p>
+                <span class={`rounded-full px-2 py-0.5 text-[10px] font-bold uppercase ${ter.severity === 'alta' ? 'bg-red-500/15 text-red-700 dark:text-red-300' : ter.severity === 'media' ? 'bg-amber-500/15 text-amber-800 dark:text-amber-300' : 'bg-[var(--surface)] text-[var(--muted)]'}`}>
+                  {ter.severity}
+                </span>
+              </div>
+              <p class="mt-0.5 text-[11px] text-[var(--muted)]">
+                {ter.kind === 'parroquia_rural' ? 'Parroquia rural' : 'Sector urbano'} · {ter.count7d} {ter.count7d === 1 ? 'nota' : 'notas'} (7d) · {ter.disruptionCount72h} afect. (72h)
+              </p>
+              <a href={`/noticias/${ter.latestBulletin.slug}/`} class="mt-1.5 block text-xs leading-snug text-[var(--ink-soft)] hover:text-[var(--accent)] hover:underline">
+                {ter.latestBulletin.title}
+              </a>
+            </div>
+            <div class="flex items-center gap-3 text-[11px] font-semibold">
+              <a href="/mi-zona/" class="text-[var(--ink)] hover:text-[var(--accent)] hover:underline">Mi zona</a>
+              <a href="/denuncias/" class="text-[var(--accent)] hover:underline">Reportar en este sector</a>
+            </div>
+          </li>
+        ))}
+      </ul>
+    ) : (
+      <p class="mt-3 rounded-xl border border-[var(--border)] bg-[var(--surface-alt)] p-4 text-xs sm:text-sm text-[var(--muted)]">
+        No hay notas localizadas por parroquia o sector específico en los últimos 7 días.
+      </p>
+    )}
+    <p id="radarTerritoryEmpty" class="hidden mt-3 rounded-xl border border-[var(--border)] bg-[var(--surface-alt)] p-4 text-xs text-[var(--muted)]">
+      No hay sectores con esa severidad en los últimos 7 días.
+    </p>
+  </div>
+
+  <p class="mt-5 border-t border-[var(--border)] pt-3 text-[12px] leading-relaxed text-[var(--muted)]">
+    <strong>Nota metodológica:</strong> «Sin alertas recientes» significa que Cholofino no registra boletines de afectación en los últimos 72 h para ese corredor o servicio; <strong>no</strong> garantiza vía despejada ni ausencia de cortes imprevistos. Confirma siempre en ECU 911, ETAPA (188) o Centrosur (136).
+  </p>
+</section>
+
+<script>
+  (() => {
+    const weatherEl = document.getElementById('radarWeatherText');
+    if (weatherEl) {
+      fetch(
+        'https://api.open-meteo.com/v1/forecast?latitude=-2.9001&longitude=-79.0059&current=temperature_2m,precipitation,weather_code&hourly=precipitation_probability&forecast_days=1&timezone=America%2FGuayaquil'
+      )
+        .then((r) => (r.ok ? r.json() : null))
+        .then((data) => {
+          const temp =
+            data?.current && typeof data.current.temperature_2m === 'number'
+              ? Math.round(data.current.temperature_2m)
+              : null;
+          const rain =
+            data?.current && typeof data.current.precipitation === 'number'
+              ? data.current.precipitation
+              : 0;
+          const probs: number[] = Array.isArray(data?.hourly?.precipitation_probability)
+            ? data.hourly.precipitation_probability.filter((n: unknown) => typeof n === 'number')
+            : [];
+          const maxProb = probs.length > 0 ? Math.max(...probs.slice(0, 12)) : null;
+          if (temp !== null) {
+            const rainLabel =
+              rain > 0
+                ? ` · Lluvia ${rain.toFixed(1)} mm`
+                : maxProb !== null
+                  ? ` · Lluvia máx. ${Math.round(maxProb)}%`
+                  : '';
+            weatherEl.textContent = `${temp}°C${rainLabel}`;
+          } else {
+            weatherEl.textContent = 'Clima no disponible';
+          }
+        })
+        .catch(() => {
+          weatherEl.textContent = 'Clima no disponible';
+        });
+    }
+
+    const filterBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-radar-sev]'));
+    const cards = Array.from(document.querySelectorAll<HTMLLIElement>('[data-radar-territory-sev]'));
+    const emptyMsg = document.getElementById('radarTerritoryEmpty');
+    if (filterBtns.length === 0 || cards.length === 0) return;
+
+    const activeCls = ['border-[var(--ink)]', 'bg-[var(--ink)]', 'text-[var(--surface)]', 'font-bold'];
+    const idleCls = ['border-[var(--border)]', 'bg-[var(--surface)]', 'text-[var(--ink-soft)]', 'font-semibold'];
+
+    const applyFilter = (sev: string) => {
+      let visible = 0;
+      for (const card of cards) {
+        const match = sev === 'all' || card.getAttribute('data-radar-territory-sev') === sev;
+        card.classList.toggle('hidden', !match);
+        if (match) visible += 1;
+      }
+      for (const btn of filterBtns) {
+        const isOn = btn.getAttribute('data-radar-sev') === sev;
+        btn.setAttribute('aria-pressed', isOn ? 'true' : 'false');
+        btn.classList.remove(...activeCls, ...idleCls);
+        btn.classList.add(...(isOn ? activeCls : idleCls));
+      }
+      if (emptyMsg) emptyMsg.classList.toggle('hidden', visible > 0);
+    };
+
+    for (const btn of filterBtns) {
+      btn.addEventListener('click', () => applyFilter(btn.getAttribute('data-radar-sev') || 'all'));
+    }
+  })();
+</script>
