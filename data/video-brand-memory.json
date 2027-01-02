@@ -1,7 +1,7 @@
 {
   "version": 1,
   "schemaVersion": "1.1.0",
-  "updatedAt": "2027-01-01",
+  "updatedAt": "2027-01-02",
   "status": "active",
   "brandName": "Cholofino Noticias",
   "cityFocus": "Cuenca y Azuay",
@@ -15,7 +15,7 @@
     "scene4MinSec": 3,
     "transitionSec": 0.16,
     "jCutPreRollSec": 0.18,
-    "maxNarrationChars": 400,
+    "maxNarrationChars": 320,
     "targetMaxDurationSec": 22
   },
   "audio": {
@@ -46,14 +46,14 @@
   ],
   "baselineSnapshot": {
     "reelsAnalyzed": 50,
-    "avgDurationSec": 18.93,
-    "avgWatchSec": 3.65,
-    "avgRetention3sPct": 98,
-    "avgRetention10sPct": 29.1,
-    "avgCompletionPct": 19.6,
+    "avgDurationSec": 19.03,
+    "avgWatchSec": 3.43,
+    "avgRetention3sPct": 98.2,
+    "avgRetention10sPct": 27.6,
+    "avgCompletionPct": 18.3,
     "avgReplayRatePct": 9.5
   },
-  "diagnosedBottleneck": "Caída fuerte de 68.9 puntos entre 3s y 10s: adelantar segundo dato duro y cambio de plano antes del segundo 5.",
+  "diagnosedBottleneck": "Caída fuerte de 70.6 puntos entre 3s y 10s: adelantar segundo dato duro y cambio de plano antes del segundo 5.",
   "editorialRules": [
     "Duración objetivo de Reels estándar: 15–22 segundos; solo sucesos complejos o investigaciones hasta 26–32 segundos.",
     "Lanzar un segundo dato duro verificable o cambio de plano antes del segundo 5 para cortar la caída 3s→10s.",
@@ -87,6 +87,15 @@
       "dropOff3to10PctPoints": 68.9,
       "appliedAdjustments": [
         "pacing.maxNarrationChars:480->400"
+      ]
+    },
+    {
+      "syncedAt": "2027-01-02T02:46:03.375Z",
+      "insightsUpdatedAt": "2027-01-02T02:00:22.809Z",
+      "bottleneck": "mid_3_10s",
+      "dropOff3to10PctPoints": 70.6,
+      "appliedAdjustments": [
+        "pacing.maxNarrationChars:400->320"
       ]
     }
   ]
