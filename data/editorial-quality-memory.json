@@ -1,26 +1,26 @@
 {
   "version": 1,
-  "updatedAt": "2027-01-02T06:43:17.284Z",
+  "updatedAt": "2027-01-02T08:17:40.624Z",
   "summary": {
-    "totalEvaluated": 5,
+    "totalEvaluated": 6,
     "approvedFirstPass": 1,
     "rewrittenAndApproved": 0,
-    "quarantined": 4,
+    "quarantined": 5,
     "externalUnavailableCount": 0,
-    "avgInitialScore": 55,
-    "avgFinalScore": 63,
+    "avgInitialScore": 53.3,
+    "avgFinalScore": 60,
     "topRecurringPatterns": [
       {
         "code": "unsupported_claim",
-        "count": 4
+        "count": 5
       },
       {
         "code": "intra_article_repetition",
-        "count": 4
+        "count": 5
       },
       {
         "code": "sensationalism",
-        "count": 4
+        "count": 5
       }
     ]
   },
@@ -123,6 +123,28 @@
         "Afirmaciones sin respaldo: La anunciada consulta popular contra la minería metálica; El cantón también avanza hacia la consulta popular para prohibir la minería metálica en sus tres cuencas hídricas, proceso impulsado por el Municipio local; Desde el 22 de diciembre de 2026 conoció la luz verde de la Corte Constitucional a la consulta popular",
         "Repetición interna: La sección 'Contexto cantonal y proceso sobre minería metálica' introduce información completamente ajena a las fuentes crudas y al titular, rompiendo la coherencia del artículo de sucesos.; El párrafo final de la sección 'Reacciones de pesar' repite vagamente el sentimiento de la comunidad sin añadir datos nuevos, similar a la apertura.",
         "Sensacionalismo/atribución: Incorporar la consulta popular sobre minería en un artículo sobre una muerte violenta sin conexión causal directa es un error editorial grave que puede interpretarse como manipulación del contexto o alucinación temática."
+      ]
+    },
+    {
+      "recordedAt": "2027-01-02T08:17:40.624Z",
+      "slugHint": "Azuay registra su primera muerte violenta de 2027 en el cantón Santa Isabel",
+      "writerSlot": "gemini",
+      "judgeSlot": "groq",
+      "judgeStatus": "verified_cross_model",
+      "initialScore": 45,
+      "finalScore": 45,
+      "rewritten": false,
+      "publishable": false,
+      "finalVerdict": "human_review_required",
+      "patternCodes": [
+        "unsupported_claim",
+        "intra_article_repetition",
+        "sensationalism"
+      ],
+      "quarantineReasons": [
+        "Afirmaciones sin respaldo: La mención de una 'consulta popular contra la minería metálica en sus tres cuencas hídricas tras el dictamen de la Corte Constitucional emitido el 22 de diciembre de 2026' no aparece en las fuentes crudas proporcionadas para esta noticia específica.; El enlace interno '[Cholofino lo informó el 22 de diciembre](/noticias/2026-12-22-santa-isabel-tendra-consulta-popular-para-prohibir-la-mineria-metalica-en-2027/)' es una alucinación de contenido no presente en las fuentes de entrada.",
+        "Repetición interna: El primer párrafo del cuerpo mezcla la noticia del homicidio con información política no relacionada (minería), diluyendo el foco de la noticia de sucesos.; La sección 'Reacciones de pesar' repite vagamente la información de que la víctima era conocida, sin añadir datos nuevos más allá de lo ya dicho en la introducción.",
+        "Sensacionalismo/atribución: El uso de la frase 'territorio austral' es un eufemismo geográfico innecesario y ligeramente sensacionalista para referirse a Azuay/Santa Isabel en un contexto de crónica policial local.; Incluir un párrafo completo sobre minería y la Corte Constitucional en una noticia de un homicidio de madrugada es una distracción editorial inapropiada y descontextualizada."
       ]
     }
   ]
