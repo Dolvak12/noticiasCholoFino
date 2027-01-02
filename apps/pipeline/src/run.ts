@@ -94,6 +94,12 @@ import { evaluateEditorialQuality } from './editorial/qualityBenchmark.js';
 import { buscarAntecedentes, hallazgosDeRedaccion } from './editorial/redaccion.js';
 import { enriquecerAntecedentesConObservatorio } from './editorial/civicContextBridge.js';
 import { asegurarCoherencia } from './editorial/coherencia.js';
+import { enforceExternalEditorialJudgeGate } from './editorial/externalEditorialJudge.js';
+import {
+  getEditorialLearningHints,
+  recordEditorialQualityEvaluation,
+} from './editorial/editorialQualityMemory.js';
+import { recordPipelineTelemetry } from './store/intelligenceDb.js';
 import {
   cupoDelDia,
   esHechoDuro,
@@ -733,7 +739,9 @@ async function main() {
         { title: raw.title, summary: raw.rawSummary.slice(0, 600) },
         buscarAntecedentes(REPO_ROOT, { title: raw.title, summary: raw.rawSummary.slice(0, 600) })
       );
+      const learningHints = getEditorialLearningHints(REPO_ROOT);
       let rewritten = await paraphraseArticle(raw, llm, enrichment, antecedentes);
+      const writerSlot = llm.getLastUsedProvider?.().slot ?? null;
       const qualitySources = [
         { name: raw.sourceName, url: raw.link },
         ...(enrichment.additionalSources || []).map((s) => ({ name: s.name, url: s.url })),
@@ -835,6 +843,88 @@ async function main() {
         continue;
       }
       rewritten = coherencia.article;
+
+      // Juez Editorial Externo Cross-Model (Opción A: fail-strict con 1 reescritura dirigida)
+      if (llm.name !== 'extractive') {
+        const todayEc = new Intl.DateTimeFormat('en-CA', {
+          timeZone: 'America/Guayaquil',
+        }).format(new Date());
+        const isSensitiveNivelC = Boolean(
+          clusterPase || qualityReport.requiresHumanReview || qualityReport.safetyFlags.length > 0
+        );
+        const judgeOutcome = await enforceExternalEditorialJudgeGate({
+          article: rewritten,
+          rawTitle: raw.title,
+          sourceFacts: `${raw.title}\n${raw.rawSummary}\n${enrichment.combinedSummary}`,
+          todayEc,
+          writerSlot,
+          provider: llm,
+          isSensitiveNivelC,
+          rewriteFn: async (draft, instructions) =>
+            reviseArticleForEditorialQuality(
+              draft,
+              scoreDraft(draft),
+              raw,
+              llm,
+              enrichment,
+              antecedentes,
+              [...instructions, ...learningHints].slice(0, 10)
+            ),
+        });
+        const finalJudge = judgeOutcome.pass2 ?? judgeOutcome.pass1;
+        console.log(
+          `[JuezExterno] ${rewritten.title.slice(0, 55)} | writer=${writerSlot ?? 'unknown'} judge=${finalJudge.judgeSlot ?? 'none'} (${finalJudge.judgeStatus}) score=${judgeOutcome.pass1.externalScore}->${finalJudge.externalScore} verdict=${judgeOutcome.finalVerdict} publishable=${judgeOutcome.publishable}`
+        );
+        if (!args.dryRun) {
+          try {
+            recordEditorialQualityEvaluation(REPO_ROOT, rewritten.title, judgeOutcome);
+          } catch (memErr) {
+            console.warn(
+              '[JuezExterno] No se pudo guardar editorial-quality-memory.json:',
+              memErr instanceof Error ? memErr.message : String(memErr)
+            );
+          }
+          await recordPipelineTelemetry({
+            service: 'editorial',
+            stage: 'external_judge',
+            status: judgeOutcome.publishable
+              ? finalJudge.judgeStatus === 'external_unavailable'
+                ? 'warn'
+                : 'ok'
+              : 'warn',
+            metrics: {
+              writerSlot: writerSlot ?? 'unknown',
+              judgeSlot: finalJudge.judgeSlot ?? 'none',
+              judgeStatus: finalJudge.judgeStatus,
+              initialScore: judgeOutcome.pass1.externalScore,
+              finalScore: finalJudge.externalScore,
+              rewritten: judgeOutcome.rewritten,
+              publishable: judgeOutcome.publishable,
+            },
+          }).catch(() => {});
+        }
+        if (!judgeOutcome.publishable) {
+          markYoutubeConsumed();
+          quarantinedCount++;
+          if (!args.dryRun) {
+            anotarRetenida(
+              REPO_ROOT,
+              raw.link,
+              cluster.allSourceNames.length,
+              judgeOutcome.quarantineReasons
+            );
+          }
+          volverAIntentar();
+          console.warn(
+            `[JuezExterno] Retenida "${rewritten.title.slice(0, 70)}": ${judgeOutcome.quarantineReasons.join(' | ')}`
+          );
+          continue;
+        }
+        rewritten = judgeOutcome.article;
+        if (judgeOutcome.rewritten) {
+          qualityReport = scoreDraft(rewritten);
+        }
+      }
       const staleCopy = detectStaleEventDateInArticle(
         {
           title: rewritten.title,
