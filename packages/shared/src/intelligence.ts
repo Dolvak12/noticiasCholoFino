@@ -69,6 +69,11 @@ export const InvestigationDossierSchema = z.object({
   status: z.enum(['open', 'review_required', 'ready', 'published', 'archived']).default('open'),
   humanApproved: z.boolean().default(false),
   humanApprovedAt: z.string().optional(),
+  aiSupervisorApproved: z.boolean().optional(),
+  aiSupervisorApprovedAt: z.string().optional(),
+  aiSupervisorProvider: z.string().max(80).optional(),
+  retractedAt: z.string().optional(),
+  retractedReason: z.string().max(400).optional(),
   summary: z.string().max(1200).optional(),
   facts: z.array(DossierFactSchema).default([]),
   hypotheses: z.array(z.string().min(4).max(600)).default([]),
@@ -148,6 +153,62 @@ export function canPublishDossierAutonomously(
     return { allowed: false, reason: 'nivel_b_open_hypotheses_need_review' };
   }
   return { allowed: true, reason: 'ok' };
+}
+
+export const SupervisorGateAuditSchema = z.object({
+  approved: z.boolean(),
+  crossModelVerified: z.boolean(),
+  hasPrimaryOfficialSource: z.boolean(),
+  containsNaturalPersonName: z.boolean(),
+  containsAccusatoryLanguage: z.boolean(),
+  provider: z.string().max(80).optional(),
+  reasons: z.array(z.string().max(300)).default([]),
+});
+export type SupervisorGateAudit = z.infer<typeof SupervisorGateAuditSchema>;
+
+/**
+ * Compuerta dual para Opción 2 (migración 006): permite publicar un expediente con aprobación humana
+ * explícita O con aprobación de IA supervisora cross-model blindada (sin personas naturales ni acusaciones).
+ * Nunca sustituye ni falsifica `humanApproved`.
+ */
+export function canPublishWithSupervisorGate(
+  dossier: Pick<
+    InvestigationDossier,
+    'autonomyLevel' | 'humanApproved' | 'facts' | 'hypotheses' | 'retractedAt'
+  >,
+  audit?: SupervisorGateAudit | null
+): { allowed: boolean; mode: 'human' | 'ai_supervisor' | 'blocked'; reason: string } {
+  if (dossier.retractedAt) {
+    return { allowed: false, mode: 'blocked', reason: 'dossier_retracted' };
+  }
+  if (dossier.facts.length === 0) {
+    return { allowed: false, mode: 'blocked', reason: 'no_verified_facts' };
+  }
+  if (dossier.humanApproved) {
+    return { allowed: true, mode: 'human', reason: 'ok' };
+  }
+  if (dossier.autonomyLevel === 'A') {
+    return { allowed: true, mode: 'human', reason: 'ok' };
+  }
+  if (!audit) {
+    return { allowed: false, mode: 'blocked', reason: 'supervisor_audit_missing' };
+  }
+  if (audit.containsNaturalPersonName) {
+    return { allowed: false, mode: 'blocked', reason: 'natural_person_detected' };
+  }
+  if (audit.containsAccusatoryLanguage) {
+    return { allowed: false, mode: 'blocked', reason: 'accusatory_language_detected' };
+  }
+  if (!audit.hasPrimaryOfficialSource) {
+    return { allowed: false, mode: 'blocked', reason: 'missing_primary_official_source' };
+  }
+  if (!audit.crossModelVerified) {
+    return { allowed: false, mode: 'blocked', reason: 'cross_model_verification_required' };
+  }
+  if (!audit.approved) {
+    return { allowed: false, mode: 'blocked', reason: 'supervisor_rejected' };
+  }
+  return { allowed: true, mode: 'ai_supervisor', reason: 'ok' };
 }
 
 export const DossierSourceItemSchema = z.object({

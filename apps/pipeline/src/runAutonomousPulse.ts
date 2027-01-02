@@ -22,7 +22,15 @@ import {
 import { buildIntelligenceSeedSummary } from './syncIntelligenceSeed.js';
 import { auditPromisesTracker } from './editorial/promisesTracker.js';
 import {
+  harvestOfficialDocuments,
+  type HarvestOfficialDocumentsReport,
+} from './intelligence/officialDocumentHarvester.js';
+import { auditDossierWithCrossModelSupervisor } from './editorial/nivelCSupervisorAgent.js';
+import { createLLMProvider, type LLMProvider } from './ai/provider.js';
+import {
   fetchLatestContractsFromDb,
+  fetchPendingReviewDossiers,
+  recordAiSupervisorApproval,
   recordContractSnapshots,
   recordPipelineTelemetry,
   recordReelPerformanceBatch,
@@ -48,6 +56,9 @@ export interface AutonomousPulseOptions {
   skipSeed?: boolean;
   skipInvestigar?: boolean;
   skipTelegram?: boolean;
+  skipDocumentHarvest?: boolean;
+  skipSupervisor?: boolean;
+  supervisorProviderOverride?: LLMProvider;
   windowDays?: number;
   minOccurrences?: number;
   todayEc?: string;
@@ -78,6 +89,13 @@ export interface AutonomousPulseReport {
     dossiersPrepared: number;
     nivelCPrepared: number;
     dossiersPersisted: number;
+  };
+  documentsHarvested: HarvestOfficialDocumentsReport;
+  supervisorAudit: {
+    evaluated: number;
+    approvedByAi: number;
+    blocked: number;
+    retractAlertsSent: number;
   };
   promises: {
     total: number;
@@ -327,6 +345,117 @@ export async function runAutonomousPulse(
   }
 
   // 3. Alerta diaria idempotente por Telegram para hallazgos Nivel C
+  // 2c. Recolector automático de PDFs oficiales (fail-open, <= 4 MB, solo allowlist oficial)
+  let documentsHarvested: HarvestOfficialDocumentsReport = {
+    discovered: 0,
+    attempted: 0,
+    ingested: 0,
+    skipped: 0,
+    errors: [],
+    sha256s: [],
+  };
+  if (!dryRun && !options.skipDocumentHarvest) {
+    try {
+      documentsHarvested = await harvestOfficialDocuments({ maxDocuments: 5 });
+    } catch (err) {
+      errors.push(`pdf_harvest:${err instanceof Error ? err.name : 'error'}`);
+    }
+  }
+
+  // 2d. Subagente Supervisor Cross-Model para expedientes review_required (Opción 2 blindada)
+  const supervisorAudit = {
+    evaluated: 0,
+    approvedByAi: 0,
+    blocked: 0,
+    retractAlertsSent: 0,
+  };
+  if (!dryRun && !options.skipSupervisor) {
+    try {
+      const pendingRows = await fetchPendingReviewDossiers(5);
+      if (pendingRows.length > 0) {
+        let supervisorProvider: LLMProvider | undefined = options.supervisorProviderOverride;
+        if (!supervisorProvider) {
+          try {
+            supervisorProvider = createLLMProvider();
+          } catch {
+            supervisorProvider = undefined;
+          }
+        }
+        const tgToken = (process.env.TELEGRAM_BOT_TOKEN || '').trim();
+        const tgChatId = (process.env.TELEGRAM_ADMIN_CHAT_ID || '').trim();
+
+        for (const row of pendingRows) {
+          const parsed = InvestigationDossierSchema.safeParse({
+            slug: row.slug,
+            title: row.title,
+            autonomyLevel: row.autonomy_level,
+            status: 'review_required',
+            humanApproved: false,
+            summary: row.summary ?? undefined,
+            facts: row.facts_json,
+            hypotheses: row.hypotheses_json,
+            timeline: row.timeline_json,
+          });
+          if (!parsed.success) continue;
+
+          supervisorAudit.evaluated += 1;
+          const outcome = await auditDossierWithCrossModelSupervisor(parsed.data, {
+            ...(supervisorProvider ? { provider: supervisorProvider } : {}),
+            writerSlot: 'gemini',
+          });
+          if (!outcome.audit.approved) {
+            supervisorAudit.blocked += 1;
+            continue;
+          }
+
+          const patchRes = await recordAiSupervisorApproval(row.id, {
+            provider: outcome.audit.provider || 'cross-model-supervisor',
+            auditJson: outcome.audit as unknown as Record<string, unknown>,
+          });
+          if (!patchRes.ok) {
+            supervisorAudit.blocked += 1;
+            if (patchRes.reason && patchRes.reason !== 'migration_006_pending') {
+              errors.push(`supervisor_patch:${patchRes.reason}`);
+            }
+            continue;
+          }
+
+          supervisorAudit.approvedByAi += 1;
+          if (!options.skipTelegram && tgToken && tgChatId) {
+            try {
+              const alertRes = await fetch(`https://api.telegram.org/bot${tgToken}/sendMessage`, {
+                method: 'POST',
+                signal: AbortSignal.timeout(8_000),
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                  chat_id: tgChatId,
+                  disable_web_page_preview: true,
+                  text: [
+                    `[Cholofino · Aprobado por Supervisor IA (${row.autonomy_level})]`,
+                    `Expediente: ${row.title}`,
+                    `Proveedor juez: ${outcome.audit.provider || 'externo'}`,
+                    `Evidencias oficiales: ${row.facts_json.length} · Cero acusaciones / cero personas naturales.`,
+                    'Si detectas cualquier error, retíralo en 1 toque:',
+                  ].join('\n'),
+                  reply_markup: {
+                    inline_keyboard: [
+                      [{ text: '🛑 Retirar ya', callback_data: `retract_dossier:${row.id}` }],
+                    ],
+                  },
+                }),
+              });
+              if (alertRes.ok) supervisorAudit.retractAlertsSent += 1;
+            } catch {
+              // fail-open
+            }
+          }
+        }
+      }
+    } catch (err) {
+      errors.push(`supervisor:${err instanceof Error ? err.name : 'error'}`);
+    }
+  }
+
   const nivelCBundles = bundles.filter((b) => b.dossier.autonomyLevel === 'C');
   const digestInput = `${todayEc}|${nivelCBundles
     .map((b) => b.dossier.slug)
@@ -425,6 +554,8 @@ export async function runAutonomousPulse(
       nivelCPrepared: nivelCBundles.length,
       dossiersPersisted,
     },
+    documentsHarvested,
+    supervisorAudit,
     promises: promisesSummary,
     telegram,
     errors,
@@ -439,6 +570,8 @@ async function main(): Promise<void> {
     skipSeed: argv.includes('--skip-seed'),
     skipInvestigar: argv.includes('--skip-investigar'),
     skipTelegram: argv.includes('--skip-telegram'),
+    skipDocumentHarvest: argv.includes('--skip-pdf-harvest'),
+    skipSupervisor: argv.includes('--skip-supervisor'),
   });
   console.log(JSON.stringify(report, null, 2));
 }

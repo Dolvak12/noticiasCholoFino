@@ -429,3 +429,144 @@ export async function fetchLatestContractsFromDb(limit = 200): Promise<Contrato[
     return [];
   }
 }
+
+export interface PendingReviewDossierRow {
+  id: string;
+  slug: string;
+  title: string;
+  autonomy_level: 'A' | 'B' | 'C';
+  status: string;
+  summary: string | null;
+  facts_json: Array<{ statement: string; sourceRef: string; verifiedAt?: string }>;
+  hypotheses_json: string[];
+  timeline_json: Array<{ date: string; event: string; sourceRef?: string }>;
+}
+
+let warnedMigration006 = false;
+
+export async function fetchPendingReviewDossiers(limit = 10): Promise<PendingReviewDossierRow[]> {
+  const creds = getSupabaseCredentials();
+  if (!creds) return [];
+  const clamped = Math.max(1, Math.min(25, limit));
+  const query =
+    `/rest/v1/investigation_dossiers?status=eq.review_required&order=updated_at.desc&limit=${clamped}` +
+    `&select=id,slug,title,autonomy_level,status,summary,facts_json,hypotheses_json,timeline_json`;
+  try {
+    const res = await fetch(`${creds.url}${query}`, {
+      method: 'GET',
+      signal: AbortSignal.timeout(SUPABASE_TIMEOUT_MS),
+      headers: {
+        apikey: creds.serviceKey,
+        Authorization: `Bearer ${creds.serviceKey}`,
+        Accept: 'application/json',
+      },
+    });
+    if (!res.ok) return [];
+    const raw = await res.json();
+    if (!Array.isArray(raw)) return [];
+    return (raw as Array<Record<string, unknown>>)
+      .filter(
+        (r) =>
+          typeof r.id === 'string' &&
+          typeof r.slug === 'string' &&
+          typeof r.title === 'string' &&
+          Array.isArray(r.facts_json)
+      )
+      .map((r) => ({
+        id: String(r.id),
+        slug: String(r.slug),
+        title: String(r.title),
+        autonomy_level:
+          r.autonomy_level === 'A' || r.autonomy_level === 'B' ? r.autonomy_level : 'C',
+        status: String(r.status || 'review_required'),
+        summary: typeof r.summary === 'string' ? r.summary : null,
+        facts_json: (r.facts_json as Array<Record<string, unknown>>)
+          .filter((f) => f && typeof f.statement === 'string' && typeof f.sourceRef === 'string')
+          .map((f) => ({
+            statement: String(f.statement),
+            sourceRef: String(f.sourceRef),
+            ...(typeof f.verifiedAt === 'string' ? { verifiedAt: f.verifiedAt } : {}),
+          })),
+        hypotheses_json: Array.isArray(r.hypotheses_json)
+          ? r.hypotheses_json.map((h) => String(h || '')).filter(Boolean)
+          : [],
+        timeline_json: Array.isArray(r.timeline_json)
+          ? (r.timeline_json as Array<Record<string, unknown>>)
+              .filter((t) => t && typeof t.date === 'string' && typeof t.event === 'string')
+              .map((t) => ({
+                date: String(t.date),
+                event: String(t.event),
+                ...(typeof t.sourceRef === 'string' ? { sourceRef: t.sourceRef } : {}),
+              }))
+          : [],
+      }));
+  } catch {
+    return [];
+  }
+}
+
+/**
+ * Registra aprobación delegada por IA supervisora cross-model (migración 006).
+ * JAMÁS modifica ni falsifica `human_approved`. Degrada fail-open si 006 aún no está aplicada.
+ */
+export async function recordAiSupervisorApproval(
+  idOrSlug: string,
+  decision: {
+    provider: string;
+    auditJson: Record<string, unknown>;
+    approvedAt?: string;
+  }
+): Promise<IntelligenceDbWriteResult> {
+  const creds = getSupabaseCredentials();
+  if (!creds) {
+    return { ok: false, skipped: true, reason: 'supabase_env_missing' };
+  }
+  const clean = idOrSlug.trim();
+  if (!clean) return { ok: false, skipped: true, reason: 'missing_target' };
+  const isUuid = /^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i.test(clean);
+  const filter = isUuid ? `id=eq.${encodeURIComponent(clean)}` : `slug=eq.${encodeURIComponent(clean)}`;
+  const nowIso = decision.approvedAt ?? new Date().toISOString();
+
+  try {
+    const res = await fetch(`${creds.url}/rest/v1/investigation_dossiers?${filter}&status=eq.review_required`, {
+      method: 'PATCH',
+      signal: AbortSignal.timeout(SUPABASE_TIMEOUT_MS),
+      headers: {
+        apikey: creds.serviceKey,
+        Authorization: `Bearer ${creds.serviceKey}`,
+        'Content-Type': 'application/json',
+        Prefer: 'return=representation',
+      },
+      body: JSON.stringify({
+        status: 'ready',
+        ai_supervisor_approved: true,
+        ai_supervisor_approved_at: nowIso,
+        ai_supervisor_provider: decision.provider.slice(0, 80),
+        ai_supervisor_audit_json: decision.auditJson,
+        updated_at: nowIso,
+      }),
+    });
+
+    if (!res.ok) {
+      const errText = await res.text().catch(() => '');
+      if (
+        (res.status === 400 || res.status === 422) &&
+        /ai_supervisor_approved|column|PGRST204/i.test(errText)
+      ) {
+        if (!warnedMigration006) {
+          warnedMigration006 = true;
+          console.warn(
+            '[intelligenceDb] Migración 006 pendiente en Supabase (ai_supervisor_approved ausente); aprobación delegada omitida (fail-open).'
+          );
+        }
+        return { ok: false, skipped: true, reason: 'migration_006_pending' };
+      }
+      return { ok: false, reason: `http_${res.status}` };
+    }
+    const rows = (await res.json()) as Array<{ id?: string }>;
+    return { ok: true, count: Array.isArray(rows) ? rows.length : 0 };
+  } catch (err) {
+    const kind = err instanceof Error ? err.name : 'network_error';
+    return { ok: false, reason: kind };
+  }
+}
