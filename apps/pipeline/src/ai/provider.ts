@@ -3,10 +3,22 @@ export interface ChatMessage {
   content: string;
 }
 
+export class ExternalJudgeUnavailableError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = 'ExternalJudgeUnavailableError';
+  }
+}
+
 export interface LLMProvider {
   readonly name: string;
   generateJson(messages: ChatMessage[]): Promise<string>;
   analyzeImage?(imageBase64: string, mimeType: string, prompt: string): Promise<string>;
+  getLastUsedProvider?(): { slot: LLMProviderSlotId | null; label: string | null };
+  generateJsonExcludingSlot?(
+    excludedSlot: LLMProviderSlotId | null,
+    messages: ChatMessage[]
+  ): Promise<{ raw: string; slot: LLMProviderSlotId; label: string }>;
 }
 
 export interface OpenAICompatibleOptions {
@@ -532,6 +544,8 @@ export class FallbackLLMProvider implements LLMProvider {
   private readonly localOllama: OllamaProvider;
   private readonly providerCooldownUntil = new Map<string, number>();
   private readonly consecutiveFailures = new Map<string, number>();
+  private lastUsedSlot: LLMProviderSlotId | null = null;
+  private lastUsedLabel: string | null = null;
 
   constructor() {
     this.primaryGemini = process.env.GEMINI_API_KEY?.trim() ? new GeminiProvider() : null;
@@ -775,13 +789,20 @@ export class FallbackLLMProvider implements LLMProvider {
     }
   }
 
-  async generateJson(messages: ChatMessage[]): Promise<string> {
-    const errors: string[] = [];
+  getLastUsedProvider(): { slot: LLMProviderSlotId | null; label: string | null } {
+    return { slot: this.lastUsedSlot, label: this.lastUsedLabel };
+  }
+
+  private getOrderedCandidates(excludedSlot?: LLMProviderSlotId | null): {
+    orderedCandidates: RoutedProviderEntry[];
+    activeCount: number;
+  } {
     const now = Date.now();
     const active: RoutedProviderEntry[] = [];
     const cooled: RoutedProviderEntry[] = [];
 
     for (const entry of this.routedProviders) {
+      if (excludedSlot && entry.slot === excludedSlot) continue;
       if ((this.providerCooldownUntil.get(entry.label) ?? 0) > now) {
         cooled.push(entry);
       } else {
@@ -797,16 +818,69 @@ export class FallbackLLMProvider implements LLMProvider {
               (this.providerCooldownUntil.get(a.label) ?? 0) -
               (this.providerCooldownUntil.get(b.label) ?? 0)
           );
+    return { orderedCandidates, activeCount: active.length };
+  }
+
+  async generateJsonExcludingSlot(
+    excludedSlot: LLMProviderSlotId | null,
+    messages: ChatMessage[]
+  ): Promise<{ raw: string; slot: LLMProviderSlotId; label: string }> {
+    const { orderedCandidates, activeCount } = this.getOrderedCandidates(excludedSlot);
+    const errors: string[] = [];
 
     for (let idx = 0; idx < orderedCandidates.length; idx += 1) {
       const entry = orderedCandidates[idx]!;
       try {
-        if (idx > 0 || active.length === 0) {
+        if (idx > 0 || activeCount === 0) {
+          console.warn(`[Juez Externo] Probando familia distinta ${entry.label}...`);
+        }
+        const raw = await entry.provider.generateJson(messages);
+        this.consecutiveFailures.delete(entry.label);
+        this.providerCooldownUntil.delete(entry.label);
+        return { raw, slot: entry.slot, label: entry.label };
+      } catch (err) {
+        const msg = (err as Error).message || String(err);
+        errors.push(`${entry.label}: ${msg}`);
+        const { cooldownMs, immediate } = classifyProviderErrorCooldownMs(msg);
+        const streak = (this.consecutiveFailures.get(entry.label) ?? 0) + 1;
+        this.consecutiveFailures.set(entry.label, streak);
+        if (immediate || streak >= 2) {
+          this.providerCooldownUntil.set(entry.label, Date.now() + cooldownMs);
+        }
+      }
+    }
+
+    if (excludedSlot !== 'ollama' && (await this.isOllamaReachable())) {
+      try {
+        const raw = await this.localOllama.generateJson(messages);
+        return { raw, slot: 'ollama', label: 'Ollama (local)' };
+      } catch (err) {
+        errors.push(`Ollama: ${(err as Error).message}`);
+      }
+    }
+
+    throw new ExternalJudgeUnavailableError(
+      orderedCandidates.length === 0
+        ? `No hay proveedores IA ajenos a "${excludedSlot ?? 'none'}" configurados.`
+        : `Todos los proveedores IA ajenos a "${excludedSlot ?? 'none'}" fallaron: ${errors.join(' | ')}`
+    );
+  }
+
+  async generateJson(messages: ChatMessage[]): Promise<string> {
+    const errors: string[] = [];
+    const { orderedCandidates, activeCount } = this.getOrderedCandidates(null);
+
+    for (let idx = 0; idx < orderedCandidates.length; idx += 1) {
+      const entry = orderedCandidates[idx]!;
+      try {
+        if (idx > 0 || activeCount === 0) {
           console.warn(`[LLM Router] Activando respaldo ${entry.label}...`);
         }
         const result = await entry.provider.generateJson(messages);
         this.consecutiveFailures.delete(entry.label);
         this.providerCooldownUntil.delete(entry.label);
+        this.lastUsedSlot = entry.slot;
+        this.lastUsedLabel = entry.label;
         return result;
       } catch (err) {
         const msg = (err as Error).message || String(err);
@@ -826,7 +900,10 @@ export class FallbackLLMProvider implements LLMProvider {
     if (await this.isOllamaReachable()) {
       try {
         console.warn('[LLM Router] Activando respaldo Ollama local (qwen3.5:4b)...');
-        return await this.localOllama.generateJson(messages);
+        const result = await this.localOllama.generateJson(messages);
+        this.lastUsedSlot = 'ollama';
+        this.lastUsedLabel = 'Ollama (local)';
+        return result;
       } catch (err) {
         errors.push(`Ollama: ${(err as Error).message}`);
       }

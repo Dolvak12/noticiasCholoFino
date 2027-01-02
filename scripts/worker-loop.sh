@@ -317,7 +317,7 @@ while true; do
     MAX_DAILY_ARTICLES="${MAX_DAILY_ARTICLES:-14}" ENABLE_HOURLY_PACING="true" DEFER_SEO_PING=true DEFER_SOCIAL_PUBLISH=true con_limite 60m npm run pipeline:run -- --limit="${WEB_NIGHT_LIMIT:-1}" || echo "WARN: pipeline:run nocturno devolvio error"
     con_limite 5m npm run validate || echo "WARN: validate nocturno devolvio error"
     mkdir -p apps/web/public/audio/news
-    for p in apps/web/src/content/news apps/web/public/images/news apps/web/public/audio data/published-index.json data/used-images.json data/outbox.json data/video-brand-memory.json data/editorial-queue.json data/people-bank.json; do
+    for p in apps/web/src/content/news apps/web/public/images/news apps/web/public/audio data/published-index.json data/used-images.json data/outbox.json data/video-brand-memory.json data/editorial-quality-memory.json data/editorial-queue.json data/people-bank.json; do
       [ -e "$p" ] && git add -- "$p" || true
     done
     if ! git diff --staged --quiet; then
@@ -380,7 +380,7 @@ while true; do
 
   CYCLE_PUBLISHED=0
   mkdir -p apps/web/public/audio/news
-  for p in apps/web/src/content/news apps/web/public/images/news apps/web/public/audio data/published-index.json data/used-images.json data/pulse-state.json data/digest-state.json data/outbox.json data/video-brand-memory.json data/editorial-queue.json data/people-bank.json; do
+  for p in apps/web/src/content/news apps/web/public/images/news apps/web/public/audio data/published-index.json data/used-images.json data/pulse-state.json data/digest-state.json data/outbox.json data/video-brand-memory.json data/editorial-quality-memory.json data/editorial-queue.json data/people-bank.json; do
     [ -e "$p" ] && git add -- "$p" || true
   done
   if ! git diff --staged --quiet; then
