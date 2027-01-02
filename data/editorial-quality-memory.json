@@ -1,30 +1,30 @@
 {
   "version": 1,
-  "updatedAt": "2027-01-02T11:06:55.774Z",
+  "updatedAt": "2027-01-02T13:13:15.992Z",
   "summary": {
-    "totalEvaluated": 9,
+    "totalEvaluated": 12,
     "approvedFirstPass": 1,
     "rewrittenAndApproved": 0,
-    "quarantined": 8,
+    "quarantined": 11,
     "externalUnavailableCount": 0,
-    "avgInitialScore": 52.8,
-    "avgFinalScore": 63.1,
+    "avgInitialScore": 50,
+    "avgFinalScore": 61.3,
     "topRecurringPatterns": [
       {
         "code": "unsupported_claim",
-        "count": 8
+        "count": 11
       },
       {
         "code": "intra_article_repetition",
-        "count": 8
+        "count": 11
       },
       {
         "code": "sensationalism",
-        "count": 7
+        "count": 10
       },
       {
         "code": "entity_spelling",
-        "count": 2
+        "count": 3
       }
     ]
   },
@@ -214,6 +214,73 @@
       ],
       "quarantineReasons": [
         "Afirmaciones sin respaldo: Inversión superior a los 60 millones de dólares para la Planta de Tratamiento de Aguas Residuales de Guangarcucho; Se afirma que la planta requerirá un proceso técnico previo antes de iniciar operaciones sin respaldo en la fuente"
+      ]
+    },
+    {
+      "recordedAt": "2027-01-02T13:09:49.892Z",
+      "slugHint": "Robo de una camioneta en el cantón Azogues moviliza a los propietarios",
+      "writerSlot": "gemini",
+      "judgeSlot": "groq",
+      "judgeStatus": "verified_cross_model",
+      "initialScore": 45,
+      "finalScore": 45,
+      "rewritten": false,
+      "publishable": false,
+      "finalVerdict": "human_review_required",
+      "patternCodes": [
+        "unsupported_claim",
+        "intra_article_repetition",
+        "sensationalism"
+      ],
+      "quarantineReasons": [
+        "Afirmaciones sin respaldo: La afirmación de que 'los propietarios' manejan la información o formalizaron la alerta no está explícita en la fuente cruda, que solo indica que el vehículo fue robado y menciona a los propietarios de forma truncada.; La mención de 'canales de alerta ciudadana' como fuente de la información preliminar no aparece en las fuentes crudas.; La afirmación de que 'los dueños solicitaron a la ciudadanía reportar cualquier información' es una inferencia no respaldada textualmente en el fragmento proporcionado.",
+        "Repetición interna: La sección 'Características del vehículo sustraído' repite los datos ya mencionados en el primer párrafo del cuerpo (modelo, año, color) sin añadir información nueva.; La sección 'Acciones de búsqueda en la zona' repite la idea de la alerta y la búsqueda de responsables ya implícita en el robo, sin datos concretos de acciones policiales específicas.",
+        "Sensacionalismo/atribución: El uso de 'moviliza a los propietarios' en el título es una interpretación subjetiva; la fuente solo indica el robo y la existencia de propietarios, no su reacción o movilización activa.; La frase 'según la información recabada' en la última sección es vaga y no atribuye correctamente la fuente única obligatoria (@cronica_cuenca_)."
+      ]
+    },
+    {
+      "recordedAt": "2027-01-02T13:12:05.944Z",
+      "slugHint": "Cuenca: reportan presunto robo de camioneta Mazda BT50 en la ciudad",
+      "writerSlot": "gemini",
+      "judgeSlot": "groq",
+      "judgeStatus": "verified_cross_model",
+      "initialScore": 45,
+      "finalScore": 45,
+      "rewritten": true,
+      "publishable": false,
+      "finalVerdict": "rewrite_required",
+      "patternCodes": [
+        "unsupported_claim",
+        "intra_article_repetition",
+        "sensationalism"
+      ],
+      "quarantineReasons": [
+        "Afirmaciones sin respaldo: según el reporte oficial; las diligencias para localizar la camioneta continúan; se busca ubicar el vehículo afectado",
+        "Repetición interna: Sección \"## Datos de la camioneta sustraída\" repite el texto previo sin aportar datos nuevos (31% raíces nuevas).; Primer párrafo y sección \"Datos de la camioneta sustraída\" repiten la misma información sin aportar datos nuevos",
+        "Sensacionalismo/atribución: Uso de \"según el reporte oficial\" y \"fuente oficial\" sin respaldo de fuentes CRUDAS; Afirmaciones de diligencias y búsquedas en curso que no están confirmadas por la fuente"
+      ]
+    },
+    {
+      "recordedAt": "2027-01-02T13:13:15.992Z",
+      "slugHint": "El debate sobre un nuevo aeropuerto en Cuenca tras dos siniestros aéreos",
+      "writerSlot": "gemini",
+      "judgeSlot": "groq",
+      "judgeStatus": "verified_cross_model",
+      "initialScore": 35,
+      "finalScore": 78,
+      "rewritten": true,
+      "publishable": false,
+      "finalVerdict": "rewrite_required",
+      "patternCodes": [
+        "unsupported_claim",
+        "intra_article_repetition",
+        "entity_spelling",
+        "sensationalism"
+      ],
+      "quarantineReasons": [
+        "Afirmaciones sin respaldo: El alcalde Aquiles Álvarez ofreció construir un nuevo aeropuerto en Daular (la fuente está truncada y no confirma este dato); El anuncio de Noboa alteró los planes de Guayaquil (no hay evidencia directa en la fuente)",
+        "Repetición interna: El primer párrafo del cuerpo repite la información de la introducción sin aportar datos nuevos; La frase \"En menos de tres meses, dos siniestros aéreos\" aparece en el cuerpo y en la sección \"Siniestros recientes\"",
+        "Sensacionalismo/atribución: Uso de expresiones como \"alerta\", \"generó preocupación\" y \"grave siniestro\" sin atribución explícita a una autoridad o estudio; Enunciados que sugieren urgencia sin citar fuentes concretas (p.ej., \"cambio el escenario para los habitantes locales\")"
       ]
     }
   ]
