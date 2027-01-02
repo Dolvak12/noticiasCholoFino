@@ -73,10 +73,44 @@ export interface PipelineStatusSnapshot {
   videoInsights?: {
     reelsAnalyzed: number;
     avgDurationSec: number;
+    avgWatchSec: number;
     avgRetention3sPct: number;
     avgRetention10sPct: number;
     avgCompletionPct: number;
+    totalPlays: number;
+    graphVersion: string | null;
+    updatedAt: string | null;
   };
+  externalJudge?: {
+    updatedAt: string | null;
+    totalEvaluated: number;
+    approvedFirstPass: number;
+    rewrittenAndApproved: number;
+    quarantined: number;
+    externalUnavailableCount: number;
+    avgInitialScore: number;
+    avgFinalScore: number;
+    topPatterns: Array<{ code: string; count: number }>;
+  };
+  observatory?: {
+    contractsCount: number;
+    contractsUpdatedAt: string | null;
+    promisesCount: number;
+    promisesUpdatedAt: string | null;
+    promisesAsumenDate: string | null;
+    streetsCount: number;
+    streetsUpdatedAt: string | null;
+    openPhotosCount: number;
+    openPhotosUpdatedAt: string | null;
+  };
+  dataFreshness?: Array<{
+    id: string;
+    label: string;
+    sourceFile: string;
+    updatedAt: string | null;
+    status: 'operativo' | 'parcial' | 'en_espera';
+    detail: string;
+  }>;
   imageAi?: {
     productionStatus: string;
     latestCandidateId: string;
@@ -193,17 +227,130 @@ export function buildPipelineStatusSnapshot(
     const viPath = resolve(repoRoot, 'data/video-insights.json');
     if (existsSync(viPath)) {
       const vi = JSON.parse(readFileSync(viPath, 'utf-8')) as {
+        updatedAt?: string;
+        graphVersion?: string;
         summary?: Record<string, number>;
       };
       if (vi?.summary) {
         videoInsightsSummary = {
           reelsAnalyzed: Number(vi.summary.reelsAnalyzed || 0),
           avgDurationSec: Number(vi.summary.avgDurationSec || 0),
+          avgWatchSec: Number(vi.summary.avgWatchSec || 0),
           avgRetention3sPct: Number(vi.summary.avgRetention3sPct || 0),
           avgRetention10sPct: Number(vi.summary.avgRetention10sPct || 0),
           avgCompletionPct: Number(vi.summary.avgCompletionPct || 0),
+          totalPlays: Number(vi.summary.totalPlays || 0),
+          graphVersion: typeof vi.graphVersion === 'string' ? vi.graphVersion : null,
+          updatedAt: typeof vi.updatedAt === 'string' ? vi.updatedAt : null,
         };
       }
+    }
+  } catch {
+    // opcional
+  }
+
+  let externalJudgeSummary: PipelineStatusSnapshot['externalJudge'];
+  try {
+    const ejPath = resolve(repoRoot, 'data/editorial-quality-memory.json');
+    if (existsSync(ejPath)) {
+      const ej = JSON.parse(readFileSync(ejPath, 'utf-8')) as {
+        updatedAt?: string;
+        summary?: {
+          totalEvaluated?: number;
+          approvedFirstPass?: number;
+          rewrittenAndApproved?: number;
+          quarantined?: number;
+          externalUnavailableCount?: number;
+          avgInitialScore?: number;
+          avgFinalScore?: number;
+          topRecurringPatterns?: Array<{ code?: string; count?: number }>;
+        };
+      };
+      if (ej?.summary) {
+        externalJudgeSummary = {
+          updatedAt: typeof ej.updatedAt === 'string' ? ej.updatedAt : null,
+          totalEvaluated: Number(ej.summary.totalEvaluated || 0),
+          approvedFirstPass: Number(ej.summary.approvedFirstPass || 0),
+          rewrittenAndApproved: Number(ej.summary.rewrittenAndApproved || 0),
+          quarantined: Number(ej.summary.quarantined || 0),
+          externalUnavailableCount: Number(ej.summary.externalUnavailableCount || 0),
+          avgInitialScore: Number(ej.summary.avgInitialScore || 0),
+          avgFinalScore: Number(ej.summary.avgFinalScore || 0),
+          topPatterns: Array.isArray(ej.summary.topRecurringPatterns)
+            ? ej.summary.topRecurringPatterns
+                .filter((p) => p && typeof p.code === 'string')
+                .slice(0, 5)
+                .map((p) => ({ code: String(p.code), count: Number(p.count || 0) }))
+            : [],
+        };
+      }
+    }
+  } catch {
+    // opcional
+  }
+
+  const observatory: NonNullable<PipelineStatusSnapshot['observatory']> = {
+    contractsCount: 0,
+    contractsUpdatedAt: null,
+    promisesCount: 0,
+    promisesUpdatedAt: null,
+    promisesAsumenDate: null,
+    streetsCount: 0,
+    streetsUpdatedAt: null,
+    openPhotosCount: 0,
+    openPhotosUpdatedAt: null,
+  };
+  try {
+    const cPath = resolve(repoRoot, 'apps/web/src/content/contratos.json');
+    if (existsSync(cPath)) {
+      const cRaw = JSON.parse(readFileSync(cPath, 'utf-8')) as { actualizado?: string; contratos?: unknown[] };
+      observatory.contractsCount = Array.isArray(cRaw.contratos) ? cRaw.contratos.length : 0;
+      observatory.contractsUpdatedAt = typeof cRaw.actualizado === 'string' ? cRaw.actualizado : null;
+    }
+  } catch {
+    // opcional
+  }
+  try {
+    const pPath = resolve(repoRoot, 'apps/web/src/content/promesas.json');
+    if (existsSync(pPath)) {
+      const pRaw = JSON.parse(readFileSync(pPath, 'utf-8')) as {
+        actualizado?: string;
+        asumen?: string;
+        autoridades?: Array<{ promesas?: unknown[] }>;
+      };
+      observatory.promisesUpdatedAt = typeof pRaw.actualizado === 'string' ? pRaw.actualizado : null;
+      observatory.promisesAsumenDate = typeof pRaw.asumen === 'string' ? pRaw.asumen : null;
+      observatory.promisesCount = Array.isArray(pRaw.autoridades)
+        ? pRaw.autoridades.reduce((acc, a) => acc + (Array.isArray(a.promesas) ? a.promesas.length : 0), 0)
+        : 0;
+    }
+  } catch {
+    // opcional
+  }
+  try {
+    const sPath = resolve(repoRoot, 'data/cuenca-streets-osm.json');
+    if (existsSync(sPath)) {
+      const sRaw = JSON.parse(readFileSync(sPath, 'utf-8')) as { updatedAt?: string; totalStreets?: number; streets?: unknown[] };
+      observatory.streetsCount = typeof sRaw.totalStreets === 'number'
+        ? sRaw.totalStreets
+        : Array.isArray(sRaw.streets)
+          ? sRaw.streets.length
+          : 0;
+      observatory.streetsUpdatedAt = typeof sRaw.updatedAt === 'string' ? sRaw.updatedAt : null;
+    }
+  } catch {
+    // opcional
+  }
+  try {
+    const opPath = resolve(repoRoot, 'data/cuenca-open-photos-manifest.json');
+    if (existsSync(opPath)) {
+      const opRaw = JSON.parse(readFileSync(opPath, 'utf-8')) as { updatedAt?: string; totalPhotos?: number; photos?: unknown[] };
+      observatory.openPhotosCount = typeof opRaw.totalPhotos === 'number'
+        ? opRaw.totalPhotos
+        : Array.isArray(opRaw.photos)
+          ? opRaw.photos.length
+          : 0;
+      observatory.openPhotosUpdatedAt = typeof opRaw.updatedAt === 'string' ? opRaw.updatedAt : null;
     }
   } catch {
     // opcional
@@ -411,6 +558,73 @@ export function buildPipelineStatusSnapshot(
       };
     });
 
+  const dataFreshness: NonNullable<PipelineStatusSnapshot['dataFreshness']> = [
+    {
+      id: 'editorial_memory',
+      label: 'Juez Editorial Externo',
+      sourceFile: 'data/editorial-quality-memory.json',
+      updatedAt: externalJudgeSummary?.updatedAt ?? null,
+      status: externalJudgeSummary && externalJudgeSummary.totalEvaluated > 0
+        ? externalJudgeSummary.quarantined > externalJudgeSummary.approvedFirstPass + externalJudgeSummary.rewrittenAndApproved
+          ? 'parcial'
+          : 'operativo'
+        : 'en_espera',
+      detail: externalJudgeSummary
+        ? `${externalJudgeSummary.approvedFirstPass + externalJudgeSummary.rewrittenAndApproved}/${externalJudgeSummary.totalEvaluated} aprobadas · ${externalJudgeSummary.quarantined} en cuarentena`
+        : 'Sin evaluaciones aún',
+    },
+    {
+      id: 'video_insights',
+      label: 'Retención Reels (Meta)',
+      sourceFile: 'data/video-insights.json',
+      updatedAt: videoInsightsSummary?.updatedAt ?? null,
+      status: videoInsightsSummary && videoInsightsSummary.reelsAnalyzed > 0 ? 'operativo' : 'en_espera',
+      detail: videoInsightsSummary
+        ? `${videoInsightsSummary.reelsAnalyzed} Reels · ${videoInsightsSummary.avgWatchSec}s vista media · ${videoInsightsSummary.avgRetention10sPct}% a 10s (${videoInsightsSummary.graphVersion || 'n/d'})`
+        : 'Sin métricas descargadas',
+    },
+    {
+      id: 'sercop_contratos',
+      label: 'Contratos SERCOP Cuenca',
+      sourceFile: 'apps/web/src/content/contratos.json',
+      updatedAt: observatory.contractsUpdatedAt,
+      status: observatory.contractsCount > 0 ? 'operativo' : 'en_espera',
+      detail: `${observatory.contractsCount} contratos adjudicados`,
+    },
+    {
+      id: 'promesas',
+      label: 'Seguimiento de promesas',
+      sourceFile: 'apps/web/src/content/promesas.json',
+      updatedAt: observatory.promisesUpdatedAt,
+      status: observatory.promisesCount > 0 ? 'parcial' : 'en_espera',
+      detail: `${observatory.promisesCount} compromisos · posesión: ${observatory.promisesAsumenDate || 'n/d'}`,
+    },
+    {
+      id: 'cuenca_osm',
+      label: 'Callejero OpenStreetMap',
+      sourceFile: 'data/cuenca-streets-osm.json',
+      updatedAt: observatory.streetsUpdatedAt,
+      status: observatory.streetsCount > 0 ? 'operativo' : 'en_espera',
+      detail: `${observatory.streetsCount} calles únicas de Cuenca (ODbL)`,
+    },
+    {
+      id: 'cuenca_open_photos',
+      label: 'Banco fotográfico libre (CC/R2)',
+      sourceFile: 'data/cuenca-open-photos-manifest.json',
+      updatedAt: observatory.openPhotosUpdatedAt,
+      status: observatory.openPhotosCount >= 20 ? 'operativo' : observatory.openPhotosCount > 0 ? 'parcial' : 'en_espera',
+      detail: `${observatory.openPhotosCount} fotos CC BY-SA subidas a R2`,
+    },
+    {
+      id: 'ocr_audit',
+      label: 'OCR Documental (OCRia-nano)',
+      sourceFile: 'data/ocr-audit-log.json',
+      updatedAt: ocrSummary.lastRunAt,
+      status: ocrSummary.okCount > 0 ? 'operativo' : 'en_espera',
+      detail: `${ocrSummary.okCount}/${ocrSummary.totalProcessed} documentos procesados`,
+    },
+  ];
+
   return {
     generatedAt: new Date(nowMs).toISOString(),
     overallStatus,
@@ -438,6 +652,9 @@ export function buildPipelineStatusSnapshot(
       withSha256Count: brollWithSha256,
     },
     ...(videoInsightsSummary ? { videoInsights: videoInsightsSummary } : {}),
+    ...(externalJudgeSummary ? { externalJudge: externalJudgeSummary } : {}),
+    observatory,
+    dataFreshness,
     ...(imageAiSummary ? { imageAi: imageAiSummary } : {}),
     ...(editorialQualitySummary ? { editorialQuality: editorialQualitySummary } : {}),
     ocr: ocrSummary,

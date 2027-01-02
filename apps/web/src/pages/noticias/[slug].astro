@@ -82,6 +82,29 @@ const sourceTypeLabels = {
   original: 'investigación propia',
 } as const;
 const sourceTypeLabel = sourceTypeLabels[article.sourceType];
+const wordCount = entry.body
+  ? entry.body.trim().split(/\s+/).filter(Boolean).length
+  : article.summary.trim().split(/\s+/).filter(Boolean).length;
+const pieceTypeLabel =
+  article.sourceType === 'original' || article.isOriginalInvestigation
+    ? 'Investigación propia'
+    : wordCount < 280
+      ? 'Nota breve'
+      : 'Crónica / Cobertura';
+const visualOriginLabel = (() => {
+  const credit = String(article.imageCredit || '').toLowerCase();
+  const cover = String(article.coverImage || '').toLowerCase();
+  if (/wikimedia|creative commons|\bcc[\s-]by|\bcc0\b|dominio p[uú]blico|open photo|mapillary/.test(credit)) {
+    return 'Fotografía libre CC';
+  }
+  if (/oficial|comunicado|etapa|emov|municipio|prefectura|polic[ií]a|bomberos|ecu\s*911|sri/.test(credit)) {
+    return 'Fotografía oficial';
+  }
+  if (/ilustraci|gr[aá]fica|referencial|flux|ia\b|mapa/.test(credit) || cover.includes('/fallbacks/')) {
+    return 'Gráfica o ilustración editorial';
+  }
+  return 'Fotografía referencial';
+})();
 const publishedLabel = formatDateTimeEc(article.publishedAt);
 const siteBase = (Astro.site?.toString() || 'https://cholofino.com').replace(/\/$/, '');
 const shareUrl = `${siteBase}/noticias/${article.slug}/`;
@@ -91,9 +114,6 @@ const smCover =
     ? article.coverImage.replace('-cover.webp', '-cover-sm.webp')
     : article.coverImage);
 const responsiveSrcset = smCover !== article.coverImage ? `${smCover} 600w, ${article.coverImage} 1200w` : undefined;
-const wordCount = entry.body
-  ? entry.body.trim().split(/\s+/).filter(Boolean).length
-  : article.summary.trim().split(/\s+/).filter(Boolean).length;
 const rawCoverCandidate =
   article.coverImage.startsWith('/images/fallbacks/') && article.coverImage.endsWith('.webp')
     ? article.coverImage.replace(/\.webp$/, '.jpg')
@@ -725,27 +745,48 @@ const osmPermalinkUrl = mapCoords ? buildOsmPermalinkUrl(mapCoords) : '';
           aria-label="Fuentes consultadas y verificación"
           class="mt-8 rounded-md border border-[var(--border)] bg-[var(--surface)] p-5"
         >
-          <div class="flex items-center gap-2 text-xs font-bold text-[var(--accent)]">
-            <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-              <path d="m9 12 2 2 4-4"/>
-            </svg>
-            <span>Transparencia editorial · Fuentes consultadas</span>
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-bold text-[var(--accent)]">
+            <span class="inline-flex items-center gap-2">
+              <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                <path d="m9 12 2 2 4-4"/>
+              </svg>
+              <span>Transparencia editorial y origen visual</span>
+            </span>
+            <span class="inline-flex flex-wrap items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider">
+              <span class="rounded border border-[var(--border)] bg-[var(--surface-alt)] px-2 py-0.5 text-[var(--ink)]">
+                {pieceTypeLabel}
+              </span>
+              <span class="rounded border border-[var(--border)] bg-[var(--surface-alt)] px-2 py-0.5 text-[var(--muted)]">
+                {sourceTypeLabel}
+              </span>
+              <span class="rounded border border-[var(--border)] bg-[var(--surface-alt)] px-2 py-0.5 text-[var(--muted)]">
+                {visualOriginLabel}
+              </span>
+            </span>
           </div>
           <p class="mt-2 text-xs sm:text-sm text-[var(--ink-soft)]">
             {article.sourceType === 'original' || article.isOriginalInvestigation ? (
               <>
                 <strong class="text-[var(--ink)]">{article.sourceName}</strong> ({sourceTypeLabel}). Reportaje elaborado con verificación documental y cálculo de datos bajo nuestra{' '}
-                <a href="/sobre/#principios" class="font-semibold text-[var(--accent)] hover:underline">
-                  política editorial
+                <a href="/sobre/#transparencia-ia" class="font-semibold text-[var(--accent)] hover:underline">
+                  política de transparencia e IA
+                </a>{' '}
+                ·{' '}
+                <a href="/sobre/#rectificaciones" class="font-semibold text-[var(--muted)] hover:text-[var(--accent)] hover:underline">
+                  Rectificaciones
                 </a>.
               </>
             ) : (
               <>
                 Nota redactada con asistencia de inteligencia artificial a partir de información de{' '}
                 <strong class="text-[var(--ink)]">{article.sourceName}</strong> ({sourceTypeLabel}), revisada bajo nuestra{' '}
-                <a href="/sobre/#ia" class="font-semibold text-[var(--accent)] hover:underline">
-                  política editorial
+                <a href="/sobre/#transparencia-ia" class="font-semibold text-[var(--accent)] hover:underline">
+                  política de transparencia e IA
+                </a>{' '}
+                ·{' '}
+                <a href="/sobre/#rectificaciones" class="font-semibold text-[var(--muted)] hover:text-[var(--accent)] hover:underline">
+                  Rectificaciones
                 </a>.
               </>
             )}
