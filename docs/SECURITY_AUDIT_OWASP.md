@@ -31,7 +31,24 @@
 - **RLS activo** y badge `API Disabled` en `citizen_profiles`, `citizen_reports`, `citizen_report_confirmations` (únicamente política `*_select_own` para `authenticated`) y `citizen_report_pulses` (RLS activo, 0 políticas).
 - **Historial de migraciones:** `/database/migrations` muestra `"No migrations"` porque `001`–`004` se aplicaron manualmente fuera del tracking de Supabase CLI; las tablas y políticas ya existen y protegen escritura vía `service_role`.
 
-## 4. Actualización 2027-01-01 (PR #232 y PR #238)
+## 4. Actualización 2027-01-01 (PR #232, PR #238, PR #245 y PR #246)
 - **Retiro de Remotion abandonado (PR #232):** `npm audit` bajó de **14 → 7** vulnerabilidades (`0 critical`, `4 high`, `3 moderate`), eliminando la cadena `@remotion/*` y reduciendo el árbol de `640 → 429` paquetes.
 - **Mitigación runtime para `linkedom`/`domutils <= 4.0.2` (PR #238):** se creó `apps/pipeline/src/security/safeHtmlParser.ts` como único punto autorizado a `parseHTML()`, imponiendo techo de `2 MB` crudo / `512 KB` limpio, eliminación previa de `<script>`/`<style>`/`<svg>`/`<iframe>`/`<template>`/comentarios, profundidad máxima de `96` niveles y tope de `12,000` etiquetas abiertas.
 - **Extractor PDF digital ligero anti-zip-bomb (PR #238):** `lightweightPdfExtractor.ts` procesa PDFs digitales con `node:zlib` (`maxOutputLength: 2 MB` por stream, `12 MB` acumulados, rechazo de `/Encrypt` y archivos `> 8 MB`) sin cargar ONNX en Oracle (`952 MiB` RAM).
+- **Seguridad en `@Cholofinomolb_bot` (PR #242, #244, #245):** `PUT /api/telegram-webhook/` exige `CRON_SECRET` (`timingSafeEqual`, fail-closed `401`/`503`); `/investigar`, `/contratos`, `/ocr` y `/osint` exigen `TELEGRAM_ADMIN_CHAT_ID` (`0` llamadas a Supabase/`getFile`/Gemini para terceros), sanean metacaracteres PostgREST, aplican tope de `4 MB` en archivos y redactan cédulas personales (LOPDP) antes de escribir en `documents_registry`.
+- **Anti-alucinación y control cruzado (PR #246):** `FallbackLLMProvider.generateJsonExcludingSlot()` garantiza que la IA juez no pertenezca a la familia redactora y falla cerrado en Nivel C cuando no existe proveedor ajeno disponible.
+
+### Desglose exacto de `npm audit --json` (`2027-01-01`, `0 critical, 4 high, 3 moderate`)
+No se ejecutó `npm audit fix --force` porque todas las rutas automáticas proponen *downgrades* semver-major incompatibles (`astro@5.15.9` o `linkedom@0.0.2`):
+
+| Paquete | Severidad | Fix automático sugerido | Exposición real y mitigación |
+|---|---|---|---|
+| `domutils` | `high` | `astro@5.15.9` (breaking) | Usado por `css-select` (build estático Astro) y `htmlparser2`/`linkedom` (mitigado por `safeHtmlParser.ts`). |
+| `htmlparser2` | `high` | `linkedom@0.0.2` (breaking) | Solo en pipeline vía `safeHtmlParser.ts` (topes de tamaño, profundidad y etiquetas). |
+| `linkedom` | `high` | `linkedom@0.0.2` (breaking) | Aislado detrás de `safeHtmlParser.ts`; sin exposición HTTP directa. |
+| `css-select` | `high` | `astro@5.15.9` (breaking) | Build-time SSG (`astro build`); no procesa entradas de usuarios en runtime. |
+| `css-what` | `moderate` | `astro@5.15.9` (breaking) | Build-time SSG vía `svgo`/`css-select`. |
+| `svgo` | `moderate` | `astro@5.15.9` (breaking) | Optimización estática de SVGs en build-time. |
+| `astro` | `moderate` | `astro@5.15.9` (breaking) | Solo salida estática (`output: "static"`). |
+
+**Acción pendiente:** monitorear releases menores/parches de `linkedom` y `astro`/`svgo` que resuelvan `domutils`/`css-what` sin *downgrade*. Nota: GitHub Dependabot en `main` puede reportar conteo distinto (`9`: `2 high, 7 moderate`) según la fecha de sincronización de su grafo de alertas.
