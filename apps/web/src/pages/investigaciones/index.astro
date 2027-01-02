@@ -7,7 +7,7 @@ const articulos = (await getCollection('news'))
   .sort((a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime());
 
 const descripcion =
-  'Expedientes de investigación pública de Cuenca y el Azuay con respaldo documental, contratos SERCOP y revisión editorial humana Nivel C.';
+  'Expedientes de investigación pública de Cuenca y el Azuay con respaldo documental, contratos SERCOP, gráficas comparativas y trazabilidad de verificación.';
 ---
 
 <BaseLayout
@@ -20,59 +20,82 @@ const descripcion =
     { name: 'Investigaciones', path: '/investigaciones/' },
   ]}
 >
-  <section class="mx-auto max-w-4xl px-4 pt-8 pb-14">
-    <p class="text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--accent)]">
-      Unidad de datos · Cuenca y Azuay
-    </p>
-    <h1 class="font-editorial mt-2 text-[34px] sm:text-[46px] font-semibold leading-[1.06] text-[var(--ink)]">
-      Cholofino Investigaciones
-    </h1>
-    <p class="mt-3 max-w-2xl text-base leading-relaxed text-[var(--ink-soft)]">
-      {descripcion}
-    </p>
+  <section class="mx-auto max-w-5xl px-4 pt-8 pb-16">
+    <header class="border-y-2 border-[var(--ink)] py-6">
+      <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-[var(--accent)]">
+        Unidad de investigación y datos · Cuenca y Azuay
+      </p>
+      <h1 class="font-editorial mt-2 text-[36px] sm:text-[54px] font-bold leading-[1.03] tracking-[-0.015em] text-[var(--ink)]">
+        Cholofino Investigaciones
+      </h1>
+      <p class="mt-3 max-w-2xl text-base sm:text-lg leading-relaxed text-[var(--ink-soft)]">
+        {descripcion}
+      </p>
+    </header>
 
-    <div class="mt-8 grid gap-4 sm:grid-cols-3">
-      <div class="border border-[var(--border)] bg-[var(--surface)] p-4">
-        <p class="text-xs font-bold uppercase tracking-wider text-[var(--accent)]">Paso 1</p>
-        <h2 class="font-editorial mt-1 text-lg font-semibold text-[var(--ink)]">Fuentes primarias</h2>
-        <p class="mt-1.5 text-sm leading-relaxed text-[var(--ink-soft)]">
-          Cruces de contratos SERCOP, resoluciones municipales, OCRia ligero y archivo histórico de Cuenca.
-        </p>
+    <div id="cf-inv-benchmarks" class="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4 border-b border-[var(--border)] pb-6">
+      <div class="bg-[var(--surface)] border border-[var(--border)] p-4">
+        <p id="cf-bm-contracts" class="font-editorial text-2xl sm:text-3xl font-bold text-[var(--ink)]">—</p>
+        <p class="mt-1 text-[11px] font-medium uppercase tracking-wider text-[var(--muted)]">Contratos auditados</p>
       </div>
-      <div class="border border-[var(--border)] bg-[var(--surface)] p-4">
-        <p class="text-xs font-bold uppercase tracking-wider text-[var(--accent)]">Paso 2</p>
-        <h2 class="font-editorial mt-1 text-lg font-semibold text-[var(--ink)]">Hechos vs hipótesis</h2>
-        <p class="mt-1.5 text-sm leading-relaxed text-[var(--ink-soft)]">
-          Separación estricta entre datos verificables, preguntas abiertas y redacción de datos personales (LOPDP).
-        </p>
+      <div class="bg-[var(--surface)] border border-[var(--border)] p-4">
+        <p id="cf-bm-avg" class="font-editorial text-2xl sm:text-3xl font-bold text-[var(--ink)]">—</p>
+        <p class="mt-1 text-[11px] font-medium uppercase tracking-wider text-[var(--muted)]">Promedio adjudicado</p>
       </div>
-      <div class="border border-[var(--border)] bg-[var(--surface)] p-4">
-        <p class="text-xs font-bold uppercase tracking-wider text-[var(--accent)]">Paso 3</p>
-        <h2 class="font-editorial mt-1 text-lg font-semibold text-[var(--ink)]">Compuerta Nivel C</h2>
-        <p class="mt-1.5 text-sm leading-relaxed text-[var(--ink-soft)]">
-          Ningún expediente se publica sin aprobación humana explícita y trazable antes de salir a portada.
-        </p>
+      <div class="bg-[var(--surface)] border border-[var(--border)] p-4">
+        <p id="cf-bm-direct" class="font-editorial text-2xl sm:text-3xl font-bold text-[var(--ink)]">—</p>
+        <p class="mt-1 text-[11px] font-medium uppercase tracking-wider text-[var(--muted)]">Contratación directa</p>
+      </div>
+      <div class="bg-[var(--surface)] border border-[var(--border)] p-4">
+        <p id="cf-bm-docs" class="font-editorial text-2xl sm:text-3xl font-bold text-[var(--ink)]">—</p>
+        <p class="mt-1 text-[11px] font-medium uppercase tracking-wider text-[var(--muted)]">Documentos verificados</p>
       </div>
     </div>
 
+    <div id="cf-inv-lead" class="mt-8 hidden"></div>
+
     <div class="mt-10">
-      <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-[var(--border)] pb-2">
-        <h2 class="font-editorial text-2xl font-semibold text-[var(--ink)]">
-          Expedientes publicados
+      <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-[var(--ink)] pb-2">
+        <h2 class="font-editorial text-2xl font-bold text-[var(--ink)]">
+          Archivo de expedientes
         </h2>
         <span id="cf-inv-status" class="text-xs font-semibold text-[var(--muted)]">
           Consultando archivo en vivo…
         </span>
       </div>
 
-      <div id="cf-inv-list" class="mt-4 space-y-4">
+      <div id="cf-inv-list" class="mt-5 grid gap-5 sm:grid-cols-2">
         <p class="text-sm text-[var(--ink-soft)]">
-          Cargando expedientes con aprobación humana Nivel C…
+          Cargando expedientes verificados…
         </p>
       </div>
     </div>
 
-    <div class="mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+    <div class="mt-12 grid gap-4 border-t border-[var(--border)] pt-8 sm:grid-cols-3">
+      <div>
+        <p class="text-[10px] font-bold uppercase tracking-[0.16em] text-[var(--accent)]">Metodología 01</p>
+        <h2 class="font-editorial mt-1 text-lg font-semibold text-[var(--ink)]">Fuentes primarias</h2>
+        <p class="mt-1 text-sm leading-relaxed text-[var(--ink-soft)]">
+          Cruces automáticos de contratos SERCOP, resoluciones municipales, extracción PDF con huella SHA-256 y archivo de Cuenca.
+        </p>
+      </div>
+      <div>
+        <p class="text-[10px] font-bold uppercase tracking-[0.16em] text-[var(--accent)]">Metodología 02</p>
+        <h2 class="font-editorial mt-1 text-lg font-semibold text-[var(--ink)]">Hechos vs. hipótesis</h2>
+        <p class="mt-1 text-sm leading-relaxed text-[var(--ink-soft)]">
+          Separación estricta entre datos verificables, preguntas abiertas, derecho de réplica y redacción LOPDP.
+        </p>
+      </div>
+      <div>
+        <p class="text-[10px] font-bold uppercase tracking-[0.16em] text-[var(--accent)]">Metodología 03</p>
+        <h2 class="font-editorial mt-1 text-lg font-semibold text-[var(--ink)]">Control editorial dual</h2>
+        <p class="mt-1 text-sm leading-relaxed text-[var(--ink-soft)]">
+          Sello transparente en cada expediente: revisión humana Nivel C o supervisión IA cross-model sin acusaciones ni datos personales.
+        </p>
+      </div>
+    </div>
+
+    <div class="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
       <a href="/contratos/" class="block border border-[var(--border)] p-4 hover:border-[var(--accent)] transition-colors">
         <p class="font-editorial text-lg font-semibold text-[var(--ink)]">¿En qué se gasta?</p>
         <p class="mt-1 text-sm text-[var(--ink-soft)]">Mapa y registro SERCOP por parroquia y entidad.</p>
@@ -99,19 +122,39 @@ const descripcion =
   <script>
     (async function () {
       const listEl = document.getElementById('cf-inv-list');
+      const leadEl = document.getElementById('cf-inv-lead');
       const statusEl = document.getElementById('cf-inv-status');
+      const bmContractsEl = document.getElementById('cf-bm-contracts');
+      const bmAvgEl = document.getElementById('cf-bm-avg');
+      const bmDirectEl = document.getElementById('cf-bm-direct');
+      const bmDocsEl = document.getElementById('cf-bm-docs');
       if (!listEl) return;
 
-      function clearEl(el) {
+      function clearEl(el: Element) {
         while (el.firstChild) el.removeChild(el.firstChild);
       }
 
-      function renderEmpty(message) {
-        clearEl(listEl);
+      function formatUsd(val: unknown): string {
+        const n = Number(val);
+        if (val === null || val === undefined || !Number.isFinite(n)) return '—';
+        try {
+          return new Intl.NumberFormat('es-EC', {
+            style: 'currency',
+            currency: 'USD',
+            maximumFractionDigits: 0,
+          }).format(n);
+        } catch {
+          return 'USD ' + Math.round(n);
+        }
+      }
+
+      function renderEmpty(message: string) {
+        clearEl(listEl!);
+        listEl!.className = 'mt-5';
         const box = document.createElement('div');
-        box.className = 'border border-[var(--border)] bg-[var(--surface)] p-5';
+        box.className = 'border border-[var(--border)] bg-[var(--surface)] p-6';
         const p1 = document.createElement('p');
-        p1.className = 'font-semibold text-[var(--ink)]';
+        p1.className = 'font-editorial text-xl font-semibold text-[var(--ink)]';
         p1.textContent = message;
         const p2 = document.createElement('p');
         p2.className = 'mt-2 text-sm text-[var(--ink-soft)]';
@@ -132,15 +175,36 @@ const descripcion =
         p2.appendChild(end);
         box.appendChild(p1);
         box.appendChild(p2);
-        listEl.appendChild(box);
+        listEl!.appendChild(box);
+      }
+
+      function getSealText(d: Record<string, unknown>): string {
+        return d.human_approved === true
+          ? 'Revisión humana Nivel C'
+          : 'Supervisión IA Cross-Model';
+      }
+
+      function getDateText(d: Record<string, unknown>): string {
+        if (d.human_approved_at) return String(d.human_approved_at).slice(0, 10);
+        if (d.ai_supervisor_approved_at) return String(d.ai_supervisor_approved_at).slice(0, 10);
+        if (d.updated_at) return String(d.updated_at).slice(0, 10);
+        return 's/f';
       }
 
       try {
-        const res = await fetch('/api/control-center/?view=public-dossiers', {
+        const res = await fetch('/api/control-center/?view=public-dossiers&includeAi=1', {
           headers: { Accept: 'application/json' },
         });
         if (!res.ok) throw new Error('HTTP ' + res.status);
         const data = await res.json();
+
+        const bm = data && data.cantonBenchmarks ? data.cantonBenchmarks : null;
+        if (bm && bmContractsEl) bmContractsEl.textContent = String(bm.totalContracts ?? 0);
+        if (bm && bmAvgEl) bmAvgEl.textContent = bm.avgAdjudicado != null ? formatUsd(bm.avgAdjudicado) : '—';
+        if (bm && bmDirectEl) bmDirectEl.textContent = bm.directaPct != null ? bm.directaPct + '%' : '—';
+        const docsCount = Array.isArray(data && data.publicDocuments) ? data.publicDocuments.length : 0;
+        if (bmDocsEl) bmDocsEl.textContent = String(docsCount);
+
         const items = Array.isArray(data && data.publishedDossiers)
           ? data.publishedDossiers
           : [];
@@ -152,17 +216,59 @@ const descripcion =
         }
 
         if (items.length === 0) {
-          renderEmpty('Expedientes en verificación Nivel C.');
+          renderEmpty('Expedientes en verificación editorial.');
           return;
         }
 
+        const lead = items[0] as Record<string, unknown>;
+        const rest = items.slice(1) as Array<Record<string, unknown>>;
+
+        if (leadEl && lead) {
+          clearEl(leadEl);
+          leadEl.className = 'mt-8 border-2 border-[var(--ink)] bg-[var(--surface)] p-6 sm:p-8';
+          const lk = document.createElement('p');
+          lk.className = 'text-[10px] font-bold uppercase tracking-[0.2em] text-[var(--accent)]';
+          lk.textContent = 'Investigación destacada · ' + getSealText(lead);
+          const lh = document.createElement('h2');
+          lh.className = 'font-editorial mt-2 text-3xl sm:text-4xl font-bold leading-tight text-[var(--ink)]';
+          const href = '/investigaciones/detalle/?slug=' + encodeURIComponent(String(lead.slug || ''));
+          const la = document.createElement('a');
+          la.href = href;
+          la.className = 'hover:text-[var(--accent)] hover:underline';
+          la.textContent = lead.title ? String(lead.title) : 'Expediente verificado';
+          lh.appendChild(la);
+          const ls = document.createElement('p');
+          ls.className = 'mt-3 max-w-3xl text-base leading-relaxed text-[var(--ink-soft)]';
+          ls.textContent = lead.summary ? String(lead.summary) : '';
+          const lm = document.createElement('div');
+          lm.className = 'mt-4 flex flex-wrap items-center gap-4 text-xs font-medium text-[var(--muted)]';
+          const factsCount = Array.isArray(lead.facts_json) ? lead.facts_json.length : 0;
+          const m1 = document.createElement('span');
+          m1.textContent = 'Actualizado: ' + getDateText(lead) + ' · ' + factsCount + ' evidencia(s)';
+          const cta = document.createElement('a');
+          cta.href = href;
+          cta.className = 'font-bold text-[var(--accent)] hover:underline';
+          cta.textContent = 'Leer informe completo (10 secciones + gráficas) →';
+          lm.appendChild(m1);
+          lm.appendChild(cta);
+          leadEl.appendChild(lk);
+          leadEl.appendChild(lh);
+          if (ls.textContent) leadEl.appendChild(ls);
+          leadEl.appendChild(lm);
+        }
+
         clearEl(listEl);
-        for (const d of items) {
+        listEl.className = 'mt-5 grid gap-5 sm:grid-cols-2';
+        for (const d of rest.length > 0 ? rest : items) {
           const card = document.createElement('article');
-          card.className = 'border border-[var(--border)] bg-[var(--surface)] p-5';
+          card.className = 'border border-[var(--border)] bg-[var(--surface)] p-5 flex flex-col';
+
+          const ck = document.createElement('p');
+          ck.className = 'text-[10px] font-bold uppercase tracking-wider text-[var(--accent)]';
+          ck.textContent = getSealText(d);
 
           const h3 = document.createElement('h3');
-          h3.className = 'font-editorial text-xl font-semibold text-[var(--ink)]';
+          h3.className = 'font-editorial mt-1.5 text-xl font-bold leading-snug text-[var(--ink)]';
           if (d && d.slug) {
             const link = document.createElement('a');
             link.href = '/investigaciones/detalle/?slug=' + encodeURIComponent(String(d.slug));
@@ -178,17 +284,12 @@ const descripcion =
           summary.textContent = d && d.summary ? String(d.summary) : '';
 
           const factsCount = Array.isArray(d && d.facts_json) ? d.facts_json.length : 0;
-          const approvedDate = d && d.human_approved_at
-            ? String(d.human_approved_at).slice(0, 10)
-            : d && d.updated_at
-              ? String(d.updated_at).slice(0, 10)
-              : 's/f';
-
           const meta = document.createElement('p');
-          meta.className = 'mt-3 text-xs font-medium text-[var(--muted)]';
+          meta.className = 'mt-auto pt-3 text-xs font-medium text-[var(--muted)]';
           meta.textContent =
-            'Aprobado Nivel C: ' + approvedDate + ' · ' + factsCount + ' hecho(s) documental(es)';
+            'Actualizado: ' + getDateText(d) + ' · ' + factsCount + ' evidencia(s)';
 
+          card.appendChild(ck);
           card.appendChild(h3);
           if (summary.textContent) card.appendChild(summary);
           card.appendChild(meta);
