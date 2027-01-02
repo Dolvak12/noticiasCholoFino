@@ -59,6 +59,7 @@ fi
 LAST_DIGEST_DATE=""
 LAST_INSIGHTS_DATE=""
 LAST_AUTONOMOUS_PULSE_DATE=""
+LAST_CUENCA_GEO_DATE=""
 LAST_PULSE_DATE=""
 LAST_YT_SLOT=""
 CYCLE_COUNT=0
@@ -311,6 +312,23 @@ while true; do
     fi
   fi
 
+  if [ ! -f data/cuenca-streets-osm.json ] && [ "${LAST_CUENCA_GEO_DATE:-}" != "$TODAY" ]; then
+    echo "[$(date -Iseconds)] Bootstrap inicial de callejero OSM de Cuenca y fotos abiertas CC BY-SA en VPS..."
+    if con_limite 10m npm run pipeline:sync-cuenca-geo; then
+      LAST_CUENCA_GEO_DATE="$TODAY"
+    else
+      echo "WARN: bootstrap sync-cuenca-geo fallo"
+      LAST_CUENCA_GEO_DATE="$TODAY"
+    fi
+    for p in data/cuenca-streets-osm.json data/cuenca-open-photos-manifest.json; do
+      [ -e "$p" ] && git add -- "$p" || true
+    done
+    if ! git diff --staged --quiet; then
+      git commit -m "chore(worker-l1): callejero OSM Cuenca y manifiesto abierto [skip ci]" || true
+      push_main_safe "bootstrap-cuenca-geo" || true
+    fi
+  fi
+
   if [ "$HOUR" -lt "$QUIET_UNTIL" ]; then
     CYCLE_COUNT=$((CYCLE_COUNT + 1))
     echo "[$(date -Iseconds)] === Nivel 1 (Modo Nocturno · Solo Urgencias) ciclo #$CYCLE_COUNT (${HOUR}:00 ECT) ==="
@@ -451,6 +469,9 @@ while true; do
       LAST_AUTONOMOUS_PULSE_DATE="$TODAY"
     fi
     [ -e data/autonomous-pulse-state.json ] && git add data/autonomous-pulse-state.json && DAILY_STATE_CHANGED=1 || true
+    for p in data/cuenca-streets-osm.json data/cuenca-open-photos-manifest.json; do
+      [ -e "$p" ] && git add -- "$p" && DAILY_STATE_CHANGED=1 || true
+    done
   fi
 
   if [ "$DAILY_STATE_CHANGED" -eq 1 ] && ! git diff --staged --quiet; then

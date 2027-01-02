@@ -25,6 +25,12 @@ import {
   harvestOfficialDocuments,
   type HarvestOfficialDocumentsReport,
 } from './intelligence/officialDocumentHarvester.js';
+import {
+  shouldRefreshCuencaStreets,
+  syncCuencaStreetsOsm,
+  readCuencaStreetsFile,
+} from './intelligence/cuencaStreetsOsmSync.js';
+import { harvestCuencaOpenPhotos } from './intelligence/cuencaOpenPhotosHarvester.js';
 import { auditDossierWithCrossModelSupervisor } from './editorial/nivelCSupervisorAgent.js';
 import { createLLMProvider, type LLMProvider } from './ai/provider.js';
 import {
@@ -58,6 +64,7 @@ export interface AutonomousPulseOptions {
   skipTelegram?: boolean;
   skipDocumentHarvest?: boolean;
   skipSupervisor?: boolean;
+  skipCuencaGeo?: boolean;
   supervisorProviderOverride?: LLMProvider;
   windowDays?: number;
   minOccurrences?: number;
@@ -91,6 +98,12 @@ export interface AutonomousPulseReport {
     dossiersPersisted: number;
   };
   documentsHarvested: HarvestOfficialDocumentsReport;
+  cuencaGeo: {
+    streetsTotal: number;
+    streetsRefreshed: boolean;
+    openPhotosAdded: number;
+    openPhotosTotal: number;
+  };
   supervisorAudit: {
     evaluated: number;
     approvedByAi: number;
@@ -362,6 +375,30 @@ export async function runAutonomousPulse(
     }
   }
 
+  // 2c-bis. Callejero OpenStreetMap de Cuenca (cada 30 días) + fotos abiertas Wikimedia CC BY-SA (VPS + R2, fail-open)
+  const existingStreets = readCuencaStreetsFile(repoRoot);
+  const cuencaGeo = {
+    streetsTotal: existingStreets?.totalStreets ?? 0,
+    streetsRefreshed: false,
+    openPhotosAdded: 0,
+    openPhotosTotal: 0,
+  };
+  if (!dryRun && !options.skipSeed && !options.skipCuencaGeo) {
+    try {
+      if (shouldRefreshCuencaStreets(repoRoot, 30)) {
+        const sRes = await syncCuencaStreetsOsm({ repoRoot, maxAgeDays: 30 });
+        cuencaGeo.streetsTotal = sRes.totalStreets;
+        cuencaGeo.streetsRefreshed = sRes.refreshed;
+        if (!sRes.ok && sRes.error) errors.push(`cuenca_osm:${sRes.error}`);
+      }
+      const pRes = await harvestCuencaOpenPhotos({ repoRoot, maxPhotos: 6 });
+      cuencaGeo.openPhotosAdded = pRes.added;
+      cuencaGeo.openPhotosTotal = pRes.totalPhotos;
+    } catch (err) {
+      errors.push(`cuenca_geo:${err instanceof Error ? err.name : 'error'}`);
+    }
+  }
+
   // 2d. Subagente Supervisor Cross-Model para expedientes review_required (Opción 2 blindada)
   const supervisorAudit = {
     evaluated: 0,
@@ -555,6 +592,7 @@ export async function runAutonomousPulse(
       dossiersPersisted,
     },
     documentsHarvested,
+    cuencaGeo,
     supervisorAudit,
     promises: promisesSummary,
     telegram,
@@ -572,6 +610,7 @@ async function main(): Promise<void> {
     skipTelegram: argv.includes('--skip-telegram'),
     skipDocumentHarvest: argv.includes('--skip-pdf-harvest'),
     skipSupervisor: argv.includes('--skip-supervisor'),
+    skipCuencaGeo: argv.includes('--skip-cuenca-geo'),
   });
   console.log(JSON.stringify(report, null, 2));
 }

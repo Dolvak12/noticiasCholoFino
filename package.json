@@ -34,6 +34,7 @@
     "pipeline:investigar": "npm --workspace @cholofino/pipeline run investigar",
     "pipeline:contratos": "npm --workspace @cholofino/pipeline run contratos",
     "pipeline:sync-intelligence": "npm --workspace @cholofino/pipeline run sync-intelligence",
+    "pipeline:sync-cuenca-geo": "npm --workspace @cholofino/pipeline run sync-cuenca-geo",
     "pipeline:autonomous-pulse": "npm --workspace @cholofino/pipeline run autonomous-pulse",
     "pipeline:osint-verify": "npm --workspace @cholofino/pipeline run osint:verify",
     "pipeline:board-audit": "npm --workspace @cholofino/pipeline run board-audit",
