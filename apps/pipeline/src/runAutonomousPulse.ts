@@ -30,7 +30,10 @@ import {
   syncCuencaStreetsOsm,
   readCuencaStreetsFile,
 } from './intelligence/cuencaStreetsOsmSync.js';
-import { harvestCuencaOpenPhotos } from './intelligence/cuencaOpenPhotosHarvester.js';
+import {
+  harvestCuencaOpenPhotos,
+  harvestMapillaryCuencaPhotos,
+} from './intelligence/cuencaOpenPhotosHarvester.js';
 import { auditDossierWithCrossModelSupervisor } from './editorial/nivelCSupervisorAgent.js';
 import { createLLMProvider, type LLMProvider } from './ai/provider.js';
 import {
@@ -103,6 +106,8 @@ export interface AutonomousPulseReport {
     streetsRefreshed: boolean;
     openPhotosAdded: number;
     openPhotosTotal: number;
+    mapillaryAdded: number;
+    mapillarySkippedReason?: string;
   };
   supervisorAudit: {
     evaluated: number;
@@ -377,11 +382,12 @@ export async function runAutonomousPulse(
 
   // 2c-bis. Callejero OpenStreetMap de Cuenca (cada 30 días) + fotos abiertas Wikimedia CC BY-SA (VPS + R2, fail-open)
   const existingStreets = readCuencaStreetsFile(repoRoot);
-  const cuencaGeo = {
+  const cuencaGeo: AutonomousPulseReport['cuencaGeo'] = {
     streetsTotal: existingStreets?.totalStreets ?? 0,
     streetsRefreshed: false,
     openPhotosAdded: 0,
     openPhotosTotal: 0,
+    mapillaryAdded: 0,
   };
   if (!dryRun && !options.skipSeed && !options.skipCuencaGeo) {
     try {
@@ -394,6 +400,10 @@ export async function runAutonomousPulse(
       const pRes = await harvestCuencaOpenPhotos({ repoRoot, maxPhotos: 6 });
       cuencaGeo.openPhotosAdded = pRes.added;
       cuencaGeo.openPhotosTotal = pRes.totalPhotos;
+      const mRes = await harvestMapillaryCuencaPhotos({ repoRoot, maxPhotos: 6 });
+      cuencaGeo.mapillaryAdded = mRes.added;
+      cuencaGeo.openPhotosTotal = mRes.totalPhotos;
+      if (mRes.skippedReason) cuencaGeo.mapillarySkippedReason = mRes.skippedReason;
     } catch (err) {
       errors.push(`cuenca_geo:${err instanceof Error ? err.name : 'error'}`);
     }

@@ -2,7 +2,10 @@ import dotenv from 'dotenv';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { syncCuencaStreetsOsm } from './intelligence/cuencaStreetsOsmSync.js';
-import { harvestCuencaOpenPhotos } from './intelligence/cuencaOpenPhotosHarvester.js';
+import {
+  harvestCuencaOpenPhotos,
+  harvestMapillaryCuencaPhotos,
+} from './intelligence/cuencaOpenPhotosHarvester.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = resolve(__dirname, '../../..');
@@ -26,14 +29,20 @@ async function main(): Promise<void> {
     maxPhotos,
     dryRun,
   });
+  const mapillary = await harvestMapillaryCuencaPhotos({
+    repoRoot: REPO_ROOT,
+    maxPhotos,
+    dryRun,
+  });
 
   console.log(
     JSON.stringify(
       {
-        ok: streets.ok || photos.ok,
+        ok: streets.ok || photos.ok || mapillary.ok,
         dryRun,
         streets,
         photos,
+        mapillary,
       },
       null,
       2
