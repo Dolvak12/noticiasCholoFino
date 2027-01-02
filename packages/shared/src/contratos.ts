@@ -26,6 +26,12 @@ export const ContratoSchema = z.object({
   participantes: z.number().int().min(1).optional(),
   firmado: Dia.optional(),
   terminaPlazo: Dia.optional(),
+  /** Parroquia rural o sector urbano detectado dentro del cantón Cuenca (si aplica). */
+  parroquia: z.string().min(2).max(80).optional(),
+  /** Enlace oficial directo al registro OCDS del SERCOP para trazabilidad. */
+  fuenteOficialUrl: z.string().url().max(350).optional(),
+  /** Cantidad de PDFs oficiales detectados en el expediente OCDS (si existen). */
+  documentosOficiales: z.number().int().min(0).optional(),
 });
 export type Contrato = z.infer<typeof ContratoSchema>;
 

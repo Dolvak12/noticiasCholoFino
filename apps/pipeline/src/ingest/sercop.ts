@@ -1,4 +1,4 @@
-import { ContratoSchema, type Contrato } from '@cholofino/shared';
+import { ContratoSchema, enlaceOficial, locateCuencaTerritory, type Contrato } from '@cholofino/shared';
 
 /**
  * Lee los contratos en la fuente oficial: el portal de datos abiertos del SERCOP (licencia CC BY 3.0 EC).
@@ -16,6 +16,12 @@ export interface Hallado {
   amount: string | null;
 }
 
+export interface SercopDocumentRef {
+  url?: string;
+  title?: string;
+  format?: string;
+}
+
 interface Parte { id?: string; name?: string; address?: { region?: string; locality?: string } }
 export interface Registro {
   ocid: string;
@@ -29,9 +35,41 @@ export interface Registro {
     numberOfTenderers?: number;
     tenderers?: unknown[];
     lots?: Array<{ value?: { amount?: number } }>;
+    documents?: SercopDocumentRef[];
   };
-  awards?: Array<{ id?: string; date?: string; value?: { amount?: number }; suppliers?: Array<{ id?: string; name?: string }> }>;
-  contracts?: Array<{ awardID?: string; dateSigned?: string; period?: { endDate?: string } }>;
+  awards?: Array<{
+    id?: string;
+    date?: string;
+    value?: { amount?: number };
+    suppliers?: Array<{ id?: string; name?: string }>;
+    documents?: SercopDocumentRef[];
+  }>;
+  contracts?: Array<{
+    awardID?: string;
+    dateSigned?: string;
+    period?: { endDate?: string };
+    documents?: SercopDocumentRef[];
+  }>;
+}
+
+/** Extrae URLs HTTPS de documentos PDF presentes en tender, awards o contracts de un registro OCDS. */
+export function extraerDocumentosPdfSercop(r: Registro): string[] {
+  const found = new Set<string>();
+  const collect = (docs?: SercopDocumentRef[]) => {
+    if (!Array.isArray(docs)) return;
+    for (const d of docs) {
+      const url = typeof d?.url === 'string' ? d.url.trim() : '';
+      if (!url || !url.startsWith('https://')) continue;
+      const fmt = typeof d?.format === 'string' ? d.format.toLowerCase() : '';
+      if (/\.pdf(?:\?|$)/i.test(url) || fmt.includes('pdf')) {
+        found.add(url);
+      }
+    }
+  };
+  collect(r.tender?.documents);
+  for (const a of r.awards ?? []) collect(a.documents);
+  for (const c of r.contracts ?? []) collect(c.documents);
+  return [...found];
 }
 
 const plano = (t: string | null | undefined): string => (t ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
@@ -130,12 +168,16 @@ export function fichaDe(r: Registro): Contrato | null {
   const contrato = r.contracts?.length === 1 ? r.contracts[0]! : undefined;
   const referencial = suma((t.lots ?? []).map((l) => l.value?.amount));
   const participantes = t.numberOfTenderers ?? t.tenderers?.length ?? 0;
+  const objetoTexto = oracion(t.description ?? '').slice(0, 600);
+  const entidadTexto = enMinusculas(r.buyer?.name ?? '');
+  const territory = locateCuencaTerritory(`${entidadTexto} ${objetoTexto}`);
+  const pdfUrls = extraerDocumentosPdfSercop(r);
   const ficha = ContratoSchema.safeParse({
     ocid: r.ocid,
     // "SIE-ETAPA-2026-01-312203": lo último es un número interno, no parte del código que se busca en el portal.
     codigo: (t.title ?? r.ocid.replace(/^ocds-[a-z0-9]+-/, '')).replace(/-\d+$/, ''),
-    objeto: oracion(t.description ?? '').slice(0, 600),
-    entidad: enMinusculas(r.buyer?.name ?? ''),
+    objeto: objetoTexto,
+    entidad: entidadTexto,
     canton: 'Cuenca',
     tipo: t.procurementMethodDetails ?? 'Sin detalle',
     modalidad: t.procurementMethod === 'open' ? 'abierta' : t.procurementMethod === 'direct' ? 'directa' : 'otra',
@@ -146,6 +188,9 @@ export function fichaDe(r: Registro): Contrato | null {
     ...(participantes > 0 ? { participantes } : {}),
     ...(dia(contrato?.dateSigned) ? { firmado: dia(contrato?.dateSigned) } : {}),
     ...(dia(contrato?.period?.endDate) ? { terminaPlazo: dia(contrato?.period?.endDate) } : {}),
+    ...(!territory.cantonal ? { parroquia: territory.name.slice(0, 80) } : {}),
+    fuenteOficialUrl: enlaceOficial({ ocid: r.ocid }),
+    ...(pdfUrls.length > 0 ? { documentosOficiales: pdfUrls.length } : {}),
   });
   return ficha.success ? ficha.data : null;
 }

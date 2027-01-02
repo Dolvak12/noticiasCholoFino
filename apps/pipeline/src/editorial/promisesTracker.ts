@@ -39,6 +39,8 @@ export interface UpcomingPromiseItem {
 
 export interface PromisesTrackerReport {
   todayEc: string;
+  asumenDate?: string;
+  actualizado?: string;
   counts: PromiseStatusCounts;
   upcomingWithinWindow: UpcomingPromiseItem[];
   overdueDossiers: DossierBundle[];
@@ -248,5 +250,12 @@ export function auditPromisesTracker(
   }
 
   upcomingWithinWindow.sort((a, b) => a.daysRemaining - b.daysRemaining);
-  return { todayEc, counts, upcomingWithinWindow, overdueDossiers };
+  return {
+    todayEc,
+    asumenDate: promesasData.asumen,
+    actualizado: promesasData.actualizado,
+    counts,
+    upcomingWithinWindow,
+    overdueDossiers,
+  };
 }

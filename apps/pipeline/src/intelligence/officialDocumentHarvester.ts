@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { resolve } from 'node:path';
 import { sanitizeDocumentExtractedMeta } from '@cholofino/shared';
@@ -52,6 +52,7 @@ export interface HarvestOfficialDocumentsOptions {
   candidates?: readonly HarvestCandidate[];
   feedUrls?: readonly string[];
   sercopRecords?: readonly unknown[];
+  sercopCandidatesPath?: string;
   maxDocuments?: number;
   timeoutMs?: number;
   maxBytes?: number;
@@ -191,10 +192,24 @@ export async function harvestOfficialDocuments(
     }
   }
 
-  if (options.sercopRecords && options.sercopRecords.length > 0) {
-    for (const url of discoverOfficialPdfUrlsFromSercopRecords(options.sercopRecords)) {
+  let sercopSources: readonly unknown[] = options.sercopRecords ?? [];
+  if (sercopSources.length === 0 && options.sercopCandidatesPath && existsSync(options.sercopCandidatesPath)) {
+    try {
+      const parsed = JSON.parse(readFileSync(options.sercopCandidatesPath, 'utf-8')) as {
+        records?: unknown[];
+      };
+      if (Array.isArray(parsed.records)) {
+        sercopSources = parsed.records;
+      }
+    } catch {
+      errors.push('sercop_candidates_parse_error');
+    }
+  }
+
+  if (sercopSources.length > 0) {
+    for (const url of discoverOfficialPdfUrlsFromSercopRecords(sercopSources)) {
       if (!candidateMap.has(url)) {
-        candidateMap.set(url, { url, institution: 'SERCOP' });
+        candidateMap.set(url, { url, institution: guessInstitutionFromUrl(url) });
       }
     }
   }
@@ -306,11 +321,29 @@ export async function harvestOfficialDocuments(
           },
         };
 
+        const sourceHost = (() => {
+          try {
+            return new URL(target.url).hostname.toLowerCase();
+          } catch {
+            return '';
+          }
+        })();
+        const fetchedAt = new Date().toISOString();
+        const httpContentType = String(res.headers.get('content-type') || 'application/pdf').split(';')[0]!.trim();
+
         const persistRes = await persistImpl(finalOcr, {
           extractedMeta: {
             ...safeMeta,
             source: 'autonomous_pdf_harvester',
+            sourceHost,
+            sourceUrl: target.url,
+            institution,
+            sha256: finalOcr.sha256 || sha256,
+            byteLength: buf.length,
             bytes: buf.length,
+            httpContentType,
+            fetchedAt,
+            provenanceVerified: true,
             warningsCount: finalOcr.warnings.length + (analysis?.warnings.length ?? 0),
           },
         });
